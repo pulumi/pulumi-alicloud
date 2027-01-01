@@ -99,12 +99,12 @@ class _SnapshotState:
         """
         Input properties used for looking up and filtering Snapshot resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
         :param pulumi.Input[_builtins.str] description: Snapshot Description Information.
         :param pulumi.Input[_builtins.str] disk_id: Cloud Disk ID.
         :param pulumi.Input[_builtins.str] ens_region_id: The node ID of ENS.
         :param pulumi.Input[_builtins.str] snapshot_name: Name of the snapshot instance.
-        :param pulumi.Input[_builtins.str] status: Snapshot Status. Valid values: creating, available, deleting, error.
+        :param pulumi.Input[_builtins.str] status: (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -123,7 +123,7 @@ class _SnapshotState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+        (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
         """
         return pulumi.get(self, "create_time")
 
@@ -183,7 +183,7 @@ class _SnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Snapshot Status. Valid values: creating, available, deleting, error.
+        (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
         """
         return pulumi.get(self, "status")
 
@@ -361,12 +361,12 @@ class Snapshot(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+        :param pulumi.Input[_builtins.str] create_time: (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
         :param pulumi.Input[_builtins.str] description: Snapshot Description Information.
         :param pulumi.Input[_builtins.str] disk_id: Cloud Disk ID.
         :param pulumi.Input[_builtins.str] ens_region_id: The node ID of ENS.
         :param pulumi.Input[_builtins.str] snapshot_name: Name of the snapshot instance.
-        :param pulumi.Input[_builtins.str] status: Snapshot Status. Valid values: creating, available, deleting, error.
+        :param pulumi.Input[_builtins.str] status: (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -402,7 +402,7 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+        (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
         """
         return pulumi.get(self, "create_time")
 
@@ -442,7 +442,7 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Snapshot Status. Valid values: creating, available, deleting, error.
+        (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
         """
         return pulumi.get(self, "status")
 

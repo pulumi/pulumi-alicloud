@@ -211,7 +211,7 @@ class _ResourceShareState:
         :param pulumi.Input[_builtins.bool] allow_external_targets: Whether to allow sharing to accounts outside the resource directory. Value:
                - false (default): Only sharing within the resource directory is allowed.
                - true: Allow sharing to any account.
-        :param pulumi.Input[_builtins.str] create_time: The create time of resource share.
+        :param pulumi.Input[_builtins.str] create_time: (String) The create time of resource share.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permission_names: Share permission name. When it is empty, the system automatically binds the default permissions associated with the resource type. For more information, see [Permission Library](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/user-guide/permissions-for-resource-sharing).
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
@@ -221,11 +221,11 @@ class _ResourceShareState:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Sequence[pulumi.Input['ResourceShareResourcePropertyArgs']]] resource_properties: A list of resource properties. See `resource_properties` below.
         :param pulumi.Input[_builtins.str] resource_share_name: The name of resource share.
-        :param pulumi.Input[_builtins.str] resource_share_owner: The owner of resource share,  `Self` and `OtherAccounts`.
+        :param pulumi.Input[_builtins.str] resource_share_owner: (String) The owner of resource share,  `Self` and `OtherAccounts`.
         :param pulumi.Input[Sequence[pulumi.Input['ResourceShareResourceArgs']]] resources: List of shared resources. See `resources` below.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of resource share.  `Active`,`Deleted` and `Deleting`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] targets: Resource user.
                
@@ -274,7 +274,7 @@ class _ResourceShareState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The create time of resource share.
+        (String) The create time of resource share.
         """
         return pulumi.get(self, "create_time")
 
@@ -350,7 +350,7 @@ class _ResourceShareState:
     @pulumi.getter(name="resourceShareOwner")
     def resource_share_owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The owner of resource share,  `Self` and `OtherAccounts`.
+        (String) The owner of resource share,  `Self` and `OtherAccounts`.
         """
         return pulumi.get(self, "resource_share_owner")
 
@@ -376,7 +376,7 @@ class _ResourceShareState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of resource share.  `Active`,`Deleted` and `Deleting`.
+        (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -604,7 +604,7 @@ class ResourceShare(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_external_targets: Whether to allow sharing to accounts outside the resource directory. Value:
                - false (default): Only sharing within the resource directory is allowed.
                - true: Allow sharing to any account.
-        :param pulumi.Input[_builtins.str] create_time: The create time of resource share.
+        :param pulumi.Input[_builtins.str] create_time: (String) The create time of resource share.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permission_names: Share permission name. When it is empty, the system automatically binds the default permissions associated with the resource type. For more information, see [Permission Library](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/user-guide/permissions-for-resource-sharing).
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
@@ -614,11 +614,11 @@ class ResourceShare(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceShareResourcePropertyArgs', 'ResourceShareResourcePropertyArgsDict', 'outputs.ResourceShareResourceProperty']]]] resource_properties: A list of resource properties. See `resource_properties` below.
         :param pulumi.Input[_builtins.str] resource_share_name: The name of resource share.
-        :param pulumi.Input[_builtins.str] resource_share_owner: The owner of resource share,  `Self` and `OtherAccounts`.
+        :param pulumi.Input[_builtins.str] resource_share_owner: (String) The owner of resource share,  `Self` and `OtherAccounts`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceShareResourceArgs', 'ResourceShareResourceArgsDict', 'outputs.ResourceShareResource']]]] resources: List of shared resources. See `resources` below.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of resource share.  `Active`,`Deleted` and `Deleting`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] targets: Resource user.
                
@@ -686,7 +686,7 @@ class ResourceShare(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The create time of resource share.
+        (String) The create time of resource share.
         """
         return pulumi.get(self, "create_time")
 
@@ -738,7 +738,7 @@ class ResourceShare(pulumi.CustomResource):
     @pulumi.getter(name="resourceShareOwner")
     def resource_share_owner(self) -> pulumi.Output[_builtins.str]:
         """
-        The owner of resource share,  `Self` and `OtherAccounts`.
+        (String) The owner of resource share,  `Self` and `OtherAccounts`.
         """
         return pulumi.get(self, "resource_share_owner")
 
@@ -756,7 +756,7 @@ class ResourceShare(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of resource share.  `Active`,`Deleted` and `Deleting`.
+        (String) The status of resource share.  `Active`,`Deleted` and `Deleting`.
         """
         return pulumi.get(self, "status")
 

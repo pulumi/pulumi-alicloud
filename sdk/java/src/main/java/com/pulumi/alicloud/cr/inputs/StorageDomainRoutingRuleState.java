@@ -19,14 +19,14 @@ public final class StorageDomainRoutingRuleState extends com.pulumi.resources.Re
     public static final StorageDomainRoutingRuleState Empty = new StorageDomainRoutingRuleState();
 
     /**
-     * The creation time of the resource.
+     * (Int) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (Int) The creation time of the resource.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -64,14 +64,14 @@ public final class StorageDomainRoutingRuleState extends com.pulumi.resources.Re
     }
 
     /**
-     * The ID of the Rule.
+     * (String) The ID of the Rule.
      * 
      */
     @Import(name="ruleId")
     private @Nullable Output<String> ruleId;
 
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     public Optional<Output<String>> ruleId() {
@@ -106,7 +106,7 @@ public final class StorageDomainRoutingRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (Int) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class StorageDomainRoutingRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (Int) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class StorageDomainRoutingRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param ruleId The ID of the Rule.
+         * @param ruleId (String) The ID of the Rule.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class StorageDomainRoutingRuleState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param ruleId The ID of the Rule.
+         * @param ruleId (String) The ID of the Rule.
          * 
          * @return builder
          * 

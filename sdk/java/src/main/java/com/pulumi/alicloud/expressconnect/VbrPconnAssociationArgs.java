@@ -166,7 +166,7 @@ public final class VbrPconnAssociationArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * VLAN ID of the VBR. Valid values: `0` to `2999`.
      * 
      * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      * 
@@ -175,7 +175,7 @@ public final class VbrPconnAssociationArgs extends com.pulumi.resources.Resource
     private Output<Integer> vlanId;
 
     /**
-     * @return VLAN ID of the VBR. Valid values: **0 to 2999**.
+     * @return VLAN ID of the VBR. Valid values: `0` to `2999`.
      * 
      * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
      * 
@@ -419,7 +419,7 @@ public final class VbrPconnAssociationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param vlanId VLAN ID of the VBR. Valid values: **0 to 2999**.
+         * @param vlanId VLAN ID of the VBR. Valid values: `0` to `2999`.
          * 
          * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
          * 
@@ -432,7 +432,7 @@ public final class VbrPconnAssociationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param vlanId VLAN ID of the VBR. Valid values: **0 to 2999**.
+         * @param vlanId VLAN ID of the VBR. Valid values: `0` to `2999`.
          * 
          * &gt; **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
          * 

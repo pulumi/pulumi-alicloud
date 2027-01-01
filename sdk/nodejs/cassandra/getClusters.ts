@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * The `alicloud.cassandra.getClusters` data source provides a collection of Cassandra clusters available in Alicloud account.
  * Filters support regular expression for the cluster name, ids or tags.
  *
- * > **NOTE:**  Available in 1.88.0+.
+ * > **NOTE:** Available since v1.88.0.
  *
  * > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *
@@ -63,7 +63,7 @@ export interface GetClustersArgs {
  */
 export interface GetClustersResult {
     /**
-     * A list of Cassandra clusters. Its every element contains the following attributes:
+     * A list of Cassandra clusters.
      */
     readonly clusters: outputs.cassandra.GetClustersCluster[];
     /**
@@ -71,17 +71,17 @@ export interface GetClustersResult {
      */
     readonly id: string;
     /**
-     * The list of Cassandra cluster ids.
+     * (List) The list of Cassandra cluster ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * The name list of Cassandra clusters.
+     * (List) The name list of Cassandra clusters.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A mapping of tags to assign to the resource.
+     * (Optional, Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
 }
@@ -89,7 +89,7 @@ export interface GetClustersResult {
  * The `alicloud.cassandra.getClusters` data source provides a collection of Cassandra clusters available in Alicloud account.
  * Filters support regular expression for the cluster name, ids or tags.
  *
- * > **NOTE:**  Available in 1.88.0+.
+ * > **NOTE:** Available since v1.88.0.
  *
  * > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *

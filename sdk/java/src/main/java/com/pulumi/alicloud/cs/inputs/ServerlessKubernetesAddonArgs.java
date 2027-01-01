@@ -17,14 +17,14 @@ public final class ServerlessKubernetesAddonArgs extends com.pulumi.resources.Re
     public static final ServerlessKubernetesAddonArgs Empty = new ServerlessKubernetesAddonArgs();
 
     /**
-     * The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+     * The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
      * 
      */
     @Import(name="config")
     private @Nullable Output<String> config;
 
     /**
-     * @return The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+     * @return The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
      * 
      */
     public Optional<Output<String>> config() {
@@ -108,7 +108,7 @@ public final class ServerlessKubernetesAddonArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param config The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+         * @param config The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class ServerlessKubernetesAddonArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param config The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+         * @param config The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
          * 
          * @return builder
          * 

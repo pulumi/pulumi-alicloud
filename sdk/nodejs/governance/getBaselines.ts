@@ -86,7 +86,7 @@ export interface GetBaselinesArgs {
  */
 export interface GetBaselinesResult {
     /**
-     * A list of Baseline Entries. Each element contains the following attributes:
+     * A list of Baseline Entries.
      */
     readonly baselines: outputs.governance.GetBaselinesBaseline[];
     /**
@@ -94,12 +94,12 @@ export interface GetBaselinesResult {
      */
     readonly id: string;
     /**
-     * A list of Baseline IDs.
+     * (List) A list of Baseline IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Baselines.
+     * (List) A list of name of Baselines.
      */
     readonly names: string[];
     readonly outputFile?: string;

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cdn.Outputs
     public sealed class GetDomainConfigsConfigFunctionArgResult
     {
         /// <summary>
-        /// The name of arg.
+        /// (String) The name of arg.
         /// </summary>
         public readonly string ArgName;
         /// <summary>
-        /// The value of arg.
+        /// (String) The value of arg.
         /// </summary>
         public readonly string ArgValue;
 

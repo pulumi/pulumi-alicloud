@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetMscSubContactsResult {
     /**
-     * @return A list of Msc Sub Contacts. Each element contains the following attributes:
+     * @return A list of Msc Sub Contacts.
      * 
      */
     private List<GetMscSubContactsContact> contacts;
@@ -27,7 +27,7 @@ public final class GetMscSubContactsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Contact names.
+     * @return (List) A list of Contact names.
      * 
      */
     private List<String> names;
@@ -35,7 +35,7 @@ public final class GetMscSubContactsResult {
 
     private GetMscSubContactsResult() {}
     /**
-     * @return A list of Msc Sub Contacts. Each element contains the following attributes:
+     * @return A list of Msc Sub Contacts.
      * 
      */
     public List<GetMscSubContactsContact> contacts() {
@@ -55,7 +55,7 @@ public final class GetMscSubContactsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Contact names.
+     * @return (List) A list of Contact names.
      * 
      */
     public List<String> names() {

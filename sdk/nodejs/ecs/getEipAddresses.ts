@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Eip Addresses of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.126.0+.
+ * > **NOTE:** Available since v1.126.0.
  *
  * ## Example Usage
  *
@@ -64,7 +64,13 @@ export interface GetEipAddressesArgs {
      */
     associatedInstanceId?: string;
     /**
-     * The associated instance type.
+     * The type of the associated cloud resource. Supported values:
+     * - `EcsInstance`: VPC-type ECS instance (default).
+     * - `SlbInstance`: VPC-type CLB instance.
+     * - `Nat`: NAT gateway.
+     * - `HaVip`: High-availability virtual IP address.
+     * - `NetworkInterface`: Secondary elastic network interface.
+     * - `IpAddress`: IP address.
      */
     associatedInstanceType?: string;
     /**
@@ -80,7 +86,7 @@ export interface GetEipAddressesArgs {
      */
     ids?: string[];
     /**
-     * The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+     * The include reservation data.
      */
     includeReservationData?: boolean;
     /**
@@ -88,6 +94,8 @@ export interface GetEipAddressesArgs {
      */
     ipAddress?: string;
     /**
+     * Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+     *
      * @deprecated Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.
      */
     ipAddresses?: string[];
@@ -120,11 +128,13 @@ export interface GetEipAddressesArgs {
      */
     segmentInstanceId?: string;
     /**
-     * The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+     * The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      */
     status?: string;
     /**
      * A mapping of tags to assign to the resource.
+     *
+     * The following arguments will be discarded. Please use new fields as soon as possible:
      */
     tags?: {[key: string]: string};
 }
@@ -133,12 +143,20 @@ export interface GetEipAddressesArgs {
  * A collection of values returned by getEipAddresses.
  */
 export interface GetEipAddressesResult {
+    /**
+     * (String) The name of the EIP.
+     */
     readonly addressName?: string;
+    /**
+     * A list of Eip Addresses.
+     */
     readonly addresses: outputs.ecs.GetEipAddressesAddress[];
     readonly associatedInstanceId?: string;
     readonly associatedInstanceType?: string;
     readonly dryRun?: boolean;
     /**
+     * (Deprecated since v1.126.0) A list of EIPs. This field has been deprecated. Please use `addresses` instead.
+     *
      * @deprecated Field 'eips' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'addresses' instead.
      */
     readonly eips: outputs.ecs.GetEipAddressesEip[];
@@ -149,26 +167,50 @@ export interface GetEipAddressesResult {
     readonly id: string;
     readonly ids: string[];
     readonly includeReservationData?: boolean;
+    /**
+     * (String) The IP address of the EIP.
+     */
     readonly ipAddress?: string;
     /**
      * @deprecated Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.
      */
     readonly ipAddresses?: string[];
+    /**
+     * (String) The Internet service provider (ISP).
+     */
     readonly isp?: string;
     readonly lockReason?: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Address names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The billing method of the EIP.
+     */
     readonly paymentType?: string;
+    /**
+     * (String) The ID of the resource group.
+     */
     readonly resourceGroupId?: string;
+    /**
+     * (String) The IDs of the contiguous EIPs.
+     */
     readonly segmentInstanceId?: string;
+    /**
+     * (String) The status of the EIP.
+     */
     readonly status?: string;
+    /**
+     * (Map) A mapping of tags to assign to the resource.
+     */
     readonly tags?: {[key: string]: string};
 }
 /**
  * This data source provides the Eip Addresses of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.126.0+.
+ * > **NOTE:** Available since v1.126.0.
  *
  * ## Example Usage
  *
@@ -223,7 +265,13 @@ export interface GetEipAddressesOutputArgs {
      */
     associatedInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The associated instance type.
+     * The type of the associated cloud resource. Supported values:
+     * - `EcsInstance`: VPC-type ECS instance (default).
+     * - `SlbInstance`: VPC-type CLB instance.
+     * - `Nat`: NAT gateway.
+     * - `HaVip`: High-availability virtual IP address.
+     * - `NetworkInterface`: Secondary elastic network interface.
+     * - `IpAddress`: IP address.
      */
     associatedInstanceType?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +287,7 @@ export interface GetEipAddressesOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+     * The include reservation data.
      */
     includeReservationData?: pulumi.Input<boolean | undefined>;
     /**
@@ -247,6 +295,8 @@ export interface GetEipAddressesOutputArgs {
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
+     * Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+     *
      * @deprecated Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.
      */
     ipAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -279,11 +329,13 @@ export interface GetEipAddressesOutputArgs {
      */
     segmentInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+     * The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * A mapping of tags to assign to the resource.
+     *
+     * The following arguments will be discarded. Please use new fields as soon as possible:
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

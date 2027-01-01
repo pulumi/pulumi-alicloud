@@ -17,17 +17,17 @@ public final class GetIpamIpamPoolAllocationsAllocation {
      */
     private String cidr;
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * @return (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     private String ipamPoolAllocationDescription;
@@ -37,7 +37,7 @@ public final class GetIpamIpamPoolAllocationsAllocation {
      */
     private String ipamPoolAllocationId;
     /**
-     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     private String ipamPoolAllocationName;
@@ -47,37 +47,37 @@ public final class GetIpamIpamPoolAllocationsAllocation {
      */
     private String ipamPoolId;
     /**
-     * @return When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+     * @return (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      * 
      */
     private String regionId;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String resourceId;
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+     * @return (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
      * 
      */
     private Integer resourceOwnerId;
     /**
-     * @return The region of the resource.
+     * @return (String) The region of the resource.
      * 
      */
     private String resourceRegionId;
     /**
-     * @return The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+     * @return (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
      * 
      */
     private String resourceType;
     /**
-     * @return The source address segment.
+     * @return (String) The source address segment.
      * 
      */
     private String sourceCidr;
     /**
-     * @return The status of the instance. Value:-**Created**: indicates that the creation is complete.
+     * @return (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
      * 
      */
     private String status;
@@ -96,21 +96,21 @@ public final class GetIpamIpamPoolAllocationsAllocation {
         return this.cidr;
     }
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * @return (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public String ipamPoolAllocationDescription() {
@@ -124,7 +124,7 @@ public final class GetIpamIpamPoolAllocationsAllocation {
         return this.ipamPoolAllocationId;
     }
     /**
-     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with &#39;http:// &#39;or &#39;https.
+     * @return The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
      * 
      */
     public String ipamPoolAllocationName() {
@@ -138,49 +138,49 @@ public final class GetIpamIpamPoolAllocationsAllocation {
         return this.ipamPoolId;
     }
     /**
-     * @return When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+     * @return (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+     * @return (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
      * 
      */
     public Integer resourceOwnerId() {
         return this.resourceOwnerId;
     }
     /**
-     * @return The region of the resource.
+     * @return (String) The region of the resource.
      * 
      */
     public String resourceRegionId() {
         return this.resourceRegionId;
     }
     /**
-     * @return The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+     * @return (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return The source address segment.
+     * @return (String) The source address segment.
      * 
      */
     public String sourceCidr() {
         return this.sourceCidr;
     }
     /**
-     * @return The status of the instance. Value:-**Created**: indicates that the creation is complete.
+     * @return (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
      * 
      */
     public String status() {

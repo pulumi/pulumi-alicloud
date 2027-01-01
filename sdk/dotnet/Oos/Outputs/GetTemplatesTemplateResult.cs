@@ -14,7 +14,13 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetTemplatesTemplateResult
     {
         /// <summary>
-        /// The category of template.
+        /// The category of template. Supported values:
+        /// - `TimerTrigger`: Timer trigger template.
+        /// - `EventTrigger`: Event trigger template.
+        /// - `AlarmTrigger`: Alarm trigger template.
+        /// - `Other`: Other template.
+        /// 
+        /// &gt; **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
         /// </summary>
         public readonly string Category;
         /// <summary>
@@ -26,7 +32,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string CreatedDate;
         /// <summary>
-        /// Description of the OOS Template.
+        /// (String) Description of the OOS Template.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -34,7 +40,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly bool HasTrigger;
         /// <summary>
-        /// ID of the OOS Template. The value is same as template_name.
+        /// (String) ID of the OOS Template. The value is same as `TemplateName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -50,27 +56,30 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string TemplateFormat;
         /// <summary>
-        /// ID of the OOS Template resource.
+        /// (String) ID of the OOS Template resource.
         /// </summary>
         public readonly string TemplateId;
         /// <summary>
-        /// Name of the OOS Template.
+        /// (String) Name of the OOS Template.
         /// </summary>
         public readonly string TemplateName;
         /// <summary>
-        /// The type of OOS Template.
+        /// The type of OOS template. Supported values:
+        /// - `Automation`: Automation template.
+        /// - `State`: Configuration list (State) template.
+        /// - `Package`: Package template.
         /// </summary>
         public readonly string TemplateType;
         /// <summary>
-        /// Version of the OOS Template.
+        /// (String) Version of the OOS Template.
         /// </summary>
         public readonly string TemplateVersion;
         /// <summary>
-        /// The user who updated the template.
+        /// (String) The user who updated the template.
         /// </summary>
         public readonly string UpdatedBy;
         /// <summary>
-        /// The time when the template was updated.
+        /// (String) The time when the template was updated.
         /// </summary>
         public readonly string UpdatedDate;
 

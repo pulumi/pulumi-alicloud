@@ -33,10 +33,10 @@ class DiAlarmRuleArgs:
 
         :param pulumi.Input[_builtins.str] di_alarm_rule_name: Data Integration alarm rule name
         :param pulumi.Input[_builtins.int] di_job_id: Task ID: the ID of the task associated with the alert rule.
-        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Optional enumerated values:
-               - Heartbeat (task status alarm)
-               - FailoverCount(failover times alarm)
-               - Delay (task Delay alarm)
+        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Supported values:
+               - `Heartbeat`: Task status alarm.
+               - `FailoverCount`: Failover times alarm.
+               - `Delay`: Task delay alarm.
         :param pulumi.Input['DiAlarmRuleNotificationSettingsArgs'] notification_settings: Alarm notification settings See `notification_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input['DiAlarmRuleTriggerConditionArgs']]] trigger_conditions: Alarm trigger condition list, supporting multiple conditions See `trigger_conditions` below.
         """
@@ -78,10 +78,10 @@ class DiAlarmRuleArgs:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Alarm indicator type. Optional enumerated values:
-        - Heartbeat (task status alarm)
-        - FailoverCount(failover times alarm)
-        - Delay (task Delay alarm)
+        Alarm indicator type. Supported values:
+        - `Heartbeat`: Task status alarm.
+        - `FailoverCount`: Failover times alarm.
+        - `Delay`: Task delay alarm.
         """
         return pulumi.get(self, "metric_type")
 
@@ -146,13 +146,13 @@ class _DiAlarmRuleState:
         """
         Input properties used for looking up and filtering DiAlarmRule resources.
 
-        :param pulumi.Input[_builtins.int] di_alarm_rule_id: Resource attribute field representing resource level ID
+        :param pulumi.Input[_builtins.int] di_alarm_rule_id: (Int) Resource attribute field representing resource level ID
         :param pulumi.Input[_builtins.str] di_alarm_rule_name: Data Integration alarm rule name
         :param pulumi.Input[_builtins.int] di_job_id: Task ID: the ID of the task associated with the alert rule.
-        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Optional enumerated values:
-               - Heartbeat (task status alarm)
-               - FailoverCount(failover times alarm)
-               - Delay (task Delay alarm)
+        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Supported values:
+               - `Heartbeat`: Task status alarm.
+               - `FailoverCount`: Failover times alarm.
+               - `Delay`: Task delay alarm.
         :param pulumi.Input['DiAlarmRuleNotificationSettingsArgs'] notification_settings: Alarm notification settings See `notification_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input['DiAlarmRuleTriggerConditionArgs']]] trigger_conditions: Alarm trigger condition list, supporting multiple conditions See `trigger_conditions` below.
         """
@@ -186,7 +186,7 @@ class _DiAlarmRuleState:
     @pulumi.getter(name="diAlarmRuleId")
     def di_alarm_rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Resource attribute field representing resource level ID
+        (Int) Resource attribute field representing resource level ID
         """
         return pulumi.get(self, "di_alarm_rule_id")
 
@@ -231,10 +231,10 @@ class _DiAlarmRuleState:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Alarm indicator type. Optional enumerated values:
-        - Heartbeat (task status alarm)
-        - FailoverCount(failover times alarm)
-        - Delay (task Delay alarm)
+        Alarm indicator type. Supported values:
+        - `Heartbeat`: Task status alarm.
+        - `FailoverCount`: Failover times alarm.
+        - `Delay`: Task delay alarm.
         """
         return pulumi.get(self, "metric_type")
 
@@ -415,10 +415,10 @@ class DiAlarmRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] di_alarm_rule_name: Data Integration alarm rule name
         :param pulumi.Input[_builtins.int] di_job_id: Task ID: the ID of the task associated with the alert rule.
-        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Optional enumerated values:
-               - Heartbeat (task status alarm)
-               - FailoverCount(failover times alarm)
-               - Delay (task Delay alarm)
+        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Supported values:
+               - `Heartbeat`: Task status alarm.
+               - `FailoverCount`: Failover times alarm.
+               - `Delay`: Task delay alarm.
         :param pulumi.Input[Union['DiAlarmRuleNotificationSettingsArgs', 'DiAlarmRuleNotificationSettingsArgsDict', 'outputs.DiAlarmRuleNotificationSettings']] notification_settings: Alarm notification settings See `notification_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiAlarmRuleTriggerConditionArgs', 'DiAlarmRuleTriggerConditionArgsDict', 'outputs.DiAlarmRuleTriggerCondition']]]] trigger_conditions: Alarm trigger condition list, supporting multiple conditions See `trigger_conditions` below.
         """
@@ -632,13 +632,13 @@ class DiAlarmRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] di_alarm_rule_id: Resource attribute field representing resource level ID
+        :param pulumi.Input[_builtins.int] di_alarm_rule_id: (Int) Resource attribute field representing resource level ID
         :param pulumi.Input[_builtins.str] di_alarm_rule_name: Data Integration alarm rule name
         :param pulumi.Input[_builtins.int] di_job_id: Task ID: the ID of the task associated with the alert rule.
-        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Optional enumerated values:
-               - Heartbeat (task status alarm)
-               - FailoverCount(failover times alarm)
-               - Delay (task Delay alarm)
+        :param pulumi.Input[_builtins.str] metric_type: Alarm indicator type. Supported values:
+               - `Heartbeat`: Task status alarm.
+               - `FailoverCount`: Failover times alarm.
+               - `Delay`: Task delay alarm.
         :param pulumi.Input[Union['DiAlarmRuleNotificationSettingsArgs', 'DiAlarmRuleNotificationSettingsArgsDict', 'outputs.DiAlarmRuleNotificationSettings']] notification_settings: Alarm notification settings See `notification_settings` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiAlarmRuleTriggerConditionArgs', 'DiAlarmRuleTriggerConditionArgsDict', 'outputs.DiAlarmRuleTriggerCondition']]]] trigger_conditions: Alarm trigger condition list, supporting multiple conditions See `trigger_conditions` below.
         """
@@ -687,7 +687,7 @@ class DiAlarmRule(pulumi.CustomResource):
     @pulumi.getter(name="diAlarmRuleId")
     def di_alarm_rule_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Resource attribute field representing resource level ID
+        (Int) Resource attribute field representing resource level ID
         """
         return pulumi.get(self, "di_alarm_rule_id")
 
@@ -716,10 +716,10 @@ class DiAlarmRule(pulumi.CustomResource):
     @pulumi.getter(name="metricType")
     def metric_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Alarm indicator type. Optional enumerated values:
-        - Heartbeat (task status alarm)
-        - FailoverCount(failover times alarm)
-        - Delay (task Delay alarm)
+        Alarm indicator type. Supported values:
+        - `Heartbeat`: Task status alarm.
+        - `FailoverCount`: Failover times alarm.
+        - `Delay`: Task delay alarm.
         """
         return pulumi.get(self, "metric_type")
 

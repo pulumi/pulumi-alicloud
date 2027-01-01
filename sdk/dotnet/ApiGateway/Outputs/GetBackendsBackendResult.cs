@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
     public sealed class GetBackendsBackendResult
     {
         /// <summary>
-        /// The id of the Backend.
+        /// (String) The id of the Backend.
         /// </summary>
         public readonly string BackendId;
         /// <summary>
-        /// The name of the Backend.
+        /// (String) The name of the Backend.
         /// </summary>
         public readonly string BackendName;
         /// <summary>
-        /// The type of the Backend.
+        /// (String) The type of the Backend.
         /// </summary>
         public readonly string BackendType;
         /// <summary>
-        /// The created time of the Backend.
+        /// (String) The created time of the Backend.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the Backend.
+        /// (String) The description of the Backend.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The resource ID in terraform of Backend.
+        /// (String) The resource ID in terraform of Backend.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The modified time of the Backend.
+        /// (String) The modified time of the Backend.
         /// </summary>
         public readonly string ModifiedTime;
 

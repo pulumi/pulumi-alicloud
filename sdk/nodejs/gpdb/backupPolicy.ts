@@ -139,11 +139,12 @@ export class BackupPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * Data backup retention days.
+     * Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      */
     declare public readonly backupRetentionPeriod: pulumi.Output<number>;
     /**
      * The instance ID.
+     *
      * > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
@@ -154,14 +155,14 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly enableRecoveryPoint: pulumi.Output<boolean>;
     /**
-     * Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      */
     declare public readonly preferredBackupPeriod: pulumi.Output<string>;
     /**
@@ -169,11 +170,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly preferredBackupTime: pulumi.Output<string>;
     /**
-     * Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * Recovery point frequency. Supported values:
      */
     declare public readonly recoveryPointPeriod: pulumi.Output<string>;
 
@@ -224,11 +221,12 @@ export class BackupPolicy extends pulumi.CustomResource {
  */
 export interface BackupPolicyState {
     /**
-     * Data backup retention days.
+     * Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      */
     backupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
      * The instance ID.
+     *
      * > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
@@ -239,14 +237,14 @@ export interface BackupPolicyState {
      */
     enableRecoveryPoint?: pulumi.Input<boolean | undefined>;
     /**
-     * Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      */
     preferredBackupPeriod?: pulumi.Input<string | undefined>;
     /**
@@ -254,11 +252,7 @@ export interface BackupPolicyState {
      */
     preferredBackupTime?: pulumi.Input<string | undefined>;
     /**
-     * Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * Recovery point frequency. Supported values:
      */
     recoveryPointPeriod?: pulumi.Input<string | undefined>;
 }
@@ -268,11 +262,12 @@ export interface BackupPolicyState {
  */
 export interface BackupPolicyArgs {
     /**
-     * Data backup retention days.
+     * Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
      */
     backupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
      * The instance ID.
+     *
      * > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
      */
     dbInstanceId: pulumi.Input<string>;
@@ -283,14 +278,14 @@ export interface BackupPolicyArgs {
      */
     enableRecoveryPoint?: pulumi.Input<boolean | undefined>;
     /**
-     * Data backup cycle. Separate multiple values with commas (,). Value Description:
-     * - **Monday**: Monday.
-     * - **Tuesday**: Tuesday.
-     * - **Wednesday**: Wednesday.
-     * - **Thursday**: Thursday.
-     * - **Friday**: Friday.
-     * - **Saturday**: Saturday.
-     * - **Sunday**: Sunday.
+     * Data backup cycle. Separate multiple values with commas (,). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      */
     preferredBackupPeriod: pulumi.Input<string>;
     /**
@@ -298,11 +293,7 @@ export interface BackupPolicyArgs {
      */
     preferredBackupTime: pulumi.Input<string>;
     /**
-     * Recovery point frequency. Value Description:
-     * - **1**: Hourly.
-     * - **2**: Every two hours.
-     * - **4**: Every four hours.
-     * - **8**: Every eight hours.
+     * Recovery point frequency. Supported values:
      */
     recoveryPointPeriod?: pulumi.Input<string | undefined>;
 }

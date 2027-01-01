@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Brain.Outputs
     public sealed class GetIndustrialPidOrganizationsOrganizationResult
     {
         /// <summary>
-        /// The ID of the Pid Organization.
+        /// (String) The ID of the Pid Organization.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The parent organization id.
+        /// (String) The parent organization id.
         /// </summary>
         public readonly string ParentPidOrganizationId;
         /// <summary>
-        /// The organization id.
+        /// (String) The organization id.
         /// </summary>
         public readonly string PidOrganizationId;
         /// <summary>
-        /// The organization level.
+        /// (Int) The organization level.
         /// </summary>
         public readonly int PidOrganizationLevel;
         /// <summary>
-        /// The organization name.
+        /// (String) The organization name.
         /// </summary>
         public readonly string PidOrganizationName;
 

@@ -82,11 +82,11 @@ export interface GetCompaniesArgs {
  */
 export interface GetCompaniesResult {
     /**
-     * A list of Company Entries. Each element contains the following attributes:
+     * A list of Company Entries.
      */
     readonly companies: outputs.sslcertificatesservice.GetCompaniesCompany[];
     /**
-     * The ID of the company.
+     * (Int) The ID of the company.
      */
     readonly companyId?: number;
     /**
@@ -94,13 +94,13 @@ export interface GetCompaniesResult {
      */
     readonly id: string;
     /**
-     * A list of Company IDs.
+     * (List) A list of Company IDs.
      */
     readonly ids: string[];
     readonly keyword?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Companies.
+     * (List) A list of name of Companies.
      */
     readonly names: string[];
     readonly outputFile?: string;

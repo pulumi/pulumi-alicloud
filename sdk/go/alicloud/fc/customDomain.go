@@ -177,19 +177,21 @@ import (
 type CustomDomain struct {
 	pulumi.CustomResourceState
 
-	// The account id.
+	// (String) The account id.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
-	// The api version of Function Compute.
+	// (String) The api version of Function Compute.
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// The configuration of HTTPS certificate.See `certConfig` below.
 	CertConfig CustomDomainCertConfigPtrOutput `pulumi:"certConfig"`
-	// The date this resource was created.
+	// (String) The date this resource was created.
 	CreatedTime pulumi.StringOutput `pulumi:"createdTime"`
 	// The custom domain name. For example, "example.com".
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
-	// The protocol, `HTTP` or `HTTP,HTTPS`.
+	// The protocol. Supported values:
+	// - `HTTP`: HTTP protocol.
+	// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
 	// The configuration of domain route, mapping the path and Function Compute function.See `routeConfig` below.
 	RouteConfigs CustomDomainRouteConfigArrayOutput `pulumi:"routeConfigs"`
@@ -231,38 +233,42 @@ func GetCustomDomain(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CustomDomain resources.
 type customDomainState struct {
-	// The account id.
+	// (String) The account id.
 	AccountId *string `pulumi:"accountId"`
-	// The api version of Function Compute.
+	// (String) The api version of Function Compute.
 	ApiVersion *string `pulumi:"apiVersion"`
 	// The configuration of HTTPS certificate.See `certConfig` below.
 	CertConfig *CustomDomainCertConfig `pulumi:"certConfig"`
-	// The date this resource was created.
+	// (String) The date this resource was created.
 	CreatedTime *string `pulumi:"createdTime"`
 	// The custom domain name. For example, "example.com".
 	DomainName *string `pulumi:"domainName"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
-	// The protocol, `HTTP` or `HTTP,HTTPS`.
+	// The protocol. Supported values:
+	// - `HTTP`: HTTP protocol.
+	// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
 	Protocol *string `pulumi:"protocol"`
 	// The configuration of domain route, mapping the path and Function Compute function.See `routeConfig` below.
 	RouteConfigs []CustomDomainRouteConfig `pulumi:"routeConfigs"`
 }
 
 type CustomDomainState struct {
-	// The account id.
+	// (String) The account id.
 	AccountId pulumi.StringPtrInput
-	// The api version of Function Compute.
+	// (String) The api version of Function Compute.
 	ApiVersion pulumi.StringPtrInput
 	// The configuration of HTTPS certificate.See `certConfig` below.
 	CertConfig CustomDomainCertConfigPtrInput
-	// The date this resource was created.
+	// (String) The date this resource was created.
 	CreatedTime pulumi.StringPtrInput
 	// The custom domain name. For example, "example.com".
 	DomainName pulumi.StringPtrInput
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModifiedTime pulumi.StringPtrInput
-	// The protocol, `HTTP` or `HTTP,HTTPS`.
+	// The protocol. Supported values:
+	// - `HTTP`: HTTP protocol.
+	// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
 	Protocol pulumi.StringPtrInput
 	// The configuration of domain route, mapping the path and Function Compute function.See `routeConfig` below.
 	RouteConfigs CustomDomainRouteConfigArrayInput
@@ -283,7 +289,9 @@ type customDomainArgs struct {
 	CertConfig *CustomDomainCertConfig `pulumi:"certConfig"`
 	// The custom domain name. For example, "example.com".
 	DomainName string `pulumi:"domainName"`
-	// The protocol, `HTTP` or `HTTP,HTTPS`.
+	// The protocol. Supported values:
+	// - `HTTP`: HTTP protocol.
+	// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
 	Protocol string `pulumi:"protocol"`
 	// The configuration of domain route, mapping the path and Function Compute function.See `routeConfig` below.
 	RouteConfigs []CustomDomainRouteConfig `pulumi:"routeConfigs"`
@@ -295,7 +303,9 @@ type CustomDomainArgs struct {
 	CertConfig CustomDomainCertConfigPtrInput
 	// The custom domain name. For example, "example.com".
 	DomainName pulumi.StringInput
-	// The protocol, `HTTP` or `HTTP,HTTPS`.
+	// The protocol. Supported values:
+	// - `HTTP`: HTTP protocol.
+	// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
 	Protocol pulumi.StringInput
 	// The configuration of domain route, mapping the path and Function Compute function.See `routeConfig` below.
 	RouteConfigs CustomDomainRouteConfigArrayInput
@@ -388,12 +398,12 @@ func (o CustomDomainOutput) ToCustomDomainOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The account id.
+// (String) The account id.
 func (o CustomDomainOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDomain) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The api version of Function Compute.
+// (String) The api version of Function Compute.
 func (o CustomDomainOutput) ApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDomain) pulumi.StringOutput { return v.ApiVersion }).(pulumi.StringOutput)
 }
@@ -403,7 +413,7 @@ func (o CustomDomainOutput) CertConfig() CustomDomainCertConfigPtrOutput {
 	return o.ApplyT(func(v *CustomDomain) CustomDomainCertConfigPtrOutput { return v.CertConfig }).(CustomDomainCertConfigPtrOutput)
 }
 
-// The date this resource was created.
+// (String) The date this resource was created.
 func (o CustomDomainOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDomain) pulumi.StringOutput { return v.CreatedTime }).(pulumi.StringOutput)
 }
@@ -413,12 +423,14 @@ func (o CustomDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDomain) pulumi.StringOutput { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The date this resource was last modified.
+// (String) The date this resource was last modified.
 func (o CustomDomainOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDomain) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The protocol, `HTTP` or `HTTP,HTTPS`.
+// The protocol. Supported values:
+// - `HTTP`: HTTP protocol.
+// - `HTTP,HTTPS`: Supports both HTTP and HTTPS protocols.
 func (o CustomDomainOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomDomain) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }

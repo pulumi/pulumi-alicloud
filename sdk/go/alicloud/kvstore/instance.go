@@ -17,6 +17,8 @@ import (
 //
 // > **NOTE:** Destroying a `PrePaid` instance fails with an error since v1.294.0. To destroy it, convert the instance to `PostPaid` by setting `paymentType = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
 //
+// > **NOTE:** Refreshing a `Redis` type instance calls the `DescribeRoleZoneInfo` operation to read the additional bandwidth purchased for its data shards, so the RAM policy used by Terraform must allow `kvstore:DescribeRoleZoneInfo` in addition to the instance query permissions.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -130,38 +132,41 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// PrePaid instance can not deleted and there suggests using an existing vpc and vswitch, like default vpc.
-//			defaultGetNetworks, err := vpc.GetNetworks(ctx, &vpc.GetNetworksArgs{
-//				IsDefault: pulumi.BoolRef(true),
-//			}, nil)
+//			// Pulumi cannot destroy a PrePaid instance (see the NOTE at the top of this page), so payment_type and
+//			// period are commented out below to keep this example runnable. The example creates its own VPC and
+//			// vswitch instead of looking up a default one, so it works in accounts and regions without a default VPC.
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("192.168.0.0/16"),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			defaultGetSwitches, err := vpc.GetSwitches(ctx, &vpc.GetSwitchesArgs{
-//				ZoneId: pulumi.StringRef(defaultGetZones.Zones[0].Id),
-//				VpcId:  pulumi.StringRef(defaultGetNetworks.Ids[0]),
-//			}, nil)
+//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("192.168.0.0/24"),
+//				ZoneId:      pulumi.String(defaultGetZones.Zones[0].Id),
+//				VpcId:       defaultNetwork.ID(),
+//			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = kvstore.NewInstance(ctx, "default", &kvstore.InstanceArgs{
 //				DbInstanceName:  pulumi.String(name),
-//				VswitchId:       pulumi.String(defaultGetSwitches.Ids[0]),
+//				VswitchId:       defaultSwitch.ID(),
 //				ResourceGroupId: pulumi.String(_default.Ids[0]),
 //				ZoneId:          pulumi.String(defaultGetZones.Zones[0].Id),
 //				SecondaryZoneId: pulumi.String(defaultGetZones.Zones[1].Id),
 //				InstanceClass:   pulumi.String("redis.master.large.default"),
 //				InstanceType:    pulumi.String("Redis"),
 //				EngineVersion:   pulumi.String("5.0"),
-//				PaymentType:     pulumi.String("PrePaid"),
-//				Period:          pulumi.String("12"),
 //				SecurityIps: pulumi.StringArray{
 //					pulumi.String("10.23.12.24"),
 //				},
 //				Config: pulumi.StringMap{
 //					"appendonly":             pulumi.String("no"),
 //					"lazyfree-lazy-eviction": pulumi.String("no"),
-//					"EvictionPolicy":         pulumi.String("volatile-lru"),
+//					"maxmemory-policy":       pulumi.String("volatile-lru"),
 //				},
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
@@ -250,7 +255,7 @@ import (
 //				Config: pulumi.StringMap{
 //					"appendonly":             pulumi.String("yes"),
 //					"lazyfree-lazy-eviction": pulumi.String("yes"),
-//					"EvictionPolicy":         pulumi.String("volatile-lru"),
+//					"maxmemory-policy":       pulumi.String("volatile-lru"),
 //				},
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
@@ -278,13 +283,17 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+	// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+	//
+	// > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+	AdditionalBandwidths InstanceAdditionalBandwidthArrayOutput `pulumi:"additionalBandwidths"`
+	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
 	AutoRenewPeriod pulumi.IntPtrOutput `pulumi:"autoRenewPeriod"`
 	// Specifies whether to use a coupon. Default value: `false`.
 	AutoUseCoupon pulumi.BoolPtrOutput `pulumi:"autoUseCoupon"`
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.
 	AvailabilityZone pulumi.StringOutput `pulumi:"availabilityZone"`
@@ -294,25 +303,27 @@ type Instance struct {
 	BackupPeriods pulumi.StringArrayOutput `pulumi:"backupPeriods"`
 	// Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
 	BackupTime pulumi.StringOutput `pulumi:"backupTime"`
-	// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+	// The total bandwidth of the instance.
+	//
+	// > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
+	// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+	//
+	// > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+	BandwidthBurst pulumi.BoolPtrOutput `pulumi:"bandwidthBurst"`
 	// The ID of the event or the business information.
 	BusinessInfo pulumi.StringPtrOutput `pulumi:"businessInfo"`
+	// (String) The common name of the CA certificate.
+	CaCertCommonName pulumi.StringOutput `pulumi:"caCertCommonName"`
+	// (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+	CaCertDownloadUrl pulumi.StringOutput `pulumi:"caCertDownloadUrl"`
 	// The storage capacity of the KVStore DBInstance. Unit: MB.
 	Capacity pulumi.IntOutput `pulumi:"capacity"`
-	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
 	Config pulumi.StringMapOutput `pulumi:"config"`
-	// Intranet connection address of the KVStore instance.
+	// (String) Intranet connection address of the KVStore instance.
 	ConnectionDomain pulumi.StringOutput `pulumi:"connectionDomain"`
 	// Indicates whether the address is a private endpoint.
-	//
-	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-	//
-	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-	//
-	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-	//
-	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
 	//
 	// Deprecated: Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
@@ -320,7 +331,9 @@ type Instance struct {
 	//
 	// Deprecated: Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionStringPrefix pulumi.StringPtrOutput `pulumi:"connectionStringPrefix"`
-	// The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+	// The coupon code.
+	//
+	// > **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
 	CouponNo pulumi.StringPtrOutput `pulumi:"couponNo"`
 	// The name of KVStore DBInstance. It is a string of 2 to 256 characters.
 	DbInstanceName pulumi.StringOutput `pulumi:"dbInstanceName"`
@@ -332,8 +345,9 @@ type Instance struct {
 	// - `Immediately` (Default): The configurations are immediately changed.
 	// - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintainStartTime` and `maintainEndTime` to change the maintenance window.
 	EffectiveTime pulumi.StringPtrOutput `pulumi:"effectiveTime"`
-	// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
-	EnableBackupLog pulumi.IntPtrOutput `pulumi:"enableBackupLog"`
+	// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+	// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
+	EnableBackupLog pulumi.IntOutput `pulumi:"enableBackupLog"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
 	// Deprecated: Field 'enable_public' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
@@ -342,10 +356,11 @@ type Instance struct {
 	EncryptionKey pulumi.StringOutput `pulumi:"encryptionKey"`
 	// The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
 	EncryptionName pulumi.StringOutput `pulumi:"encryptionName"`
-	// The expiration time of the prepaid instance.
+	// (String) The expiration time of the prepaid instance.
 	EndTime pulumi.StringOutput `pulumi:"endTime"`
-	// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-	// **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
+	// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+	//
+	// > **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// Specifies whether to forcibly change the type. Default value: `true`.
 	ForceUpgrade pulumi.BoolPtrOutput `pulumi:"forceUpgrade"`
@@ -353,11 +368,21 @@ type Instance struct {
 	GlobalInstance pulumi.BoolPtrOutput `pulumi:"globalInstance"`
 	// The ID of distributed cache.
 	GlobalInstanceId pulumi.StringPtrOutput `pulumi:"globalInstanceId"`
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// The list of Global Security Group Ids.
+	//
+	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+	//
+	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+	//
+	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+	//
+	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+	GlobalSecurityGroupLists pulumi.StringArrayOutput `pulumi:"globalSecurityGroupLists"`
+	// It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
-	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore.getInstanceClasses
+	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore.getInstanceClasses`
 	// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
 	InstanceClass pulumi.StringPtrOutput `pulumi:"instanceClass"`
 	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
@@ -384,25 +409,30 @@ type Instance struct {
 	NodeType pulumi.StringOutput `pulumi:"nodeType"`
 	// Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
 	OrderType pulumi.StringPtrOutput `pulumi:"orderType"`
-	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
 	//
 	// Deprecated: Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.
 	Parameters InstanceParameterArrayOutput `pulumi:"parameters"`
 	// The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
 	Password pulumi.StringPtrOutput `pulumi:"password"`
-	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+	PasswordWo pulumi.StringPtrOutput `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrOutput `pulumi:"passwordWoVersion"`
+	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+	// The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
 	Period pulumi.StringPtrOutput `pulumi:"period"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	Port pulumi.IntPtrOutput `pulumi:"port"`
 	// Private network connection port, used to modify the private network connection port.
 	PrivateConnectionPort pulumi.StringOutput `pulumi:"privateConnectionPort"`
-	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
-	PrivateConnectionPrefix pulumi.StringPtrOutput `pulumi:"privateConnectionPrefix"`
+	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
+	PrivateConnectionPrefix pulumi.StringOutput `pulumi:"privateConnectionPrefix"`
 	// The internal IP address of the instance.
 	PrivateIp pulumi.StringOutput `pulumi:"privateIp"`
-	// Theoretical maximum QPS value.
+	// (Int) Theoretical maximum QPS value.
 	Qps pulumi.IntOutput `pulumi:"qps"`
 	// The number of read replicas in the primary zone. Valid values: `1` to `9`.
 	ReadOnlyCount pulumi.IntPtrOutput `pulumi:"readOnlyCount"`
@@ -415,6 +445,7 @@ type Instance struct {
 	// The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
 	RoleArn pulumi.StringOutput `pulumi:"roleArn"`
 	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	//
 	// > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
 	SecondaryZoneId pulumi.StringPtrOutput `pulumi:"secondaryZoneId"`
 	// The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
@@ -425,28 +456,38 @@ type Instance struct {
 	SecurityIpGroupName pulumi.StringOutput `pulumi:"securityIpGroupName"`
 	// The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
 	SecurityIps pulumi.StringArrayOutput `pulumi:"securityIps"`
-	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+	//
+	// > **NOTE:** From version 1.216.0, `shardCount` can be modified.
 	ShardCount pulumi.IntOutput `pulumi:"shardCount"`
-	// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+	// The number of read replicas in the secondary zone.
+	//
 	// > **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+	//
+	// > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
 	SlaveReadOnlyCount pulumi.IntPtrOutput `pulumi:"slaveReadOnlyCount"`
 	// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+	//
 	// > **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
 	SlaveReplicaCount pulumi.IntOutput `pulumi:"slaveReplicaCount"`
 	// The ID of the source instance.
 	SrcdbInstanceId pulumi.StringPtrOutput `pulumi:"srcdbInstanceId"`
 	// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-	// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+	//
+	// > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
 	SslEnable pulumi.StringOutput `pulumi:"sslEnable"`
-	// The status of KVStore DBInstance.
+	// (String) The expiration time of the SSL certificate.
+	SslExpiredTime pulumi.StringOutput `pulumi:"sslExpiredTime"`
+	// (String) The status of KVStore DBInstance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Specifies whether to enable TDE. Valid values: `Enabled`.
-	// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+	//
+	// > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
 	// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
 	TdeStatus pulumi.StringOutput `pulumi:"tdeStatus"`
-	// Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+	// Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
 	VpcAuthMode pulumi.StringPtrOutput `pulumi:"vpcAuthMode"`
 	// The ID of VSwitch.
 	VswitchId pulumi.StringPtrOutput `pulumi:"vswitchId"`
@@ -464,8 +505,12 @@ func NewInstance(ctx *pulumi.Context,
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringPtrInput)
 	}
+	if args.PasswordWo != nil {
+		args.PasswordWo = pulumi.ToSecret(args.PasswordWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"password",
+		"passwordWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -491,13 +536,17 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+	// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+	//
+	// > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+	AdditionalBandwidths []InstanceAdditionalBandwidth `pulumi:"additionalBandwidths"`
+	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Specifies whether to use a coupon. Default value: `false`.
 	AutoUseCoupon *bool `pulumi:"autoUseCoupon"`
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
@@ -507,25 +556,27 @@ type instanceState struct {
 	BackupPeriods []string `pulumi:"backupPeriods"`
 	// Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
 	BackupTime *string `pulumi:"backupTime"`
-	// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+	// The total bandwidth of the instance.
+	//
+	// > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
 	Bandwidth *int `pulumi:"bandwidth"`
+	// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+	//
+	// > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+	BandwidthBurst *bool `pulumi:"bandwidthBurst"`
 	// The ID of the event or the business information.
 	BusinessInfo *string `pulumi:"businessInfo"`
+	// (String) The common name of the CA certificate.
+	CaCertCommonName *string `pulumi:"caCertCommonName"`
+	// (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+	CaCertDownloadUrl *string `pulumi:"caCertDownloadUrl"`
 	// The storage capacity of the KVStore DBInstance. Unit: MB.
 	Capacity *int `pulumi:"capacity"`
-	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
 	Config map[string]string `pulumi:"config"`
-	// Intranet connection address of the KVStore instance.
+	// (String) Intranet connection address of the KVStore instance.
 	ConnectionDomain *string `pulumi:"connectionDomain"`
 	// Indicates whether the address is a private endpoint.
-	//
-	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-	//
-	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-	//
-	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-	//
-	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
 	//
 	// Deprecated: Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionString *string `pulumi:"connectionString"`
@@ -533,7 +584,9 @@ type instanceState struct {
 	//
 	// Deprecated: Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
-	// The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+	// The coupon code.
+	//
+	// > **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
 	CouponNo *string `pulumi:"couponNo"`
 	// The name of KVStore DBInstance. It is a string of 2 to 256 characters.
 	DbInstanceName *string `pulumi:"dbInstanceName"`
@@ -545,7 +598,8 @@ type instanceState struct {
 	// - `Immediately` (Default): The configurations are immediately changed.
 	// - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintainStartTime` and `maintainEndTime` to change the maintenance window.
 	EffectiveTime *string `pulumi:"effectiveTime"`
-	// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+	// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+	// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
 	EnableBackupLog *int `pulumi:"enableBackupLog"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
@@ -555,10 +609,11 @@ type instanceState struct {
 	EncryptionKey *string `pulumi:"encryptionKey"`
 	// The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
 	EncryptionName *string `pulumi:"encryptionName"`
-	// The expiration time of the prepaid instance.
+	// (String) The expiration time of the prepaid instance.
 	EndTime *string `pulumi:"endTime"`
-	// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-	// **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
+	// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+	//
+	// > **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Specifies whether to forcibly change the type. Default value: `true`.
 	ForceUpgrade *bool `pulumi:"forceUpgrade"`
@@ -566,11 +621,21 @@ type instanceState struct {
 	GlobalInstance *bool `pulumi:"globalInstance"`
 	// The ID of distributed cache.
 	GlobalInstanceId *string `pulumi:"globalInstanceId"`
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// The list of Global Security Group Ids.
+	//
+	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+	//
+	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+	//
+	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+	//
+	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+	GlobalSecurityGroupLists []string `pulumi:"globalSecurityGroupLists"`
+	// It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore.getInstanceClasses
+	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore.getInstanceClasses`
 	// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
 	InstanceClass *string `pulumi:"instanceClass"`
 	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
@@ -597,25 +662,30 @@ type instanceState struct {
 	NodeType *string `pulumi:"nodeType"`
 	// Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
 	OrderType *string `pulumi:"orderType"`
-	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
 	//
 	// Deprecated: Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.
 	Parameters []InstanceParameter `pulumi:"parameters"`
 	// The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
 	Password *string `pulumi:"password"`
-	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
+	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+	// The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
 	Period *string `pulumi:"period"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	Port *int `pulumi:"port"`
 	// Private network connection port, used to modify the private network connection port.
 	PrivateConnectionPort *string `pulumi:"privateConnectionPort"`
-	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
 	PrivateConnectionPrefix *string `pulumi:"privateConnectionPrefix"`
 	// The internal IP address of the instance.
 	PrivateIp *string `pulumi:"privateIp"`
-	// Theoretical maximum QPS value.
+	// (Int) Theoretical maximum QPS value.
 	Qps *int `pulumi:"qps"`
 	// The number of read replicas in the primary zone. Valid values: `1` to `9`.
 	ReadOnlyCount *int `pulumi:"readOnlyCount"`
@@ -628,6 +698,7 @@ type instanceState struct {
 	// The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
 	RoleArn *string `pulumi:"roleArn"`
 	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	//
 	// > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
 	SecondaryZoneId *string `pulumi:"secondaryZoneId"`
 	// The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
@@ -638,28 +709,38 @@ type instanceState struct {
 	SecurityIpGroupName *string `pulumi:"securityIpGroupName"`
 	// The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
 	SecurityIps []string `pulumi:"securityIps"`
-	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+	//
+	// > **NOTE:** From version 1.216.0, `shardCount` can be modified.
 	ShardCount *int `pulumi:"shardCount"`
-	// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+	// The number of read replicas in the secondary zone.
+	//
 	// > **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+	//
+	// > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
 	SlaveReadOnlyCount *int `pulumi:"slaveReadOnlyCount"`
 	// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+	//
 	// > **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
 	SlaveReplicaCount *int `pulumi:"slaveReplicaCount"`
 	// The ID of the source instance.
 	SrcdbInstanceId *string `pulumi:"srcdbInstanceId"`
 	// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-	// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+	//
+	// > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
 	SslEnable *string `pulumi:"sslEnable"`
-	// The status of KVStore DBInstance.
+	// (String) The expiration time of the SSL certificate.
+	SslExpiredTime *string `pulumi:"sslExpiredTime"`
+	// (String) The status of KVStore DBInstance.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// Specifies whether to enable TDE. Valid values: `Enabled`.
-	// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+	//
+	// > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
 	// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
 	TdeStatus *string `pulumi:"tdeStatus"`
-	// Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+	// Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
 	VpcAuthMode *string `pulumi:"vpcAuthMode"`
 	// The ID of VSwitch.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -668,13 +749,17 @@ type instanceState struct {
 }
 
 type InstanceState struct {
-	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+	// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+	//
+	// > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+	AdditionalBandwidths InstanceAdditionalBandwidthArrayInput
+	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Specifies whether to use a coupon. Default value: `false`.
 	AutoUseCoupon pulumi.BoolPtrInput
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.
 	AvailabilityZone pulumi.StringPtrInput
@@ -684,25 +769,27 @@ type InstanceState struct {
 	BackupPeriods pulumi.StringArrayInput
 	// Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
 	BackupTime pulumi.StringPtrInput
-	// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+	// The total bandwidth of the instance.
+	//
+	// > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
 	Bandwidth pulumi.IntPtrInput
+	// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+	//
+	// > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+	BandwidthBurst pulumi.BoolPtrInput
 	// The ID of the event or the business information.
 	BusinessInfo pulumi.StringPtrInput
+	// (String) The common name of the CA certificate.
+	CaCertCommonName pulumi.StringPtrInput
+	// (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+	CaCertDownloadUrl pulumi.StringPtrInput
 	// The storage capacity of the KVStore DBInstance. Unit: MB.
 	Capacity pulumi.IntPtrInput
-	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
 	Config pulumi.StringMapInput
-	// Intranet connection address of the KVStore instance.
+	// (String) Intranet connection address of the KVStore instance.
 	ConnectionDomain pulumi.StringPtrInput
 	// Indicates whether the address is a private endpoint.
-	//
-	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-	//
-	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-	//
-	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-	//
-	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
 	//
 	// Deprecated: Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionString pulumi.StringPtrInput
@@ -710,7 +797,9 @@ type InstanceState struct {
 	//
 	// Deprecated: Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionStringPrefix pulumi.StringPtrInput
-	// The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+	// The coupon code.
+	//
+	// > **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
 	CouponNo pulumi.StringPtrInput
 	// The name of KVStore DBInstance. It is a string of 2 to 256 characters.
 	DbInstanceName pulumi.StringPtrInput
@@ -722,7 +811,8 @@ type InstanceState struct {
 	// - `Immediately` (Default): The configurations are immediately changed.
 	// - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintainStartTime` and `maintainEndTime` to change the maintenance window.
 	EffectiveTime pulumi.StringPtrInput
-	// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+	// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+	// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
 	EnableBackupLog pulumi.IntPtrInput
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
@@ -732,10 +822,11 @@ type InstanceState struct {
 	EncryptionKey pulumi.StringPtrInput
 	// The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
 	EncryptionName pulumi.StringPtrInput
-	// The expiration time of the prepaid instance.
+	// (String) The expiration time of the prepaid instance.
 	EndTime pulumi.StringPtrInput
-	// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-	// **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
+	// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+	//
+	// > **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
 	EngineVersion pulumi.StringPtrInput
 	// Specifies whether to forcibly change the type. Default value: `true`.
 	ForceUpgrade pulumi.BoolPtrInput
@@ -743,11 +834,21 @@ type InstanceState struct {
 	GlobalInstance pulumi.BoolPtrInput
 	// The ID of distributed cache.
 	GlobalInstanceId pulumi.StringPtrInput
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// The list of Global Security Group Ids.
+	//
+	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+	//
+	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+	//
+	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+	//
+	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+	GlobalSecurityGroupLists pulumi.StringArrayInput
+	// It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.
 	InstanceChargeType pulumi.StringPtrInput
-	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore.getInstanceClasses
+	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore.getInstanceClasses`
 	// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
 	InstanceClass pulumi.StringPtrInput
 	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
@@ -774,25 +875,30 @@ type InstanceState struct {
 	NodeType pulumi.StringPtrInput
 	// Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
 	OrderType pulumi.StringPtrInput
-	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
 	//
 	// Deprecated: Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.
 	Parameters InstanceParameterArrayInput
 	// The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
 	Password pulumi.StringPtrInput
-	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+	PasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrInput
+	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+	// The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
 	Period pulumi.StringPtrInput
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	Port pulumi.IntPtrInput
 	// Private network connection port, used to modify the private network connection port.
 	PrivateConnectionPort pulumi.StringPtrInput
-	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
 	PrivateConnectionPrefix pulumi.StringPtrInput
 	// The internal IP address of the instance.
 	PrivateIp pulumi.StringPtrInput
-	// Theoretical maximum QPS value.
+	// (Int) Theoretical maximum QPS value.
 	Qps pulumi.IntPtrInput
 	// The number of read replicas in the primary zone. Valid values: `1` to `9`.
 	ReadOnlyCount pulumi.IntPtrInput
@@ -805,6 +911,7 @@ type InstanceState struct {
 	// The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
 	RoleArn pulumi.StringPtrInput
 	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	//
 	// > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
 	SecondaryZoneId pulumi.StringPtrInput
 	// The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
@@ -815,28 +922,38 @@ type InstanceState struct {
 	SecurityIpGroupName pulumi.StringPtrInput
 	// The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
 	SecurityIps pulumi.StringArrayInput
-	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+	//
+	// > **NOTE:** From version 1.216.0, `shardCount` can be modified.
 	ShardCount pulumi.IntPtrInput
-	// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+	// The number of read replicas in the secondary zone.
+	//
 	// > **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+	//
+	// > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
 	SlaveReadOnlyCount pulumi.IntPtrInput
 	// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+	//
 	// > **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
 	SlaveReplicaCount pulumi.IntPtrInput
 	// The ID of the source instance.
 	SrcdbInstanceId pulumi.StringPtrInput
 	// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-	// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+	//
+	// > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
 	SslEnable pulumi.StringPtrInput
-	// The status of KVStore DBInstance.
+	// (String) The expiration time of the SSL certificate.
+	SslExpiredTime pulumi.StringPtrInput
+	// (String) The status of KVStore DBInstance.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// Specifies whether to enable TDE. Valid values: `Enabled`.
-	// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+	//
+	// > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
 	// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
 	TdeStatus pulumi.StringPtrInput
-	// Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+	// Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
 	VpcAuthMode pulumi.StringPtrInput
 	// The ID of VSwitch.
 	VswitchId pulumi.StringPtrInput
@@ -855,13 +972,17 @@ func InstanceExists(ctx *pulumi.Context,
 }
 
 type instanceArgs struct {
-	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+	// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+	//
+	// > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+	AdditionalBandwidths []InstanceAdditionalBandwidth `pulumi:"additionalBandwidths"`
+	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Specifies whether to use a coupon. Default value: `false`.
 	AutoUseCoupon *bool `pulumi:"autoUseCoupon"`
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
@@ -871,19 +992,27 @@ type instanceArgs struct {
 	BackupPeriods []string `pulumi:"backupPeriods"`
 	// Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
 	BackupTime *string `pulumi:"backupTime"`
-	// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+	// The total bandwidth of the instance.
+	//
+	// > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
 	Bandwidth *int `pulumi:"bandwidth"`
+	// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+	//
+	// > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+	BandwidthBurst *bool `pulumi:"bandwidthBurst"`
 	// The ID of the event or the business information.
 	BusinessInfo *string `pulumi:"businessInfo"`
 	// The storage capacity of the KVStore DBInstance. Unit: MB.
 	Capacity *int `pulumi:"capacity"`
-	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
 	Config map[string]string `pulumi:"config"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
 	// Deprecated: Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
-	// The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+	// The coupon code.
+	//
+	// > **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
 	CouponNo *string `pulumi:"couponNo"`
 	// The name of KVStore DBInstance. It is a string of 2 to 256 characters.
 	DbInstanceName *string `pulumi:"dbInstanceName"`
@@ -895,7 +1024,8 @@ type instanceArgs struct {
 	// - `Immediately` (Default): The configurations are immediately changed.
 	// - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintainStartTime` and `maintainEndTime` to change the maintenance window.
 	EffectiveTime *string `pulumi:"effectiveTime"`
-	// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+	// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+	// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
 	EnableBackupLog *int `pulumi:"enableBackupLog"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
@@ -905,8 +1035,9 @@ type instanceArgs struct {
 	EncryptionKey *string `pulumi:"encryptionKey"`
 	// The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
 	EncryptionName *string `pulumi:"encryptionName"`
-	// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-	// **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
+	// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+	//
+	// > **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Specifies whether to forcibly change the type. Default value: `true`.
 	ForceUpgrade *bool `pulumi:"forceUpgrade"`
@@ -914,11 +1045,21 @@ type instanceArgs struct {
 	GlobalInstance *bool `pulumi:"globalInstance"`
 	// The ID of distributed cache.
 	GlobalInstanceId *string `pulumi:"globalInstanceId"`
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// The list of Global Security Group Ids.
+	//
+	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+	//
+	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+	//
+	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+	//
+	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+	GlobalSecurityGroupLists []string `pulumi:"globalSecurityGroupLists"`
+	// It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore.getInstanceClasses
+	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore.getInstanceClasses`
 	// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
 	InstanceClass *string `pulumi:"instanceClass"`
 	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
@@ -945,21 +1086,26 @@ type instanceArgs struct {
 	NodeType *string `pulumi:"nodeType"`
 	// Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
 	OrderType *string `pulumi:"orderType"`
-	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
 	//
 	// Deprecated: Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.
 	Parameters []InstanceParameter `pulumi:"parameters"`
 	// The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
 	Password *string `pulumi:"password"`
-	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
+	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+	// The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
 	Period *string `pulumi:"period"`
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	Port *int `pulumi:"port"`
 	// Private network connection port, used to modify the private network connection port.
 	PrivateConnectionPort *string `pulumi:"privateConnectionPort"`
-	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
 	PrivateConnectionPrefix *string `pulumi:"privateConnectionPrefix"`
 	// The internal IP address of the instance.
 	PrivateIp *string `pulumi:"privateIp"`
@@ -974,6 +1120,7 @@ type instanceArgs struct {
 	// The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
 	RoleArn *string `pulumi:"roleArn"`
 	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	//
 	// > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
 	SecondaryZoneId *string `pulumi:"secondaryZoneId"`
 	// The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
@@ -984,26 +1131,34 @@ type instanceArgs struct {
 	SecurityIpGroupName *string `pulumi:"securityIpGroupName"`
 	// The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
 	SecurityIps []string `pulumi:"securityIps"`
-	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+	//
+	// > **NOTE:** From version 1.216.0, `shardCount` can be modified.
 	ShardCount *int `pulumi:"shardCount"`
-	// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+	// The number of read replicas in the secondary zone.
+	//
 	// > **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+	//
+	// > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
 	SlaveReadOnlyCount *int `pulumi:"slaveReadOnlyCount"`
 	// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+	//
 	// > **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
 	SlaveReplicaCount *int `pulumi:"slaveReplicaCount"`
 	// The ID of the source instance.
 	SrcdbInstanceId *string `pulumi:"srcdbInstanceId"`
 	// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-	// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+	//
+	// > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
 	SslEnable *string `pulumi:"sslEnable"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// Specifies whether to enable TDE. Valid values: `Enabled`.
-	// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+	//
+	// > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
 	// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
 	TdeStatus *string `pulumi:"tdeStatus"`
-	// Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+	// Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
 	VpcAuthMode *string `pulumi:"vpcAuthMode"`
 	// The ID of VSwitch.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -1013,13 +1168,17 @@ type instanceArgs struct {
 
 // The set of arguments for constructing a Instance resource.
 type InstanceArgs struct {
-	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+	// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+	//
+	// > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+	AdditionalBandwidths InstanceAdditionalBandwidthArrayInput
+	// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+	// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Specifies whether to use a coupon. Default value: `false`.
 	AutoUseCoupon pulumi.BoolPtrInput
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.
 	AvailabilityZone pulumi.StringPtrInput
@@ -1029,19 +1188,27 @@ type InstanceArgs struct {
 	BackupPeriods pulumi.StringArrayInput
 	// Backup time, the format is HH:mmZ-HH:mmZ (UTC time).
 	BackupTime pulumi.StringPtrInput
-	// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+	// The total bandwidth of the instance.
+	//
+	// > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
 	Bandwidth pulumi.IntPtrInput
+	// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+	//
+	// > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+	BandwidthBurst pulumi.BoolPtrInput
 	// The ID of the event or the business information.
 	BusinessInfo pulumi.StringPtrInput
 	// The storage capacity of the KVStore DBInstance. Unit: MB.
 	Capacity pulumi.IntPtrInput
-	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+	// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
 	Config pulumi.StringMapInput
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
 	// Deprecated: Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 	ConnectionStringPrefix pulumi.StringPtrInput
-	// The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+	// The coupon code.
+	//
+	// > **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
 	CouponNo pulumi.StringPtrInput
 	// The name of KVStore DBInstance. It is a string of 2 to 256 characters.
 	DbInstanceName pulumi.StringPtrInput
@@ -1053,7 +1220,8 @@ type InstanceArgs struct {
 	// - `Immediately` (Default): The configurations are immediately changed.
 	// - `MaintainTime`: The configurations are changed within the maintenance window. You can set `maintainStartTime` and `maintainEndTime` to change the maintenance window.
 	EffectiveTime pulumi.StringPtrInput
-	// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
+	// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+	// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
 	EnableBackupLog pulumi.IntPtrInput
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	//
@@ -1063,8 +1231,9 @@ type InstanceArgs struct {
 	EncryptionKey pulumi.StringPtrInput
 	// The Encryption algorithm, default AES-CTR-256.Note that this parameter is only available when the TDEStatus parameter is Enabled.
 	EncryptionName pulumi.StringPtrInput
-	// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-	// **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
+	// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+	//
+	// > **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
 	EngineVersion pulumi.StringPtrInput
 	// Specifies whether to forcibly change the type. Default value: `true`.
 	ForceUpgrade pulumi.BoolPtrInput
@@ -1072,11 +1241,21 @@ type InstanceArgs struct {
 	GlobalInstance pulumi.BoolPtrInput
 	// The ID of distributed cache.
 	GlobalInstanceId pulumi.StringPtrInput
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// The list of Global Security Group Ids.
+	//
+	// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+	//
+	// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+	//
+	// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+	//
+	// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+	GlobalSecurityGroupLists pulumi.StringArrayInput
+	// It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.
 	InstanceChargeType pulumi.StringPtrInput
-	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore.getInstanceClasses
+	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore.getInstanceClasses`
 	// or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
 	InstanceClass pulumi.StringPtrInput
 	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
@@ -1103,21 +1282,26 @@ type InstanceArgs struct {
 	NodeType pulumi.StringPtrInput
 	// Specifies a change type when you change the configuration of a subscription instance. Valid values: `UPGRADE`, `DOWNGRADE`. Default value: `UPGRADE`. `UPGRADE` means upgrades the configuration of a subscription instance. `DOWNGRADE` means downgrades the configuration of a subscription instance.
 	OrderType pulumi.StringPtrInput
-	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+	// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
 	//
 	// Deprecated: Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.
 	Parameters InstanceParameterArrayInput
 	// The password of the KVStore DBInstance. The password that is used to connect to the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, special characters, and digits. Special characters include: `! @ # $ % ^ & * ( ) _ + - =`
 	Password pulumi.StringPtrInput
-	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+	PasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+	PasswordWoVersion pulumi.IntPtrInput
+	// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringPtrInput
-	// The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+	// The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
 	Period pulumi.StringPtrInput
 	// It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
 	Port pulumi.IntPtrInput
 	// Private network connection port, used to modify the private network connection port.
 	PrivateConnectionPort pulumi.StringPtrInput
-	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
+	// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
 	PrivateConnectionPrefix pulumi.StringPtrInput
 	// The internal IP address of the instance.
 	PrivateIp pulumi.StringPtrInput
@@ -1132,6 +1316,7 @@ type InstanceArgs struct {
 	// The Specify the global resource descriptor ARN (Alibaba Cloud Resource Name) information of the role to be authorized, and use the related key management services after the authorization is completed, in the format: `acs:ram::$accountID:role/$roleName`.
 	RoleArn pulumi.StringPtrInput
 	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	//
 	// > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
 	SecondaryZoneId pulumi.StringPtrInput
 	// The ID of security groups. Separate multiple security group IDs with commas (,), such as `sg-***,sg-***,sg-***`.
@@ -1142,26 +1327,34 @@ type InstanceArgs struct {
 	SecurityIpGroupName pulumi.StringPtrInput
 	// The IP addresses in the whitelist group. The maximum number of IP addresses in the whitelist group is 1000.
 	SecurityIps pulumi.StringArrayInput
-	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+	// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+	//
+	// > **NOTE:** From version 1.216.0, `shardCount` can be modified.
 	ShardCount pulumi.IntPtrInput
-	// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+	// The number of read replicas in the secondary zone.
+	//
 	// > **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+	//
+	// > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
 	SlaveReadOnlyCount pulumi.IntPtrInput
 	// The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+	//
 	// > **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
 	SlaveReplicaCount pulumi.IntPtrInput
 	// The ID of the source instance.
 	SrcdbInstanceId pulumi.StringPtrInput
 	// Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-	// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+	//
+	// > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
 	SslEnable pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// Specifies whether to enable TDE. Valid values: `Enabled`.
-	// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+	//
+	// > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
 	// your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
 	TdeStatus pulumi.StringPtrInput
-	// Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+	// Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
 	VpcAuthMode pulumi.StringPtrInput
 	// The ID of VSwitch.
 	VswitchId pulumi.StringPtrInput
@@ -1256,12 +1449,19 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// Whether to renewal a KVStore DBInstance automatically or not. It is valid when paymentType is `PrePaid`. Default value: `false`.
+// The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+//
+// > **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node's `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+func (o InstanceOutput) AdditionalBandwidths() InstanceAdditionalBandwidthArrayOutput {
+	return o.ApplyT(func(v *Instance) InstanceAdditionalBandwidthArrayOutput { return v.AdditionalBandwidths }).(InstanceAdditionalBandwidthArrayOutput)
+}
+
+// Whether to renewal a KVStore DBInstance automatically or not. It is valid when `paymentType` is `PrePaid`. Default value: `false`.
 func (o InstanceOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when paymentType is `PrePaid`. Valid values: [1~12]. Default value: `1`.
+// Auto-renewal period of an KVStore DBInstance, in the unit of the month. It is valid when `paymentType` is `PrePaid`. Valid values: `1~12`. Default value: `1`.
 func (o InstanceOutput) AutoRenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.AutoRenewPeriod }).(pulumi.IntPtrOutput)
 }
@@ -1271,7 +1471,7 @@ func (o InstanceOutput) AutoUseCoupon() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.AutoUseCoupon }).(pulumi.BoolPtrOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+// It has been deprecated from provider version 1.101.0 and `zoneId` instead. This parameter conflicts with `zoneId`.
 //
 // Deprecated: Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.
 func (o InstanceOutput) AvailabilityZone() pulumi.StringOutput {
@@ -1293,9 +1493,18 @@ func (o InstanceOutput) BackupTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.BackupTime }).(pulumi.StringOutput)
 }
 
-// The total bandwidth of the instance. **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
+// The total bandwidth of the instance.
+//
+// > **NOTE:** From version 1.232.0, `bandwidth` can be set. If the instance is a cluster instance, `bandwidth` must be divisible by the number of `shardCount` in the instance, and if the instance is a read/write splitting instance, `bandwidth` cannot be set.
 func (o InstanceOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
+}
+
+// Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+//
+// > **NOTE:** This attribute is only submitted through the `EnableAdditionalBandwidth` API and cannot be read back by instance query APIs; Terraform keeps the configured value in the state. The additional bandwidth is charged on a pay-as-you-go basis.
+func (o InstanceOutput) BandwidthBurst() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.BandwidthBurst }).(pulumi.BoolPtrOutput)
 }
 
 // The ID of the event or the business information.
@@ -1303,30 +1512,32 @@ func (o InstanceOutput) BusinessInfo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.BusinessInfo }).(pulumi.StringPtrOutput)
 }
 
+// (String) The common name of the CA certificate.
+func (o InstanceOutput) CaCertCommonName() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CaCertCommonName }).(pulumi.StringOutput)
+}
+
+// (String) The download URL of the CA certificate. This attribute is populated when `sslEnable` is set to `Enable`.
+func (o InstanceOutput) CaCertDownloadUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CaCertDownloadUrl }).(pulumi.StringOutput)
+}
+
 // The storage capacity of the KVStore DBInstance. Unit: MB.
 func (o InstanceOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters).
+// The configuration of the KVStore DBInstance. Available parameters can refer to the latest docs [Instance configurations table](https://www.alibabacloud.com/help/en/redis/user-guide/supported-parameters). This parameter conflicts with `parameters`.
 func (o InstanceOutput) Config() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringMapOutput { return v.Config }).(pulumi.StringMapOutput)
 }
 
-// Intranet connection address of the KVStore instance.
+// (String) Intranet connection address of the KVStore instance.
 func (o InstanceOutput) ConnectionDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ConnectionDomain }).(pulumi.StringOutput)
 }
 
 // Indicates whether the address is a private endpoint.
-//
-// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
-//
-// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
-//
-// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
-//
-// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
 //
 // Deprecated: Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.
 func (o InstanceOutput) ConnectionString() pulumi.StringOutput {
@@ -1340,7 +1551,9 @@ func (o InstanceOutput) ConnectionStringPrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.ConnectionStringPrefix }).(pulumi.StringPtrOutput)
 }
 
-// The coupon code. **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
+// The coupon code.
+//
+// > **NOTE:** The default value `youhuiquanPromotionOptionIdForBlank` removed since v1.216.0, this can cause your status file to change even if it has not been modified, so please review your change plan before apply change plan.
 func (o InstanceOutput) CouponNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.CouponNo }).(pulumi.StringPtrOutput)
 }
@@ -1367,9 +1580,10 @@ func (o InstanceOutput) EffectiveTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.EffectiveTime }).(pulumi.StringPtrOutput)
 }
 
-// Turn on or off incremental backup. Valid values: `1`, `0`. Default value: `0`
-func (o InstanceOutput) EnableBackupLog() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.EnableBackupLog }).(pulumi.IntPtrOutput)
+// Set to `1` to enable data flashback (incremental log backups) or `0` to disable it. If omitted, the provider keeps the server-side setting. To enable data flashback, use a supported Tair Enterprise Edition DRAM-based or persistent memory-optimized instance and set `appendonly = "yes"` in `config`. See [ModifyBackupPolicy](https://www.alibabacloud.com/help/en/redis/developer-reference/api-r-kvstore-2015-01-01-modifybackuppolicy-redis).
+// - Redis Community Edition classes matching `redis.*.ce`, such as `redis.shard.large.ce`, do not support data flashback. For compatibility, the provider ignores this argument on these classes and warns when you set it to `1`. **A successful apply does not enable data flashback on these instances.** Terraform records the actual server-side value and does not repeatedly plan to enable it. Remove the argument to clear the warning. You can still configure `backupPeriod` and `backupTime`.
+func (o InstanceOutput) EnableBackupLog() pulumi.IntOutput {
+	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.EnableBackupLog }).(pulumi.IntOutput)
 }
 
 // It has been deprecated from provider version 1.101.0 and resource `kvstore.Connection` instead.
@@ -1389,13 +1603,14 @@ func (o InstanceOutput) EncryptionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.EncryptionName }).(pulumi.StringOutput)
 }
 
-// The expiration time of the prepaid instance.
+// (String) The expiration time of the prepaid instance.
 func (o InstanceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The engine version of the KVStore DBInstance. Valid values: ["2.8", "4.0", "5.0", "6.0", "7.0"]. Default value: `5.0`.
-// **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
+// The engine version of the KVStore DBInstance. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`. Default value: `5.0`.
+//
+// > **NOTE:** When `instanceType = Memcache`, the `engineVersion` only supports "4.0".
 func (o InstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
@@ -1415,14 +1630,27 @@ func (o InstanceOutput) GlobalInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.GlobalInstanceId }).(pulumi.StringPtrOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+// The list of Global Security Group Ids.
+//
+// > **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
+//
+// > **NOTE:** You must specify at least one of the `capacity` and `instanceClass` parameters when you call create instance operation.
+//
+// > **NOTE:** The `privateIp` must be in the Classless Inter-Domain Routing (CIDR) block of the VSwitch to which the instance belongs.
+//
+// > **NOTE:** If you specify the `srcdbInstanceId` parameter, you must specify the `backupId` or `restoreTime` parameter.
+func (o InstanceOutput) GlobalSecurityGroupLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.GlobalSecurityGroupLists }).(pulumi.StringArrayOutput)
+}
+
+// It has been deprecated from provider version 1.101.0 and `paymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `paymentType`.
 //
 // Deprecated: Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.
 func (o InstanceOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source kvstore.getInstanceClasses
+// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source `kvstore.getInstanceClasses`
 // or referring to help-docs [Instance type table](https://www.alibabacloud.com/help/doc-detail/26350.htm).
 func (o InstanceOutput) InstanceClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.InstanceClass }).(pulumi.StringPtrOutput)
@@ -1482,7 +1710,7 @@ func (o InstanceOutput) OrderType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.OrderType }).(pulumi.StringPtrOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below.
+// It has been deprecated from provider version 1.101.0 and `config` instead. See `parameters` below. This parameter conflicts with `config`.
 //
 // Deprecated: Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.
 func (o InstanceOutput) Parameters() InstanceParameterArrayOutput {
@@ -1494,12 +1722,23 @@ func (o InstanceOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`.
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password` and `kmsEncryptedPassword`.
+func (o InstanceOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+func (o InstanceOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// The billing method of the KVStore DBInstance. Valid values: `PrePaid`, `PostPaid`. Default value: `PostPaid`. This parameter conflicts with `instanceChargeType`.
 func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The duration that you will buy KVStore DBInstance (in month). It is valid when paymentType is `PrePaid`. Valid values: `[1~9]`, `12`, `24`, `36`.
+// The duration that you will buy KVStore DBInstance (in month). It is valid when `paymentType` is `PrePaid`. Valid values: `1`, `12`, `2`, `24`, `3`, `36`, `4`, `5`, `6`, `7`, `8`, `9`.
 func (o InstanceOutput) Period() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Period }).(pulumi.StringPtrOutput)
 }
@@ -1514,9 +1753,9 @@ func (o InstanceOutput) PrivateConnectionPort() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PrivateConnectionPort }).(pulumi.StringOutput)
 }
 
-// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance.
-func (o InstanceOutput) PrivateConnectionPrefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.PrivateConnectionPrefix }).(pulumi.StringPtrOutput)
+// Private network connection prefix, used to modify the private network connection address. Only supports updating private network connections for existing instance. The value is refreshed from the instance's current private endpoint, so a prefix that drifted from the configuration shows up in the next plan. Removing this attribute from the configuration does not reset the private connection prefix on the instance; to change it, specify a new prefix.
+func (o InstanceOutput) PrivateConnectionPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PrivateConnectionPrefix }).(pulumi.StringOutput)
 }
 
 // The internal IP address of the instance.
@@ -1524,7 +1763,7 @@ func (o InstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// Theoretical maximum QPS value.
+// (Int) Theoretical maximum QPS value.
 func (o InstanceOutput) Qps() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.Qps }).(pulumi.IntOutput)
 }
@@ -1555,6 +1794,7 @@ func (o InstanceOutput) RoleArn() pulumi.StringOutput {
 }
 
 // The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+//
 // > **NOTE:** If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
 func (o InstanceOutput) SecondaryZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.SecondaryZoneId }).(pulumi.StringPtrOutput)
@@ -1580,18 +1820,24 @@ func (o InstanceOutput) SecurityIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringArrayOutput { return v.SecurityIps }).(pulumi.StringArrayOutput)
 }
 
-// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards. **NOTE:** From version 1.216.0, `shardCount` can be modified.
+// The number of data shards. This parameter is available only if you create a cluster instance that uses cloud disks. You can use this parameter to specify a custom number of data shards.
+//
+// > **NOTE:** From version 1.216.0, `shardCount` can be modified.
 func (o InstanceOutput) ShardCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.ShardCount }).(pulumi.IntOutput)
 }
 
-// The number of read replicas in the secondary zone. **NOTE:**: When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
+// The number of read replicas in the secondary zone.
+//
 // > **NOTE:** The sum of `readOnlyCount` and `slaveReadOnlyCount` cannot be greater than `9`.
+//
+// > **NOTE:** : When you create a multi-zone read/write splitting instance, you must specify both `secondaryZoneId` and `slaveReadOnlyCount`.
 func (o InstanceOutput) SlaveReadOnlyCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntPtrOutput { return v.SlaveReadOnlyCount }).(pulumi.IntPtrOutput)
 }
 
 // The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
+//
 // > **NOTE:** `replicaCount`/`slaveReplicaCount` (replica nodes) and `readOnlyCount`/`slaveReadOnlyCount` (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
 func (o InstanceOutput) SlaveReplicaCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Instance) pulumi.IntOutput { return v.SlaveReplicaCount }).(pulumi.IntOutput)
@@ -1603,12 +1849,18 @@ func (o InstanceOutput) SrcdbInstanceId() pulumi.StringPtrOutput {
 }
 
 // Modifies the SSL status. Valid values: `Disable`, `Enable` and `Update`.
-// **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+//
+// > **NOTE:** This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
 func (o InstanceOutput) SslEnable() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SslEnable }).(pulumi.StringOutput)
 }
 
-// The status of KVStore DBInstance.
+// (String) The expiration time of the SSL certificate.
+func (o InstanceOutput) SslExpiredTime() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.SslExpiredTime }).(pulumi.StringOutput)
+}
+
+// (String) The status of KVStore DBInstance.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -1619,13 +1871,14 @@ func (o InstanceOutput) Tags() pulumi.StringMapOutput {
 }
 
 // Specifies whether to enable TDE. Valid values: `Enabled`.
-// **NOTE:**: TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
+//
+// > **NOTE:** TDE cannot be disabled after it is enabled. Before you enable it, evaluate whether this feature affects.
 // your business. For more information, see [Enable TDE](https://www.alibabacloud.com/help/en/redis/user-guide/enable-tde).
 func (o InstanceOutput) TdeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.TdeStatus }).(pulumi.StringOutput)
 }
 
-// Only meaningful if instanceType is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
+// Only meaningful if `instanceType` is `Redis` and network type is VPC. Valid values: `Close`, `Open`. Default value: `Open`. `Close` means the redis instance can be accessed without authentication. `Open` means authentication is required.
 func (o InstanceOutput) VpcAuthMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.VpcAuthMode }).(pulumi.StringPtrOutput)
 }

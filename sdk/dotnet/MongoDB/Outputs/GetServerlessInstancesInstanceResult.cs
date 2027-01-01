@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class GetServerlessInstancesInstanceResult
     {
         /// <summary>
-        /// The read/write throughput consumed by the instance.
+        /// (Int) The read/write throughput consumed by the instance.
         /// </summary>
         public readonly int CapacityUnit;
         /// <summary>
@@ -26,67 +26,67 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string DbInstanceDescription;
         /// <summary>
-        /// The db instance id.
+        /// (String) The db instance id.
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The db instance release protection.
+        /// (Bool) The db instance release protection.
         /// </summary>
         public readonly bool DbInstanceReleaseProtection;
         /// <summary>
-        /// The db instance storage.
+        /// (Int) The db instance storage.
         /// </summary>
         public readonly int DbInstanceStorage;
         /// <summary>
-        /// The database engine of the instance.
+        /// (String) The database engine of the instance.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The database version number. Valid values: `4.2`.
+        /// (String) The database version number. Valid values: `4.2`.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+        /// (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Serverless Instance.
+        /// (String) The ID of the Serverless Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+        /// (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
         /// </summary>
         public readonly string KindCode;
         /// <summary>
-        /// The locked status of the instance.
+        /// (String) The locked status of the instance.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+        /// (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
         /// </summary>
         public readonly string MaintainEndTime;
         /// <summary>
-        /// The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+        /// (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
         /// </summary>
         public readonly string MaintainStartTime;
         /// <summary>
-        /// Instance maximum connections.
+        /// (Int) Instance maximum connections.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// The maximum IOPS of the instance.
+        /// (Int) The maximum IOPS of the instance.
         /// </summary>
         public readonly int MaxIops;
         /// <summary>
-        /// The network type of the instance.
+        /// The network type of the instance. Valid values: `Classic` or `VPC`.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The Payment type of the instance.
+        /// (String) The Payment type of the instance.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The access protocol type of the instance. Valid values: `Mongodb`, `Dynamodb`.
+        /// (String) The access protocol type of the instance. Valid values: `Mongodb`, `Dynamodb`.
         /// </summary>
         public readonly string ProtocolType;
         /// <summary>
@@ -98,19 +98,19 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerlessInstancesInstanceSecurityIpGroupResult> SecurityIpGroups;
         /// <summary>
-        /// The status of the instance.
+        /// The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `Released`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The storage engine used by the instance.
+        /// (String) The storage engine used by the instance.
         /// </summary>
         public readonly string StorageEngine;
         /// <summary>
-        /// The tag of the resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Intranet secret free access mode.
+        /// (String) Intranet secret free access mode.
         /// </summary>
         public readonly string VpcAuthMode;
         /// <summary>

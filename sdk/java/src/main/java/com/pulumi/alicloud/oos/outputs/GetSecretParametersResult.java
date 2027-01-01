@@ -25,30 +25,30 @@ public final class GetSecretParametersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Secret Parameter names.
+     * @return (List) A list of Secret Parameter names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Oos Secret Parameters. Each element contains the following attributes:
+     * @return A list of Oos Secret Parameters.
      * 
      */
     private List<GetSecretParametersParameter> parameters;
     /**
-     * @return The ID of the Resource Group.
+     * @return (String) The ID of the Resource Group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The name of the encryption parameter.
+     * @return (String) The name of the encryption parameter.
      * 
      */
     private @Nullable String secretParameterName;
     private @Nullable String sortField;
     private @Nullable String sortOrder;
     /**
-     * @return The tags of the parameter.
+     * @return (Map) The tags of the parameter.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -72,7 +72,7 @@ public final class GetSecretParametersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Secret Parameter names.
+     * @return (List) A list of Secret Parameter names.
      * 
      */
     public List<String> names() {
@@ -82,21 +82,21 @@ public final class GetSecretParametersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Oos Secret Parameters. Each element contains the following attributes:
+     * @return A list of Oos Secret Parameters.
      * 
      */
     public List<GetSecretParametersParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return The ID of the Resource Group.
+     * @return (String) The ID of the Resource Group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The name of the encryption parameter.
+     * @return (String) The name of the encryption parameter.
      * 
      */
     public Optional<String> secretParameterName() {
@@ -109,7 +109,7 @@ public final class GetSecretParametersResult {
         return Optional.ofNullable(this.sortOrder);
     }
     /**
-     * @return The tags of the parameter.
+     * @return (Map) The tags of the parameter.
      * 
      */
     public Map<String,String> tags() {

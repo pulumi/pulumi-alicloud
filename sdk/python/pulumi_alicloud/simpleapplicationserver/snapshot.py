@@ -66,7 +66,7 @@ class _SnapshotState:
 
         :param pulumi.Input[_builtins.str] disk_id: The ID of the disk.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The name must be `2` to `50` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
-        :param pulumi.Input[_builtins.str] status: The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
         """
         if disk_id is not None:
             pulumi.set(__self__, "disk_id", disk_id)
@@ -103,7 +103,7 @@ class _SnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+        (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
         """
         return pulumi.get(self, "status")
 
@@ -285,7 +285,7 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] disk_id: The ID of the disk.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the snapshot. The name must be `2` to `50` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
-        :param pulumi.Input[_builtins.str] status: The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -328,7 +328,7 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+        (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
         """
         return pulumi.get(self, "status")
 

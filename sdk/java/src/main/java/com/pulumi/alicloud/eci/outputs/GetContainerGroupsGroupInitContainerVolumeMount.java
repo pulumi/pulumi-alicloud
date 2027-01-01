@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupInitContainerVolumeMount {
     /**
-     * @return The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+     * @return (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
      * 
      */
     private String mountPath;
     /**
-     * @return The name of the volume. The name is the same as the volume you selected when you purchased the container.
+     * @return (String) The name of the volume.
      * 
      */
     private String name;
     /**
-     * @return Default value: `false`.
+     * @return (Bool) Default value: `false`.
      * 
      */
     private Boolean readOnly;
 
     private GetContainerGroupsGroupInitContainerVolumeMount() {}
     /**
-     * @return The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
+     * @return (String) The directory of the mounted volume. Data under this directory will be overwritten by the data in the volume.
      * 
      */
     public String mountPath() {
         return this.mountPath;
     }
     /**
-     * @return The name of the volume. The name is the same as the volume you selected when you purchased the container.
+     * @return (String) The name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Default value: `false`.
+     * @return (Bool) Default value: `false`.
      * 
      */
     public Boolean readOnly() {

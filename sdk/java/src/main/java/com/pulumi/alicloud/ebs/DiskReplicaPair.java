@@ -138,7 +138,7 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      * 
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      * 
      */
@@ -152,7 +152,7 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      * 
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      * 
      */
@@ -160,28 +160,28 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bandwidth);
     }
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (Int) The creation time of the resource
      * 
      */
     public Output<Integer> createTime() {
         return this.createTime;
     }
     /**
-     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+     * @return The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> description() {
@@ -244,14 +244,14 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
         return this.diskId;
     }
     /**
-     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      * 
      */
     @Export(name="diskReplicaPairName", refs={String.class}, tree="[0]")
     private Output<String> diskReplicaPairName;
 
     /**
-     * @return The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * @return The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      * 
      */
     public Output<String> diskReplicaPairName() {
@@ -262,7 +262,7 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Export(name="oneShot", refs={Boolean.class}, tree="[0]")
@@ -273,14 +273,14 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> oneShot() {
         return Codegen.optional(this.oneShot);
     }
     /**
-     * . Field &#39;pair_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
+     * . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      * 
      * @deprecated Field &#39;pair_name&#39; has been deprecated since provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
      * 
@@ -290,21 +290,25 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
     private Output<String> pairName;
 
     /**
-     * @return . Field &#39;pair_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
+     * @return . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      * 
      */
     public Output<String> pairName() {
         return this.pairName;
     }
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      * 
      */
     public Output<String> paymentType() {
@@ -333,7 +337,7 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
      * - Week: Week.
      * - Month: Month.
      * 
-     * Default value: Month.
+     * Default value: `Month`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
@@ -344,21 +348,21 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
      * - Week: Week.
      * - Month: Month.
      * 
-     * Default value: Month.
+     * Default value: `Month`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
         return Codegen.optional(this.periodUnit);
     }
     /**
-     * The region ID  of the resource
+     * (String) The region ID  of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID  of the resource
+     * @return (String) The region ID  of the resource
      * 
      */
     public Output<String> regionId() {
@@ -379,14 +383,14 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      * 
      */
     @Export(name="reverseReplicate", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> reverseReplicate;
 
     /**
-     * @return Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * @return Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      * 
      */
     public Output<Optional<Boolean>> reverseReplicate() {
@@ -421,14 +425,14 @@ public class DiskReplicaPair extends com.pulumi.resources.CustomResource {
         return this.sourceZoneId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

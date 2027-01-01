@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Log
         public string? Project { get; set; }
 
         /// <summary>
-        /// The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        /// The type of alert resources, must be user or project, `User` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `Project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `User`, `Project`.
         /// </summary>
         [Input("type", required: true)]
         public string Type { get; set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? Project { get; set; }
 
         /// <summary>
-        /// The type of alert resources, must be user or project, 'user' for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; 'project' for init project's alert resource, including logstore named internal-alert-history and alert dashboard.
+        /// The type of alert resources, must be user or project, `User` for init aliyuncloud account's alert center resource, including project named sls-alert-{uid}-{region} and some dashboards; `Project` for init project's alert resource, including logstore named internal-alert-history and alert dashboard. Valid values: `User`, `Project`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

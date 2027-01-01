@@ -117,7 +117,7 @@ export class Policy extends pulumi.CustomResource {
     }
 
     /**
-     * Network Rules in JSON struct.
+     * The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
      */
     declare public readonly accessControlRules: pulumi.Output<string>;
     /**
@@ -194,7 +194,7 @@ export class Policy extends pulumi.CustomResource {
  */
 export interface PolicyState {
     /**
-     * Network Rules in JSON struct.
+     * The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
      */
     accessControlRules?: pulumi.Input<string | undefined>;
     /**
@@ -224,7 +224,7 @@ export interface PolicyState {
  */
 export interface PolicyArgs {
     /**
-     * Network Rules in JSON struct.
+     * The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{"NetworkRules":["<network_rule_name>"]}`.
      */
     accessControlRules: pulumi.Input<string>;
     /**

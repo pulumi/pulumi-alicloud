@@ -50,9 +50,9 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         final var aliyunUser = config.get("aliyunUser").orElse("ALIYUN$openapiautomation}{@literal @}{@code test.aliyunid.com");
- *         final var ramUser = config.get("ramUser").orElse("RAM$openapiautomation}{@literal @}{@code test.aliyunid.com:tf-example");
- *         final var ramRole = config.get("ramRole").orElse("RAM$openapiautomation}{@literal @}{@code test.aliyunid.com:role/terraform-no-ak-assumerole-no-deleting");
+ *         final var aliyunUser = config.get("aliyunUser").orElse("ALIYUN$openapiautomation}{@literal @}{@code example.aliyunid.com");
+ *         final var ramUser = config.get("ramUser").orElse("RAM$openapiautomation}{@literal @}{@code example.aliyunid.com:tf-example");
+ *         final var ramRole = config.get("ramRole").orElse("RAM$openapiautomation}{@literal @}{@code example.aliyunid.com:role/terraform-no-ak-assumerole-no-deleting");
  *         final var roleName = config.get("roleName").orElse("role_project_admin");
  *         final var projectName = config.get("projectName").orElse("default_project_669886c");
  *         var default_ = new RoleUserAttachment("default", RoleUserAttachmentArgs.builder()
@@ -94,7 +94,7 @@ public class RoleUserAttachment extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
-     * Role Name, Valid Values: super_administrator, admin, Custom Role
+     * Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      * 
      * &gt; **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      * 
@@ -103,7 +103,7 @@ public class RoleUserAttachment extends com.pulumi.resources.CustomResource {
     private Output<String> roleName;
 
     /**
-     * @return Role Name, Valid Values: super_administrator, admin, Custom Role
+     * @return Role Name, Valid Values: `superAdministrator`, `admin`, Custom Role
      * 
      * &gt; **NOTE:** -- super_administrator: the built-in management role of MaxCompute. The Super Administrator of the project has the permission to operate all resources in the project and the management permission. Project owners or users with the Super_Administrator role can assign the Super_Administrator role to other users. -- admin: the built-in management role of MaxCompute, which has the permission to operate all resources in the project and some basic management permissions. Project owners can assign the Admin role to other users. -- Custom role: a role that is not built-in to MaxCompute and needs to be customized. You can refer to the role (starting with role_) definition in DataWorks.
      * 

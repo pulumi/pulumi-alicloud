@@ -13,6 +13,8 @@ import (
 
 // This data source provides the Function Compute services of the current Alibaba Cloud user.
 //
+// > **NOTE:** Available since v1.17.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -63,13 +65,13 @@ type GetServicesArgs struct {
 type GetServicesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of FC services ids.
+	// (List) A list of FC services ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of FC services names.
+	// (List) A list of FC services names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of FC services. Each element contains the following attributes:
+	// A list of FC services.
 	Services []GetServicesService `pulumi:"services"`
 }
 
@@ -112,7 +114,7 @@ func (o GetServicesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of FC services ids.
+// (List) A list of FC services ids.
 func (o GetServicesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -121,7 +123,7 @@ func (o GetServicesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of FC services names.
+// (List) A list of FC services names.
 func (o GetServicesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -130,7 +132,7 @@ func (o GetServicesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServicesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of FC services. Each element contains the following attributes:
+// A list of FC services.
 func (o GetServicesResultOutput) Services() GetServicesServiceArrayOutput {
 	return o.ApplyT(func(v GetServicesResult) []GetServicesService { return v.Services }).(GetServicesServiceArrayOutput)
 }

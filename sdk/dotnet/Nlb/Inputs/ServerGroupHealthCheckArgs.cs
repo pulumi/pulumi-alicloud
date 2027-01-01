@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Nlb.Inputs
         public Input<string>? HealthCheckReq { get; set; }
 
         /// <summary>
-        /// The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+        /// The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
         /// </summary>
         [Input("healthCheckType")]
         public Input<string>? HealthCheckType { get; set; }

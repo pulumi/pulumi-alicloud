@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Eci
         /// <summary>
         /// Provides a collection of ECI Image Cache to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.90.0+.
+        /// &gt; **NOTE:** Available since v1.90.0.
         /// 
         /// ## Example Usage
         /// 
@@ -26,18 +26,18 @@ namespace Pulumi.AliCloud.Eci
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///    var example = AliCloud.Eci.GetImageCaches.Invoke(new()
-        ///    {
-        ///        Ids = new[]
-        ///        {
-        ///            "imc-bp1ef0dyp7ldhb1d****",
-        ///        },
-        ///    });
+        ///     var example = AliCloud.Eci.GetImageCaches.Invoke(new()
+        ///     {
+        ///         Ids = new[]
+        ///         {
+        ///             "imc-bp1ef0dyp7ldhb1d****",
+        ///         },
+        ///     });
         /// 
-        ///    return new Dictionary&lt;string, object?&gt;
-        ///    {
-        ///        ["imageCache"] = example.Apply(getImageCachesResult =&gt; getImageCachesResult.Caches[0]?.Id),
-        ///    };
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["imageCache"] = example.Apply(getImageCachesResult =&gt; getImageCachesResult.Caches[0]?.Id),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Eci
         /// <summary>
         /// Provides a collection of ECI Image Cache to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.90.0+.
+        /// &gt; **NOTE:** Available since v1.90.0.
         /// 
         /// ## Example Usage
         /// 
@@ -59,18 +59,18 @@ namespace Pulumi.AliCloud.Eci
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///    var example = AliCloud.Eci.GetImageCaches.Invoke(new()
-        ///    {
-        ///        Ids = new[]
-        ///        {
-        ///            "imc-bp1ef0dyp7ldhb1d****",
-        ///        },
-        ///    });
+        ///     var example = AliCloud.Eci.GetImageCaches.Invoke(new()
+        ///     {
+        ///         Ids = new[]
+        ///         {
+        ///             "imc-bp1ef0dyp7ldhb1d****",
+        ///         },
+        ///     });
         /// 
-        ///    return new Dictionary&lt;string, object?&gt;
-        ///    {
-        ///        ["imageCache"] = example.Apply(getImageCachesResult =&gt; getImageCachesResult.Caches[0]?.Id),
-        ///    };
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["imageCache"] = example.Apply(getImageCachesResult =&gt; getImageCachesResult.Caches[0]?.Id),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Eci
         /// <summary>
         /// Provides a collection of ECI Image Cache to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.90.0+.
+        /// &gt; **NOTE:** Available since v1.90.0.
         /// 
         /// ## Example Usage
         /// 
@@ -92,18 +92,18 @@ namespace Pulumi.AliCloud.Eci
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///    var example = AliCloud.Eci.GetImageCaches.Invoke(new()
-        ///    {
-        ///        Ids = new[]
-        ///        {
-        ///            "imc-bp1ef0dyp7ldhb1d****",
-        ///        },
-        ///    });
+        ///     var example = AliCloud.Eci.GetImageCaches.Invoke(new()
+        ///     {
+        ///         Ids = new[]
+        ///         {
+        ///             "imc-bp1ef0dyp7ldhb1d****",
+        ///         },
+        ///     });
         /// 
-        ///    return new Dictionary&lt;string, object?&gt;
-        ///    {
-        ///        ["imageCache"] = example.Apply(getImageCachesResult =&gt; getImageCachesResult.Caches[0]?.Id),
-        ///    };
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["imageCache"] = example.Apply(getImageCachesResult =&gt; getImageCachesResult.Caches[0]?.Id),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Eci
         public string? SnapshotId { get; set; }
 
         /// <summary>
-        /// The status of ECI Image Cache.
+        /// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The status of ECI Image Cache.
+        /// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -229,7 +229,7 @@ namespace Pulumi.AliCloud.Eci
     public sealed class GetImageCachesResult
     {
         /// <summary>
-        /// A list of caches. Each element contains the following attributes:
+        /// A list of caches.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetImageCachesCacheResult> Caches;
         /// <summary>
@@ -237,26 +237,26 @@ namespace Pulumi.AliCloud.Eci
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list ids of ECI Image Cache.
+        /// (List) A list ids of ECI Image Cache.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Image;
         /// <summary>
-        /// The name of the ECI Image Cache.
+        /// (String) The name of the ECI Image Cache.
         /// </summary>
         public readonly string? ImageCacheName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ECI Image Cache names.
+        /// (List) A list of ECI Image Cache names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The id of snapshot.
+        /// (String) The id of snapshot.
         /// </summary>
         public readonly string? SnapshotId;
         /// <summary>
-        /// The status of ECI Image Cache.
+        /// (String) The status of ECI Image Cache.
         /// </summary>
         public readonly string? Status;
 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Hbase.Outputs
     public sealed class GetInstanceTypesCoreInstanceTypeResult
     {
         /// <summary>
-        /// Name of the category, single or cluster.
+        /// (String) Name of the category, single or cluster.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// Cpu size of the instance type.
+        /// (Int) Cpu size of the instance type.
         /// </summary>
         public readonly int CpuSize;
         /// <summary>
-        /// The engine name, `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`.
+        /// The engine name, `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`. Valid values: `Singlehbase`, `Hbase`, `Hbaseue`, `Bds`.
         /// </summary>
         public readonly string Engine;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.Hbase.Outputs
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Max count of the core instance nodes.
+        /// (Int) Max count of the core instance nodes.
         /// </summary>
         public readonly int MaxCoreCount;
         /// <summary>
-        /// Mem size of the instance type.
+        /// (Int) Mem size of the instance type.
         /// </summary>
         public readonly int MemSize;
         /// <summary>
-        /// Name of the storage type.
+        /// (String) Name of the storage type.
         /// </summary>
         public readonly string StorageType;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Hbase.Outputs
         /// </summary>
         public readonly string Version;
         /// <summary>
-        /// Name of zone id.
+        /// (String) Name of zone id.
         /// </summary>
         public readonly string Zone;
 

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetHistoryDeliveryJobsJobResult
     {
         /// <summary>
-        /// The time when the task was created.
+        /// (String) The time when the task was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The time when the task ended.
+        /// (String) The time when the task ended.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// The resource ID in terraform of History Delivery Job.
+        /// (String) The resource ID in terraform of History Delivery Job.
         /// </summary>
         public readonly string HistoryDeliveryJobId;
         /// <summary>
-        /// The home region of the trail.
+        /// (String) The home region of the trail.
         /// </summary>
         public readonly string HomeRegion;
         /// <summary>
-        /// The ID of the History Delivery Job.
+        /// (String) The ID of the History Delivery Job.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHistoryDeliveryJobsJobJobStatusResult> JobStatuses;
         /// <summary>
-        /// The time when the task started.
+        /// (String) The time when the task started.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly int Status;
         /// <summary>
-        /// The name of the trail.
+        /// (String) The name of the trail.
         /// </summary>
         public readonly string TrailName;
         /// <summary>
-        /// The time when the task was updated.
+        /// (String) The time when the task was updated.
         /// </summary>
         public readonly string UpdatedTime;
 

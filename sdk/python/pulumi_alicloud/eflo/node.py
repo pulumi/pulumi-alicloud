@@ -60,7 +60,7 @@ class NodeArgs:
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster id
-        :param pulumi.Input[_builtins.str] computing_server: Node Model
+        :param pulumi.Input[_builtins.str] computing_server: Node Model. This parameter conflicts with `machine_type`.
         :param pulumi.Input[Sequence[pulumi.Input['NodeDataDiskArgs']]] data_disks: The data disk of the cloud disk to be attached to the node. See `data_disk` below.
         :param pulumi.Input[_builtins.str] discount_level: Offer Information
                
@@ -72,11 +72,15 @@ class NodeArgs:
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Model
         :param pulumi.Input[_builtins.str] node_group_id: node group id
-        :param pulumi.Input[_builtins.str] node_type: node type
+        :param pulumi.Input[_builtins.str] node_type: The node type. Supported values:
+               - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+               - `ebs-enhanced`: Enhanced EBS node specification.
+               - `cpfs-enhanced`: Enhanced CPFS node specification.
+               - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         :param pulumi.Input[_builtins.str] payment_ratio: Down payment ratio
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
                The default is Subscription.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
                
@@ -84,12 +88,12 @@ class NodeArgs:
         :param pulumi.Input[_builtins.str] product_form: Form
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                The default ManualRenewal.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
@@ -99,9 +103,9 @@ class NodeArgs:
         :param pulumi.Input[_builtins.str] stage_num: Number of stages
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unused`, `Using`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID
         :param pulumi.Input[_builtins.str] vswitch_id: Switch ID
         :param pulumi.Input[_builtins.str] zone: Availability Zone
@@ -213,7 +217,7 @@ class NodeArgs:
     @_utilities.deprecated("""Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.""")
     def computing_server(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Node Model
+        Node Model. This parameter conflicts with `machine_type`.
         """
         return pulumi.get(self, "computing_server")
 
@@ -335,7 +339,11 @@ class NodeArgs:
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        node type
+        The node type. Supported values:
+        - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+        - `ebs-enhanced`: Enhanced EBS node specification.
+        - `cpfs-enhanced`: Enhanced CPFS node specification.
+        - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         """
         return pulumi.get(self, "node_type")
 
@@ -361,7 +369,7 @@ class NodeArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
         The default is Subscription.
         """
         return pulumi.get(self, "payment_type")
@@ -402,7 +410,7 @@ class NodeArgs:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period, in months.
+        Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 
         > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         """
@@ -417,8 +425,8 @@ class NodeArgs:
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         The default ManualRenewal.
         """
@@ -472,7 +480,7 @@ class NodeArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        The status of the resource. Valid values: `Unused`, `Using`.
         """
         return pulumi.get(self, "status")
 
@@ -496,7 +504,7 @@ class NodeArgs:
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom Data
+        The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -585,8 +593,8 @@ class _NodeState:
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster id
-        :param pulumi.Input[_builtins.str] computing_server: Node Model
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] computing_server: Node Model. This parameter conflicts with `machine_type`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[Sequence[pulumi.Input['NodeDataDiskArgs']]] data_disks: The data disk of the cloud disk to be attached to the node. See `data_disk` below.
         :param pulumi.Input[_builtins.str] discount_level: Offer Information
                
@@ -598,11 +606,15 @@ class _NodeState:
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Model
         :param pulumi.Input[_builtins.str] node_group_id: node group id
-        :param pulumi.Input[_builtins.str] node_type: node type
+        :param pulumi.Input[_builtins.str] node_type: The node type. Supported values:
+               - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+               - `ebs-enhanced`: Enhanced EBS node specification.
+               - `cpfs-enhanced`: Enhanced CPFS node specification.
+               - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         :param pulumi.Input[_builtins.str] payment_ratio: Down payment ratio
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
                The default is Subscription.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
                
@@ -610,13 +622,13 @@ class _NodeState:
         :param pulumi.Input[_builtins.str] product_form: Form
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                The default ManualRenewal.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
@@ -626,9 +638,9 @@ class _NodeState:
         :param pulumi.Input[_builtins.str] stage_num: Number of stages
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unused`, `Using`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID
         :param pulumi.Input[_builtins.str] vswitch_id: Switch ID
         :param pulumi.Input[_builtins.str] zone: Availability Zone
@@ -744,7 +756,7 @@ class _NodeState:
     @_utilities.deprecated("""Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.""")
     def computing_server(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Node Model
+        Node Model. This parameter conflicts with `machine_type`.
         """
         return pulumi.get(self, "computing_server")
 
@@ -756,7 +768,7 @@ class _NodeState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -878,7 +890,11 @@ class _NodeState:
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        node type
+        The node type. Supported values:
+        - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+        - `ebs-enhanced`: Enhanced EBS node specification.
+        - `cpfs-enhanced`: Enhanced CPFS node specification.
+        - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         """
         return pulumi.get(self, "node_type")
 
@@ -904,7 +920,7 @@ class _NodeState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
         The default is Subscription.
         """
         return pulumi.get(self, "payment_type")
@@ -945,7 +961,7 @@ class _NodeState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -957,7 +973,7 @@ class _NodeState:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period, in months.
+        Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 
         > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         """
@@ -972,8 +988,8 @@ class _NodeState:
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         The default ManualRenewal.
         """
@@ -1027,7 +1043,7 @@ class _NodeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        The status of the resource. Valid values: `Unused`, `Using`.
         """
         return pulumi.get(self, "status")
 
@@ -1051,7 +1067,7 @@ class _NodeState:
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom Data
+        The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -1170,6 +1186,7 @@ class Node(pulumi.CustomResource):
             renew_period=36,
             status="Unused")
         ```
+
         Creating a PayAsYouGo eflo node
 
         ```python
@@ -1257,7 +1274,7 @@ class Node(pulumi.CustomResource):
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster id
-        :param pulumi.Input[_builtins.str] computing_server: Node Model
+        :param pulumi.Input[_builtins.str] computing_server: Node Model. This parameter conflicts with `machine_type`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodeDataDiskArgs', 'NodeDataDiskArgsDict', 'outputs.NodeDataDisk']]]] data_disks: The data disk of the cloud disk to be attached to the node. See `data_disk` below.
         :param pulumi.Input[_builtins.str] discount_level: Offer Information
                
@@ -1269,11 +1286,15 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Model
         :param pulumi.Input[_builtins.str] node_group_id: node group id
-        :param pulumi.Input[_builtins.str] node_type: node type
+        :param pulumi.Input[_builtins.str] node_type: The node type. Supported values:
+               - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+               - `ebs-enhanced`: Enhanced EBS node specification.
+               - `cpfs-enhanced`: Enhanced CPFS node specification.
+               - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         :param pulumi.Input[_builtins.str] payment_ratio: Down payment ratio
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
                The default is Subscription.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
                
@@ -1281,12 +1302,12 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] product_form: Form
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                The default ManualRenewal.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
@@ -1296,9 +1317,9 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] stage_num: Number of stages
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unused`, `Using`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID
         :param pulumi.Input[_builtins.str] vswitch_id: Switch ID
         :param pulumi.Input[_builtins.str] zone: Availability Zone
@@ -1347,6 +1368,7 @@ class Node(pulumi.CustomResource):
             renew_period=36,
             status="Unused")
         ```
+
         Creating a PayAsYouGo eflo node
 
         ```python
@@ -1566,8 +1588,8 @@ class Node(pulumi.CustomResource):
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster id
-        :param pulumi.Input[_builtins.str] computing_server: Node Model
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] computing_server: Node Model. This parameter conflicts with `machine_type`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodeDataDiskArgs', 'NodeDataDiskArgsDict', 'outputs.NodeDataDisk']]]] data_disks: The data disk of the cloud disk to be attached to the node. See `data_disk` below.
         :param pulumi.Input[_builtins.str] discount_level: Offer Information
                
@@ -1579,11 +1601,15 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] login_password: Login Password
         :param pulumi.Input[_builtins.str] machine_type: Model
         :param pulumi.Input[_builtins.str] node_group_id: node group id
-        :param pulumi.Input[_builtins.str] node_type: node type
+        :param pulumi.Input[_builtins.str] node_type: The node type. Supported values:
+               - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+               - `ebs-enhanced`: Enhanced EBS node specification.
+               - `cpfs-enhanced`: Enhanced CPFS node specification.
+               - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         :param pulumi.Input[_builtins.str] payment_ratio: Down payment ratio
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        :param pulumi.Input[_builtins.str] payment_type: The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
                The default is Subscription.
         :param pulumi.Input[_builtins.int] period: Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
                
@@ -1591,13 +1617,13 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] product_form: Form
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status, value:
-               - AutoRenewal: automatic renewal.
-               - ManualRenewal: manual renewal.
+               - `AutoRenewal`: automatic renewal.
+               - `ManualRenewal`: manual renewal.
                
                The default ManualRenewal.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
@@ -1607,9 +1633,9 @@ class Node(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] stage_num: Number of stages
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Unused`, `Using`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
-        :param pulumi.Input[_builtins.str] user_data: Custom Data
+        :param pulumi.Input[_builtins.str] user_data: The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID
         :param pulumi.Input[_builtins.str] vswitch_id: Switch ID
         :param pulumi.Input[_builtins.str] zone: Availability Zone
@@ -1752,7 +1778,7 @@ class Node(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.""")
     def computing_server(self) -> pulumi.Output[_builtins.str]:
         """
-        Node Model
+        Node Model. This parameter conflicts with `machine_type`.
         """
         return pulumi.get(self, "computing_server")
 
@@ -1760,7 +1786,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1842,7 +1868,11 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> pulumi.Output[_builtins.str]:
         """
-        node type
+        The node type. Supported values:
+        - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+        - `ebs-enhanced`: Enhanced EBS node specification.
+        - `cpfs-enhanced`: Enhanced CPFS node specification.
+        - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
         """
         return pulumi.get(self, "node_type")
 
@@ -1860,7 +1890,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+        The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
         The default is Subscription.
         """
         return pulumi.get(self, "payment_type")
@@ -1889,7 +1919,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -1897,7 +1927,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Automatic renewal period, in months.
+        Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 
         > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         """
@@ -1908,8 +1938,8 @@ class Node(pulumi.CustomResource):
     def renewal_status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Automatic renewal status, value:
-        - AutoRenewal: automatic renewal.
-        - ManualRenewal: manual renewal.
+        - `AutoRenewal`: automatic renewal.
+        - `ManualRenewal`: manual renewal.
 
         The default ManualRenewal.
         """
@@ -1947,7 +1977,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        The status of the resource. Valid values: `Unused`, `Using`.
         """
         return pulumi.get(self, "status")
 
@@ -1963,7 +1993,7 @@ class Node(pulumi.CustomResource):
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Output[_builtins.str]:
         """
-        Custom Data
+        The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 

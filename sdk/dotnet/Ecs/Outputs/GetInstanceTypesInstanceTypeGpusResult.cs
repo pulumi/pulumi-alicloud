@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetInstanceTypesInstanceTypeGpusResult
     {
         /// <summary>
-        /// The number of local storage devices that an instance has been attached to.
+        /// (String) The number of local storage devices that an instance has been attached to.
         /// </summary>
         public readonly string Amount;
         /// <summary>
-        /// The category of local storage that an instance has been attached to.
+        /// (String) The category of local storage that an instance has been attached to.
         /// </summary>
         public readonly string Category;
 

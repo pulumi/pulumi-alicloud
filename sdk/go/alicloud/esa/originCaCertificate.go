@@ -104,15 +104,15 @@ type OriginCaCertificate struct {
 
 	// Certificate content.
 	Certificate pulumi.StringOutput `pulumi:"certificate"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The certificate name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// OriginCaCertificate Id
+	// (String) OriginCaCertificate Id
 	OriginCaCertificateId pulumi.StringOutput `pulumi:"originCaCertificateId"`
 	// Site Id
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// Certificate status.
+	// (String) Certificate status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -154,30 +154,30 @@ func GetOriginCaCertificate(ctx *pulumi.Context,
 type originCaCertificateState struct {
 	// Certificate content.
 	Certificate *string `pulumi:"certificate"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// The certificate name.
 	Name *string `pulumi:"name"`
-	// OriginCaCertificate Id
+	// (String) OriginCaCertificate Id
 	OriginCaCertificateId *string `pulumi:"originCaCertificateId"`
 	// Site Id
 	SiteId *string `pulumi:"siteId"`
-	// Certificate status.
+	// (String) Certificate status.
 	Status *string `pulumi:"status"`
 }
 
 type OriginCaCertificateState struct {
 	// Certificate content.
 	Certificate pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// The certificate name.
 	Name pulumi.StringPtrInput
-	// OriginCaCertificate Id
+	// (String) OriginCaCertificate Id
 	OriginCaCertificateId pulumi.StringPtrInput
 	// Site Id
 	SiteId pulumi.StringPtrInput
-	// Certificate status.
+	// (String) Certificate status.
 	Status pulumi.StringPtrInput
 }
 
@@ -302,7 +302,7 @@ func (o OriginCaCertificateOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginCaCertificate) pulumi.StringOutput { return v.Certificate }).(pulumi.StringOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o OriginCaCertificateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginCaCertificate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -312,7 +312,7 @@ func (o OriginCaCertificateOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginCaCertificate) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// OriginCaCertificate Id
+// (String) OriginCaCertificate Id
 func (o OriginCaCertificateOutput) OriginCaCertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginCaCertificate) pulumi.StringOutput { return v.OriginCaCertificateId }).(pulumi.StringOutput)
 }
@@ -322,7 +322,7 @@ func (o OriginCaCertificateOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginCaCertificate) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// Certificate status.
+// (String) Certificate status.
 func (o OriginCaCertificateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *OriginCaCertificate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

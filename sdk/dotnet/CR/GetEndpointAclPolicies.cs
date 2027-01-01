@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.CR
     public sealed class GetEndpointAclPoliciesResult
     {
         /// <summary>
-        /// The type of endpoint.
+        /// (String) The type of endpoint.
         /// </summary>
         public readonly string EndpointType;
         /// <summary>
@@ -229,13 +229,13 @@ namespace Pulumi.AliCloud.CR
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the CR Instance.
+        /// (String) The ID of the CR Instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? ModuleName;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+        /// A list of Cr Endpoint Acl Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointAclPoliciesPolicyResult> Policies;
 

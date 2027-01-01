@@ -153,6 +153,12 @@ namespace Pulumi.AliCloud.Pai
         public Output<string?> Origin { get; private set; } = null!;
 
         /// <summary>
+        /// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+        /// </summary>
+        [Output("parameterSize")]
+        public Output<int> ParameterSize { get; private set; } = null!;
+
+        /// <summary>
         /// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
         /// </summary>
         [Output("task")]
@@ -285,6 +291,12 @@ namespace Pulumi.AliCloud.Pai
         public Input<string>? Origin { get; set; }
 
         /// <summary>
+        /// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+        /// </summary>
+        [Input("parameterSize")]
+        public Input<int>? ParameterSize { get; set; }
+
+        /// <summary>
         /// The task of the model. Describes the specific problem that the model solves. Example: text-classification.
         /// </summary>
         [Input("task")]
@@ -377,6 +389,12 @@ namespace Pulumi.AliCloud.Pai
         /// </summary>
         [Input("origin")]
         public Input<string>? Origin { get; set; }
+
+        /// <summary>
+        /// The parameter size. Unit: M (million parameters). A value of `0` is treated as unset. Removing this argument keeps the current value.
+        /// </summary>
+        [Input("parameterSize")]
+        public Input<int>? ParameterSize { get; set; }
 
         /// <summary>
         /// The task of the model. Describes the specific problem that the model solves. Example: text-classification.

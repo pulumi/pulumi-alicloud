@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Gwlb.Outputs
     public sealed class ServerGroupDrainingServer
     {
         /// <summary>
-        /// The backend server ID.
+        /// (String) The backend server ID.
         /// </summary>
         public readonly string? ServerId;
         /// <summary>
-        /// The IP address of the backend server.
+        /// (String) The IP address of the backend server.
         /// </summary>
         public readonly string? ServerIp;
         /// <summary>
-        /// The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+        /// (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
         /// </summary>
         public readonly string? ServerType;
         /// <summary>
-        /// Indicates the status of the backend server.
+        /// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         /// </summary>
         public readonly string? Status;
 

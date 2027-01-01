@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryFilterResult> Filters;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether the Object version information is included in the list.
+        /// (String) Whether the Object version information is included in the list.
         /// </summary>
         public readonly string IncludedObjectVersions;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryIncrementalInventoryResult> IncrementalInventories;
         /// <summary>
-        /// The ID of the inventory rule.
+        /// (String) The ID of the inventory rule.
         /// </summary>
         public readonly string InventoryId;
         /// <summary>
-        /// Identification of whether the manifest feature is enabled.
+        /// (Bool) Incremental inventory enabled.
         /// </summary>
         public readonly bool IsEnabled;
         /// <summary>
-        /// Sets the configuration items included in the manifest results.
+        /// Configuration container for incremental manifest file properties.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryOptionalFieldResult> OptionalFields;
         /// <summary>
-        /// Container for storing inventory export cycle information.
+        /// Incremental inventory export cycle container.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketInventoriesInventoryScheduleResult> Schedules;
 

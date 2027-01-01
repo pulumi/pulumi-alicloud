@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.Dts
     public partial class ConsumerChannel : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the consumer group.
+        /// (String) The ID of the consumer group.
         /// </summary>
         [Output("consumerGroupId")]
         public Output<string> ConsumerGroupId { get; private set; } = null!;
@@ -266,7 +266,7 @@ namespace Pulumi.AliCloud.Dts
     public sealed class ConsumerChannelState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the consumer group.
+        /// (String) The ID of the consumer group.
         /// </summary>
         [Input("consumerGroupId")]
         public Input<string>? ConsumerGroupId { get; set; }

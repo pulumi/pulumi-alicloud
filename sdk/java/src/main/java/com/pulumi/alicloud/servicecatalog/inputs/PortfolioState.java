@@ -16,14 +16,14 @@ public final class PortfolioState extends com.pulumi.resources.ResourceArgs {
     public static final PortfolioState Empty = new PortfolioState();
 
     /**
-     * The creation time of the portfolio
+     * (String) The creation time of the portfolio
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the portfolio
+     * @return (String) The creation time of the portfolio
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,14 @@ public final class PortfolioState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the portfolio
+     * (String) The ARN of the portfolio
      * 
      */
     @Import(name="portfolioArn")
     private @Nullable Output<String> portfolioArn;
 
     /**
-     * @return The ARN of the portfolio
+     * @return (String) The ARN of the portfolio
      * 
      */
     public Optional<Output<String>> portfolioArn() {
@@ -119,7 +119,7 @@ public final class PortfolioState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the portfolio
+         * @param createTime (String) The creation time of the portfolio
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class PortfolioState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the portfolio
+         * @param createTime (String) The creation time of the portfolio
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class PortfolioState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param portfolioArn The ARN of the portfolio
+         * @param portfolioArn (String) The ARN of the portfolio
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class PortfolioState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param portfolioArn The ARN of the portfolio
+         * @param portfolioArn (String) The ARN of the portfolio
          * 
          * @return builder
          * 

@@ -38,13 +38,13 @@ type DbInstancePlan struct {
 	PlanDesc pulumi.StringPtrOutput `pulumi:"planDesc"`
 	// The end time of the Plan.
 	PlanEndDate pulumi.StringPtrOutput `pulumi:"planEndDate"`
-	// The ID of the plan.
+	// (String) The ID of the plan.
 	PlanId pulumi.StringOutput `pulumi:"planId"`
 	// The execution mode of the plan. Valid values: `Postpone`, `Regular`.
 	PlanScheduleType pulumi.StringOutput `pulumi:"planScheduleType"`
 	// The start time of the Plan.
 	PlanStartDate pulumi.StringOutput `pulumi:"planStartDate"`
-	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+	// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
 	PlanType pulumi.StringOutput `pulumi:"planType"`
 	// The Status of the Plan. Valid values: `active`, `cancel`.
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -105,13 +105,13 @@ type dbInstancePlanState struct {
 	PlanDesc *string `pulumi:"planDesc"`
 	// The end time of the Plan.
 	PlanEndDate *string `pulumi:"planEndDate"`
-	// The ID of the plan.
+	// (String) The ID of the plan.
 	PlanId *string `pulumi:"planId"`
 	// The execution mode of the plan. Valid values: `Postpone`, `Regular`.
 	PlanScheduleType *string `pulumi:"planScheduleType"`
 	// The start time of the Plan.
 	PlanStartDate *string `pulumi:"planStartDate"`
-	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+	// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
 	PlanType *string `pulumi:"planType"`
 	// The Status of the Plan. Valid values: `active`, `cancel`.
 	Status *string `pulumi:"status"`
@@ -128,13 +128,13 @@ type DbInstancePlanState struct {
 	PlanDesc pulumi.StringPtrInput
 	// The end time of the Plan.
 	PlanEndDate pulumi.StringPtrInput
-	// The ID of the plan.
+	// (String) The ID of the plan.
 	PlanId pulumi.StringPtrInput
 	// The execution mode of the plan. Valid values: `Postpone`, `Regular`.
 	PlanScheduleType pulumi.StringPtrInput
 	// The start time of the Plan.
 	PlanStartDate pulumi.StringPtrInput
-	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+	// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
 	PlanType pulumi.StringPtrInput
 	// The Status of the Plan. Valid values: `active`, `cancel`.
 	Status pulumi.StringPtrInput
@@ -165,7 +165,7 @@ type dbInstancePlanArgs struct {
 	PlanScheduleType string `pulumi:"planScheduleType"`
 	// The start time of the Plan.
 	PlanStartDate *string `pulumi:"planStartDate"`
-	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+	// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
 	PlanType string `pulumi:"planType"`
 	// The Status of the Plan. Valid values: `active`, `cancel`.
 	Status *string `pulumi:"status"`
@@ -187,7 +187,7 @@ type DbInstancePlanArgs struct {
 	PlanScheduleType pulumi.StringInput
 	// The start time of the Plan.
 	PlanStartDate pulumi.StringPtrInput
-	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+	// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
 	PlanType pulumi.StringInput
 	// The Status of the Plan. Valid values: `active`, `cancel`.
 	Status pulumi.StringPtrInput
@@ -305,7 +305,7 @@ func (o DbInstancePlanOutput) PlanEndDate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlan) pulumi.StringPtrOutput { return v.PlanEndDate }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the plan.
+// (String) The ID of the plan.
 func (o DbInstancePlanOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstancePlan) pulumi.StringOutput { return v.PlanId }).(pulumi.StringOutput)
 }
@@ -320,7 +320,7 @@ func (o DbInstancePlanOutput) PlanStartDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstancePlan) pulumi.StringOutput { return v.PlanStartDate }).(pulumi.StringOutput)
 }
 
-// The type of the Plan. Valid values: `PauseResume`, `Resize`.
+// The type of the Plan. Valid values: `ModifySpec`, `PauseResume`, `Resize`.
 func (o DbInstancePlanOutput) PlanType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstancePlan) pulumi.StringOutput { return v.PlanType }).(pulumi.StringOutput)
 }

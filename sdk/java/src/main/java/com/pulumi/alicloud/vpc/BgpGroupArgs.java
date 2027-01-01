@@ -147,14 +147,14 @@ public final class BgpGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum number of routes supported by a BGP peer. Default value: 110.
+     * The maximum number of routes supported by a BGP peer. Default value: `110`.
      * 
      */
     @Import(name="routeLimit")
     private @Nullable Output<Integer> routeLimit;
 
     /**
-     * @return The maximum number of routes supported by a BGP peer. Default value: 110.
+     * @return The maximum number of routes supported by a BGP peer. Default value: `110`.
      * 
      */
     public Optional<Output<Integer>> routeLimit() {
@@ -386,7 +386,7 @@ public final class BgpGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: 110.
+         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: `110`.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class BgpGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: 110.
+         * @param routeLimit The maximum number of routes supported by a BGP peer. Default value: `110`.
          * 
          * @return builder
          * 

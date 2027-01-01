@@ -81,15 +81,15 @@ export interface GetSharedTargetsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The resource shared ID of resource manager.
+     * (String) The resource shared ID of resource manager.
      */
     readonly resourceShareId?: string;
     /**
-     * The status of shared target.
+     * (String) The status of shared target.
      */
     readonly status?: string;
     /**
-     * A list of Resource Manager Shared Targets. Each element contains the following attributes:
+     * A list of Resource Manager Shared Targets.
      */
     readonly targets: outputs.resourcemanager.GetSharedTargetsTarget[];
 }

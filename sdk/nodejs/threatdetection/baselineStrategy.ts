@@ -80,7 +80,7 @@ export class BaselineStrategy extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the baseline check policy.
+     * (String) The ID of the baseline check policy.
      */
     declare public /*out*/ readonly baselineStrategyId: pulumi.Output<string>;
     /**
@@ -89,8 +89,6 @@ export class BaselineStrategy extends pulumi.CustomResource {
     declare public readonly baselineStrategyName: pulumi.Output<string>;
     /**
      * The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      */
     declare public readonly customType: pulumi.Output<string>;
     /**
@@ -119,8 +117,7 @@ export class BaselineStrategy extends pulumi.CustomResource {
     declare public readonly startTime: pulumi.Output<string>;
     /**
      * The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      */
     declare public readonly targetType: pulumi.Output<string>;
 
@@ -189,7 +186,7 @@ export class BaselineStrategy extends pulumi.CustomResource {
  */
 export interface BaselineStrategyState {
     /**
-     * The ID of the baseline check policy.
+     * (String) The ID of the baseline check policy.
      */
     baselineStrategyId?: pulumi.Input<string | undefined>;
     /**
@@ -198,8 +195,6 @@ export interface BaselineStrategyState {
     baselineStrategyName?: pulumi.Input<string | undefined>;
     /**
      * The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      */
     customType?: pulumi.Input<string | undefined>;
     /**
@@ -228,8 +223,7 @@ export interface BaselineStrategyState {
     startTime?: pulumi.Input<string | undefined>;
     /**
      * The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      */
     targetType?: pulumi.Input<string | undefined>;
 }
@@ -244,8 +238,6 @@ export interface BaselineStrategyArgs {
     baselineStrategyName: pulumi.Input<string>;
     /**
      * The type of policy. Value:
-     * * **common**: standard policy
-     * * **custom**: custom policy
      */
     customType: pulumi.Input<string>;
     /**
@@ -274,8 +266,7 @@ export interface BaselineStrategyArgs {
     startTime: pulumi.Input<string>;
     /**
      * The method of adding assets that take effect from the policy. Value:
-     * * **groupId**: Added by asset group.
-     * * **uuid**: Add by single asset.
+     * * `groupId`: Added by asset group.
      */
     targetType: pulumi.Input<string>;
 }

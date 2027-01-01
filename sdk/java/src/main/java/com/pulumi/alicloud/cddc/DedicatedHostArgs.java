@@ -110,14 +110,18 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * Host password.
+     * 
+     * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      * 
      */
     @Import(name="osPassword")
     private @Nullable Output<String> osPassword;
 
     /**
-     * @return Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * @return Host password.
+     * 
+     * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      * 
      */
     public Optional<Output<String>> osPassword() {
@@ -383,7 +387,9 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osPassword Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+         * @param osPassword Host password.
+         * 
+         * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
          * 
          * @return builder
          * 
@@ -394,7 +400,9 @@ public final class DedicatedHostArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osPassword Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+         * @param osPassword Host password.
+         * 
+         * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
          * 
          * @return builder
          * 

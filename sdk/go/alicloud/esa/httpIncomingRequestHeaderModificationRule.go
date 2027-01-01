@@ -116,7 +116,7 @@ import (
 type HttpIncomingRequestHeaderModificationRule struct {
 	pulumi.CustomResourceState
 
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// The configurations of modifying request headers. You can add, delete, or modify a request header. See `requestHeaderModification` below.
 	RequestHeaderModifications HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArrayOutput `pulumi:"requestHeaderModifications"`
@@ -125,8 +125,6 @@ type HttpIncomingRequestHeaderModificationRule struct {
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrOutput `pulumi:"rule"`
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable pulumi.StringPtrOutput `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrOutput `pulumi:"ruleName"`
@@ -134,7 +132,7 @@ type HttpIncomingRequestHeaderModificationRule struct {
 	Sequence pulumi.IntPtrOutput `pulumi:"sequence"`
 	// The site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 }
 
@@ -174,7 +172,7 @@ func GetHttpIncomingRequestHeaderModificationRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HttpIncomingRequestHeaderModificationRule resources.
 type httpIncomingRequestHeaderModificationRuleState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// The configurations of modifying request headers. You can add, delete, or modify a request header. See `requestHeaderModification` below.
 	RequestHeaderModifications []HttpIncomingRequestHeaderModificationRuleRequestHeaderModification `pulumi:"requestHeaderModifications"`
@@ -183,8 +181,6 @@ type httpIncomingRequestHeaderModificationRuleState struct {
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule *string `pulumi:"rule"`
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName *string `pulumi:"ruleName"`
@@ -192,12 +188,12 @@ type httpIncomingRequestHeaderModificationRuleState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
 type HttpIncomingRequestHeaderModificationRuleState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// The configurations of modifying request headers. You can add, delete, or modify a request header. See `requestHeaderModification` below.
 	RequestHeaderModifications HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArrayInput
@@ -206,8 +202,6 @@ type HttpIncomingRequestHeaderModificationRuleState struct {
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrInput
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable pulumi.StringPtrInput
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrInput
@@ -215,7 +209,7 @@ type HttpIncomingRequestHeaderModificationRuleState struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -237,8 +231,6 @@ type httpIncomingRequestHeaderModificationRuleArgs struct {
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule *string `pulumi:"rule"`
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable *string `pulumi:"ruleEnable"`
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName *string `pulumi:"ruleName"`
@@ -246,7 +238,7 @@ type httpIncomingRequestHeaderModificationRuleArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -259,8 +251,6 @@ type HttpIncomingRequestHeaderModificationRuleArgs struct {
 	// - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	Rule pulumi.StringPtrInput
 	// Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-	// - on: open.
-	// - off: close.
 	RuleEnable pulumi.StringPtrInput
 	// Rule name. When adding global configuration, this parameter does not need to be set.
 	RuleName pulumi.StringPtrInput
@@ -268,7 +258,7 @@ type HttpIncomingRequestHeaderModificationRuleArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -359,7 +349,7 @@ func (o HttpIncomingRequestHeaderModificationRuleOutput) ToHttpIncomingRequestHe
 	return o
 }
 
-// Config Id
+// (Int) Config Id
 func (o HttpIncomingRequestHeaderModificationRuleOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *HttpIncomingRequestHeaderModificationRule) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -379,8 +369,6 @@ func (o HttpIncomingRequestHeaderModificationRuleOutput) Rule() pulumi.StringPtr
 }
 
 // Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-// - on: open.
-// - off: close.
 func (o HttpIncomingRequestHeaderModificationRuleOutput) RuleEnable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HttpIncomingRequestHeaderModificationRule) pulumi.StringPtrOutput { return v.RuleEnable }).(pulumi.StringPtrOutput)
 }
@@ -400,7 +388,7 @@ func (o HttpIncomingRequestHeaderModificationRuleOutput) SiteId() pulumi.StringO
 	return o.ApplyT(func(v *HttpIncomingRequestHeaderModificationRule) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o HttpIncomingRequestHeaderModificationRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *HttpIncomingRequestHeaderModificationRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 public final class GetServerGroupsResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Server Groups. Each element contains the following attributes:
+     * @return A list of Server Groups.
      * 
      */
     private List<GetServerGroupsGroup> groups;
@@ -30,7 +30,7 @@ public final class GetServerGroupsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Server Group names.
+     * @return (List) A list of Server Group names.
      * 
      */
     private List<String> names;
@@ -38,22 +38,22 @@ public final class GetServerGroupsResult {
     private @Nullable String resourceGroupId;
     private @Nullable List<String> serverGroupIds;
     /**
-     * @return The name of the Server Group.
+     * @return (String) The name of the Server Group.
      * 
      */
     private @Nullable String serverGroupName;
     /**
-     * @return The status of the server.
+     * @return (String) The status of the server.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tags of the resource. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+     * @return (Map) The tags of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private @Nullable String vpcId;
@@ -63,7 +63,7 @@ public final class GetServerGroupsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Server Groups. Each element contains the following attributes:
+     * @return A list of Server Groups.
      * 
      */
     public List<GetServerGroupsGroup> groups() {
@@ -83,7 +83,7 @@ public final class GetServerGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Server Group names.
+     * @return (List) A list of Server Group names.
      * 
      */
     public List<String> names() {
@@ -99,28 +99,28 @@ public final class GetServerGroupsResult {
         return this.serverGroupIds == null ? List.of() : this.serverGroupIds;
     }
     /**
-     * @return The name of the Server Group.
+     * @return (String) The name of the Server Group.
      * 
      */
     public Optional<String> serverGroupName() {
         return Optional.ofNullable(this.serverGroupName);
     }
     /**
-     * @return The status of the server.
+     * @return (String) The status of the server.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tags of the resource. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+     * @return (Map) The tags of the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public Optional<String> vpcId() {

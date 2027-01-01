@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregateDeliveriesDeliveryResult
     {
         /// <summary>
-        /// The Aliyun User Id.
+        /// (String) The Aliyun User Id.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
@@ -22,51 +22,51 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly string AggregatorId;
         /// <summary>
-        /// Open or close delivery configuration change history.
+        /// (Bool) Open or close delivery configuration change history.
         /// </summary>
         public readonly bool ConfigurationItemChangeNotification;
         /// <summary>
-        /// Open or close timed snapshot of shipping resources.
+        /// (Bool) Open or close timed snapshot of shipping resources.
         /// </summary>
         public readonly bool ConfigurationSnapshot;
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
         /// </summary>
         public readonly string DeliveryChannelAssumeRoleArn;
         /// <summary>
-        /// The rule attached to the delivery method.
+        /// (String) The rule attached to the delivery method.
         /// </summary>
         public readonly string DeliveryChannelCondition;
         /// <summary>
-        /// The ID of the delivery method.
+        /// (String) The ID of the delivery method.
         /// </summary>
         public readonly string DeliveryChannelId;
         /// <summary>
-        /// The name of the delivery method.
+        /// (String) The name of the delivery method.
         /// </summary>
         public readonly string DeliveryChannelName;
         /// <summary>
-        /// The ARN of the delivery destination.
+        /// (String) The ARN of the delivery destination.
         /// </summary>
         public readonly string DeliveryChannelTargetArn;
         /// <summary>
-        /// The type of the delivery method.
+        /// (String) The type of the delivery method.
         /// </summary>
         public readonly string DeliveryChannelType;
         /// <summary>
-        /// The description of the delivery method.
+        /// (String) The description of the delivery method.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Aggregate Delivery.
+        /// (String) The ID of the Aggregate Delivery.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Open or close non-compliance events of delivery resources.
+        /// (Bool) Open or close non-compliance events of delivery resources.
         /// </summary>
         public readonly bool NonCompliantNotification;
         /// <summary>
-        /// The oss ARN of the delivery channel when the value data oversized limit.
+        /// (String) The oss ARN of the delivery channel when the value data oversized limit.
         /// </summary>
         public readonly string OversizedDataOssTargetArn;
         /// <summary>

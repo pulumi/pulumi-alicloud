@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a MHUB App resource.
  *
- * For information about MHUB App and how to use it, see [What is App](https://help.aliyun.com/product/65109.html).
+ * For information about MHUB App and how to use it, see [What is App](https://www.alibabacloud.com/help).
  *
  * > **NOTE:** Available since v1.138.0+.
  *
@@ -86,7 +86,9 @@ export class App extends pulumi.CustomResource {
      */
     declare public readonly appName: pulumi.Output<string>;
     /**
-     * The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * The app id of iOS. It conflicts with `packageName`.
+     *
+     * > **NOTE:** Either `bundleId` or `packageName` must be set.
      */
     declare public readonly bundleId: pulumi.Output<string | undefined>;
     /**
@@ -98,7 +100,9 @@ export class App extends pulumi.CustomResource {
      */
     declare public readonly industryId: pulumi.Output<string>;
     /**
-     * Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * Android App package name. It conflicts with `bundleId`.
+     *
+     * > **NOTE:** Either `bundleId` or `packageName` must be set.
      */
     declare public readonly packageName: pulumi.Output<string | undefined>;
     /**
@@ -163,7 +167,9 @@ export interface AppState {
      */
     appName?: pulumi.Input<string | undefined>;
     /**
-     * The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * The app id of iOS. It conflicts with `packageName`.
+     *
+     * > **NOTE:** Either `bundleId` or `packageName` must be set.
      */
     bundleId?: pulumi.Input<string | undefined>;
     /**
@@ -175,7 +181,9 @@ export interface AppState {
      */
     industryId?: pulumi.Input<string | undefined>;
     /**
-     * Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * Android App package name. It conflicts with `bundleId`.
+     *
+     * > **NOTE:** Either `bundleId` or `packageName` must be set.
      */
     packageName?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +205,9 @@ export interface AppArgs {
      */
     appName: pulumi.Input<string>;
     /**
-     * The app id of iOS. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * The app id of iOS. It conflicts with `packageName`.
+     *
+     * > **NOTE:** Either `bundleId` or `packageName` must be set.
      */
     bundleId?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +219,9 @@ export interface AppArgs {
      */
     industryId?: pulumi.Input<string | undefined>;
     /**
-     * Android App package name. **NOTE:** Either `bundleId` or `packageName` must be set.
+     * Android App package name. It conflicts with `bundleId`.
+     *
+     * > **NOTE:** Either `bundleId` or `packageName` must be set.
      */
     packageName?: pulumi.Input<string | undefined>;
     /**

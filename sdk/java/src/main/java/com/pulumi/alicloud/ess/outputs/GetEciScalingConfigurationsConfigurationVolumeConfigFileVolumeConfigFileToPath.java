@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath {
     /**
-     * @return File content.
+     * @return (String) File content.
      * 
      */
     private String content;
     /**
-     * @return File mode.
+     * @return (Int) File mode.
      * 
      */
     private Integer mode;
     /**
-     * @return Destination path.
+     * @return (String) Destination path.
      * 
      */
     private String path;
 
     private GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPath() {}
     /**
-     * @return File content.
+     * @return (String) File content.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return File mode.
+     * @return (Int) File mode.
      * 
      */
     public Integer mode() {
         return this.mode;
     }
     /**
-     * @return Destination path.
+     * @return (String) Destination path.
      * 
      */
     public String path() {

@@ -60,7 +60,7 @@ class GetEndUserProductsResult:
     @pulumi.getter(name="endUserProducts")
     def end_user_products(self) -> Sequence['outputs.GetEndUserProductsEndUserProductResult']:
         """
-        A list of End User Product Entries. Each element contains the following attributes:
+        A list of End User Product Entries.
         """
         return pulumi.get(self, "end_user_products")
 
@@ -76,7 +76,7 @@ class GetEndUserProductsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of End User Product IDs.
+        (List) A list of End User Product IDs.
         """
         return pulumi.get(self, "ids")
 

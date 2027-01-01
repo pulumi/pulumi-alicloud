@@ -130,6 +130,11 @@ export type ServerGroup = import("./serverGroup").ServerGroup;
 export const ServerGroup: typeof import("./serverGroup").ServerGroup = null as any;
 utilities.lazyLoad(exports, ["ServerGroup"], () => require("./serverGroup"));
 
+export { ServerGroupAttachmentArgs, ServerGroupAttachmentState } from "./serverGroupAttachment";
+export type ServerGroupAttachment = import("./serverGroupAttachment").ServerGroupAttachment;
+export const ServerGroupAttachment: typeof import("./serverGroupAttachment").ServerGroupAttachment = null as any;
+utilities.lazyLoad(exports, ["ServerGroupAttachment"], () => require("./serverGroupAttachment"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -165,6 +170,8 @@ const _module = {
                 return new SecurityPolicy(name, <any>undefined, { urn })
             case "alicloud:alb/serverGroup:ServerGroup":
                 return new ServerGroup(name, <any>undefined, { urn })
+            case "alicloud:alb/serverGroupAttachment:ServerGroupAttachment":
+                return new ServerGroupAttachment(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -185,3 +192,4 @@ pulumi.runtime.registerResourceModule("alicloud", "alb/loadBalancerZoneShiftedAt
 pulumi.runtime.registerResourceModule("alicloud", "alb/rule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "alb/securityPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "alb/serverGroup", _module)
+pulumi.runtime.registerResourceModule("alicloud", "alb/serverGroupAttachment", _module)

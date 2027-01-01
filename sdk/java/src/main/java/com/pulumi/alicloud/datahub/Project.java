@@ -73,42 +73,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:datahub/project:Project")
 public class Project extends com.pulumi.resources.CustomResource {
     /**
-     * Comment of the datahub project. It cannot be longer than 255 characters.
+     * Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      * 
      */
     @Export(name="comment", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> comment;
 
     /**
-     * @return Comment of the datahub project. It cannot be longer than 255 characters.
+     * @return Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      * 
      */
     public Output<Optional<String>> comment() {
         return Codegen.optional(this.comment);
     }
     /**
-     * Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+     * @return (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     @Export(name="lastModifyTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifyTime;
 
     /**
-     * @return Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * @return (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     public Output<String> lastModifyTime() {

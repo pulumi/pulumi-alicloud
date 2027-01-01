@@ -108,14 +108,14 @@ public final class GetListenersArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+     * The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+     * @return The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      * 
      */
     public Optional<Output<String>> status() {
@@ -309,7 +309,7 @@ public final class GetListenersArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+         * @param status The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class GetListenersArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+         * @param status The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
          * 
          * @return builder
          * 

@@ -320,7 +320,7 @@ type DedicatedPropreHost struct {
 	EcsDeploymentSetId pulumi.StringPtrOutput `pulumi:"ecsDeploymentSetId"`
 	// Windows system: length of 2 to 15 characters, allowing the use of upper and lower case letters, numbers. You cannot use only numbers. Other operating systems (such as Linux): the length of 2 to 64 characters, allowing the use of dot (.) to separate characters into multiple segments, each segment allows the use of upper and lower case letters, numbers, but can not use continuous dot (.). Cannot start or end with a dot (.).
 	EcsHostName pulumi.StringPtrOutput `pulumi:"ecsHostName"`
-	// ECS instance ID.
+	// (String) ECS instance ID.
 	EcsInstanceId pulumi.StringOutput `pulumi:"ecsInstanceId"`
 	// The instance name. It must be 2 to 128 characters in length and must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of the instance.
 	EcsInstanceName pulumi.StringPtrOutput `pulumi:"ecsInstanceName"`
@@ -332,17 +332,14 @@ type DedicatedPropreHost struct {
 	// The ID of the zone.
 	EcsZoneId pulumi.StringOutput `pulumi:"ecsZoneId"`
 	// Database type, value:
-	// - **alisql**
-	// - **tair**
-	// - **mssql**
-	//   Must be consistent with the parent resource cluster engine attributes.
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// The ID of the custom image.
+	//
 	// > **NOTE:**  If you need to use the default image, you do not need to fill it in.
 	ImageId pulumi.StringPtrOutput `pulumi:"imageId"`
-	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
-	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
 	InternetMaxBandwidthOut pulumi.IntPtrOutput `pulumi:"internetMaxBandwidthOut"`
 	// The key pair name.
 	KeyPairName pulumi.StringPtrOutput `pulumi:"keyPairName"`
@@ -350,18 +347,20 @@ type DedicatedPropreHost struct {
 	// - Length is 8~30 characters.
 	// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
 	// - Special symbol '()\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+	//
 	// > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
 	OsPassword pulumi.StringPtrOutput `pulumi:"osPassword"`
 	// Whether to use the default password of the image.
 	// - **false**: (default)Do not use
 	// - **true**: Use
+	//
 	// > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
 	PasswordInherit pulumi.StringPtrOutput `pulumi:"passwordInherit"`
-	// The Payment type. Currently, only **Subscription** is supported.
+	// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// Duration of purchase.
+	// Duration of purchase. Default value: `1`.
 	Period pulumi.StringPtrOutput `pulumi:"period"`
-	// The subscription type. Currently, only **Monthly** (subscription) is supported.
+	// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
 	PeriodType pulumi.StringPtrOutput `pulumi:"periodType"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -444,7 +443,7 @@ type dedicatedPropreHostState struct {
 	EcsDeploymentSetId *string `pulumi:"ecsDeploymentSetId"`
 	// Windows system: length of 2 to 15 characters, allowing the use of upper and lower case letters, numbers. You cannot use only numbers. Other operating systems (such as Linux): the length of 2 to 64 characters, allowing the use of dot (.) to separate characters into multiple segments, each segment allows the use of upper and lower case letters, numbers, but can not use continuous dot (.). Cannot start or end with a dot (.).
 	EcsHostName *string `pulumi:"ecsHostName"`
-	// ECS instance ID.
+	// (String) ECS instance ID.
 	EcsInstanceId *string `pulumi:"ecsInstanceId"`
 	// The instance name. It must be 2 to 128 characters in length and must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of the instance.
 	EcsInstanceName *string `pulumi:"ecsInstanceName"`
@@ -456,17 +455,14 @@ type dedicatedPropreHostState struct {
 	// The ID of the zone.
 	EcsZoneId *string `pulumi:"ecsZoneId"`
 	// Database type, value:
-	// - **alisql**
-	// - **tair**
-	// - **mssql**
-	//   Must be consistent with the parent resource cluster engine attributes.
 	Engine *string `pulumi:"engine"`
 	// The ID of the custom image.
+	//
 	// > **NOTE:**  If you need to use the default image, you do not need to fill it in.
 	ImageId *string `pulumi:"imageId"`
-	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
 	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
 	// The key pair name.
 	KeyPairName *string `pulumi:"keyPairName"`
@@ -474,18 +470,20 @@ type dedicatedPropreHostState struct {
 	// - Length is 8~30 characters.
 	// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
 	// - Special symbol '()\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+	//
 	// > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
 	OsPassword *string `pulumi:"osPassword"`
 	// Whether to use the default password of the image.
 	// - **false**: (default)Do not use
 	// - **true**: Use
+	//
 	// > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
 	PasswordInherit *string `pulumi:"passwordInherit"`
-	// The Payment type. Currently, only **Subscription** is supported.
+	// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// Duration of purchase.
+	// Duration of purchase. Default value: `1`.
 	Period *string `pulumi:"period"`
-	// The subscription type. Currently, only **Monthly** (subscription) is supported.
+	// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
 	PeriodType *string `pulumi:"periodType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -518,7 +516,7 @@ type DedicatedPropreHostState struct {
 	EcsDeploymentSetId pulumi.StringPtrInput
 	// Windows system: length of 2 to 15 characters, allowing the use of upper and lower case letters, numbers. You cannot use only numbers. Other operating systems (such as Linux): the length of 2 to 64 characters, allowing the use of dot (.) to separate characters into multiple segments, each segment allows the use of upper and lower case letters, numbers, but can not use continuous dot (.). Cannot start or end with a dot (.).
 	EcsHostName pulumi.StringPtrInput
-	// ECS instance ID.
+	// (String) ECS instance ID.
 	EcsInstanceId pulumi.StringPtrInput
 	// The instance name. It must be 2 to 128 characters in length and must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-). The default value is the InstanceId of the instance.
 	EcsInstanceName pulumi.StringPtrInput
@@ -530,17 +528,14 @@ type DedicatedPropreHostState struct {
 	// The ID of the zone.
 	EcsZoneId pulumi.StringPtrInput
 	// Database type, value:
-	// - **alisql**
-	// - **tair**
-	// - **mssql**
-	//   Must be consistent with the parent resource cluster engine attributes.
 	Engine pulumi.StringPtrInput
 	// The ID of the custom image.
+	//
 	// > **NOTE:**  If you need to use the default image, you do not need to fill it in.
 	ImageId pulumi.StringPtrInput
-	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
-	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
 	InternetMaxBandwidthOut pulumi.IntPtrInput
 	// The key pair name.
 	KeyPairName pulumi.StringPtrInput
@@ -548,18 +543,20 @@ type DedicatedPropreHostState struct {
 	// - Length is 8~30 characters.
 	// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
 	// - Special symbol '()\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+	//
 	// > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
 	OsPassword pulumi.StringPtrInput
 	// Whether to use the default password of the image.
 	// - **false**: (default)Do not use
 	// - **true**: Use
+	//
 	// > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
 	PasswordInherit pulumi.StringPtrInput
-	// The Payment type. Currently, only **Subscription** is supported.
+	// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// Duration of purchase.
+	// Duration of purchase. Default value: `1`.
 	Period pulumi.StringPtrInput
-	// The subscription type. Currently, only **Monthly** (subscription) is supported.
+	// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
 	PeriodType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -612,17 +609,14 @@ type dedicatedPropreHostArgs struct {
 	// The ID of the zone.
 	EcsZoneId string `pulumi:"ecsZoneId"`
 	// Database type, value:
-	// - **alisql**
-	// - **tair**
-	// - **mssql**
-	//   Must be consistent with the parent resource cluster engine attributes.
 	Engine string `pulumi:"engine"`
 	// The ID of the custom image.
+	//
 	// > **NOTE:**  If you need to use the default image, you do not need to fill it in.
 	ImageId *string `pulumi:"imageId"`
-	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
-	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
 	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
 	// The key pair name.
 	KeyPairName *string `pulumi:"keyPairName"`
@@ -630,18 +624,20 @@ type dedicatedPropreHostArgs struct {
 	// - Length is 8~30 characters.
 	// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
 	// - Special symbol '()\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+	//
 	// > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
 	OsPassword *string `pulumi:"osPassword"`
 	// Whether to use the default password of the image.
 	// - **false**: (default)Do not use
 	// - **true**: Use
+	//
 	// > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
 	PasswordInherit *string `pulumi:"passwordInherit"`
-	// The Payment type. Currently, only **Subscription** is supported.
+	// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// Duration of purchase.
+	// Duration of purchase. Default value: `1`.
 	Period *string `pulumi:"period"`
-	// The subscription type. Currently, only **Monthly** (subscription) is supported.
+	// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
 	PeriodType *string `pulumi:"periodType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -685,17 +681,14 @@ type DedicatedPropreHostArgs struct {
 	// The ID of the zone.
 	EcsZoneId pulumi.StringInput
 	// Database type, value:
-	// - **alisql**
-	// - **tair**
-	// - **mssql**
-	//   Must be consistent with the parent resource cluster engine attributes.
 	Engine pulumi.StringInput
 	// The ID of the custom image.
+	//
 	// > **NOTE:**  If you need to use the default image, you do not need to fill it in.
 	ImageId pulumi.StringPtrInput
-	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+	// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
-	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+	// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
 	InternetMaxBandwidthOut pulumi.IntPtrInput
 	// The key pair name.
 	KeyPairName pulumi.StringPtrInput
@@ -703,18 +696,20 @@ type DedicatedPropreHostArgs struct {
 	// - Length is 8~30 characters.
 	// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
 	// - Special symbol '()\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+	//
 	// > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
 	OsPassword pulumi.StringPtrInput
 	// Whether to use the default password of the image.
 	// - **false**: (default)Do not use
 	// - **true**: Use
+	//
 	// > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
 	PasswordInherit pulumi.StringPtrInput
-	// The Payment type. Currently, only **Subscription** is supported.
+	// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
 	PaymentType pulumi.StringInput
-	// Duration of purchase.
+	// Duration of purchase. Default value: `1`.
 	Period pulumi.StringPtrInput
-	// The subscription type. Currently, only **Monthly** (subscription) is supported.
+	// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
 	PeriodType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -851,7 +846,7 @@ func (o DedicatedPropreHostOutput) EcsHostName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.EcsHostName }).(pulumi.StringPtrOutput)
 }
 
-// ECS instance ID.
+// (String) ECS instance ID.
 func (o DedicatedPropreHostOutput) EcsInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringOutput { return v.EcsInstanceId }).(pulumi.StringOutput)
 }
@@ -875,26 +870,23 @@ func (o DedicatedPropreHostOutput) EcsZoneId() pulumi.StringOutput {
 }
 
 // Database type, value:
-//   - **alisql**
-//   - **tair**
-//   - **mssql**
-//     Must be consistent with the parent resource cluster engine attributes.
 func (o DedicatedPropreHostOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
 
 // The ID of the custom image.
+//
 // > **NOTE:**  If you need to use the default image, you do not need to fill it in.
 func (o DedicatedPropreHostOutput) ImageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.ImageId }).(pulumi.StringPtrOutput)
 }
 
-// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
 func (o DedicatedPropreHostOutput) InternetChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.InternetChargeType }).(pulumi.StringPtrOutput)
 }
 
-// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
 func (o DedicatedPropreHostOutput) InternetMaxBandwidthOut() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.IntPtrOutput { return v.InternetMaxBandwidthOut }).(pulumi.IntPtrOutput)
 }
@@ -908,6 +900,7 @@ func (o DedicatedPropreHostOutput) KeyPairName() pulumi.StringPtrOutput {
 // - Length is 8~30 characters.
 // - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
 // - Special symbol '()\' ~! @#$%^& *-_+ =|{}[]:;',.? /'
+//
 // > **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
 func (o DedicatedPropreHostOutput) OsPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.OsPassword }).(pulumi.StringPtrOutput)
@@ -916,22 +909,23 @@ func (o DedicatedPropreHostOutput) OsPassword() pulumi.StringPtrOutput {
 // Whether to use the default password of the image.
 // - **false**: (default)Do not use
 // - **true**: Use
+//
 // > **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
 func (o DedicatedPropreHostOutput) PasswordInherit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.PasswordInherit }).(pulumi.StringPtrOutput)
 }
 
-// The Payment type. Currently, only **Subscription** is supported.
+// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
 func (o DedicatedPropreHostOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Duration of purchase.
+// Duration of purchase. Default value: `1`.
 func (o DedicatedPropreHostOutput) Period() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.Period }).(pulumi.StringPtrOutput)
 }
 
-// The subscription type. Currently, only **Monthly** (subscription) is supported.
+// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
 func (o DedicatedPropreHostOutput) PeriodType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedPropreHost) pulumi.StringPtrOutput { return v.PeriodType }).(pulumi.StringPtrOutput)
 }

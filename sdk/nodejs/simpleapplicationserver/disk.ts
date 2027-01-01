@@ -94,11 +94,11 @@ export class Disk extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     declare public /*out*/ readonly diskName: pulumi.Output<string>;
     /**
@@ -110,7 +110,7 @@ export class Disk extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -162,11 +162,11 @@ export class Disk extends pulumi.CustomResource {
  */
 export interface DiskState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     diskName?: pulumi.Input<string | undefined>;
     /**
@@ -178,7 +178,7 @@ export interface DiskState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

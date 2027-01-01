@@ -14,55 +14,55 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetBgpGroupsGroupResult
     {
         /// <summary>
-        /// The key used by the BGP group.
+        /// (String) The key used by the BGP group.
         /// </summary>
         public readonly string AuthKey;
         /// <summary>
-        /// The name of the BGP group.
+        /// (String) The name of the BGP group.
         /// </summary>
         public readonly string BgpGroupName;
         /// <summary>
-        /// Description of the BGP group.
+        /// (String) Description of the BGP group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+        /// (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
         /// </summary>
         public readonly string Hold;
         /// <summary>
-        /// The ID of the Bgp Group.
+        /// (String) The ID of the Bgp Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// IP version.
+        /// (String) IP version.
         /// </summary>
         public readonly string IpVersion;
         /// <summary>
-        /// Whether the AS number is false.
+        /// (Bool) Whether the AS number is false.
         /// </summary>
         public readonly bool IsFakeAsn;
         /// <summary>
-        /// The keepalive time.
+        /// (String) The keepalive time.
         /// </summary>
         public readonly string Keepalive;
         /// <summary>
-        /// The local AS number.
+        /// (Int) The local AS number.
         /// </summary>
         public readonly int LocalAsn;
         /// <summary>
-        /// The autonomous system (AS) number of the BGP peer.
+        /// (Int) The autonomous system (AS) number of the BGP peer.
         /// </summary>
         public readonly int PeerAsn;
         /// <summary>
-        /// Routing limits.
+        /// (String) Routing limits.
         /// </summary>
         public readonly string RouteLimit;
         /// <summary>
-        /// The ID of the VBR.
+        /// The ID of the virtual border router (VBR) that is associated with the BGP group.
         /// </summary>
         public readonly string RouterId;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
         /// </summary>
         public readonly string Status;
 

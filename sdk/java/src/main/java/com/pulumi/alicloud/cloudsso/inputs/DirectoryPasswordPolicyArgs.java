@@ -17,14 +17,14 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
     public static final DirectoryPasswordPolicyArgs Empty = new DirectoryPasswordPolicyArgs();
 
     /**
-     * Whether to restrict login after Password Expiration
+     * (Bool) Whether to restrict login after Password Expiration
      * 
      */
     @Import(name="hardExpire")
     private @Nullable Output<Boolean> hardExpire;
 
     /**
-     * @return Whether to restrict login after Password Expiration
+     * @return (Bool) Whether to restrict login after Password Expiration
      * 
      */
     public Optional<Output<Boolean>> hardExpire() {
@@ -62,14 +62,14 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Maximum password length.
+     * (Int) Maximum password length.
      * 
      */
     @Import(name="maxPasswordLength")
     private @Nullable Output<Integer> maxPasswordLength;
 
     /**
-     * @return Maximum password length.
+     * @return (Int) Maximum password length.
      * 
      */
     public Optional<Output<Integer>> maxPasswordLength() {
@@ -137,14 +137,14 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether lowercase letters are required in the password.
+     * (Bool) Whether lowercase letters are required in the password.
      * 
      */
     @Import(name="requireLowerCaseChars")
     private @Nullable Output<Boolean> requireLowerCaseChars;
 
     /**
-     * @return Whether lowercase letters are required in the password.
+     * @return (Bool) Whether lowercase letters are required in the password.
      * 
      */
     public Optional<Output<Boolean>> requireLowerCaseChars() {
@@ -152,14 +152,14 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether numbers are required in the password.
+     * (Bool) Whether numbers are required in the password.
      * 
      */
     @Import(name="requireNumbers")
     private @Nullable Output<Boolean> requireNumbers;
 
     /**
-     * @return Whether numbers are required in the password.
+     * @return (Bool) Whether numbers are required in the password.
      * 
      */
     public Optional<Output<Boolean>> requireNumbers() {
@@ -167,14 +167,14 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether symbols are required in the password.
+     * (Bool) Whether symbols are required in the password.
      * 
      */
     @Import(name="requireSymbols")
     private @Nullable Output<Boolean> requireSymbols;
 
     /**
-     * @return Whether symbols are required in the password.
+     * @return (Bool) Whether symbols are required in the password.
      * 
      */
     public Optional<Output<Boolean>> requireSymbols() {
@@ -182,14 +182,14 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether uppercase letters are required in the password.
+     * (Bool) Whether uppercase letters are required in the password.
      * 
      */
     @Import(name="requireUpperCaseChars")
     private @Nullable Output<Boolean> requireUpperCaseChars;
 
     /**
-     * @return Whether uppercase letters are required in the password.
+     * @return (Bool) Whether uppercase letters are required in the password.
      * 
      */
     public Optional<Output<Boolean>> requireUpperCaseChars() {
@@ -232,7 +232,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param hardExpire Whether to restrict login after Password Expiration
+         * @param hardExpire (Bool) Whether to restrict login after Password Expiration
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param hardExpire Whether to restrict login after Password Expiration
+         * @param hardExpire (Bool) Whether to restrict login after Password Expiration
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param maxPasswordLength Maximum password length.
+         * @param maxPasswordLength (Int) Maximum password length.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param maxPasswordLength Maximum password length.
+         * @param maxPasswordLength (Int) Maximum password length.
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireLowerCaseChars Whether lowercase letters are required in the password.
+         * @param requireLowerCaseChars (Bool) Whether lowercase letters are required in the password.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireLowerCaseChars Whether lowercase letters are required in the password.
+         * @param requireLowerCaseChars (Bool) Whether lowercase letters are required in the password.
          * 
          * @return builder
          * 
@@ -421,7 +421,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireNumbers Whether numbers are required in the password.
+         * @param requireNumbers (Bool) Whether numbers are required in the password.
          * 
          * @return builder
          * 
@@ -432,7 +432,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireNumbers Whether numbers are required in the password.
+         * @param requireNumbers (Bool) Whether numbers are required in the password.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireSymbols Whether symbols are required in the password.
+         * @param requireSymbols (Bool) Whether symbols are required in the password.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireSymbols Whether symbols are required in the password.
+         * @param requireSymbols (Bool) Whether symbols are required in the password.
          * 
          * @return builder
          * 
@@ -463,7 +463,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireUpperCaseChars Whether uppercase letters are required in the password.
+         * @param requireUpperCaseChars (Bool) Whether uppercase letters are required in the password.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class DirectoryPasswordPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param requireUpperCaseChars Whether uppercase letters are required in the password.
+         * @param requireUpperCaseChars (Bool) Whether uppercase letters are required in the password.
          * 
          * @return builder
          * 

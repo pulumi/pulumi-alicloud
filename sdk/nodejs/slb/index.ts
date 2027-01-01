@@ -115,6 +115,11 @@ export type Listener = import("./listener").Listener;
 export const Listener: typeof import("./listener").Listener = null as any;
 utilities.lazyLoad(exports, ["Listener"], () => require("./listener"));
 
+export { ListenerAclAttachmentArgs, ListenerAclAttachmentState } from "./listenerAclAttachment";
+export type ListenerAclAttachment = import("./listenerAclAttachment").ListenerAclAttachment;
+export const ListenerAclAttachment: typeof import("./listenerAclAttachment").ListenerAclAttachment = null as any;
+utilities.lazyLoad(exports, ["ListenerAclAttachment"], () => require("./listenerAclAttachment"));
+
 export { LoadBalancerArgs, LoadBalancerState } from "./loadBalancer";
 export type LoadBalancer = import("./loadBalancer").LoadBalancer;
 export const LoadBalancer: typeof import("./loadBalancer").LoadBalancer = null as any;
@@ -171,6 +176,8 @@ const _module = {
                 return new DomainExtension(name, <any>undefined, { urn })
             case "alicloud:slb/listener:Listener":
                 return new Listener(name, <any>undefined, { urn })
+            case "alicloud:slb/listenerAclAttachment:ListenerAclAttachment":
+                return new ListenerAclAttachment(name, <any>undefined, { urn })
             case "alicloud:slb/loadBalancer:LoadBalancer":
                 return new LoadBalancer(name, <any>undefined, { urn })
             case "alicloud:slb/masterSlaveServerGroup:MasterSlaveServerGroup":
@@ -198,6 +205,7 @@ pulumi.runtime.registerResourceModule("alicloud", "slb/backendServer", _module)
 pulumi.runtime.registerResourceModule("alicloud", "slb/caCertificate", _module)
 pulumi.runtime.registerResourceModule("alicloud", "slb/domainExtension", _module)
 pulumi.runtime.registerResourceModule("alicloud", "slb/listener", _module)
+pulumi.runtime.registerResourceModule("alicloud", "slb/listenerAclAttachment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "slb/loadBalancer", _module)
 pulumi.runtime.registerResourceModule("alicloud", "slb/masterSlaveServerGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "slb/rule", _module)

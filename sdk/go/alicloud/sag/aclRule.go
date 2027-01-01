@@ -85,21 +85,21 @@ type AclRule struct {
 	AclId pulumi.StringOutput `pulumi:"aclId"`
 	// The description of the ACL rule. It must be 1 to 512 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+	// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
 	DestCidr pulumi.StringOutput `pulumi:"destCidr"`
-	// The range of the destination port. Valid value: 80/80.
+	// The range of the destination port. Valid value: `80/80`.
 	DestPortRange pulumi.StringOutput `pulumi:"destPortRange"`
-	// The direction of the ACL rule. Valid values: in|out.
+	// The direction of the ACL rule. Valid values: `in` or `out`
 	Direction pulumi.StringOutput `pulumi:"direction"`
 	// The protocol used by the ACL rule. The value is not case sensitive.
 	IpProtocol pulumi.StringOutput `pulumi:"ipProtocol"`
-	// The policy used by the ACL rule. Valid values: accept|drop.
+	// The policy used by the ACL rule. Valid values: `accept` or `drop`
 	Policy pulumi.StringOutput `pulumi:"policy"`
 	// The priority of the ACL rule. Value range: 1 to 100.
 	Priority pulumi.IntPtrOutput `pulumi:"priority"`
-	// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+	// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
 	SourceCidr pulumi.StringOutput `pulumi:"sourceCidr"`
-	// The range of the source port. Valid value: 80/80.
+	// The range of the source port. Valid value: `80/80`.
 	SourcePortRange pulumi.StringOutput `pulumi:"sourcePortRange"`
 }
 
@@ -161,21 +161,21 @@ type aclRuleState struct {
 	AclId *string `pulumi:"aclId"`
 	// The description of the ACL rule. It must be 1 to 512 characters in length.
 	Description *string `pulumi:"description"`
-	// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+	// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
 	DestCidr *string `pulumi:"destCidr"`
-	// The range of the destination port. Valid value: 80/80.
+	// The range of the destination port. Valid value: `80/80`.
 	DestPortRange *string `pulumi:"destPortRange"`
-	// The direction of the ACL rule. Valid values: in|out.
+	// The direction of the ACL rule. Valid values: `in` or `out`
 	Direction *string `pulumi:"direction"`
 	// The protocol used by the ACL rule. The value is not case sensitive.
 	IpProtocol *string `pulumi:"ipProtocol"`
-	// The policy used by the ACL rule. Valid values: accept|drop.
+	// The policy used by the ACL rule. Valid values: `accept` or `drop`
 	Policy *string `pulumi:"policy"`
 	// The priority of the ACL rule. Value range: 1 to 100.
 	Priority *int `pulumi:"priority"`
-	// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+	// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
 	SourceCidr *string `pulumi:"sourceCidr"`
-	// The range of the source port. Valid value: 80/80.
+	// The range of the source port. Valid value: `80/80`.
 	SourcePortRange *string `pulumi:"sourcePortRange"`
 }
 
@@ -184,21 +184,21 @@ type AclRuleState struct {
 	AclId pulumi.StringPtrInput
 	// The description of the ACL rule. It must be 1 to 512 characters in length.
 	Description pulumi.StringPtrInput
-	// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+	// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
 	DestCidr pulumi.StringPtrInput
-	// The range of the destination port. Valid value: 80/80.
+	// The range of the destination port. Valid value: `80/80`.
 	DestPortRange pulumi.StringPtrInput
-	// The direction of the ACL rule. Valid values: in|out.
+	// The direction of the ACL rule. Valid values: `in` or `out`
 	Direction pulumi.StringPtrInput
 	// The protocol used by the ACL rule. The value is not case sensitive.
 	IpProtocol pulumi.StringPtrInput
-	// The policy used by the ACL rule. Valid values: accept|drop.
+	// The policy used by the ACL rule. Valid values: `accept` or `drop`
 	Policy pulumi.StringPtrInput
 	// The priority of the ACL rule. Value range: 1 to 100.
 	Priority pulumi.IntPtrInput
-	// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+	// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
 	SourceCidr pulumi.StringPtrInput
-	// The range of the source port. Valid value: 80/80.
+	// The range of the source port. Valid value: `80/80`.
 	SourcePortRange pulumi.StringPtrInput
 }
 
@@ -217,21 +217,21 @@ type aclRuleArgs struct {
 	AclId string `pulumi:"aclId"`
 	// The description of the ACL rule. It must be 1 to 512 characters in length.
 	Description *string `pulumi:"description"`
-	// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+	// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
 	DestCidr string `pulumi:"destCidr"`
-	// The range of the destination port. Valid value: 80/80.
+	// The range of the destination port. Valid value: `80/80`.
 	DestPortRange string `pulumi:"destPortRange"`
-	// The direction of the ACL rule. Valid values: in|out.
+	// The direction of the ACL rule. Valid values: `in` or `out`
 	Direction string `pulumi:"direction"`
 	// The protocol used by the ACL rule. The value is not case sensitive.
 	IpProtocol string `pulumi:"ipProtocol"`
-	// The policy used by the ACL rule. Valid values: accept|drop.
+	// The policy used by the ACL rule. Valid values: `accept` or `drop`
 	Policy string `pulumi:"policy"`
 	// The priority of the ACL rule. Value range: 1 to 100.
 	Priority *int `pulumi:"priority"`
-	// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+	// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
 	SourceCidr string `pulumi:"sourceCidr"`
-	// The range of the source port. Valid value: 80/80.
+	// The range of the source port. Valid value: `80/80`.
 	SourcePortRange string `pulumi:"sourcePortRange"`
 }
 
@@ -241,21 +241,21 @@ type AclRuleArgs struct {
 	AclId pulumi.StringInput
 	// The description of the ACL rule. It must be 1 to 512 characters in length.
 	Description pulumi.StringPtrInput
-	// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+	// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
 	DestCidr pulumi.StringInput
-	// The range of the destination port. Valid value: 80/80.
+	// The range of the destination port. Valid value: `80/80`.
 	DestPortRange pulumi.StringInput
-	// The direction of the ACL rule. Valid values: in|out.
+	// The direction of the ACL rule. Valid values: `in` or `out`
 	Direction pulumi.StringInput
 	// The protocol used by the ACL rule. The value is not case sensitive.
 	IpProtocol pulumi.StringInput
-	// The policy used by the ACL rule. Valid values: accept|drop.
+	// The policy used by the ACL rule. Valid values: `accept` or `drop`
 	Policy pulumi.StringInput
 	// The priority of the ACL rule. Value range: 1 to 100.
 	Priority pulumi.IntPtrInput
-	// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+	// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
 	SourceCidr pulumi.StringInput
-	// The range of the source port. Valid value: 80/80.
+	// The range of the source port. Valid value: `80/80`.
 	SourcePortRange pulumi.StringInput
 }
 
@@ -356,17 +356,17 @@ func (o AclRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+// The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
 func (o AclRuleOutput) DestCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.DestCidr }).(pulumi.StringOutput)
 }
 
-// The range of the destination port. Valid value: 80/80.
+// The range of the destination port. Valid value: `80/80`.
 func (o AclRuleOutput) DestPortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.DestPortRange }).(pulumi.StringOutput)
 }
 
-// The direction of the ACL rule. Valid values: in|out.
+// The direction of the ACL rule. Valid values: `in` or `out`
 func (o AclRuleOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.Direction }).(pulumi.StringOutput)
 }
@@ -376,7 +376,7 @@ func (o AclRuleOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.IpProtocol }).(pulumi.StringOutput)
 }
 
-// The policy used by the ACL rule. Valid values: accept|drop.
+// The policy used by the ACL rule. Valid values: `accept` or `drop`
 func (o AclRuleOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.Policy }).(pulumi.StringOutput)
 }
@@ -386,12 +386,12 @@ func (o AclRuleOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.IntPtrOutput { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+// The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
 func (o AclRuleOutput) SourceCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.SourceCidr }).(pulumi.StringOutput)
 }
 
-// The range of the source port. Valid value: 80/80.
+// The range of the source port. Valid value: `80/80`.
 func (o AclRuleOutput) SourcePortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v *AclRule) pulumi.StringOutput { return v.SourcePortRange }).(pulumi.StringOutput)
 }

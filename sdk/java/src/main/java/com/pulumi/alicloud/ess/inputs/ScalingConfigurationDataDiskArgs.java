@@ -129,14 +129,14 @@ public final class ScalingConfigurationDataDiskArgs extends com.pulumi.resources
     }
 
     /**
-     * The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+     * @return The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -174,14 +174,14 @@ public final class ScalingConfigurationDataDiskArgs extends com.pulumi.resources
     }
 
     /**
-     * Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+     * Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
      * 
      */
     @Import(name="size")
     private @Nullable Output<Integer> size;
 
     /**
-     * @return Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+     * @return Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
      * 
      */
     public Optional<Output<Integer>> size() {
@@ -392,7 +392,7 @@ public final class ScalingConfigurationDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param name The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+         * @param name The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class ScalingConfigurationDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param name The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+         * @param name The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class ScalingConfigurationDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param size Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+         * @param size Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class ScalingConfigurationDataDiskArgs extends com.pulumi.resources
         }
 
         /**
-         * @param size Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+         * @param size Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
          * 
          * @return builder
          * 

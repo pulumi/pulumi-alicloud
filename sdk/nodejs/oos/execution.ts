@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.93.0.
  *
+ * > **NOTE:** For executions launched by a trigger task (e.g. `ACS::TimerTrigger`, `ACS::EventTrigger` or `ACS::AlarmTrigger`), the parent execution stays in `Waiting` until the trigger end date and only reaches `Success` at that time. Terraform completes the creation as soon as such an execution reaches `Waiting` or `Running` instead of waiting for a terminal state, and destroying it cancels and removes the waiting execution with force.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -54,7 +56,7 @@ import * as utilities from "../utilities";
  * const example = new alicloud.oos.Execution("example", {
  *     templateName: defaultTemplate.templateName,
  *     description: "From TF Test",
- *     parameters: "\\t\\t\\t\\t{\\\"Status\\\":\\\"Running\\\"}\n",
+ *     parameters: "    {\\\"Status\\\":\\\"Running\\\"}\n",
  *     tags: {
  *         Created: "TF",
  *         For: "execution Test",
@@ -112,11 +114,11 @@ export class Execution extends pulumi.CustomResource {
     }
 
     /**
-     * The counters of OOS Execution.
+     * (String) The counters of OOS Execution.
      */
     declare public /*out*/ readonly counters: pulumi.Output<string>;
     /**
-     * The time when the execution was created.
+     * (String) The time when the execution was created.
      */
     declare public /*out*/ readonly createDate: pulumi.Output<string>;
     /**
@@ -124,27 +126,30 @@ export class Execution extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The time when the execution was ended.
+     * (String) The time when the execution was ended.
      */
     declare public /*out*/ readonly endDate: pulumi.Output<string>;
     /**
-     * The user who execute the template.
+     * (String) The user who execute the template.
      */
     declare public /*out*/ readonly executedBy: pulumi.Output<string>;
     /**
-     * Whether to include subtasks.
+     * (Bool) Whether to include subtasks.
      */
     declare public /*out*/ readonly isParent: pulumi.Output<boolean>;
     /**
-     * The loop mode of OOS Execution.
+     * The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      */
     declare public readonly loopMode: pulumi.Output<string | undefined>;
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      */
     declare public readonly mode: pulumi.Output<string | undefined>;
     /**
-     * The outputs of OOS Execution.
+     * (String) The outputs of OOS Execution.
      */
     declare public /*out*/ readonly outputs: pulumi.Output<string>;
     /**
@@ -156,23 +161,23 @@ export class Execution extends pulumi.CustomResource {
      */
     declare public readonly parentExecutionId: pulumi.Output<string | undefined>;
     /**
-     * The role that executes the current template.
+     * (String) The role that executes the current template.
      */
     declare public /*out*/ readonly ramRole: pulumi.Output<string>;
     /**
-     * The mode of safety check.
+     * The mode of safety check. If not specified, the mode returned by the server is used.
      */
-    declare public readonly safetyCheck: pulumi.Output<string | undefined>;
+    declare public readonly safetyCheck: pulumi.Output<string>;
     /**
-     * The time when the execution was started.
+     * (String) The time when the execution was started.
      */
     declare public /*out*/ readonly startDate: pulumi.Output<string>;
     /**
-     * The status of OOS Execution.
+     * (String) The status of OOS Execution.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The message of status.
+     * (String) The message of status.
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
@@ -184,7 +189,7 @@ export class Execution extends pulumi.CustomResource {
      */
     declare public readonly templateContent: pulumi.Output<string | undefined>;
     /**
-     * The id of template.
+     * (String) The id of template.
      */
     declare public /*out*/ readonly templateId: pulumi.Output<string>;
     /**
@@ -196,7 +201,7 @@ export class Execution extends pulumi.CustomResource {
      */
     declare public readonly templateVersion: pulumi.Output<string>;
     /**
-     * The time when the execution was updated.
+     * (String) The time when the execution was updated.
      */
     declare public /*out*/ readonly updateDate: pulumi.Output<string>;
 
@@ -273,11 +278,11 @@ export class Execution extends pulumi.CustomResource {
  */
 export interface ExecutionState {
     /**
-     * The counters of OOS Execution.
+     * (String) The counters of OOS Execution.
      */
     counters?: pulumi.Input<string | undefined>;
     /**
-     * The time when the execution was created.
+     * (String) The time when the execution was created.
      */
     createDate?: pulumi.Input<string | undefined>;
     /**
@@ -285,27 +290,30 @@ export interface ExecutionState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The time when the execution was ended.
+     * (String) The time when the execution was ended.
      */
     endDate?: pulumi.Input<string | undefined>;
     /**
-     * The user who execute the template.
+     * (String) The user who execute the template.
      */
     executedBy?: pulumi.Input<string | undefined>;
     /**
-     * Whether to include subtasks.
+     * (Bool) Whether to include subtasks.
      */
     isParent?: pulumi.Input<boolean | undefined>;
     /**
-     * The loop mode of OOS Execution.
+     * The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      */
     loopMode?: pulumi.Input<string | undefined>;
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
-     * The outputs of OOS Execution.
+     * (String) The outputs of OOS Execution.
      */
     outputs?: pulumi.Input<string | undefined>;
     /**
@@ -317,23 +325,23 @@ export interface ExecutionState {
      */
     parentExecutionId?: pulumi.Input<string | undefined>;
     /**
-     * The role that executes the current template.
+     * (String) The role that executes the current template.
      */
     ramRole?: pulumi.Input<string | undefined>;
     /**
-     * The mode of safety check.
+     * The mode of safety check. If not specified, the mode returned by the server is used.
      */
     safetyCheck?: pulumi.Input<string | undefined>;
     /**
-     * The time when the execution was started.
+     * (String) The time when the execution was started.
      */
     startDate?: pulumi.Input<string | undefined>;
     /**
-     * The status of OOS Execution.
+     * (String) The status of OOS Execution.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The message of status.
+     * (String) The message of status.
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
@@ -345,7 +353,7 @@ export interface ExecutionState {
      */
     templateContent?: pulumi.Input<string | undefined>;
     /**
-     * The id of template.
+     * (String) The id of template.
      */
     templateId?: pulumi.Input<string | undefined>;
     /**
@@ -357,7 +365,7 @@ export interface ExecutionState {
      */
     templateVersion?: pulumi.Input<string | undefined>;
     /**
-     * The time when the execution was updated.
+     * (String) The time when the execution was updated.
      */
     updateDate?: pulumi.Input<string | undefined>;
 }
@@ -371,11 +379,14 @@ export interface ExecutionArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The loop mode of OOS Execution.
+     * The loop mode of OOS execution. Supported values:
+     * - `Automatic`: Do not pause (default).
+     * - `FirstBatchPause`: Pause after the first batch.
+     * - `EveryBatchPause`: Pause after each batch.
      */
     loopMode?: pulumi.Input<string | undefined>;
     /**
-     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+     * The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
@@ -387,7 +398,7 @@ export interface ExecutionArgs {
      */
     parentExecutionId?: pulumi.Input<string | undefined>;
     /**
-     * The mode of safety check.
+     * The mode of safety check. If not specified, the mode returned by the server is used.
      */
     safetyCheck?: pulumi.Input<string | undefined>;
     /**

@@ -128,24 +128,24 @@ type GetAccountsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getAccounts.
 type GetAccountsResult struct {
-	// A list of Click House Accounts. Each element contains the following attributes:
+	// A list of Click House Accounts.
 	Accounts []GetAccountsAccount `pulumi:"accounts"`
-	// The DBCluster id.
+	// (String) The DBCluster id.
 	DbClusterId string `pulumi:"dbClusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Account names.
+	// (List) A list of Account names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -164,7 +164,7 @@ type GetAccountsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+	// The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -187,12 +187,12 @@ func (o GetAccountsResultOutput) ToGetAccountsResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of Click House Accounts. Each element contains the following attributes:
+// A list of Click House Accounts.
 func (o GetAccountsResultOutput) Accounts() GetAccountsAccountArrayOutput {
 	return o.ApplyT(func(v GetAccountsResult) []GetAccountsAccount { return v.Accounts }).(GetAccountsAccountArrayOutput)
 }
 
-// The DBCluster id.
+// (String) The DBCluster id.
 func (o GetAccountsResultOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsResult) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
@@ -210,7 +210,7 @@ func (o GetAccountsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccountsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Account names.
+// (List) A list of Account names.
 func (o GetAccountsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccountsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -219,7 +219,7 @@ func (o GetAccountsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccountsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetAccountsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccountsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

@@ -24,6 +24,7 @@ class WorkspaceCodeSourceArgs:
                  display_name: pulumi.Input[_builtins.str],
                  mount_path: pulumi.Input[_builtins.str],
                  workspace_id: pulumi.Input[_builtins.str],
+                 clone_type: pulumi.Input[Optional[_builtins.int]] = None,
                  code_branch: pulumi.Input[Optional[_builtins.str]] = None,
                  code_commit: pulumi.Input[Optional[_builtins.str]] = None,
                  code_repo_access_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -33,12 +34,13 @@ class WorkspaceCodeSourceArgs:
         The set of arguments for constructing a WorkspaceCodeSource resource.
 
         :param pulumi.Input[_builtins.str] accessibility: Visibility of the code configuration, possible values:
-               - PRIVATE: In this workspace, it is only visible to you and the administrator.
-               - PUBLIC: In this workspace, it is visible to everyone.
+               - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+               - `PUBLIC`: In this workspace, it is visible to everyone.
         :param pulumi.Input[_builtins.str] code_repo: Code repository address.
         :param pulumi.Input[_builtins.str] display_name: Code source configuration name.
         :param pulumi.Input[_builtins.str] mount_path: The local Mount Directory of the code.
         :param pulumi.Input[_builtins.str] workspace_id: The ID of the workspace.
+        :param pulumi.Input[_builtins.int] clone_type: The clone type of the code. Defaults to `0`. Valid values:
         :param pulumi.Input[_builtins.str] code_branch: Code repository branch.
         :param pulumi.Input[_builtins.str] code_commit: The code CommitId.
         :param pulumi.Input[_builtins.str] code_repo_access_token: The Token used to access the code repository.
@@ -50,6 +52,8 @@ class WorkspaceCodeSourceArgs:
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "workspace_id", workspace_id)
+        if clone_type is not None:
+            pulumi.set(__self__, "clone_type", clone_type)
         if code_branch is not None:
             pulumi.set(__self__, "code_branch", code_branch)
         if code_commit is not None:
@@ -66,8 +70,8 @@ class WorkspaceCodeSourceArgs:
     def accessibility(self) -> pulumi.Input[_builtins.str]:
         """
         Visibility of the code configuration, possible values:
-        - PRIVATE: In this workspace, it is only visible to you and the administrator.
-        - PUBLIC: In this workspace, it is visible to everyone.
+        - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+        - `PUBLIC`: In this workspace, it is visible to everyone.
         """
         return pulumi.get(self, "accessibility")
 
@@ -122,6 +126,18 @@ class WorkspaceCodeSourceArgs:
     @workspace_id.setter
     def workspace_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "workspace_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The clone type of the code. Defaults to `0`. Valid values:
+        """
+        return pulumi.get(self, "clone_type")
+
+    @clone_type.setter
+    def clone_type(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "clone_type", value)
 
     @_builtins.property
     @pulumi.getter(name="codeBranch")
@@ -188,6 +204,7 @@ class WorkspaceCodeSourceArgs:
 class _WorkspaceCodeSourceState:
     def __init__(__self__, *,
                  accessibility: pulumi.Input[Optional[_builtins.str]] = None,
+                 clone_type: pulumi.Input[Optional[_builtins.int]] = None,
                  code_branch: pulumi.Input[Optional[_builtins.str]] = None,
                  code_commit: pulumi.Input[Optional[_builtins.str]] = None,
                  code_repo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -202,14 +219,15 @@ class _WorkspaceCodeSourceState:
         Input properties used for looking up and filtering WorkspaceCodeSource resources.
 
         :param pulumi.Input[_builtins.str] accessibility: Visibility of the code configuration, possible values:
-               - PRIVATE: In this workspace, it is only visible to you and the administrator.
-               - PUBLIC: In this workspace, it is visible to everyone.
+               - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+               - `PUBLIC`: In this workspace, it is visible to everyone.
+        :param pulumi.Input[_builtins.int] clone_type: The clone type of the code. Defaults to `0`. Valid values:
         :param pulumi.Input[_builtins.str] code_branch: Code repository branch.
         :param pulumi.Input[_builtins.str] code_commit: The code CommitId.
         :param pulumi.Input[_builtins.str] code_repo: Code repository address.
         :param pulumi.Input[_builtins.str] code_repo_access_token: The Token used to access the code repository.
         :param pulumi.Input[_builtins.str] code_repo_user_name: The user name of the code repository.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: A detailed description of the code configuration.
         :param pulumi.Input[_builtins.str] display_name: Code source configuration name.
         :param pulumi.Input[_builtins.str] mount_path: The local Mount Directory of the code.
@@ -217,6 +235,8 @@ class _WorkspaceCodeSourceState:
         """
         if accessibility is not None:
             pulumi.set(__self__, "accessibility", accessibility)
+        if clone_type is not None:
+            pulumi.set(__self__, "clone_type", clone_type)
         if code_branch is not None:
             pulumi.set(__self__, "code_branch", code_branch)
         if code_commit is not None:
@@ -243,14 +263,26 @@ class _WorkspaceCodeSourceState:
     def accessibility(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Visibility of the code configuration, possible values:
-        - PRIVATE: In this workspace, it is only visible to you and the administrator.
-        - PUBLIC: In this workspace, it is visible to everyone.
+        - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+        - `PUBLIC`: In this workspace, it is visible to everyone.
         """
         return pulumi.get(self, "accessibility")
 
     @accessibility.setter
     def accessibility(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "accessibility", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The clone type of the code. Defaults to `0`. Valid values:
+        """
+        return pulumi.get(self, "clone_type")
+
+    @clone_type.setter
+    def clone_type(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "clone_type", value)
 
     @_builtins.property
     @pulumi.getter(name="codeBranch")
@@ -316,7 +348,7 @@ class _WorkspaceCodeSourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -380,6 +412,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  accessibility: pulumi.Input[Optional[_builtins.str]] = None,
+                 clone_type: pulumi.Input[Optional[_builtins.int]] = None,
                  code_branch: pulumi.Input[Optional[_builtins.str]] = None,
                  code_commit: pulumi.Input[Optional[_builtins.str]] = None,
                  code_repo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -440,8 +473,9 @@ class WorkspaceCodeSource(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accessibility: Visibility of the code configuration, possible values:
-               - PRIVATE: In this workspace, it is only visible to you and the administrator.
-               - PUBLIC: In this workspace, it is visible to everyone.
+               - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+               - `PUBLIC`: In this workspace, it is visible to everyone.
+        :param pulumi.Input[_builtins.int] clone_type: The clone type of the code. Defaults to `0`. Valid values:
         :param pulumi.Input[_builtins.str] code_branch: Code repository branch.
         :param pulumi.Input[_builtins.str] code_commit: The code CommitId.
         :param pulumi.Input[_builtins.str] code_repo: Code repository address.
@@ -521,6 +555,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  accessibility: pulumi.Input[Optional[_builtins.str]] = None,
+                 clone_type: pulumi.Input[Optional[_builtins.int]] = None,
                  code_branch: pulumi.Input[Optional[_builtins.str]] = None,
                  code_commit: pulumi.Input[Optional[_builtins.str]] = None,
                  code_repo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -542,6 +577,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
             if accessibility is None and not opts.urn:
                 raise TypeError("Missing required property 'accessibility'")
             __props__.__dict__["accessibility"] = accessibility
+            __props__.__dict__["clone_type"] = clone_type
             __props__.__dict__["code_branch"] = code_branch
             __props__.__dict__["code_commit"] = code_commit
             if code_repo is None and not opts.urn:
@@ -571,6 +607,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             accessibility: pulumi.Input[Optional[_builtins.str]] = None,
+            clone_type: pulumi.Input[Optional[_builtins.int]] = None,
             code_branch: pulumi.Input[Optional[_builtins.str]] = None,
             code_commit: pulumi.Input[Optional[_builtins.str]] = None,
             code_repo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -589,14 +626,15 @@ class WorkspaceCodeSource(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] accessibility: Visibility of the code configuration, possible values:
-               - PRIVATE: In this workspace, it is only visible to you and the administrator.
-               - PUBLIC: In this workspace, it is visible to everyone.
+               - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+               - `PUBLIC`: In this workspace, it is visible to everyone.
+        :param pulumi.Input[_builtins.int] clone_type: The clone type of the code. Defaults to `0`. Valid values:
         :param pulumi.Input[_builtins.str] code_branch: Code repository branch.
         :param pulumi.Input[_builtins.str] code_commit: The code CommitId.
         :param pulumi.Input[_builtins.str] code_repo: Code repository address.
         :param pulumi.Input[_builtins.str] code_repo_access_token: The Token used to access the code repository.
         :param pulumi.Input[_builtins.str] code_repo_user_name: The user name of the code repository.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: A detailed description of the code configuration.
         :param pulumi.Input[_builtins.str] display_name: Code source configuration name.
         :param pulumi.Input[_builtins.str] mount_path: The local Mount Directory of the code.
@@ -607,6 +645,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
         __props__ = _WorkspaceCodeSourceState.__new__(_WorkspaceCodeSourceState)
 
         __props__.__dict__["accessibility"] = accessibility
+        __props__.__dict__["clone_type"] = clone_type
         __props__.__dict__["code_branch"] = code_branch
         __props__.__dict__["code_commit"] = code_commit
         __props__.__dict__["code_repo"] = code_repo
@@ -623,6 +662,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             accessibility: pulumi.Input[Optional[_builtins.str]] = None,
+            clone_type: pulumi.Input[Optional[_builtins.int]] = None,
             code_branch: pulumi.Input[Optional[_builtins.str]] = None,
             code_commit: pulumi.Input[Optional[_builtins.str]] = None,
             code_repo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -635,6 +675,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
             workspace_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accessibility"] = accessibility
+        __props__["cloneType"] = clone_type
         __props__["codeBranch"] = code_branch
         __props__["codeCommit"] = code_commit
         __props__["codeRepo"] = code_repo
@@ -652,10 +693,18 @@ class WorkspaceCodeSource(pulumi.CustomResource):
     def accessibility(self) -> pulumi.Output[_builtins.str]:
         """
         Visibility of the code configuration, possible values:
-        - PRIVATE: In this workspace, it is only visible to you and the administrator.
-        - PUBLIC: In this workspace, it is visible to everyone.
+        - `PRIVATE`: In this workspace, it is only visible to you and the administrator.
+        - `PUBLIC`: In this workspace, it is visible to everyone.
         """
         return pulumi.get(self, "accessibility")
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The clone type of the code. Defaults to `0`. Valid values:
+        """
+        return pulumi.get(self, "clone_type")
 
     @_builtins.property
     @pulumi.getter(name="codeBranch")
@@ -701,7 +750,7 @@ class WorkspaceCodeSource(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 

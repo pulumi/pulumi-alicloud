@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Vpn
     /// 
     /// For information about VPN Pbr Route Entry and how to use it, see [What is VPN Pbr Route Entry](https://www.alibabacloud.com/help/en/doc-detail/127248.html).
     /// 
+    /// &gt; **NOTE:** The example requires an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP. Set `VpnGatewayId` to that gateway's ID.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -30,8 +32,8 @@ namespace Pulumi.AliCloud.Vpn
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = AliCloud.Vpn.GetGateways.Invoke();
-    /// 
+    ///     // The ID of an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP.
+    ///     var vpnGatewayId = config.RequireObject&lt;dynamic&gt;("vpnGatewayId");
     ///     var defaultCustomerGateway = new AliCloud.Vpn.CustomerGateway("defaultCustomerGateway", new()
     ///     {
     ///         Description = "defaultCustomerGateway",
@@ -48,9 +50,9 @@ namespace Pulumi.AliCloud.Vpn
     ///         CustomerGatewayName = name,
     ///     });
     /// 
-    ///     var defaultConnection = new AliCloud.Vpn.Connection("default", new()
+    ///     var @default = new AliCloud.Vpn.Connection("default", new()
     ///     {
-    ///         VpnGatewayId = @default.Apply(@default =&gt; @default.Apply(getGatewaysResult =&gt; getGatewaysResult.Ids[0])),
+    ///         VpnGatewayId = vpnGatewayId,
     ///         VpnConnectionName = name,
     ///         LocalSubnets = new[]
     ///         {
@@ -134,10 +136,10 @@ namespace Pulumi.AliCloud.Vpn
     /// 
     ///     var defaultPbrRouteEntry = new AliCloud.Vpn.PbrRouteEntry("default", new()
     ///     {
-    ///         VpnGatewayId = @default.Apply(@default =&gt; @default.Apply(getGatewaysResult =&gt; getGatewaysResult.Ids[0])),
+    ///         VpnGatewayId = vpnGatewayId,
     ///         RouteSource = "192.168.1.0/24",
     ///         RouteDest = "10.0.0.0/24",
-    ///         NextHop = defaultConnection.Id,
+    ///         NextHop = @default.Id,
     ///         Weight = 0,
     ///         PublishVpc = false,
     ///     });
@@ -154,15 +156,31 @@ namespace Pulumi.AliCloud.Vpn
     /// ```sh
     /// $ pulumi import alicloud:vpn/pbrRouteEntry:PbrRouteEntry example &lt;vpn_gateway_id&gt;:&lt;next_hop&gt;:&lt;route_source&gt;:&lt;route_dest&gt;
     /// ```
+    /// 
+    /// The four-part ID must match exactly one remote route entry. If primary/backup or other route entries share the same four-part key, the ID cannot disambiguate them and the import returns an error instead of selecting one.
     /// </summary>
     [AliCloudResourceType("alicloud:vpn/pbrRouteEntry:PbrRouteEntry")]
     public partial class PbrRouteEntry : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+        /// </summary>
+        [Output("description")]
+        public Output<string?> Description { get; private set; } = null!;
+
+        /// <summary>
         /// The next hop of the policy-based route.
         /// </summary>
         [Output("nextHop")]
         public Output<string> NextHop { get; private set; } = null!;
+
+        /// <summary>
+        /// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+        /// 
+        /// &gt; **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+        /// </summary>
+        [Output("priority")]
+        public Output<int> Priority { get; private set; } = null!;
 
         /// <summary>
         /// Whether to issue the destination route to the VPC.
@@ -183,7 +201,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> RouteSource { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the vpn pbr route entry.
+        /// (String) The status of the vpn pbr route entry.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -195,7 +213,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string> VpnGatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// The weight of the policy-based route. Valid values: 0 and 100.
+        /// The weight of the policy-based route. Valid values: `0` and `100`.
         /// </summary>
         [Output("weight")]
         public Output<int> Weight { get; private set; } = null!;
@@ -247,10 +265,24 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class PbrRouteEntryArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
+
+        /// <summary>
         /// The next hop of the policy-based route.
         /// </summary>
         [Input("nextHop", required: true)]
         public Input<string> NextHop { get; set; } = null!;
+
+        /// <summary>
+        /// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+        /// 
+        /// &gt; **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+        /// </summary>
+        [Input("priority")]
+        public Input<int>? Priority { get; set; }
 
         /// <summary>
         /// Whether to issue the destination route to the VPC.
@@ -277,7 +309,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string> VpnGatewayId { get; set; } = null!;
 
         /// <summary>
-        /// The weight of the policy-based route. Valid values: 0 and 100.
+        /// The weight of the policy-based route. Valid values: `0` and `100`.
         /// </summary>
         [Input("weight", required: true)]
         public Input<int> Weight { get; set; } = null!;
@@ -291,10 +323,24 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class PbrRouteEntryState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
+
+        /// <summary>
         /// The next hop of the policy-based route.
         /// </summary>
         [Input("nextHop")]
         public Input<string>? NextHop { get; set; }
+
+        /// <summary>
+        /// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+        /// 
+        /// &gt; **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+        /// </summary>
+        [Input("priority")]
+        public Input<int>? Priority { get; set; }
 
         /// <summary>
         /// Whether to issue the destination route to the VPC.
@@ -315,7 +361,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? RouteSource { get; set; }
 
         /// <summary>
-        /// The status of the vpn pbr route entry.
+        /// (String) The status of the vpn pbr route entry.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -327,7 +373,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? VpnGatewayId { get; set; }
 
         /// <summary>
-        /// The weight of the policy-based route. Valid values: 0 and 100.
+        /// The weight of the policy-based route. Valid values: `0` and `100`.
         /// </summary>
         [Input("weight")]
         public Input<int>? Weight { get; set; }

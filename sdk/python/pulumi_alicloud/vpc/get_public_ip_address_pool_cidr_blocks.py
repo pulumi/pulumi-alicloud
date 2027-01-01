@@ -54,7 +54,7 @@ class GetPublicIpAddressPoolCidrBlocksResult:
     @pulumi.getter
     def blocks(self) -> Sequence['outputs.GetPublicIpAddressPoolCidrBlocksBlockResult']:
         """
-        A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+        A list of Vpc Public Ip Address Pool Cidr Blocks.
         """
         return pulumi.get(self, "blocks")
 
@@ -62,7 +62,7 @@ class GetPublicIpAddressPoolCidrBlocksResult:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        The CIDR block.
+        (String) The CIDR block.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -88,7 +88,7 @@ class GetPublicIpAddressPoolCidrBlocksResult:
     @pulumi.getter(name="publicIpAddressPoolId")
     def public_ip_address_pool_id(self) -> _builtins.str:
         """
-        The ID of the Vpc Public IP address pool.
+        (String) The ID of the Vpc Public IP address pool.
         """
         return pulumi.get(self, "public_ip_address_pool_id")
 
@@ -96,7 +96,7 @@ class GetPublicIpAddressPoolCidrBlocksResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the CIDR block in the Vpc Public IP address pool.
+        (String) The status of the CIDR block in the Vpc Public IP address pool.
         """
         return pulumi.get(self, "status")
 
@@ -125,7 +125,7 @@ def get_public_ip_address_pool_cidr_blocks(cidr_block: Optional[_builtins.str] =
     """
     This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.189.0+.
+    > **NOTE:** Available since v1.189.0+.
 
     > **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
 
@@ -178,7 +178,7 @@ def get_public_ip_address_pool_cidr_blocks_output(cidr_block: pulumi.Input[Optio
     """
     This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.189.0+.
+    > **NOTE:** Available since v1.189.0+.
 
     > **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
 

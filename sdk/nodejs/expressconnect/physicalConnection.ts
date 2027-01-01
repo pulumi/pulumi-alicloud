@@ -117,7 +117,7 @@ export class PhysicalConnection extends pulumi.CustomResource {
      */
     declare public readonly lineOperator: pulumi.Output<string>;
     /**
-     * The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+     * (String) The ID of the order that is placed.
      */
     declare public /*out*/ readonly orderId: pulumi.Output<string>;
     /**
@@ -143,20 +143,26 @@ export class PhysicalConnection extends pulumi.CustomResource {
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     *
      * > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      */
     declare public readonly portType: pulumi.Output<string | undefined>;
     /**
      * The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     *
      * > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      */
     declare public readonly pricingCycle: pulumi.Output<string | undefined>;
     /**
-     * The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * The ID of the redundant Express Connect circuit.
+     *
+     * > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      */
     declare public readonly redundantPhysicalConnectionId: pulumi.Output<string | undefined>;
     /**
-     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     *
+     * > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -250,7 +256,7 @@ export interface PhysicalConnectionState {
      */
     lineOperator?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the order that is placed. **Note:** `orderId` takes effect only if `status` is set to `Enabled`.
+     * (String) The ID of the order that is placed.
      */
     orderId?: pulumi.Input<string | undefined>;
     /**
@@ -276,20 +282,26 @@ export interface PhysicalConnectionState {
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     *
      * > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      */
     portType?: pulumi.Input<string | undefined>;
     /**
      * The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     *
      * > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * The ID of the redundant Express Connect circuit.
+     *
+     * > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      */
     redundantPhysicalConnectionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     *
+     * > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -351,20 +363,26 @@ export interface PhysicalConnectionArgs {
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     *
      * > **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      */
     portType?: pulumi.Input<string | undefined>;
     /**
      * The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     *
      * > **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * The ID of the redundant Express Connect circuit.
+     *
+     * > **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      */
     redundantPhysicalConnectionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     *
+     * > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      */
     status?: pulumi.Input<string | undefined>;
     /**

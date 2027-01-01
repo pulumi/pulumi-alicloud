@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute services of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -42,6 +44,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// This data source provides the Function Compute services of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud.FC
 
         /// <summary>
         /// This data source provides the Function Compute services of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.17.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -170,17 +176,17 @@ namespace Pulumi.AliCloud.FC
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of FC services ids.
+        /// (List) A list of FC services ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of FC services names.
+        /// (List) A list of FC services names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of FC services. Each element contains the following attributes:
+        /// A list of FC services.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicesServiceResult> Services;
 

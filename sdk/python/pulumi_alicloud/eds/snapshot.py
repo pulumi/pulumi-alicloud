@@ -101,7 +101,7 @@ class _SnapshotState:
         :param pulumi.Input[_builtins.str] desktop_id: The ID of the Desktop.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the Snapshot.
         :param pulumi.Input[_builtins.str] source_disk_type: The type of the disk for which to create a snapshot. Valid values: `SYSTEM`, `DATA`.
-        :param pulumi.Input[_builtins.str] status: The status of the snapshot.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the snapshot.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -166,7 +166,7 @@ class _SnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the snapshot.
+        (String) The status of the snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -406,7 +406,7 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] desktop_id: The ID of the Desktop.
         :param pulumi.Input[_builtins.str] snapshot_name: The name of the Snapshot.
         :param pulumi.Input[_builtins.str] source_disk_type: The type of the disk for which to create a snapshot. Valid values: `SYSTEM`, `DATA`.
-        :param pulumi.Input[_builtins.str] status: The status of the snapshot.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the snapshot.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -471,7 +471,7 @@ class Snapshot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the snapshot.
+        (String) The status of the snapshot.
         """
         return pulumi.get(self, "status")
 

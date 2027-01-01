@@ -5,6 +5,7 @@ package com.pulumi.alicloud.eflo;
 
 import com.pulumi.alicloud.eflo.inputs.NodeGroupIpAllocationPolicyArgs;
 import com.pulumi.alicloud.eflo.inputs.NodeGroupNodeArgs;
+import com.pulumi.alicloud.eflo.inputs.NodeGroupSystemDiskArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -51,14 +52,29 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to allow skipping failed nodes. Default value: False
+     * Whether to enable file system mounting.
+     * 
+     */
+    @Import(name="fileSystemMountEnabled")
+    private @Nullable Output<Boolean> fileSystemMountEnabled;
+
+    /**
+     * @return Whether to enable file system mounting.
+     * 
+     */
+    public Optional<Output<Boolean>> fileSystemMountEnabled() {
+        return Optional.ofNullable(this.fileSystemMountEnabled);
+    }
+
+    /**
+     * Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     @Import(name="ignoreFailedNodeTasks")
     private @Nullable Output<Boolean> ignoreFailedNodeTasks;
 
     /**
-     * @return Whether to allow skipping failed nodes. Default value: False
+     * @return Whether to allow skipping failed nodes. Default value: `False`
      * 
      */
     public Optional<Output<Boolean>> ignoreFailedNodeTasks() {
@@ -81,14 +97,14 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      * 
      */
     @Import(name="ipAllocationPolicies")
     private @Nullable Output<List<NodeGroupIpAllocationPolicyArgs>> ipAllocationPolicies;
 
     /**
-     * @return IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+     * @return IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
      * 
      */
     public Optional<Output<List<NodeGroupIpAllocationPolicyArgs>>> ipAllocationPolicies() {
@@ -186,14 +202,29 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Custom Data
+     * System disk configuration. See `systemDisk` below.
+     * 
+     */
+    @Import(name="systemDisk")
+    private @Nullable Output<NodeGroupSystemDiskArgs> systemDisk;
+
+    /**
+     * @return System disk configuration. See `systemDisk` below.
+     * 
+     */
+    public Optional<Output<NodeGroupSystemDiskArgs>> systemDisk() {
+        return Optional.ofNullable(this.systemDisk);
+    }
+
+    /**
+     * The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     @Import(name="userData")
     private @Nullable Output<String> userData;
 
     /**
-     * @return Custom Data
+     * @return The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     public Optional<Output<String>> userData() {
@@ -250,6 +281,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
     private NodeGroupArgs(NodeGroupArgs $) {
         this.az = $.az;
         this.clusterId = $.clusterId;
+        this.fileSystemMountEnabled = $.fileSystemMountEnabled;
         this.ignoreFailedNodeTasks = $.ignoreFailedNodeTasks;
         this.imageId = $.imageId;
         this.ipAllocationPolicies = $.ipAllocationPolicies;
@@ -259,6 +291,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         this.nodeGroupDescription = $.nodeGroupDescription;
         this.nodeGroupName = $.nodeGroupName;
         this.nodes = $.nodes;
+        this.systemDisk = $.systemDisk;
         this.userData = $.userData;
         this.vpdSubnets = $.vpdSubnets;
         this.vswitchZoneId = $.vswitchZoneId;
@@ -326,7 +359,28 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: False
+         * @param fileSystemMountEnabled Whether to enable file system mounting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fileSystemMountEnabled(@Nullable Output<Boolean> fileSystemMountEnabled) {
+            $.fileSystemMountEnabled = fileSystemMountEnabled;
+            return this;
+        }
+
+        /**
+         * @param fileSystemMountEnabled Whether to enable file system mounting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fileSystemMountEnabled(Boolean fileSystemMountEnabled) {
+            return fileSystemMountEnabled(Output.of(fileSystemMountEnabled));
+        }
+
+        /**
+         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: `False`
          * 
          * @return builder
          * 
@@ -337,7 +391,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: False
+         * @param ignoreFailedNodeTasks Whether to allow skipping failed nodes. Default value: `False`
          * 
          * @return builder
          * 
@@ -368,7 +422,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAllocationPolicies IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+         * @param ipAllocationPolicies IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
          * 
          * @return builder
          * 
@@ -379,7 +433,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAllocationPolicies IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+         * @param ipAllocationPolicies IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
          * 
          * @return builder
          * 
@@ -389,7 +443,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAllocationPolicies IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
+         * @param ipAllocationPolicies IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below. **Note: The parameter is immutable after resource creation.** It is a create-time input that this resource does not read back or reconcile afterwards; a change to this argument is not applied to an existing node group.
          * 
          * @return builder
          * 
@@ -535,7 +589,28 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData Custom Data
+         * @param systemDisk System disk configuration. See `systemDisk` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder systemDisk(@Nullable Output<NodeGroupSystemDiskArgs> systemDisk) {
+            $.systemDisk = systemDisk;
+            return this;
+        }
+
+        /**
+         * @param systemDisk System disk configuration. See `systemDisk` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder systemDisk(NodeGroupSystemDiskArgs systemDisk) {
+            return systemDisk(Output.of(systemDisk));
+        }
+
+        /**
+         * @param userData The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
          * 
          * @return builder
          * 
@@ -546,7 +621,7 @@ public final class NodeGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userData Custom Data
+         * @param userData The custom executable shell script of the node group. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
          * 
          * @return builder
          * 

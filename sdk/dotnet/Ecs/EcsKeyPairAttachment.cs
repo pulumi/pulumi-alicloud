@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.
         /// 
-        /// &gt; **WARNING:**  If `Force` set to `True`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+        /// &gt; **WARNING:** If `Force` is set to `True`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         /// </summary>
         [Output("keyName")]
         [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
@@ -214,7 +214,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.
         /// 
-        /// &gt; **WARNING:**  If `Force` set to `True`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+        /// &gt; **WARNING:** If `Force` is set to `True`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         /// </summary>
         [Input("keyName")]
         [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.
         /// 
-        /// &gt; **WARNING:**  If `Force` set to `True`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+        /// &gt; **WARNING:** If `Force` is set to `True`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         /// </summary>
         [Input("keyName")]
         [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]

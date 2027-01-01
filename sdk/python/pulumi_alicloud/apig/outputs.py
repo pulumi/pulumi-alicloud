@@ -29,6 +29,11 @@ __all__ = [
     'GatewayVswitch',
     'GatewayZone',
     'GatewayZoneConfig',
+    'OperationMock',
+    'OperationTimeouts',
+    'PluginAttachmentPluginClassInfo',
+    'PluginAttachmentTimeouts',
+    'PolicyAttachmentTimeouts',
     'RouteBackend',
     'RouteBackendService',
     'RouteEnvironmentInfo',
@@ -43,10 +48,12 @@ __all__ = [
     'ServiceOutlierDetectionConfig',
     'ServicePort',
     'SourceK8sSourceInfo',
+    'SourceK8sSourceInfoAuthorizeSecurityGroupRule',
     'SourceNacosSourceInfo',
     'GetAiModelProvidersProviderResult',
     'GetAiModelProvidersProviderBoundServiceResult',
     'GetAiModelProvidersProviderModelCardResult',
+    'GetConsumerGroupsGroupResult',
     'GetDomainsDomainResult',
     'GetDomainsDomainTlsCipherSuitesConfigResult',
     'GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteResult',
@@ -59,9 +66,12 @@ __all__ = [
     'GetGatewaysGatewayVpcResult',
     'GetGatewaysGatewayVswitchResult',
     'GetGatewaysGatewayZoneResult',
+    'GetOperationsOperationResult',
+    'GetPluginAttachmentsAttachmentResult',
     'GetPluginClassesClassResult',
     'GetPluginsPluginResult',
     'GetPoliciesPolicyResult',
+    'GetPolicyAttachmentsAttachmentResult',
     'GetRoutesEnvironmentInfoResult',
     'GetRoutesEnvironmentInfoGatewayInfoResult',
     'GetRoutesEnvironmentInfoSubDomainResult',
@@ -209,9 +219,9 @@ class GatewayEnvironment(dict):
                  environment_id: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str alias: The alias of the environment.
-        :param _builtins.str environment_id: The ID of the environment.
-        :param _builtins.str name: The name of the availability zone for the gateway.
+        :param _builtins.str alias: (String) The alias of the environment.
+        :param _builtins.str environment_id: (String) The ID of the environment.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
         """
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
@@ -224,7 +234,7 @@ class GatewayEnvironment(dict):
     @pulumi.getter
     def alias(self) -> Optional[_builtins.str]:
         """
-        The alias of the environment.
+        (String) The alias of the environment.
         """
         return pulumi.get(self, "alias")
 
@@ -232,7 +242,7 @@ class GatewayEnvironment(dict):
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the environment.
+        (String) The ID of the environment.
         """
         return pulumi.get(self, "environment_id")
 
@@ -240,7 +250,7 @@ class GatewayEnvironment(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -287,17 +297,17 @@ class GatewayLoadBalancer(dict):
                  status: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str address: The address of the load balancer for the gateway.
-        :param _builtins.str address_ip_version: The IP version of the load balancer.
-        :param _builtins.str address_type: The load balancer address type.
-        :param _builtins.bool gateway_default: Indicates whether this is the default ingress address of the gateway.
-        :param Sequence[_builtins.str] ipv4_addresses: The list of IPv4 addresses.
-        :param Sequence[_builtins.str] ipv6_addresses: The list of IPv6 addresses.
-        :param _builtins.str load_balancer_id: The ID of the load balancer associated with the gateway.
-        :param _builtins.str mode: The load balancing provisioning mode for the gateway.
+        :param _builtins.str address: (String) The address of the load balancer for the gateway.
+        :param _builtins.str address_ip_version: (String) The IP version of the load balancer.
+        :param _builtins.str address_type: (String) The load balancer address type.
+        :param _builtins.bool gateway_default: (Bool) Indicates whether this is the default ingress address of the gateway.
+        :param Sequence[_builtins.str] ipv4_addresses: (List) The list of IPv4 addresses.
+        :param Sequence[_builtins.str] ipv6_addresses: (List) The list of IPv6 addresses.
+        :param _builtins.str load_balancer_id: (String) The ID of the load balancer associated with the gateway.
+        :param _builtins.str mode: (String) The load balancing provisioning mode for the gateway.
         :param Sequence['GatewayLoadBalancerPortArgs'] ports: The list of listening ports.
-        :param _builtins.str status: The status of the gateway.
-        :param _builtins.str type: The type of the load balancer.
+        :param _builtins.str status: (String) The status of the load balancer.
+        :param _builtins.str type: (String) The type of the load balancer.
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -326,7 +336,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter
     def address(self) -> Optional[_builtins.str]:
         """
-        The address of the load balancer for the gateway.
+        (String) The address of the load balancer for the gateway.
         """
         return pulumi.get(self, "address")
 
@@ -334,7 +344,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> Optional[_builtins.str]:
         """
-        The IP version of the load balancer.
+        (String) The IP version of the load balancer.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -342,7 +352,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter(name="addressType")
     def address_type(self) -> Optional[_builtins.str]:
         """
-        The load balancer address type.
+        (String) The load balancer address type.
         """
         return pulumi.get(self, "address_type")
 
@@ -350,7 +360,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter(name="gatewayDefault")
     def gateway_default(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether this is the default ingress address of the gateway.
+        (Bool) Indicates whether this is the default ingress address of the gateway.
         """
         return pulumi.get(self, "gateway_default")
 
@@ -358,7 +368,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The list of IPv4 addresses.
+        (List) The list of IPv4 addresses.
         """
         return pulumi.get(self, "ipv4_addresses")
 
@@ -366,7 +376,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The list of IPv6 addresses.
+        (List) The list of IPv6 addresses.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -374,7 +384,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the load balancer associated with the gateway.
+        (String) The ID of the load balancer associated with the gateway.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -382,7 +392,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        The load balancing provisioning mode for the gateway.
+        (String) The load balancing provisioning mode for the gateway.
         """
         return pulumi.get(self, "mode")
 
@@ -398,7 +408,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the gateway.
+        (String) The status of the load balancer.
         """
         return pulumi.get(self, "status")
 
@@ -406,7 +416,7 @@ class GatewayLoadBalancer(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the load balancer.
+        (String) The type of the load balancer.
         """
         return pulumi.get(self, "type")
 
@@ -417,8 +427,8 @@ class GatewayLoadBalancerPort(dict):
                  port: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
-        :param _builtins.int port: The port number of the load balancer listener.
-        :param _builtins.str protocol: The protocol of the load balancer listener.
+        :param _builtins.int port: (Int) The port number of the load balancer listener.
+        :param _builtins.str protocol: (String) The protocol of the load balancer listener.
         """
         if port is not None:
             pulumi.set(__self__, "port", port)
@@ -429,7 +439,7 @@ class GatewayLoadBalancerPort(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The port number of the load balancer listener.
+        (Int) The port number of the load balancer listener.
         """
         return pulumi.get(self, "port")
 
@@ -437,7 +447,7 @@ class GatewayLoadBalancerPort(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        The protocol of the load balancer listener.
+        (String) The protocol of the load balancer listener.
         """
         return pulumi.get(self, "protocol")
 
@@ -463,21 +473,50 @@ class GatewayLogConfig(dict):
 
 @pulumi.output_type
 class GatewayLogConfigSls(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "projectName":
+            suggest = "project_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayLogConfigSls. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayLogConfigSls.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayLogConfigSls.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 enable: Optional[_builtins.bool] = None):
+                 enable: Optional[_builtins.bool] = None,
+                 project_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enable: The Simple Log Service configuration for the gateway.
+        :param _builtins.bool enable: Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
+        :param _builtins.str project_name: The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
         """
         if enable is not None:
             pulumi.set(__self__, "enable", enable)
+        if project_name is not None:
+            pulumi.set(__self__, "project_name", project_name)
 
     @_builtins.property
     @pulumi.getter
     def enable(self) -> Optional[_builtins.bool]:
         """
-        The Simple Log Service configuration for the gateway.
+        Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
         """
         return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="projectName")
+    def project_name(self) -> Optional[_builtins.str]:
+        """
+        The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+        """
+        return pulumi.get(self, "project_name")
 
 
 @pulumi.output_type
@@ -522,8 +561,8 @@ class GatewaySecurityGroup(dict):
                  name: Optional[_builtins.str] = None,
                  security_group_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the availability zone for the gateway.
-        :param _builtins.str security_group_id: The ID of the security group.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -534,7 +573,7 @@ class GatewaySecurityGroup(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -542,7 +581,7 @@ class GatewaySecurityGroup(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -571,7 +610,7 @@ class GatewayVpc(dict):
                  name: Optional[_builtins.str] = None):
         """
         :param _builtins.str vpc_id: The ID of the VPC network associated with the gateway.
-        :param _builtins.str name: The name of the availability zone for the gateway.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if name is not None:
@@ -589,7 +628,7 @@ class GatewayVpc(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -617,7 +656,7 @@ class GatewayVswitch(dict):
                  name: Optional[_builtins.str] = None,
                  vswitch_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the availability zone for the gateway.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
         :param _builtins.str vswitch_id: The ID of the virtual switch.
         """
         if name is not None:
@@ -629,7 +668,7 @@ class GatewayVswitch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -668,7 +707,7 @@ class GatewayZone(dict):
                  vswitch_id: Optional[_builtins.str] = None,
                  zone_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the availability zone for the gateway.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
         :param _builtins.str vswitch_id: The ID of the virtual switch in the availability zone.
         :param _builtins.str zone_id: The ID of the availability zone for the gateway.
         """
@@ -683,7 +722,7 @@ class GatewayZone(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -726,7 +765,7 @@ class GatewayZoneConfig(dict):
     def __init__(__self__, *,
                  select_option: _builtins.str):
         """
-        :param _builtins.str select_option: Zone selection option.
+        :param _builtins.str select_option: Zone selection option. Valid values: `Auto`, `Manual`.
         """
         pulumi.set(__self__, "select_option", select_option)
 
@@ -734,9 +773,279 @@ class GatewayZoneConfig(dict):
     @pulumi.getter(name="selectOption")
     def select_option(self) -> _builtins.str:
         """
-        Zone selection option.
+        Zone selection option. Valid values: `Auto`, `Manual`.
         """
         return pulumi.get(self, "select_option")
+
+
+@pulumi.output_type
+class OperationMock(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "responseCode":
+            suggest = "response_code"
+        elif key == "responseContent":
+            suggest = "response_content"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OperationMock. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OperationMock.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OperationMock.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable: _builtins.bool,
+                 response_code: _builtins.int,
+                 response_content: _builtins.str):
+        """
+        :param _builtins.bool enable: Whether to enable mock.
+        :param _builtins.int response_code: The mock response status code.
+        :param _builtins.str response_content: The mock response content.
+        """
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "response_code", response_code)
+        pulumi.set(__self__, "response_content", response_content)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.bool:
+        """
+        Whether to enable mock.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="responseCode")
+    def response_code(self) -> _builtins.int:
+        """
+        The mock response status code.
+        """
+        return pulumi.get(self, "response_code")
+
+    @_builtins.property
+    @pulumi.getter(name="responseContent")
+    def response_content(self) -> _builtins.str:
+        """
+        The mock response content.
+        """
+        return pulumi.get(self, "response_content")
+
+
+@pulumi.output_type
+class OperationTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class PluginAttachmentPluginClassInfo(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "executePriority":
+            suggest = "execute_priority"
+        elif key == "executeStage":
+            suggest = "execute_stage"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PluginAttachmentPluginClassInfo. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PluginAttachmentPluginClassInfo.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PluginAttachmentPluginClassInfo.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 execute_priority: _builtins.str,
+                 execute_stage: _builtins.str,
+                 name: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str execute_priority: (Computed, String) The execution priority of the plugin.
+        :param _builtins.str execute_stage: (Computed, String) The execution stage of the plugin.
+        :param _builtins.str name: (Computed, String) The plugin class name.
+        :param _builtins.str type: (Computed, String) The plugin class type.
+        """
+        pulumi.set(__self__, "execute_priority", execute_priority)
+        pulumi.set(__self__, "execute_stage", execute_stage)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="executePriority")
+    def execute_priority(self) -> _builtins.str:
+        """
+        (Computed, String) The execution priority of the plugin.
+        """
+        return pulumi.get(self, "execute_priority")
+
+    @_builtins.property
+    @pulumi.getter(name="executeStage")
+    def execute_stage(self) -> _builtins.str:
+        """
+        (Computed, String) The execution stage of the plugin.
+        """
+        return pulumi.get(self, "execute_stage")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (Computed, String) The plugin class name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (Computed, String) The plugin class type.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class PluginAttachmentTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class PolicyAttachmentTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type
@@ -805,9 +1114,9 @@ class RouteBackendService(dict):
                  version: Optional[_builtins.str] = None,
                  weight: Optional[_builtins.int] = None):
         """
-        :param _builtins.str name: The name of the second-level domain name.
+        :param _builtins.str name: (String) The name of the second-level domain name.
         :param _builtins.int port: Service port. Do not specify this parameter for dynamic ports.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
+        :param _builtins.str protocol: (String) The domain protocol, such as HTTP or HTTPS.
         :param _builtins.str service_id: The unique identifier of the backend service to which this route forwards traffic.
         :param _builtins.str version: The version label of the backend service used for routing and canary release scenarios.
         :param _builtins.int weight: The percentage value of the traffic ratio. You can specify the weight of the service when the scenario is proportional (canary) routing. This parameter is not required in other scenarios.
@@ -829,7 +1138,7 @@ class RouteBackendService(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -845,7 +1154,7 @@ class RouteBackendService(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -904,10 +1213,10 @@ class RouteEnvironmentInfo(dict):
                  name: Optional[_builtins.str] = None,
                  sub_domains: Optional[Sequence['outputs.RouteEnvironmentInfoSubDomain']] = None):
         """
-        :param _builtins.str alias: The alias of the environment name.
+        :param _builtins.str alias: (String) The alias of the environment name.
         :param _builtins.str environment_id: The unique identifier of the APIG environment where this route is published and deployed.
         :param Sequence['RouteEnvironmentInfoGatewayInfoArgs'] gateway_infos: The gateway instance information corresponding to the environment.
-        :param _builtins.str name: The name of the second-level domain name.
+        :param _builtins.str name: (String) The name of the second-level domain name.
         :param Sequence['RouteEnvironmentInfoSubDomainArgs'] sub_domains: The default second-level domain names of the environment.
         """
         if alias is not None:
@@ -925,7 +1234,7 @@ class RouteEnvironmentInfo(dict):
     @pulumi.getter
     def alias(self) -> Optional[_builtins.str]:
         """
-        The alias of the environment name.
+        (String) The alias of the environment name.
         """
         return pulumi.get(self, "alias")
 
@@ -949,7 +1258,7 @@ class RouteEnvironmentInfo(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -988,9 +1297,9 @@ class RouteEnvironmentInfoGatewayInfo(dict):
                  gateway_id: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str gateway_edition: The edition of the gateway instance.
-        :param _builtins.str gateway_id: The ID of the Cloud-native API Gateway.
-        :param _builtins.str name: The name of the second-level domain name.
+        :param _builtins.str gateway_edition: (String) The edition of the gateway instance.
+        :param _builtins.str gateway_id: (String) The ID of the Cloud-native API Gateway.
+        :param _builtins.str name: (String) The name of the second-level domain name.
         """
         if gateway_edition is not None:
             pulumi.set(__self__, "gateway_edition", gateway_edition)
@@ -1003,7 +1312,7 @@ class RouteEnvironmentInfoGatewayInfo(dict):
     @pulumi.getter(name="gatewayEdition")
     def gateway_edition(self) -> Optional[_builtins.str]:
         """
-        The edition of the gateway instance.
+        (String) The edition of the gateway instance.
         """
         return pulumi.get(self, "gateway_edition")
 
@@ -1011,7 +1320,7 @@ class RouteEnvironmentInfoGatewayInfo(dict):
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Cloud-native API Gateway.
+        (String) The ID of the Cloud-native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -1019,7 +1328,7 @@ class RouteEnvironmentInfoGatewayInfo(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1051,10 +1360,10 @@ class RouteEnvironmentInfoSubDomain(dict):
                  network_type: Optional[_builtins.str] = None,
                  protocol: Optional[_builtins.str] = None):
         """
-        :param _builtins.str domain_id: The ID of the second-level domain name.
-        :param _builtins.str name: The name of the second-level domain name.
-        :param _builtins.str network_type: The domain access type, such as Intranet or Internet.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
+        :param _builtins.str domain_id: (String) The ID of the second-level domain name.
+        :param _builtins.str name: (String) The name of the second-level domain name.
+        :param _builtins.str network_type: (String) The domain access type, such as Intranet or Internet.
+        :param _builtins.str protocol: (String) The domain protocol, such as HTTP or HTTPS.
         """
         if domain_id is not None:
             pulumi.set(__self__, "domain_id", domain_id)
@@ -1069,7 +1378,7 @@ class RouteEnvironmentInfoSubDomain(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the second-level domain name.
+        (String) The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -1077,7 +1386,7 @@ class RouteEnvironmentInfoSubDomain(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1085,7 +1394,7 @@ class RouteEnvironmentInfoSubDomain(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The domain access type, such as Intranet or Internet.
+        (String) The domain access type, such as Intranet or Internet.
         """
         return pulumi.get(self, "network_type")
 
@@ -1093,7 +1402,7 @@ class RouteEnvironmentInfoSubDomain(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -1128,7 +1437,7 @@ class RouteMatch(dict):
         """
         :param Sequence['RouteMatchHeaderArgs'] headers: The list of HTTP request header matching rules. See `headers` below.
         :param _builtins.bool ignore_uri_case: Specifies whether the path is case-sensitive.
-        :param Sequence[_builtins.str] methods: The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+        :param Sequence[_builtins.str] methods: The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
         :param 'RouteMatchPathArgs' path: The path rule. See `path` below.
         :param Sequence['RouteMatchQueryParamArgs'] query_params: The matching rules for query parameters. See `query_params` below.
         """
@@ -1163,7 +1472,7 @@ class RouteMatch(dict):
     @pulumi.getter
     def methods(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+        The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
         """
         return pulumi.get(self, "methods")
 
@@ -1191,8 +1500,8 @@ class RouteMatchHeader(dict):
                  type: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the second-level domain name.
-        :param _builtins.str type: The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        :param _builtins.str name: (String) The name of the second-level domain name.
+        :param _builtins.str type: The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         :param _builtins.str value: The query parameter value that incoming requests must supply to be routed by this route.
         """
         if name is not None:
@@ -1206,7 +1515,7 @@ class RouteMatchHeader(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1214,7 +1523,7 @@ class RouteMatchHeader(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         """
         return pulumi.get(self, "type")
 
@@ -1233,7 +1542,7 @@ class RouteMatchPath(dict):
                  type: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        :param _builtins.str type: The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         :param _builtins.str value: The query parameter value that incoming requests must supply to be routed by this route.
         """
         if type is not None:
@@ -1245,7 +1554,7 @@ class RouteMatchPath(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         """
         return pulumi.get(self, "type")
 
@@ -1265,8 +1574,8 @@ class RouteMatchQueryParam(dict):
                  type: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: The name of the second-level domain name.
-        :param _builtins.str type: The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        :param _builtins.str name: (String) The name of the second-level domain name.
+        :param _builtins.str type: The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         :param _builtins.str value: The query parameter value that incoming requests must supply to be routed by this route.
         """
         if name is not None:
@@ -1280,7 +1589,7 @@ class RouteMatchQueryParam(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1288,7 +1597,7 @@ class RouteMatchQueryParam(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         """
         return pulumi.get(self, "type")
 
@@ -1584,8 +1893,8 @@ class ServicePort(dict):
                  port: Optional[_builtins.int] = None,
                  protocol: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: Port name.
-        :param _builtins.int port: Port number.
+        :param _builtins.str name: (String) Port name.
+        :param _builtins.int port: (Int) Port number.
         :param _builtins.str protocol: Service protocol.
                
                > **NOTE:** The parameter `protocol` is immutable after resource creation. Changing it after creation has no effect.
@@ -1601,7 +1910,7 @@ class ServicePort(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Port name.
+        (String) Port name.
         """
         return pulumi.get(self, "name")
 
@@ -1609,7 +1918,7 @@ class ServicePort(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        Port number.
+        (Int) Port number.
         """
         return pulumi.get(self, "port")
 
@@ -1629,7 +1938,9 @@ class SourceK8sSourceInfo(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "clusterId":
+        if key == "authorizeSecurityGroupRules":
+            suggest = "authorize_security_group_rules"
+        elif key == "clusterId":
             suggest = "cluster_id"
 
         if suggest:
@@ -1644,12 +1955,24 @@ class SourceK8sSourceInfo(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 authorize_security_group_rules: Optional[Sequence['outputs.SourceK8sSourceInfoAuthorizeSecurityGroupRule']] = None,
                  cluster_id: Optional[_builtins.str] = None):
         """
+        :param Sequence['SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs'] authorize_security_group_rules: The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorize_security_group_rules` below.
         :param _builtins.str cluster_id: The ID of the ACK cluster.
         """
+        if authorize_security_group_rules is not None:
+            pulumi.set(__self__, "authorize_security_group_rules", authorize_security_group_rules)
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizeSecurityGroupRules")
+    def authorize_security_group_rules(self) -> Optional[Sequence['outputs.SourceK8sSourceInfoAuthorizeSecurityGroupRule']]:
+        """
+        The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorize_security_group_rules` below.
+        """
+        return pulumi.get(self, "authorize_security_group_rules")
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -1658,6 +1981,68 @@ class SourceK8sSourceInfo(dict):
         The ID of the ACK cluster.
         """
         return pulumi.get(self, "cluster_id")
+
+
+@pulumi.output_type
+class SourceK8sSourceInfoAuthorizeSecurityGroupRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "portRanges":
+            suggest = "port_ranges"
+        elif key == "securityGroupId":
+            suggest = "security_group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SourceK8sSourceInfoAuthorizeSecurityGroupRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SourceK8sSourceInfoAuthorizeSecurityGroupRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SourceK8sSourceInfoAuthorizeSecurityGroupRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 description: Optional[_builtins.str] = None,
+                 port_ranges: Optional[Sequence[_builtins.str]] = None,
+                 security_group_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str description: The description of the security group authorization rule.
+        :param Sequence[_builtins.str] port_ranges: The port ranges to authorize, for example `8080/8082`.
+        :param _builtins.str security_group_id: The ID of the security group to authorize.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if port_ranges is not None:
+            pulumi.set(__self__, "port_ranges", port_ranges)
+        if security_group_id is not None:
+            pulumi.set(__self__, "security_group_id", security_group_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        The description of the security group authorization rule.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="portRanges")
+    def port_ranges(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The port ranges to authorize, for example `8080/8082`.
+        """
+        return pulumi.get(self, "port_ranges")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupId")
+    def security_group_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the security group to authorize.
+        """
+        return pulumi.get(self, "security_group_id")
 
 
 @pulumi.output_type
@@ -1686,8 +2071,8 @@ class SourceNacosSourceInfo(dict):
                  cluster_id: Optional[_builtins.str] = None,
                  instance_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str address: The access address of the Nacos instance.
-        :param _builtins.str cluster_id: The ID of the Nacos cluster.
+        :param _builtins.str address: (String) The access address of the Nacos instance.
+        :param _builtins.str cluster_id: (String) The ID of the Nacos cluster.
         :param _builtins.str instance_id: The ID of the MSE Nacos instance.
         """
         if address is not None:
@@ -1701,7 +2086,7 @@ class SourceNacosSourceInfo(dict):
     @pulumi.getter
     def address(self) -> Optional[_builtins.str]:
         """
-        The access address of the Nacos instance.
+        (String) The access address of the Nacos instance.
         """
         return pulumi.get(self, "address")
 
@@ -1709,7 +2094,7 @@ class SourceNacosSourceInfo(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Nacos cluster.
+        (String) The ID of the Nacos cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -1736,16 +2121,16 @@ class GetAiModelProvidersProviderResult(dict):
                  source: _builtins.str,
                  update_time: _builtins.str):
         """
-        :param Sequence['GetAiModelProvidersProviderBoundServiceArgs'] bound_services: A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
-        :param _builtins.str display_name: Model supplier presentation name.
+        :param Sequence['GetAiModelProvidersProviderBoundServiceArgs'] bound_services: A list of AI service summaries currently bound to this model vendor.
+        :param _builtins.str display_name: (String) Model supplier presentation name.
         :param _builtins.str gateway_id: The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param Sequence['GetAiModelProvidersProviderModelCardArgs'] model_cards: A list of model cards currently associated with the model supplier. Each element contains the following attributes:
-        :param _builtins.int model_count: The number of model cards currently associated with the model supplier.
-        :param _builtins.str model_provider: The model provider identifier.
-        :param _builtins.str model_provider_id: The first ID of the resource.
-        :param _builtins.str source: The model source.
-        :param _builtins.str update_time: The last update time of the model card.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param Sequence['GetAiModelProvidersProviderModelCardArgs'] model_cards: A list of model cards currently associated with the model supplier.
+        :param _builtins.int model_count: (Int) The number of model cards currently associated with the model supplier.
+        :param _builtins.str model_provider: (String) The model provider identifier.
+        :param _builtins.str model_provider_id: (String) The first ID of the resource.
+        :param _builtins.str source: (String) The model source.
+        :param _builtins.str update_time: (String) The last update time of the model card.
         """
         pulumi.set(__self__, "bound_services", bound_services)
         pulumi.set(__self__, "display_name", display_name)
@@ -1762,7 +2147,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="boundServices")
     def bound_services(self) -> Sequence['outputs.GetAiModelProvidersProviderBoundServiceResult']:
         """
-        A list of AI service summaries currently bound to this model vendor. Each element contains the following attributes:
+        A list of AI service summaries currently bound to this model vendor.
         """
         return pulumi.get(self, "bound_services")
 
@@ -1770,7 +2155,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        Model supplier presentation name.
+        (String) Model supplier presentation name.
         """
         return pulumi.get(self, "display_name")
 
@@ -1786,7 +2171,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -1794,7 +2179,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="modelCards")
     def model_cards(self) -> Sequence['outputs.GetAiModelProvidersProviderModelCardResult']:
         """
-        A list of model cards currently associated with the model supplier. Each element contains the following attributes:
+        A list of model cards currently associated with the model supplier.
         """
         return pulumi.get(self, "model_cards")
 
@@ -1802,7 +2187,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="modelCount")
     def model_count(self) -> _builtins.int:
         """
-        The number of model cards currently associated with the model supplier.
+        (Int) The number of model cards currently associated with the model supplier.
         """
         return pulumi.get(self, "model_count")
 
@@ -1810,7 +2195,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="modelProvider")
     def model_provider(self) -> _builtins.str:
         """
-        The model provider identifier.
+        (String) The model provider identifier.
         """
         return pulumi.get(self, "model_provider")
 
@@ -1818,7 +2203,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="modelProviderId")
     def model_provider_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "model_provider_id")
 
@@ -1826,7 +2211,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        The model source.
+        (String) The model source.
         """
         return pulumi.get(self, "source")
 
@@ -1834,7 +2219,7 @@ class GetAiModelProvidersProviderResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The last update time of the model card.
+        (String) The last update time of the model card.
         """
         return pulumi.get(self, "update_time")
 
@@ -1853,16 +2238,16 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
                  source_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str express_type: The express type of the AI service.
-        :param _builtins.str group_name: The group name of the AI service.
-        :param _builtins.str name: The name of the AI service.
-        :param _builtins.str namespace: The namespace of the AI service.
-        :param _builtins.str pai_workspace_id: The PAI workspace ID.
-        :param _builtins.str pai_workspace_name: The PAI workspace name.
-        :param _builtins.str qualifier: The qualifier of the AI service.
-        :param _builtins.str service_id: The ID of the AI service.
-        :param _builtins.str source_type: The source type of the AI service.
-        :param _builtins.str status: The status of the AI service.
+        :param _builtins.str express_type: (String) The express type of the AI service.
+        :param _builtins.str group_name: (String) The group name of the AI service.
+        :param _builtins.str name: (String) The name of the AI service.
+        :param _builtins.str namespace: (String) The namespace of the AI service.
+        :param _builtins.str pai_workspace_id: (String) The PAI workspace ID.
+        :param _builtins.str pai_workspace_name: (String) The PAI workspace name.
+        :param _builtins.str qualifier: (String) The qualifier of the AI service.
+        :param _builtins.str service_id: (String) The ID of the AI service.
+        :param _builtins.str source_type: (String) The source type of the AI service.
+        :param _builtins.str status: (String) The status of the AI service.
         """
         pulumi.set(__self__, "express_type", express_type)
         pulumi.set(__self__, "group_name", group_name)
@@ -1879,7 +2264,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter(name="expressType")
     def express_type(self) -> _builtins.str:
         """
-        The express type of the AI service.
+        (String) The express type of the AI service.
         """
         return pulumi.get(self, "express_type")
 
@@ -1887,7 +2272,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The group name of the AI service.
+        (String) The group name of the AI service.
         """
         return pulumi.get(self, "group_name")
 
@@ -1895,7 +2280,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the AI service.
+        (String) The name of the AI service.
         """
         return pulumi.get(self, "name")
 
@@ -1903,7 +2288,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The namespace of the AI service.
+        (String) The namespace of the AI service.
         """
         return pulumi.get(self, "namespace")
 
@@ -1911,7 +2296,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter(name="paiWorkspaceId")
     def pai_workspace_id(self) -> _builtins.str:
         """
-        The PAI workspace ID.
+        (String) The PAI workspace ID.
         """
         return pulumi.get(self, "pai_workspace_id")
 
@@ -1919,7 +2304,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter(name="paiWorkspaceName")
     def pai_workspace_name(self) -> _builtins.str:
         """
-        The PAI workspace name.
+        (String) The PAI workspace name.
         """
         return pulumi.get(self, "pai_workspace_name")
 
@@ -1927,7 +2312,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter
     def qualifier(self) -> _builtins.str:
         """
-        The qualifier of the AI service.
+        (String) The qualifier of the AI service.
         """
         return pulumi.get(self, "qualifier")
 
@@ -1935,7 +2320,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        The ID of the AI service.
+        (String) The ID of the AI service.
         """
         return pulumi.get(self, "service_id")
 
@@ -1943,7 +2328,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The source type of the AI service.
+        (String) The source type of the AI service.
         """
         return pulumi.get(self, "source_type")
 
@@ -1951,7 +2336,7 @@ class GetAiModelProvidersProviderBoundServiceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the AI service.
+        (String) The status of the AI service.
         """
         return pulumi.get(self, "status")
 
@@ -1967,11 +2352,11 @@ class GetAiModelProvidersProviderModelCardResult(dict):
                  update_time: _builtins.str):
         """
         :param _builtins.str gateway_id: The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
-        :param _builtins.str model_card_id: The ID of the model card.
-        :param _builtins.str model_name: The model name.
-        :param _builtins.str model_provider: The model provider identifier.
-        :param _builtins.str source: The model source.
-        :param _builtins.str update_time: The last update time of the model card.
+        :param _builtins.str model_card_id: (String) The ID of the model card.
+        :param _builtins.str model_name: (String) The model name.
+        :param _builtins.str model_provider: (String) The model provider identifier.
+        :param _builtins.str source: (String) The model source.
+        :param _builtins.str update_time: (String) The last update time of the model card.
         """
         pulumi.set(__self__, "gateway_id", gateway_id)
         pulumi.set(__self__, "model_card_id", model_card_id)
@@ -1992,7 +2377,7 @@ class GetAiModelProvidersProviderModelCardResult(dict):
     @pulumi.getter(name="modelCardId")
     def model_card_id(self) -> _builtins.str:
         """
-        The ID of the model card.
+        (String) The ID of the model card.
         """
         return pulumi.get(self, "model_card_id")
 
@@ -2000,7 +2385,7 @@ class GetAiModelProvidersProviderModelCardResult(dict):
     @pulumi.getter(name="modelName")
     def model_name(self) -> _builtins.str:
         """
-        The model name.
+        (String) The model name.
         """
         return pulumi.get(self, "model_name")
 
@@ -2008,7 +2393,7 @@ class GetAiModelProvidersProviderModelCardResult(dict):
     @pulumi.getter(name="modelProvider")
     def model_provider(self) -> _builtins.str:
         """
-        The model provider identifier.
+        (String) The model provider identifier.
         """
         return pulumi.get(self, "model_provider")
 
@@ -2016,7 +2401,7 @@ class GetAiModelProvidersProviderModelCardResult(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        The model source.
+        (String) The model source.
         """
         return pulumi.get(self, "source")
 
@@ -2024,9 +2409,93 @@ class GetAiModelProvidersProviderModelCardResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The last update time of the model card.
+        (String) The last update time of the model card.
         """
         return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetConsumerGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 consumer_count: _builtins.int,
+                 consumer_group_id: _builtins.str,
+                 create_timestamp: _builtins.int,
+                 description: _builtins.str,
+                 gateway_type: _builtins.str,
+                 id: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.int consumer_count: The number of consumers in the consumer group.
+        :param _builtins.str consumer_group_id: The consumer group ID.
+        :param _builtins.int create_timestamp: The creation timestamp of the consumer group.
+        :param _builtins.str description: The consumer group description.
+        :param _builtins.str gateway_type: The type of the gateway. Valid values: `API`, `AI`. The ListConsumerGroups API requires this parameter.
+        :param _builtins.str id: The ID of the Consumer Group.
+        :param _builtins.str name: The consumer group name.
+        """
+        pulumi.set(__self__, "consumer_count", consumer_count)
+        pulumi.set(__self__, "consumer_group_id", consumer_group_id)
+        pulumi.set(__self__, "create_timestamp", create_timestamp)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "gateway_type", gateway_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="consumerCount")
+    def consumer_count(self) -> _builtins.int:
+        """
+        The number of consumers in the consumer group.
+        """
+        return pulumi.get(self, "consumer_count")
+
+    @_builtins.property
+    @pulumi.getter(name="consumerGroupId")
+    def consumer_group_id(self) -> _builtins.str:
+        """
+        The consumer group ID.
+        """
+        return pulumi.get(self, "consumer_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="createTimestamp")
+    def create_timestamp(self) -> _builtins.int:
+        """
+        The creation timestamp of the consumer group.
+        """
+        return pulumi.get(self, "create_timestamp")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        The consumer group description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="gatewayType")
+    def gateway_type(self) -> _builtins.str:
+        """
+        The type of the gateway. Valid values: `API`, `AI`. The ListConsumerGroups API requires this parameter.
+        """
+        return pulumi.get(self, "gateway_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The ID of the Consumer Group.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The consumer group name.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type
@@ -2048,21 +2517,21 @@ class GetDomainsDomainResult(dict):
                  tls_max: _builtins.str,
                  tls_min: _builtins.str):
         """
-        :param _builtins.str ca_cert_identifier: **NOTE:** This field is only available when `enable_details` is `true`. CA certificate identifier.
-        :param _builtins.str cert_identifier: tls cert identifier.
-        :param _builtins.str client_ca_cert: client CA certificate.
-        :param _builtins.str domain_id: domain id.
-        :param _builtins.str domain_name: domain name.
-        :param _builtins.str domain_scope: domain scope.
-        :param _builtins.bool force_https: Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
-        :param _builtins.str http2_option: **NOTE:** This field is only available when `enable_details` is `true`. Whether to enable http2 settings.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.bool m_tls_enabled: Whether to enable mTLS mutual authentication.
-        :param _builtins.str protocol: Protocol, HTTP/HTTPS.
+        :param _builtins.str ca_cert_identifier: (String) CA certificate identifier.
+        :param _builtins.str cert_identifier: (String) tls cert identifier.
+        :param _builtins.str client_ca_cert: (String) client CA certificate.
+        :param _builtins.str domain_id: (String) domain id.
+        :param _builtins.str domain_name: (String) domain name.
+        :param _builtins.str domain_scope: (String) domain scope.
+        :param _builtins.bool force_https: (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+        :param _builtins.str http2_option: (String) Whether to enable http2 settings.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.bool m_tls_enabled: (Bool) Whether to enable mTLS mutual authentication.
+        :param _builtins.str protocol: (String) Protocol, HTTP/HTTPS.
         :param _builtins.str resource_group_id: The ID of the resource group
-        :param Sequence['GetDomainsDomainTlsCipherSuitesConfigArgs'] tls_cipher_suites_configs: **NOTE:** This field is only available when `enable_details` is `true`. TlsCipherSuitesConfig.
-        :param _builtins.str tls_max: **NOTE:** This field is only available when `enable_details` is `true`. The maximum version of the TLS protocol.
-        :param _builtins.str tls_min: **NOTE:** This field is only available when `enable_details` is `true`. The minimum version of the TLS protocol.
+        :param Sequence['GetDomainsDomainTlsCipherSuitesConfigArgs'] tls_cipher_suites_configs: TlsCipherSuitesConfig.
+        :param _builtins.str tls_max: (String) The maximum version of the TLS protocol.
+        :param _builtins.str tls_min: (String) The minimum version of the TLS protocol.
         """
         pulumi.set(__self__, "ca_cert_identifier", ca_cert_identifier)
         pulumi.set(__self__, "cert_identifier", cert_identifier)
@@ -2084,7 +2553,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="caCertIdentifier")
     def ca_cert_identifier(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. CA certificate identifier.
+        (String) CA certificate identifier.
         """
         return pulumi.get(self, "ca_cert_identifier")
 
@@ -2092,7 +2561,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> _builtins.str:
         """
-        tls cert identifier.
+        (String) tls cert identifier.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -2100,7 +2569,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="clientCaCert")
     def client_ca_cert(self) -> _builtins.str:
         """
-        client CA certificate.
+        (String) client CA certificate.
         """
         return pulumi.get(self, "client_ca_cert")
 
@@ -2108,7 +2577,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        domain id.
+        (String) domain id.
         """
         return pulumi.get(self, "domain_id")
 
@@ -2116,7 +2585,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        domain name.
+        (String) domain name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -2124,7 +2593,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainScope")
     def domain_scope(self) -> _builtins.str:
         """
-        domain scope.
+        (String) domain scope.
         """
         return pulumi.get(self, "domain_scope")
 
@@ -2132,7 +2601,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="forceHttps")
     def force_https(self) -> _builtins.bool:
         """
-        Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
+        (Bool) Set the HTTPS protocol type and whether to enable forced HTTPS redirection.
         """
         return pulumi.get(self, "force_https")
 
@@ -2140,7 +2609,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="http2Option")
     def http2_option(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Whether to enable http2 settings.
+        (String) Whether to enable http2 settings.
         """
         return pulumi.get(self, "http2_option")
 
@@ -2148,7 +2617,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2156,7 +2625,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="mTlsEnabled")
     def m_tls_enabled(self) -> _builtins.bool:
         """
-        Whether to enable mTLS mutual authentication.
+        (Bool) Whether to enable mTLS mutual authentication.
         """
         return pulumi.get(self, "m_tls_enabled")
 
@@ -2164,7 +2633,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Protocol, HTTP/HTTPS.
+        (String) Protocol, HTTP/HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -2180,7 +2649,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="tlsCipherSuitesConfigs")
     def tls_cipher_suites_configs(self) -> Sequence['outputs.GetDomainsDomainTlsCipherSuitesConfigResult']:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. TlsCipherSuitesConfig.
+        TlsCipherSuitesConfig.
         """
         return pulumi.get(self, "tls_cipher_suites_configs")
 
@@ -2188,7 +2657,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="tlsMax")
     def tls_max(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The maximum version of the TLS protocol.
+        (String) The maximum version of the TLS protocol.
         """
         return pulumi.get(self, "tls_max")
 
@@ -2196,7 +2665,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="tlsMin")
     def tls_min(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The minimum version of the TLS protocol.
+        (String) The minimum version of the TLS protocol.
         """
         return pulumi.get(self, "tls_min")
 
@@ -2207,7 +2676,7 @@ class GetDomainsDomainTlsCipherSuitesConfigResult(dict):
                  config_type: _builtins.str,
                  tls_cipher_suites: Sequence['outputs.GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteResult']):
         """
-        :param _builtins.str config_type: config type, Default or Custom.
+        :param _builtins.str config_type: (String) config type, Default or Custom.
         :param Sequence['GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteArgs'] tls_cipher_suites: tls Cipher Suite.
         """
         pulumi.set(__self__, "config_type", config_type)
@@ -2217,7 +2686,7 @@ class GetDomainsDomainTlsCipherSuitesConfigResult(dict):
     @pulumi.getter(name="configType")
     def config_type(self) -> _builtins.str:
         """
-        config type, Default or Custom.
+        (String) config type, Default or Custom.
         """
         return pulumi.get(self, "config_type")
 
@@ -2236,8 +2705,8 @@ class GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteResult(dict):
                  name: _builtins.str,
                  support_versions: Sequence[_builtins.str]):
         """
-        :param _builtins.str name: cipher suite name.
-        :param Sequence[_builtins.str] support_versions: support versions.
+        :param _builtins.str name: (String) cipher suite name.
+        :param Sequence[_builtins.str] support_versions: (List) support versions.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "support_versions", support_versions)
@@ -2246,7 +2715,7 @@ class GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        cipher suite name.
+        (String) cipher suite name.
         """
         return pulumi.get(self, "name")
 
@@ -2254,7 +2723,7 @@ class GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuiteResult(dict):
     @pulumi.getter(name="supportVersions")
     def support_versions(self) -> Sequence[_builtins.str]:
         """
-        support versions.
+        (List) support versions.
         """
         return pulumi.get(self, "support_versions")
 
@@ -2286,28 +2755,28 @@ class GetGatewaysGatewayResult(dict):
                  vswitches: Sequence['outputs.GetGatewaysGatewayVswitchResult'],
                  zones: Sequence['outputs.GetGatewaysGatewayZoneResult']):
         """
-        :param _builtins.str create_from: The source from which the gateway was created.
-        :param _builtins.int create_time: Creation timestamp.
-        :param Sequence['GetGatewaysGatewayEnvironmentArgs'] environments: **NOTE:** This field is only available when `enable_details` is `true`. The list of environments associated with the gateway.
-        :param _builtins.int expire_time: Timestamp indicating when the subscription expires.
-        :param _builtins.str gateway_edition: Gateway instance edition:.
+        :param _builtins.str create_from: (String) The source from which the gateway was created.
+        :param _builtins.int create_time: (Int) Creation timestamp.
+        :param Sequence['GetGatewaysGatewayEnvironmentArgs'] environments: The list of environments associated with the gateway.
+        :param _builtins.int expire_time: (Int) Timestamp indicating when the subscription expires.
+        :param _builtins.str gateway_edition: (String) Gateway instance edition:.
         :param _builtins.str gateway_id: Cloud-native API gateway ID.
         :param _builtins.str gateway_name: The name of the gateway.
-        :param _builtins.str gateway_type: The gateway type.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str gateway_type: (String) The gateway type.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetGatewaysGatewayLoadBalancerArgs'] load_balancers: The list of Gateway ingress addresses.
-        :param _builtins.str payment_type: Payment type:.
+        :param _builtins.str payment_type: (String) Payment type:.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param Sequence['GetGatewaysGatewaySecurityGroupArgs'] security_groups: Security group of the gateway.
-        :param _builtins.str spec: Gateway specification:.
-        :param _builtins.str status: Gateway status:.
+        :param _builtins.str spec: (String) Gateway specification:.
+        :param _builtins.str status: (String) Load balancer status:.
         :param Sequence['GetGatewaysGatewaySubDomainInfoArgs'] sub_domain_infos: List of second-level domain names.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str target_version: The target version of the gateway instance.
-        :param _builtins.int update_time: The timestamp when the resource was last updated.
-        :param _builtins.str version: The current running version of the gateway instance.
+        :param _builtins.str target_version: (String) The target version of the gateway instance.
+        :param _builtins.int update_time: (Int) The timestamp when the resource was last updated.
+        :param _builtins.str version: (String) The current running version of the gateway instance.
         :param Sequence['GetGatewaysGatewayVpcArgs'] vpcs: The Virtual Private Cloud (VPC) associated with the gateway.
-        :param Sequence['GetGatewaysGatewayVswitchArgs'] vswitches: **NOTE:** This field is only available when `enable_details` is `true`. The vSwitch associated with the gateway.
+        :param Sequence['GetGatewaysGatewayVswitchArgs'] vswitches: The vSwitch associated with the gateway.
         :param Sequence['GetGatewaysGatewayZoneArgs'] zones: The list of zones associated with the gateway.
         """
         pulumi.set(__self__, "create_from", create_from)
@@ -2338,7 +2807,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="createFrom")
     def create_from(self) -> _builtins.str:
         """
-        The source from which the gateway was created.
+        (String) The source from which the gateway was created.
         """
         return pulumi.get(self, "create_from")
 
@@ -2346,7 +2815,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        Creation timestamp.
+        (Int) Creation timestamp.
         """
         return pulumi.get(self, "create_time")
 
@@ -2354,7 +2823,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def environments(self) -> Sequence['outputs.GetGatewaysGatewayEnvironmentResult']:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The list of environments associated with the gateway.
+        The list of environments associated with the gateway.
         """
         return pulumi.get(self, "environments")
 
@@ -2362,7 +2831,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.int:
         """
-        Timestamp indicating when the subscription expires.
+        (Int) Timestamp indicating when the subscription expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -2370,7 +2839,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayEdition")
     def gateway_edition(self) -> _builtins.str:
         """
-        Gateway instance edition:.
+        (String) Gateway instance edition:.
         """
         return pulumi.get(self, "gateway_edition")
 
@@ -2394,7 +2863,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> _builtins.str:
         """
-        The gateway type.
+        (String) The gateway type.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -2402,7 +2871,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2418,7 +2887,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        Payment type:.
+        (String) Payment type:.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2442,7 +2911,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        Gateway specification:.
+        (String) Gateway specification:.
         """
         return pulumi.get(self, "spec")
 
@@ -2450,7 +2919,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Gateway status:.
+        (String) Load balancer status:.
         """
         return pulumi.get(self, "status")
 
@@ -2474,7 +2943,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="targetVersion")
     def target_version(self) -> _builtins.str:
         """
-        The target version of the gateway instance.
+        (String) The target version of the gateway instance.
         """
         return pulumi.get(self, "target_version")
 
@@ -2482,7 +2951,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.int:
         """
-        The timestamp when the resource was last updated.
+        (Int) The timestamp when the resource was last updated.
         """
         return pulumi.get(self, "update_time")
 
@@ -2490,7 +2959,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The current running version of the gateway instance.
+        (String) The current running version of the gateway instance.
         """
         return pulumi.get(self, "version")
 
@@ -2506,7 +2975,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def vswitches(self) -> Sequence['outputs.GetGatewaysGatewayVswitchResult']:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The vSwitch associated with the gateway.
+        The vSwitch associated with the gateway.
         """
         return pulumi.get(self, "vswitches")
 
@@ -2526,9 +2995,9 @@ class GetGatewaysGatewayEnvironmentResult(dict):
                  environment_id: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str alias: The alias of the environment.
-        :param _builtins.str environment_id: The ID of the environment.
-        :param _builtins.str name: **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        :param _builtins.str alias: (String) The alias of the environment.
+        :param _builtins.str environment_id: (String) The ID of the environment.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
         """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "environment_id", environment_id)
@@ -2538,7 +3007,7 @@ class GetGatewaysGatewayEnvironmentResult(dict):
     @pulumi.getter
     def alias(self) -> _builtins.str:
         """
-        The alias of the environment.
+        (String) The alias of the environment.
         """
         return pulumi.get(self, "alias")
 
@@ -2546,7 +3015,7 @@ class GetGatewaysGatewayEnvironmentResult(dict):
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> _builtins.str:
         """
-        The ID of the environment.
+        (String) The ID of the environment.
         """
         return pulumi.get(self, "environment_id")
 
@@ -2554,7 +3023,7 @@ class GetGatewaysGatewayEnvironmentResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -2574,17 +3043,17 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
                  status: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str address: The address of the load balancer for the gateway.
-        :param _builtins.str address_ip_version: IP version:.
-        :param _builtins.str address_type: Load balancer address type:.
-        :param _builtins.bool gateway_default: Indicates whether this is the default ingress address of the gateway.
-        :param Sequence[_builtins.str] ipv4_addresses: The list of IPv4 addresses.
-        :param Sequence[_builtins.str] ipv6_addresses: The list of IPv6 addresses.
-        :param _builtins.str load_balancer_id: The ID of the load balancer associated with the gateway.
-        :param _builtins.str mode: Load balancing provisioning mode for the gateway:.
+        :param _builtins.str address: (String) The address of the load balancer for the gateway.
+        :param _builtins.str address_ip_version: (String) IP version:.
+        :param _builtins.str address_type: (String) Load balancer address type:.
+        :param _builtins.bool gateway_default: (Bool) Indicates whether this is the default ingress address of the gateway.
+        :param Sequence[_builtins.str] ipv4_addresses: (List) The list of IPv4 addresses.
+        :param Sequence[_builtins.str] ipv6_addresses: (List) The list of IPv6 addresses.
+        :param _builtins.str load_balancer_id: (String) The ID of the load balancer associated with the gateway.
+        :param _builtins.str mode: (String) Load balancing provisioning mode for the gateway:.
         :param Sequence['GetGatewaysGatewayLoadBalancerPortArgs'] ports: The list of listening ports.
-        :param _builtins.str status: Gateway status:.
-        :param _builtins.str type: Load balancer type:.
+        :param _builtins.str status: (String) Load balancer status:.
+        :param _builtins.str type: (String) Load balancer type:.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "address_ip_version", address_ip_version)
@@ -2602,7 +3071,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter
     def address(self) -> _builtins.str:
         """
-        The address of the load balancer for the gateway.
+        (String) The address of the load balancer for the gateway.
         """
         return pulumi.get(self, "address")
 
@@ -2610,7 +3079,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> _builtins.str:
         """
-        IP version:.
+        (String) IP version:.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -2618,7 +3087,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter(name="addressType")
     def address_type(self) -> _builtins.str:
         """
-        Load balancer address type:.
+        (String) Load balancer address type:.
         """
         return pulumi.get(self, "address_type")
 
@@ -2626,7 +3095,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter(name="gatewayDefault")
     def gateway_default(self) -> _builtins.bool:
         """
-        Indicates whether this is the default ingress address of the gateway.
+        (Bool) Indicates whether this is the default ingress address of the gateway.
         """
         return pulumi.get(self, "gateway_default")
 
@@ -2634,7 +3103,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Sequence[_builtins.str]:
         """
-        The list of IPv4 addresses.
+        (List) The list of IPv4 addresses.
         """
         return pulumi.get(self, "ipv4_addresses")
 
@@ -2642,7 +3111,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> Sequence[_builtins.str]:
         """
-        The list of IPv6 addresses.
+        (List) The list of IPv6 addresses.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -2650,7 +3119,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> _builtins.str:
         """
-        The ID of the load balancer associated with the gateway.
+        (String) The ID of the load balancer associated with the gateway.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -2658,7 +3127,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        Load balancing provisioning mode for the gateway:.
+        (String) Load balancing provisioning mode for the gateway:.
         """
         return pulumi.get(self, "mode")
 
@@ -2674,7 +3143,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Gateway status:.
+        (String) Load balancer status:.
         """
         return pulumi.get(self, "status")
 
@@ -2682,7 +3151,7 @@ class GetGatewaysGatewayLoadBalancerResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Load balancer type:.
+        (String) Load balancer type:.
         """
         return pulumi.get(self, "type")
 
@@ -2693,8 +3162,8 @@ class GetGatewaysGatewayLoadBalancerPortResult(dict):
                  port: _builtins.int,
                  protocol: _builtins.str):
         """
-        :param _builtins.int port: The port number of the load balancer listener.
-        :param _builtins.str protocol: The protocol used by the secondary domain name.
+        :param _builtins.int port: (Int) The port number of the load balancer listener.
+        :param _builtins.str protocol: (String) The protocol used by the secondary domain name.
         """
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "protocol", protocol)
@@ -2703,7 +3172,7 @@ class GetGatewaysGatewayLoadBalancerPortResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port number of the load balancer listener.
+        (Int) The port number of the load balancer listener.
         """
         return pulumi.get(self, "port")
 
@@ -2711,7 +3180,7 @@ class GetGatewaysGatewayLoadBalancerPortResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol used by the secondary domain name.
+        (String) The protocol used by the secondary domain name.
         """
         return pulumi.get(self, "protocol")
 
@@ -2722,8 +3191,8 @@ class GetGatewaysGatewaySecurityGroupResult(dict):
                  name: _builtins.str,
                  security_group_id: _builtins.str):
         """
-        :param _builtins.str name: **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
-        :param _builtins.str security_group_id: The ID of the security group.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
+        :param _builtins.str security_group_id: (String) The ID of the security group.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "security_group_id", security_group_id)
@@ -2732,7 +3201,7 @@ class GetGatewaysGatewaySecurityGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -2740,7 +3209,7 @@ class GetGatewaysGatewaySecurityGroupResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -2753,10 +3222,10 @@ class GetGatewaysGatewaySubDomainInfoResult(dict):
                  network_type: _builtins.str,
                  protocol: _builtins.str):
         """
-        :param _builtins.str domain_id: The ID of the secondary domain name for the gateway.
-        :param _builtins.str name: **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
-        :param _builtins.str network_type: Network type:.
-        :param _builtins.str protocol: The protocol used by the secondary domain name.
+        :param _builtins.str domain_id: (String) The ID of the secondary domain name for the gateway.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
+        :param _builtins.str network_type: (String) Network type:.
+        :param _builtins.str protocol: (String) The protocol used by the secondary domain name.
         """
         pulumi.set(__self__, "domain_id", domain_id)
         pulumi.set(__self__, "name", name)
@@ -2767,7 +3236,7 @@ class GetGatewaysGatewaySubDomainInfoResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        The ID of the secondary domain name for the gateway.
+        (String) The ID of the secondary domain name for the gateway.
         """
         return pulumi.get(self, "domain_id")
 
@@ -2775,7 +3244,7 @@ class GetGatewaysGatewaySubDomainInfoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -2783,7 +3252,7 @@ class GetGatewaysGatewaySubDomainInfoResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Network type:.
+        (String) Network type:.
         """
         return pulumi.get(self, "network_type")
 
@@ -2791,7 +3260,7 @@ class GetGatewaysGatewaySubDomainInfoResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol used by the secondary domain name.
+        (String) The protocol used by the secondary domain name.
         """
         return pulumi.get(self, "protocol")
 
@@ -2802,8 +3271,8 @@ class GetGatewaysGatewayVpcResult(dict):
                  name: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str name: **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
-        :param _builtins.str vpc_id: The ID of the VPC network associated with the gateway.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
+        :param _builtins.str vpc_id: (String) The ID of the VPC network associated with the gateway.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -2812,7 +3281,7 @@ class GetGatewaysGatewayVpcResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -2820,7 +3289,7 @@ class GetGatewaysGatewayVpcResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC network associated with the gateway.
+        (String) The ID of the VPC network associated with the gateway.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2831,8 +3300,8 @@ class GetGatewaysGatewayVswitchResult(dict):
                  name: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str name: **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
-        :param _builtins.str vswitch_id: The ID of the virtual switch in the availability zone.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
+        :param _builtins.str vswitch_id: (String) The ID of the virtual switch in the availability zone.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "vswitch_id", vswitch_id)
@@ -2841,7 +3310,7 @@ class GetGatewaysGatewayVswitchResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -2849,7 +3318,7 @@ class GetGatewaysGatewayVswitchResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the virtual switch in the availability zone.
+        (String) The ID of the virtual switch in the availability zone.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2861,9 +3330,9 @@ class GetGatewaysGatewayZoneResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str name: **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
-        :param _builtins.str vswitch_id: The ID of the virtual switch in the availability zone.
-        :param _builtins.str zone_id: The ID of the availability zone for the gateway.
+        :param _builtins.str name: (String) The name of the availability zone for the gateway.
+        :param _builtins.str vswitch_id: (String) The ID of the virtual switch in the availability zone.
+        :param _builtins.str zone_id: (String) The ID of the availability zone for the gateway.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "vswitch_id", vswitch_id)
@@ -2873,7 +3342,7 @@ class GetGatewaysGatewayZoneResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -2881,7 +3350,7 @@ class GetGatewaysGatewayZoneResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the virtual switch in the availability zone.
+        (String) The ID of the virtual switch in the availability zone.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2889,9 +3358,265 @@ class GetGatewaysGatewayZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the availability zone for the gateway.
+        (String) The ID of the availability zone for the gateway.
         """
         return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetOperationsOperationResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.int,
+                 description: _builtins.str,
+                 http_api_id: _builtins.str,
+                 id: _builtins.str,
+                 method: _builtins.str,
+                 operation_id: _builtins.str,
+                 operation_name: _builtins.str,
+                 path: _builtins.str):
+        """
+        :param _builtins.int create_time: (Int) The creation timestamp of the operation, in milliseconds.
+        :param _builtins.str description: (String) The description of the operation.
+        :param _builtins.str http_api_id: The ID of the HTTP API whose operations are listed.
+        :param _builtins.str id: (String) The ID of the operation, in the format `<http_api_id>:<operation_id>`.
+        :param _builtins.str method: Filter results by HTTP method, for example `GET`. Valid values: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `TRACE` and `CONNECT`.
+        :param _builtins.str operation_id: (String) The ID of the operation.
+        :param _builtins.str operation_name: (String) The name of the operation.
+        :param _builtins.str path: (String) The path of the operation.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "http_api_id", http_api_id)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "method", method)
+        pulumi.set(__self__, "operation_id", operation_id)
+        pulumi.set(__self__, "operation_name", operation_name)
+        pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.int:
+        """
+        (Int) The creation timestamp of the operation, in milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (String) The description of the operation.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="httpApiId")
+    def http_api_id(self) -> _builtins.str:
+        """
+        The ID of the HTTP API whose operations are listed.
+        """
+        return pulumi.get(self, "http_api_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the operation, in the format `<http_api_id>:<operation_id>`.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def method(self) -> _builtins.str:
+        """
+        Filter results by HTTP method, for example `GET`. Valid values: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `TRACE` and `CONNECT`.
+        """
+        return pulumi.get(self, "method")
+
+    @_builtins.property
+    @pulumi.getter(name="operationId")
+    def operation_id(self) -> _builtins.str:
+        """
+        (String) The ID of the operation.
+        """
+        return pulumi.get(self, "operation_id")
+
+    @_builtins.property
+    @pulumi.getter(name="operationName")
+    def operation_name(self) -> _builtins.str:
+        """
+        (String) The name of the operation.
+        """
+        return pulumi.get(self, "operation_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        (String) The path of the operation.
+        """
+        return pulumi.get(self, "path")
+
+
+@pulumi.output_type
+class GetPluginAttachmentsAttachmentResult(dict):
+    def __init__(__self__, *,
+                 attach_resource_id: _builtins.str,
+                 attach_resource_ids: Sequence[_builtins.str],
+                 attach_resource_names: Sequence[_builtins.str],
+                 attach_resource_parent_ids: Sequence[_builtins.str],
+                 attach_resource_type: _builtins.str,
+                 enable: _builtins.bool,
+                 environment_id: _builtins.str,
+                 execute_priority: _builtins.str,
+                 execute_stage: _builtins.str,
+                 plugin_attachment_id: _builtins.str,
+                 plugin_class_name: _builtins.str,
+                 plugin_class_type: _builtins.str,
+                 plugin_config: _builtins.str,
+                 plugin_id: _builtins.str):
+        """
+        :param _builtins.str attach_resource_id: The ID of an attachment target.
+        :param Sequence[_builtins.str] attach_resource_ids: (Computed, List) The IDs of the resources the plugin is attached to.
+        :param Sequence[_builtins.str] attach_resource_names: (Computed, List) The names of the attachment targets.
+        :param Sequence[_builtins.str] attach_resource_parent_ids: (Computed, List) The parent resource IDs of the attachment targets. Populated when `attach_resource_type` is a single `Operation` or `GatewayRoute` value (the provider requests `withParentResource=true`); for other or multiple types it may be empty.
+        :param _builtins.str attach_resource_type: The type of the attachment targets. Multiple types can be passed as a comma-separated string, for example `HttpApi,Operation`. Valid values: `HttpApi`, `Operation`, `GatewayRoute`, `Gateway`, `GatewayDomain`. A single `Operation` or `GatewayRoute` value also requests `withParentResource=true` so `attach_resource_parent_ids` is populated.
+        :param _builtins.bool enable: (Computed, Bool) Whether the plugin attachment is enabled.
+        :param _builtins.str environment_id: The ID of the APIG environment.
+        :param _builtins.str execute_priority: (Computed, String) The execution priority of the plugin.
+        :param _builtins.str execute_stage: (Computed, String) The execution stage of the plugin.
+        :param _builtins.str plugin_attachment_id: (Computed, String) The ID of the plugin attachment.
+        :param _builtins.str plugin_class_name: (Computed, String) The plugin class name.
+        :param _builtins.str plugin_class_type: (Computed, String) The plugin class type.
+        :param _builtins.str plugin_config: (Computed, String) The base64-encoded plugin configuration.
+        :param _builtins.str plugin_id: The ID of the plugin.
+        """
+        pulumi.set(__self__, "attach_resource_id", attach_resource_id)
+        pulumi.set(__self__, "attach_resource_ids", attach_resource_ids)
+        pulumi.set(__self__, "attach_resource_names", attach_resource_names)
+        pulumi.set(__self__, "attach_resource_parent_ids", attach_resource_parent_ids)
+        pulumi.set(__self__, "attach_resource_type", attach_resource_type)
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "environment_id", environment_id)
+        pulumi.set(__self__, "execute_priority", execute_priority)
+        pulumi.set(__self__, "execute_stage", execute_stage)
+        pulumi.set(__self__, "plugin_attachment_id", plugin_attachment_id)
+        pulumi.set(__self__, "plugin_class_name", plugin_class_name)
+        pulumi.set(__self__, "plugin_class_type", plugin_class_type)
+        pulumi.set(__self__, "plugin_config", plugin_config)
+        pulumi.set(__self__, "plugin_id", plugin_id)
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceId")
+    def attach_resource_id(self) -> _builtins.str:
+        """
+        The ID of an attachment target.
+        """
+        return pulumi.get(self, "attach_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceIds")
+    def attach_resource_ids(self) -> Sequence[_builtins.str]:
+        """
+        (Computed, List) The IDs of the resources the plugin is attached to.
+        """
+        return pulumi.get(self, "attach_resource_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceNames")
+    def attach_resource_names(self) -> Sequence[_builtins.str]:
+        """
+        (Computed, List) The names of the attachment targets.
+        """
+        return pulumi.get(self, "attach_resource_names")
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceParentIds")
+    def attach_resource_parent_ids(self) -> Sequence[_builtins.str]:
+        """
+        (Computed, List) The parent resource IDs of the attachment targets. Populated when `attach_resource_type` is a single `Operation` or `GatewayRoute` value (the provider requests `withParentResource=true`); for other or multiple types it may be empty.
+        """
+        return pulumi.get(self, "attach_resource_parent_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceType")
+    def attach_resource_type(self) -> _builtins.str:
+        """
+        The type of the attachment targets. Multiple types can be passed as a comma-separated string, for example `HttpApi,Operation`. Valid values: `HttpApi`, `Operation`, `GatewayRoute`, `Gateway`, `GatewayDomain`. A single `Operation` or `GatewayRoute` value also requests `withParentResource=true` so `attach_resource_parent_ids` is populated.
+        """
+        return pulumi.get(self, "attach_resource_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.bool:
+        """
+        (Computed, Bool) Whether the plugin attachment is enabled.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentId")
+    def environment_id(self) -> _builtins.str:
+        """
+        The ID of the APIG environment.
+        """
+        return pulumi.get(self, "environment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="executePriority")
+    def execute_priority(self) -> _builtins.str:
+        """
+        (Computed, String) The execution priority of the plugin.
+        """
+        return pulumi.get(self, "execute_priority")
+
+    @_builtins.property
+    @pulumi.getter(name="executeStage")
+    def execute_stage(self) -> _builtins.str:
+        """
+        (Computed, String) The execution stage of the plugin.
+        """
+        return pulumi.get(self, "execute_stage")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginAttachmentId")
+    def plugin_attachment_id(self) -> _builtins.str:
+        """
+        (Computed, String) The ID of the plugin attachment.
+        """
+        return pulumi.get(self, "plugin_attachment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginClassName")
+    def plugin_class_name(self) -> _builtins.str:
+        """
+        (Computed, String) The plugin class name.
+        """
+        return pulumi.get(self, "plugin_class_name")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginClassType")
+    def plugin_class_type(self) -> _builtins.str:
+        """
+        (Computed, String) The plugin class type.
+        """
+        return pulumi.get(self, "plugin_class_type")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginConfig")
+    def plugin_config(self) -> _builtins.str:
+        """
+        (Computed, String) The base64-encoded plugin configuration.
+        """
+        return pulumi.get(self, "plugin_config")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginId")
+    def plugin_id(self) -> _builtins.str:
+        """
+        The ID of the plugin.
+        """
+        return pulumi.get(self, "plugin_id")
 
 
 @pulumi.output_type
@@ -2908,16 +3633,16 @@ class GetPluginClassesClassResult(dict):
                  version: _builtins.str,
                  wasm_language: _builtins.str):
         """
-        :param _builtins.str alias: The alias of the plugin class.
-        :param _builtins.str description: The description of the plugin class, which introduces the main functions of the plugin.
-        :param _builtins.str document: The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enable_details` is set to `true`.
-        :param _builtins.str id: The ID of the Plugin Class. It is the same as `plugin_class_id`.
-        :param _builtins.str plugin_class_id: The ID of the plugin class.
-        :param _builtins.str plugin_class_name: The name of the plugin class.
-        :param _builtins.str status: The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+        :param _builtins.str alias: (String) The alias of the plugin class.
+        :param _builtins.str description: (String) The description of the plugin class, which introduces the main functions of the plugin.
+        :param _builtins.str document: (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enable_details` is set to `true`.
+        :param _builtins.str id: (String) The ID of the Plugin Class. It is the same as `plugin_class_id`.
+        :param _builtins.str plugin_class_id: (String) The ID of the plugin class.
+        :param _builtins.str plugin_class_name: (String) The name of the plugin class.
+        :param _builtins.str status: (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
         :param _builtins.str type: The type of the plugin class used to filter results. Valid values: `Auth`, `FlowControl`, `FlowObservation`, `Security`, `TransportProtocol`, `Other`.
-        :param _builtins.str version: The version of the plugin class.
-        :param _builtins.str wasm_language: The programming language of the wasm plugin. It is available when `enable_details` is set to `true`.
+        :param _builtins.str version: (String) The version of the plugin class.
+        :param _builtins.str wasm_language: (String) The programming language of the wasm plugin. It is available when `enable_details` is set to `true`.
         """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "description", description)
@@ -2934,7 +3659,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter
     def alias(self) -> _builtins.str:
         """
-        The alias of the plugin class.
+        (String) The alias of the plugin class.
         """
         return pulumi.get(self, "alias")
 
@@ -2942,7 +3667,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the plugin class, which introduces the main functions of the plugin.
+        (String) The description of the plugin class, which introduces the main functions of the plugin.
         """
         return pulumi.get(self, "description")
 
@@ -2950,7 +3675,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter
     def document(self) -> _builtins.str:
         """
-        The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enable_details` is set to `true`.
+        (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `enable_details` is set to `true`.
         """
         return pulumi.get(self, "document")
 
@@ -2958,7 +3683,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Plugin Class. It is the same as `plugin_class_id`.
+        (String) The ID of the Plugin Class. It is the same as `plugin_class_id`.
         """
         return pulumi.get(self, "id")
 
@@ -2966,7 +3691,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter(name="pluginClassId")
     def plugin_class_id(self) -> _builtins.str:
         """
-        The ID of the plugin class.
+        (String) The ID of the plugin class.
         """
         return pulumi.get(self, "plugin_class_id")
 
@@ -2974,7 +3699,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter(name="pluginClassName")
     def plugin_class_name(self) -> _builtins.str:
         """
-        The name of the plugin class.
+        (String) The name of the plugin class.
         """
         return pulumi.get(self, "plugin_class_name")
 
@@ -2982,7 +3707,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+        (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
         """
         return pulumi.get(self, "status")
 
@@ -2998,7 +3723,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The version of the plugin class.
+        (String) The version of the plugin class.
         """
         return pulumi.get(self, "version")
 
@@ -3006,7 +3731,7 @@ class GetPluginClassesClassResult(dict):
     @pulumi.getter(name="wasmLanguage")
     def wasm_language(self) -> _builtins.str:
         """
-        The programming language of the wasm plugin. It is available when `enable_details` is set to `true`.
+        (String) The programming language of the wasm plugin. It is available when `enable_details` is set to `true`.
         """
         return pulumi.get(self, "wasm_language")
 
@@ -3022,11 +3747,11 @@ class GetPluginsPluginResult(dict):
                  plugin_id: _builtins.str):
         """
         :param _builtins.str gateway_id: The filter parameter for the gateway instance ID.
-        :param _builtins.str gateway_name: The gateway name.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str gateway_name: (String) The gateway name.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str plugin_class_id: The plugin class ID.
         :param _builtins.str plugin_class_name: The filter parameter for the plugin class name.
-        :param _builtins.str plugin_id: The plugin ID.
+        :param _builtins.str plugin_id: (String) The plugin ID.
         """
         pulumi.set(__self__, "gateway_id", gateway_id)
         pulumi.set(__self__, "gateway_name", gateway_name)
@@ -3047,7 +3772,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="gatewayName")
     def gateway_name(self) -> _builtins.str:
         """
-        The gateway name.
+        (String) The gateway name.
         """
         return pulumi.get(self, "gateway_name")
 
@@ -3055,7 +3780,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3079,7 +3804,7 @@ class GetPluginsPluginResult(dict):
     @pulumi.getter(name="pluginId")
     def plugin_id(self) -> _builtins.str:
         """
-        The plugin ID.
+        (String) The plugin ID.
         """
         return pulumi.get(self, "plugin_id")
 
@@ -3103,13 +3828,13 @@ class GetPoliciesPolicyResult(dict):
         :param _builtins.str attach_resource_type: Policies support mount point types. Valid values: `HttpApi`, `Operation`, `GatewayRoute`, `GatewayService`, `GatewayServicePort`, `Domain`, `Gateway`.
         :param _builtins.str environment_id: Environment id.
         :param _builtins.str gateway_id: Gateway id.
-        :param _builtins.str id: The ID of the Policy.
-        :param _builtins.str policy_attachment_id: Policy attachment id.
-        :param _builtins.str policy_class_id: Policy class id.
-        :param _builtins.str policy_class_name: Policy class name.
-        :param _builtins.str policy_config: Policy configuration.
-        :param _builtins.str policy_id: The first ID of the resource.
-        :param _builtins.str policy_name: Policy name.
+        :param _builtins.str id: (String) The ID of the Policy.
+        :param _builtins.str policy_attachment_id: (String) Policy attachment id.
+        :param _builtins.str policy_class_id: (String) Policy class id.
+        :param _builtins.str policy_class_name: (String) Policy class name.
+        :param _builtins.str policy_config: (String) Policy configuration.
+        :param _builtins.str policy_id: (String) The first ID of the resource.
+        :param _builtins.str policy_name: (String) Policy name.
         """
         pulumi.set(__self__, "attach_resource_ids", attach_resource_ids)
         pulumi.set(__self__, "attach_resource_type", attach_resource_type)
@@ -3159,7 +3884,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Policy.
+        (String) The ID of the Policy.
         """
         return pulumi.get(self, "id")
 
@@ -3167,7 +3892,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyAttachmentId")
     def policy_attachment_id(self) -> _builtins.str:
         """
-        Policy attachment id.
+        (String) Policy attachment id.
         """
         return pulumi.get(self, "policy_attachment_id")
 
@@ -3175,7 +3900,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyClassId")
     def policy_class_id(self) -> _builtins.str:
         """
-        Policy class id.
+        (String) Policy class id.
         """
         return pulumi.get(self, "policy_class_id")
 
@@ -3183,7 +3908,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyClassName")
     def policy_class_name(self) -> _builtins.str:
         """
-        Policy class name.
+        (String) Policy class name.
         """
         return pulumi.get(self, "policy_class_name")
 
@@ -3191,7 +3916,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyConfig")
     def policy_config(self) -> _builtins.str:
         """
-        Policy configuration.
+        (String) Policy configuration.
         """
         return pulumi.get(self, "policy_config")
 
@@ -3199,7 +3924,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "policy_id")
 
@@ -3207,9 +3932,93 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        Policy name.
+        (String) Policy name.
         """
         return pulumi.get(self, "policy_name")
+
+
+@pulumi.output_type
+class GetPolicyAttachmentsAttachmentResult(dict):
+    def __init__(__self__, *,
+                 attach_resource_id: _builtins.str,
+                 attach_resource_type: _builtins.str,
+                 environment_id: _builtins.str,
+                 gateway_id: _builtins.str,
+                 id: _builtins.str,
+                 policy_attachment_id: _builtins.str,
+                 policy_id: _builtins.str):
+        """
+        :param _builtins.str attach_resource_id: The ID of the attached resource.
+        :param _builtins.str attach_resource_type: The type of the attached resource. Valid values: `Domain`, `Gateway`, `GatewayRoute`, `GatewayService`, `HttpApi`, `Operation`, `Route`, `Service`, `ServicePort`, `LLMApi`. The value set is the `CreatePolicyAttachment` API enum and differs from the create-and-attach mode of `apig.Policy`, which accepts `GatewayServicePort` and does not accept `Route`, `Service`, `ServicePort` or `LLMApi`.
+        :param _builtins.str environment_id: The environment ID to which the policies are attached.
+        :param _builtins.str gateway_id: The gateway ID to which the policies are attached.
+        :param _builtins.str id: The ID of the Policy Attachment.
+        :param _builtins.str policy_attachment_id: The policy attachment ID.
+        :param _builtins.str policy_id: The policy ID.
+        """
+        pulumi.set(__self__, "attach_resource_id", attach_resource_id)
+        pulumi.set(__self__, "attach_resource_type", attach_resource_type)
+        pulumi.set(__self__, "environment_id", environment_id)
+        pulumi.set(__self__, "gateway_id", gateway_id)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "policy_attachment_id", policy_attachment_id)
+        pulumi.set(__self__, "policy_id", policy_id)
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceId")
+    def attach_resource_id(self) -> _builtins.str:
+        """
+        The ID of the attached resource.
+        """
+        return pulumi.get(self, "attach_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="attachResourceType")
+    def attach_resource_type(self) -> _builtins.str:
+        """
+        The type of the attached resource. Valid values: `Domain`, `Gateway`, `GatewayRoute`, `GatewayService`, `HttpApi`, `Operation`, `Route`, `Service`, `ServicePort`, `LLMApi`. The value set is the `CreatePolicyAttachment` API enum and differs from the create-and-attach mode of `apig.Policy`, which accepts `GatewayServicePort` and does not accept `Route`, `Service`, `ServicePort` or `LLMApi`.
+        """
+        return pulumi.get(self, "attach_resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentId")
+    def environment_id(self) -> _builtins.str:
+        """
+        The environment ID to which the policies are attached.
+        """
+        return pulumi.get(self, "environment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="gatewayId")
+    def gateway_id(self) -> _builtins.str:
+        """
+        The gateway ID to which the policies are attached.
+        """
+        return pulumi.get(self, "gateway_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The ID of the Policy Attachment.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyAttachmentId")
+    def policy_attachment_id(self) -> _builtins.str:
+        """
+        The policy attachment ID.
+        """
+        return pulumi.get(self, "policy_attachment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> _builtins.str:
+        """
+        The policy ID.
+        """
+        return pulumi.get(self, "policy_id")
 
 
 @pulumi.output_type
@@ -3282,9 +4091,9 @@ class GetRoutesEnvironmentInfoGatewayInfoResult(dict):
                  gateway_id: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str gateway_edition: The edition of the gateway instance.
-        :param _builtins.str gateway_id: The ID of the Cloud-native API Gateway.
-        :param _builtins.str name: The parameter name.
+        :param _builtins.str gateway_edition: (String) The edition of the gateway instance.
+        :param _builtins.str gateway_id: (String) The ID of the Cloud-native API Gateway.
+        :param _builtins.str name: (String) The parameter name.
         """
         pulumi.set(__self__, "gateway_edition", gateway_edition)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -3294,7 +4103,7 @@ class GetRoutesEnvironmentInfoGatewayInfoResult(dict):
     @pulumi.getter(name="gatewayEdition")
     def gateway_edition(self) -> _builtins.str:
         """
-        The edition of the gateway instance.
+        (String) The edition of the gateway instance.
         """
         return pulumi.get(self, "gateway_edition")
 
@@ -3302,7 +4111,7 @@ class GetRoutesEnvironmentInfoGatewayInfoResult(dict):
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> _builtins.str:
         """
-        The ID of the Cloud-native API Gateway.
+        (String) The ID of the Cloud-native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -3310,7 +4119,7 @@ class GetRoutesEnvironmentInfoGatewayInfoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3323,10 +4132,10 @@ class GetRoutesEnvironmentInfoSubDomainResult(dict):
                  network_type: _builtins.str,
                  protocol: _builtins.str):
         """
-        :param _builtins.str domain_id: The ID of the second-level domain name.
-        :param _builtins.str name: The parameter name.
-        :param _builtins.str network_type: The domain access type, such as Intranet or Internet.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
+        :param _builtins.str domain_id: (String) The ID of the second-level domain name.
+        :param _builtins.str name: (String) The parameter name.
+        :param _builtins.str network_type: (String) The domain access type, such as Intranet or Internet.
+        :param _builtins.str protocol: (String) The domain protocol, such as HTTP or HTTPS.
         """
         pulumi.set(__self__, "domain_id", domain_id)
         pulumi.set(__self__, "name", name)
@@ -3337,7 +4146,7 @@ class GetRoutesEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        The ID of the second-level domain name.
+        (String) The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -3345,7 +4154,7 @@ class GetRoutesEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3353,7 +4162,7 @@ class GetRoutesEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The domain access type, such as Intranet or Internet.
+        (String) The domain access type, such as Intranet or Internet.
         """
         return pulumi.get(self, "network_type")
 
@@ -3361,7 +4170,7 @@ class GetRoutesEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -3384,18 +4193,27 @@ class GetRoutesRouteResult(dict):
                  update_time: _builtins.str):
         """
         :param Sequence['GetRoutesRouteBackendArgs'] backends: Backend service.
-        :param _builtins.str builtin: Indicates whether the route is a built-in route.
-        :param _builtins.str create_time: The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
-        :param _builtins.str description: The description of the route.
+        :param _builtins.str builtin: (String) Indicates whether the route is a built-in route.
+        :param _builtins.str create_time: (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        :param _builtins.str description: (String) The description of the route.
         :param Sequence['GetRoutesRouteDomainInfoArgs'] domain_infos: The domain name information.
         :param Sequence['GetRoutesRouteEnvironmentInfoArgs'] environment_infos: The environment information of the route. See `environment_info` below.
-        :param Mapping[str, _builtins.str] gateway_status: The publishing status of the route on each gateway.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param Mapping[str, _builtins.str] gateway_status: (Map) The publishing status of the route on each gateway.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetRoutesRouteMatchArgs'] matches: The route match rule.
-        :param _builtins.str route_id: The route ID.
+        :param _builtins.str route_id: (String) The route ID.
         :param _builtins.str route_name: The name of the route.
-        :param _builtins.str status: The deployment status of the route.
-        :param _builtins.str update_time: The update time in Greenwich Mean Time (GMT).
+        :param _builtins.str status: The deployment status of the route. Supported values:
+               - `Deploying`: Deploying.
+               - `DeployedWithChanges`: Deployed with changes.
+               - `Undeploying`: Undeploying.
+               - `NotDeployed`: Not deployed.
+               - `Deployed`: Deployed.
+               - `UndeployFailed`: Undeploy failed.
+               - `DeployFailed`: Deploy failed.
+               
+               > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
+        :param _builtins.str update_time: (String) The update time in Greenwich Mean Time (GMT).
         """
         pulumi.set(__self__, "backends", backends)
         pulumi.set(__self__, "builtin", builtin)
@@ -3423,7 +4241,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter
     def builtin(self) -> _builtins.str:
         """
-        Indicates whether the route is a built-in route.
+        (String) Indicates whether the route is a built-in route.
         """
         return pulumi.get(self, "builtin")
 
@@ -3431,7 +4249,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -3439,7 +4257,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the route.
+        (String) The description of the route.
         """
         return pulumi.get(self, "description")
 
@@ -3463,7 +4281,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter(name="gatewayStatus")
     def gateway_status(self) -> Mapping[str, _builtins.str]:
         """
-        The publishing status of the route on each gateway.
+        (Map) The publishing status of the route on each gateway.
         """
         return pulumi.get(self, "gateway_status")
 
@@ -3471,7 +4289,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3487,7 +4305,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter(name="routeId")
     def route_id(self) -> _builtins.str:
         """
-        The route ID.
+        (String) The route ID.
         """
         return pulumi.get(self, "route_id")
 
@@ -3503,7 +4321,16 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The deployment status of the route.
+        The deployment status of the route. Supported values:
+        - `Deploying`: Deploying.
+        - `DeployedWithChanges`: Deployed with changes.
+        - `Undeploying`: Undeploying.
+        - `NotDeployed`: Not deployed.
+        - `Deployed`: Deployed.
+        - `UndeployFailed`: Undeploy failed.
+        - `DeployFailed`: Deploy failed.
+
+        > **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
         """
         return pulumi.get(self, "status")
 
@@ -3511,7 +4338,7 @@ class GetRoutesRouteResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The update time in Greenwich Mean Time (GMT).
+        (String) The update time in Greenwich Mean Time (GMT).
         """
         return pulumi.get(self, "update_time")
 
@@ -3522,7 +4349,7 @@ class GetRoutesRouteBackendResult(dict):
                  scene: _builtins.str,
                  services: Sequence['outputs.GetRoutesRouteBackendServiceResult']):
         """
-        :param _builtins.str scene: The backend service scenario.
+        :param _builtins.str scene: (String) The backend service scenario.
         :param Sequence['GetRoutesRouteBackendServiceArgs'] services: Backend service.
         """
         pulumi.set(__self__, "scene", scene)
@@ -3532,7 +4359,7 @@ class GetRoutesRouteBackendResult(dict):
     @pulumi.getter
     def scene(self) -> _builtins.str:
         """
-        The backend service scenario.
+        (String) The backend service scenario.
         """
         return pulumi.get(self, "scene")
 
@@ -3555,12 +4382,12 @@ class GetRoutesRouteBackendServiceResult(dict):
                  version: _builtins.str,
                  weight: _builtins.int):
         """
-        :param _builtins.str name: The parameter name.
-        :param _builtins.int port: Service port.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
-        :param _builtins.str service_id: Service ID.
-        :param _builtins.str version: Service version.
-        :param _builtins.int weight: The percentage value of the traffic ratio.
+        :param _builtins.str name: (String) The parameter name.
+        :param _builtins.int port: (Int) Service port.
+        :param _builtins.str protocol: (String) The domain protocol, such as HTTP or HTTPS.
+        :param _builtins.str service_id: (String) Service ID.
+        :param _builtins.str version: (String) Service version.
+        :param _builtins.int weight: (Int) The percentage value of the traffic ratio.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "port", port)
@@ -3573,7 +4400,7 @@ class GetRoutesRouteBackendServiceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3581,7 +4408,7 @@ class GetRoutesRouteBackendServiceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Service port.
+        (Int) Service port.
         """
         return pulumi.get(self, "port")
 
@@ -3589,7 +4416,7 @@ class GetRoutesRouteBackendServiceResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -3597,7 +4424,7 @@ class GetRoutesRouteBackendServiceResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        Service ID.
+        (String) Service ID.
         """
         return pulumi.get(self, "service_id")
 
@@ -3605,7 +4432,7 @@ class GetRoutesRouteBackendServiceResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        Service version.
+        (String) Service version.
         """
         return pulumi.get(self, "version")
 
@@ -3613,7 +4440,7 @@ class GetRoutesRouteBackendServiceResult(dict):
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The percentage value of the traffic ratio.
+        (Int) The percentage value of the traffic ratio.
         """
         return pulumi.get(self, "weight")
 
@@ -3625,9 +4452,9 @@ class GetRoutesRouteDomainInfoResult(dict):
                  name: _builtins.str,
                  protocol: _builtins.str):
         """
-        :param _builtins.str domain_id: The ID of the second-level domain name.
-        :param _builtins.str name: The parameter name.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
+        :param _builtins.str domain_id: (String) The ID of the second-level domain name.
+        :param _builtins.str name: (String) The parameter name.
+        :param _builtins.str protocol: (String) The domain protocol, such as HTTP or HTTPS.
         """
         pulumi.set(__self__, "domain_id", domain_id)
         pulumi.set(__self__, "name", name)
@@ -3637,7 +4464,7 @@ class GetRoutesRouteDomainInfoResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        The ID of the second-level domain name.
+        (String) The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -3645,7 +4472,7 @@ class GetRoutesRouteDomainInfoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3653,7 +4480,7 @@ class GetRoutesRouteDomainInfoResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -3727,9 +4554,9 @@ class GetRoutesRouteEnvironmentInfoGatewayInfoResult(dict):
                  gateway_id: _builtins.str,
                  name: _builtins.str):
         """
-        :param _builtins.str gateway_edition: The edition of the gateway instance.
-        :param _builtins.str gateway_id: The ID of the Cloud-native API Gateway.
-        :param _builtins.str name: The parameter name.
+        :param _builtins.str gateway_edition: (String) The edition of the gateway instance.
+        :param _builtins.str gateway_id: (String) The ID of the Cloud-native API Gateway.
+        :param _builtins.str name: (String) The parameter name.
         """
         pulumi.set(__self__, "gateway_edition", gateway_edition)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -3739,7 +4566,7 @@ class GetRoutesRouteEnvironmentInfoGatewayInfoResult(dict):
     @pulumi.getter(name="gatewayEdition")
     def gateway_edition(self) -> _builtins.str:
         """
-        The edition of the gateway instance.
+        (String) The edition of the gateway instance.
         """
         return pulumi.get(self, "gateway_edition")
 
@@ -3747,7 +4574,7 @@ class GetRoutesRouteEnvironmentInfoGatewayInfoResult(dict):
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> _builtins.str:
         """
-        The ID of the Cloud-native API Gateway.
+        (String) The ID of the Cloud-native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -3755,7 +4582,7 @@ class GetRoutesRouteEnvironmentInfoGatewayInfoResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3768,10 +4595,10 @@ class GetRoutesRouteEnvironmentInfoSubDomainResult(dict):
                  network_type: _builtins.str,
                  protocol: _builtins.str):
         """
-        :param _builtins.str domain_id: The ID of the second-level domain name.
-        :param _builtins.str name: The parameter name.
-        :param _builtins.str network_type: The domain access type, such as Intranet or Internet.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
+        :param _builtins.str domain_id: (String) The ID of the second-level domain name.
+        :param _builtins.str name: (String) The parameter name.
+        :param _builtins.str network_type: (String) The domain access type, such as Intranet or Internet.
+        :param _builtins.str protocol: (String) The domain protocol, such as HTTP or HTTPS.
         """
         pulumi.set(__self__, "domain_id", domain_id)
         pulumi.set(__self__, "name", name)
@@ -3782,7 +4609,7 @@ class GetRoutesRouteEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter(name="domainId")
     def domain_id(self) -> _builtins.str:
         """
-        The ID of the second-level domain name.
+        (String) The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -3790,7 +4617,7 @@ class GetRoutesRouteEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3798,7 +4625,7 @@ class GetRoutesRouteEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The domain access type, such as Intranet or Internet.
+        (String) The domain access type, such as Intranet or Internet.
         """
         return pulumi.get(self, "network_type")
 
@@ -3806,7 +4633,7 @@ class GetRoutesRouteEnvironmentInfoSubDomainResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -3821,8 +4648,8 @@ class GetRoutesRouteMatchResult(dict):
                  query_params: Sequence['outputs.GetRoutesRouteMatchQueryParamResult']):
         """
         :param Sequence['GetRoutesRouteMatchHeaderArgs'] headers: The list of HTTP request header matching rules.
-        :param _builtins.bool ignore_uri_case: Specifies whether the path is case-sensitive.
-        :param Sequence[_builtins.str] methods: The request method.
+        :param _builtins.bool ignore_uri_case: (Bool) Specifies whether the path is case-sensitive.
+        :param Sequence[_builtins.str] methods: (List) The request method.
         :param Sequence['GetRoutesRouteMatchPathArgs'] paths: The path rule.
         :param Sequence['GetRoutesRouteMatchQueryParamArgs'] query_params: The matching rules for query parameters.
         """
@@ -3844,7 +4671,7 @@ class GetRoutesRouteMatchResult(dict):
     @pulumi.getter(name="ignoreUriCase")
     def ignore_uri_case(self) -> _builtins.bool:
         """
-        Specifies whether the path is case-sensitive.
+        (Bool) Specifies whether the path is case-sensitive.
         """
         return pulumi.get(self, "ignore_uri_case")
 
@@ -3852,7 +4679,7 @@ class GetRoutesRouteMatchResult(dict):
     @pulumi.getter
     def methods(self) -> Sequence[_builtins.str]:
         """
-        The request method.
+        (List) The request method.
         """
         return pulumi.get(self, "methods")
 
@@ -3880,9 +4707,9 @@ class GetRoutesRouteMatchHeaderResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The parameter name.
-        :param _builtins.str type: The matching rule for the query parameter.
-        :param _builtins.str value: The parameter value.
+        :param _builtins.str name: (String) The parameter name.
+        :param _builtins.str type: (String) The matching rule for the query parameter.
+        :param _builtins.str value: (String) The parameter value.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -3892,7 +4719,7 @@ class GetRoutesRouteMatchHeaderResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3900,7 +4727,7 @@ class GetRoutesRouteMatchHeaderResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The matching rule for the query parameter.
+        (String) The matching rule for the query parameter.
         """
         return pulumi.get(self, "type")
 
@@ -3908,7 +4735,7 @@ class GetRoutesRouteMatchHeaderResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The parameter value.
+        (String) The parameter value.
         """
         return pulumi.get(self, "value")
 
@@ -3919,8 +4746,8 @@ class GetRoutesRouteMatchPathResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str type: The matching rule for the query parameter.
-        :param _builtins.str value: The parameter value.
+        :param _builtins.str type: (String) The matching rule for the query parameter.
+        :param _builtins.str value: (String) The parameter value.
         """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -3929,7 +4756,7 @@ class GetRoutesRouteMatchPathResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The matching rule for the query parameter.
+        (String) The matching rule for the query parameter.
         """
         return pulumi.get(self, "type")
 
@@ -3937,7 +4764,7 @@ class GetRoutesRouteMatchPathResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The parameter value.
+        (String) The parameter value.
         """
         return pulumi.get(self, "value")
 
@@ -3949,9 +4776,9 @@ class GetRoutesRouteMatchQueryParamResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The parameter name.
-        :param _builtins.str type: The matching rule for the query parameter.
-        :param _builtins.str value: The parameter value.
+        :param _builtins.str name: (String) The parameter name.
+        :param _builtins.str type: (String) The matching rule for the query parameter.
+        :param _builtins.str value: (String) The parameter value.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -3961,7 +4788,7 @@ class GetRoutesRouteMatchQueryParamResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -3969,7 +4796,7 @@ class GetRoutesRouteMatchQueryParamResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The matching rule for the query parameter.
+        (String) The matching rule for the query parameter.
         """
         return pulumi.get(self, "type")
 
@@ -3977,7 +4804,7 @@ class GetRoutesRouteMatchQueryParamResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The parameter value.
+        (String) The parameter value.
         """
         return pulumi.get(self, "value")
 
@@ -3997,17 +4824,17 @@ class GetSecretsSecretResult(dict):
                  status: _builtins.str,
                  update_timestamp: _builtins.str):
         """
-        :param _builtins.str create_timestamp: The creation timestamp of the secret.
-        :param _builtins.str description: The secret description.
+        :param _builtins.str create_timestamp: (String) The creation timestamp of the secret.
+        :param _builtins.str description: (String) The secret description.
         :param _builtins.str gateway_type: The gateway type associated with the secret. Valid values: `AI`, `API`.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetSecretsSecretKmsConfigArgs'] kms_configs: The KMS config of the secret.
-        :param _builtins.str name: The secret name.
-        :param _builtins.int reference_count: The reference count of the secret.
-        :param _builtins.str secret_id: The secret ID.
-        :param _builtins.str secret_source: The secret source.
+        :param _builtins.str name: (String) The secret name.
+        :param _builtins.int reference_count: (Int) The reference count of the secret.
+        :param _builtins.str secret_id: (String) The secret ID.
+        :param _builtins.str secret_source: (String) The secret source.
         :param _builtins.str status: The current status of the secret. Valid values: `ENABLE`, `DISABLE`, `DELETED`.
-        :param _builtins.str update_timestamp: The update timestamp of the secret.
+        :param _builtins.str update_timestamp: (String) The update timestamp of the secret.
         """
         pulumi.set(__self__, "create_timestamp", create_timestamp)
         pulumi.set(__self__, "description", description)
@@ -4025,7 +4852,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> _builtins.str:
         """
-        The creation timestamp of the secret.
+        (String) The creation timestamp of the secret.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -4033,7 +4860,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The secret description.
+        (String) The secret description.
         """
         return pulumi.get(self, "description")
 
@@ -4049,7 +4876,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4065,7 +4892,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The secret name.
+        (String) The secret name.
         """
         return pulumi.get(self, "name")
 
@@ -4073,7 +4900,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="referenceCount")
     def reference_count(self) -> _builtins.int:
         """
-        The reference count of the secret.
+        (Int) The reference count of the secret.
         """
         return pulumi.get(self, "reference_count")
 
@@ -4081,7 +4908,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
         """
-        The secret ID.
+        (String) The secret ID.
         """
         return pulumi.get(self, "secret_id")
 
@@ -4089,7 +4916,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="secretSource")
     def secret_source(self) -> _builtins.str:
         """
-        The secret source.
+        (String) The secret source.
         """
         return pulumi.get(self, "secret_source")
 
@@ -4105,7 +4932,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> _builtins.str:
         """
-        The update timestamp of the secret.
+        (String) The update timestamp of the secret.
         """
         return pulumi.get(self, "update_timestamp")
 
@@ -4118,10 +4945,10 @@ class GetSecretsSecretKmsConfigResult(dict):
                  kms_secret_arn: _builtins.str,
                  version_id: _builtins.str):
         """
-        :param _builtins.str kms_instance_id: The KMS instance ID.
-        :param _builtins.str kms_key_id: The KMS key ID.
-        :param _builtins.str kms_secret_arn: The KMS secret arn.
-        :param _builtins.str version_id: The version ID.
+        :param _builtins.str kms_instance_id: (String) The KMS instance ID.
+        :param _builtins.str kms_key_id: (String) The KMS key ID.
+        :param _builtins.str kms_secret_arn: (String) The KMS secret arn.
+        :param _builtins.str version_id: (String) The version ID.
         """
         pulumi.set(__self__, "kms_instance_id", kms_instance_id)
         pulumi.set(__self__, "kms_key_id", kms_key_id)
@@ -4132,7 +4959,7 @@ class GetSecretsSecretKmsConfigResult(dict):
     @pulumi.getter(name="kmsInstanceId")
     def kms_instance_id(self) -> _builtins.str:
         """
-        The KMS instance ID.
+        (String) The KMS instance ID.
         """
         return pulumi.get(self, "kms_instance_id")
 
@@ -4140,7 +4967,7 @@ class GetSecretsSecretKmsConfigResult(dict):
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> _builtins.str:
         """
-        The KMS key ID.
+        (String) The KMS key ID.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -4148,7 +4975,7 @@ class GetSecretsSecretKmsConfigResult(dict):
     @pulumi.getter(name="kmsSecretArn")
     def kms_secret_arn(self) -> _builtins.str:
         """
-        The KMS secret arn.
+        (String) The KMS secret arn.
         """
         return pulumi.get(self, "kms_secret_arn")
 
@@ -4156,7 +4983,7 @@ class GetSecretsSecretKmsConfigResult(dict):
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
         """
-        The version ID.
+        (String) The version ID.
         """
         return pulumi.get(self, "version_id")
 
@@ -4186,31 +5013,33 @@ class GetServicesServiceResult(dict):
                  service_name: _builtins.str,
                  source_type: _builtins.str,
                  unhealthy_endpoints: Sequence[_builtins.str],
-                 update_timestamp: _builtins.int):
+                 update_timestamp: _builtins.int,
+                 use_socks5_proxy: _builtins.bool):
         """
-        :param Sequence[_builtins.str] addresses: A list of domain names or fixed addresses.
-        :param _builtins.int create_timestamp: Creation timestamp.
-        :param Sequence[_builtins.str] dns_servers: DNS servers.
-        :param _builtins.str express_type: Express type.
+        :param Sequence[_builtins.str] addresses: (List) A list of domain names or fixed addresses.
+        :param _builtins.int create_timestamp: (Int) Creation timestamp.
+        :param Sequence[_builtins.str] dns_servers: (List) DNS servers.
+        :param _builtins.str express_type: (String) Express type.
         :param _builtins.str gateway_id: The ID of the Cloud Native API Gateway.
         :param Sequence['GetServicesServiceHealthCheckConfigArgs'] health_check_configs: Health check configuration.
-        :param _builtins.str health_status: Health status.
-        :param _builtins.float healthy_panic_threshold: Healthy panic threshold.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str namespace: The namespace of the service.
+        :param _builtins.str health_status: (String) Health status.
+        :param _builtins.float healthy_panic_threshold: (Float) Healthy panic threshold.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str namespace: (String) The namespace of the service.
         :param Sequence['GetServicesServiceOutlierDetectionConfigArgs'] outlier_detection_configs: Outlier detection configuration.
-        :param Sequence[_builtins.str] outlier_endpoints: Outlier endpoints.
+        :param Sequence[_builtins.str] outlier_endpoints: (List) Outlier endpoints.
         :param Sequence['GetServicesServicePortArgs'] ports: Port information.
-        :param _builtins.str protocol: Service protocol.
-        :param _builtins.str qualifier: The function version or alias.
+        :param _builtins.str protocol: (String) Protocol TCP|UDP.
+        :param _builtins.str qualifier: (String) The function version or alias.
         :param _builtins.str resource_group_id: The ID of the resource group
-        :param _builtins.str runtime_detail_error_code: Runtime detail error code.
-        :param _builtins.str runtime_detail_status: Runtime detail status.
-        :param _builtins.str service_id: service id.
-        :param _builtins.str service_name: Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+        :param _builtins.str runtime_detail_error_code: (String) Runtime detail error code.
+        :param _builtins.str runtime_detail_status: (String) Runtime detail status.
+        :param _builtins.str service_id: (String) service id.
+        :param _builtins.str service_name: (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
         :param _builtins.str source_type: service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI
-        :param Sequence[_builtins.str] unhealthy_endpoints: Unhealthy endpoints.
-        :param _builtins.int update_timestamp: Update timestamp.
+        :param Sequence[_builtins.str] unhealthy_endpoints: (List) Unhealthy endpoints.
+        :param _builtins.int update_timestamp: (Int) Update timestamp.
+        :param _builtins.bool use_socks5_proxy: (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `use_socks5_proxy` is `false`.
         """
         pulumi.set(__self__, "addresses", addresses)
         pulumi.set(__self__, "create_timestamp", create_timestamp)
@@ -4235,12 +5064,13 @@ class GetServicesServiceResult(dict):
         pulumi.set(__self__, "source_type", source_type)
         pulumi.set(__self__, "unhealthy_endpoints", unhealthy_endpoints)
         pulumi.set(__self__, "update_timestamp", update_timestamp)
+        pulumi.set(__self__, "use_socks5_proxy", use_socks5_proxy)
 
     @_builtins.property
     @pulumi.getter
     def addresses(self) -> Sequence[_builtins.str]:
         """
-        A list of domain names or fixed addresses.
+        (List) A list of domain names or fixed addresses.
         """
         return pulumi.get(self, "addresses")
 
@@ -4248,7 +5078,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> _builtins.int:
         """
-        Creation timestamp.
+        (Int) Creation timestamp.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -4256,7 +5086,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> Sequence[_builtins.str]:
         """
-        DNS servers.
+        (List) DNS servers.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -4264,7 +5094,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="expressType")
     def express_type(self) -> _builtins.str:
         """
-        Express type.
+        (String) Express type.
         """
         return pulumi.get(self, "express_type")
 
@@ -4288,7 +5118,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="healthStatus")
     def health_status(self) -> _builtins.str:
         """
-        Health status.
+        (String) Health status.
         """
         return pulumi.get(self, "health_status")
 
@@ -4296,7 +5126,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="healthyPanicThreshold")
     def healthy_panic_threshold(self) -> _builtins.float:
         """
-        Healthy panic threshold.
+        (Float) Healthy panic threshold.
         """
         return pulumi.get(self, "healthy_panic_threshold")
 
@@ -4304,7 +5134,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4312,7 +5142,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The namespace of the service.
+        (String) The namespace of the service.
         """
         return pulumi.get(self, "namespace")
 
@@ -4328,7 +5158,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="outlierEndpoints")
     def outlier_endpoints(self) -> Sequence[_builtins.str]:
         """
-        Outlier endpoints.
+        (List) Outlier endpoints.
         """
         return pulumi.get(self, "outlier_endpoints")
 
@@ -4344,7 +5174,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Service protocol.
+        (String) Protocol TCP|UDP.
         """
         return pulumi.get(self, "protocol")
 
@@ -4352,7 +5182,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter
     def qualifier(self) -> _builtins.str:
         """
-        The function version or alias.
+        (String) The function version or alias.
         """
         return pulumi.get(self, "qualifier")
 
@@ -4368,7 +5198,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="runtimeDetailErrorCode")
     def runtime_detail_error_code(self) -> _builtins.str:
         """
-        Runtime detail error code.
+        (String) Runtime detail error code.
         """
         return pulumi.get(self, "runtime_detail_error_code")
 
@@ -4376,7 +5206,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="runtimeDetailStatus")
     def runtime_detail_status(self) -> _builtins.str:
         """
-        Runtime detail status.
+        (String) Runtime detail status.
         """
         return pulumi.get(self, "runtime_detail_status")
 
@@ -4384,7 +5214,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        service id.
+        (String) service id.
         """
         return pulumi.get(self, "service_id")
 
@@ -4392,7 +5222,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
         """
-        Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+        (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
         """
         return pulumi.get(self, "service_name")
 
@@ -4408,7 +5238,7 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="unhealthyEndpoints")
     def unhealthy_endpoints(self) -> Sequence[_builtins.str]:
         """
-        Unhealthy endpoints.
+        (List) Unhealthy endpoints.
         """
         return pulumi.get(self, "unhealthy_endpoints")
 
@@ -4416,9 +5246,17 @@ class GetServicesServiceResult(dict):
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> _builtins.int:
         """
-        Update timestamp.
+        (Int) Update timestamp.
         """
         return pulumi.get(self, "update_timestamp")
+
+    @_builtins.property
+    @pulumi.getter(name="useSocks5Proxy")
+    def use_socks5_proxy(self) -> _builtins.bool:
+        """
+        (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `use_socks5_proxy` is `false`.
+        """
+        return pulumi.get(self, "use_socks5_proxy")
 
 
 @pulumi.output_type
@@ -4434,15 +5272,15 @@ class GetServicesServiceHealthCheckConfigResult(dict):
                  timeout: _builtins.int,
                  unhealthy_threshold: _builtins.int):
         """
-        :param _builtins.bool enable: Whether to enable outlier detection.
-        :param Sequence[_builtins.str] expected_statuses: Expected HTTP status codes.
-        :param _builtins.int healthy_threshold: Healthy threshold.
-        :param _builtins.str http_host: Health check host (optional when protocol is HTTP).
-        :param _builtins.str http_path: Health check path (required when protocol is HTTP).
-        :param _builtins.int interval: Detection interval.
-        :param _builtins.str protocol: Service protocol.
-        :param _builtins.int timeout: Health check response timeout.
-        :param _builtins.int unhealthy_threshold: Unhealthy threshold.
+        :param _builtins.bool enable: (Bool) Whether to enable outlier detection.
+        :param Sequence[_builtins.str] expected_statuses: (List) Expected HTTP status codes.
+        :param _builtins.int healthy_threshold: (Int) Healthy threshold.
+        :param _builtins.str http_host: (String) Health check host (optional when protocol is HTTP).
+        :param _builtins.str http_path: (String) Health check path (required when protocol is HTTP).
+        :param _builtins.int interval: (Int) Detection interval.
+        :param _builtins.str protocol: (String) Protocol TCP|UDP.
+        :param _builtins.int timeout: (Int) Health check response timeout.
+        :param _builtins.int unhealthy_threshold: (Int) Unhealthy threshold.
         """
         pulumi.set(__self__, "enable", enable)
         pulumi.set(__self__, "expected_statuses", expected_statuses)
@@ -4458,7 +5296,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether to enable outlier detection.
+        (Bool) Whether to enable outlier detection.
         """
         return pulumi.get(self, "enable")
 
@@ -4466,7 +5304,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter(name="expectedStatuses")
     def expected_statuses(self) -> Sequence[_builtins.str]:
         """
-        Expected HTTP status codes.
+        (List) Expected HTTP status codes.
         """
         return pulumi.get(self, "expected_statuses")
 
@@ -4474,7 +5312,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> _builtins.int:
         """
-        Healthy threshold.
+        (Int) Healthy threshold.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -4482,7 +5320,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter(name="httpHost")
     def http_host(self) -> _builtins.str:
         """
-        Health check host (optional when protocol is HTTP).
+        (String) Health check host (optional when protocol is HTTP).
         """
         return pulumi.get(self, "http_host")
 
@@ -4490,7 +5328,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter(name="httpPath")
     def http_path(self) -> _builtins.str:
         """
-        Health check path (required when protocol is HTTP).
+        (String) Health check path (required when protocol is HTTP).
         """
         return pulumi.get(self, "http_path")
 
@@ -4498,7 +5336,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.int:
         """
-        Detection interval.
+        (Int) Detection interval.
         """
         return pulumi.get(self, "interval")
 
@@ -4506,7 +5344,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Service protocol.
+        (String) Protocol TCP|UDP.
         """
         return pulumi.get(self, "protocol")
 
@@ -4514,7 +5352,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter
     def timeout(self) -> _builtins.int:
         """
-        Health check response timeout.
+        (Int) Health check response timeout.
         """
         return pulumi.get(self, "timeout")
 
@@ -4522,7 +5360,7 @@ class GetServicesServiceHealthCheckConfigResult(dict):
     @pulumi.getter(name="unhealthyThreshold")
     def unhealthy_threshold(self) -> _builtins.int:
         """
-        Unhealthy threshold.
+        (Int) Unhealthy threshold.
         """
         return pulumi.get(self, "unhealthy_threshold")
 
@@ -4536,11 +5374,11 @@ class GetServicesServiceOutlierDetectionConfigResult(dict):
                  failure_percentage_threshold: _builtins.int,
                  interval: _builtins.int):
         """
-        :param _builtins.int base_ejection_time: Base ejection time.
-        :param _builtins.bool enable: Whether to enable outlier detection.
-        :param _builtins.int failure_percentage_minimum_hosts: Failure percentage minimum hosts.
-        :param _builtins.int failure_percentage_threshold: Failure percentage threshold.
-        :param _builtins.int interval: Detection interval.
+        :param _builtins.int base_ejection_time: (Int) Base ejection time.
+        :param _builtins.bool enable: (Bool) Whether to enable outlier detection.
+        :param _builtins.int failure_percentage_minimum_hosts: (Int) Failure percentage minimum hosts.
+        :param _builtins.int failure_percentage_threshold: (Int) Failure percentage threshold.
+        :param _builtins.int interval: (Int) Detection interval.
         """
         pulumi.set(__self__, "base_ejection_time", base_ejection_time)
         pulumi.set(__self__, "enable", enable)
@@ -4552,7 +5390,7 @@ class GetServicesServiceOutlierDetectionConfigResult(dict):
     @pulumi.getter(name="baseEjectionTime")
     def base_ejection_time(self) -> _builtins.int:
         """
-        Base ejection time.
+        (Int) Base ejection time.
         """
         return pulumi.get(self, "base_ejection_time")
 
@@ -4560,7 +5398,7 @@ class GetServicesServiceOutlierDetectionConfigResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether to enable outlier detection.
+        (Bool) Whether to enable outlier detection.
         """
         return pulumi.get(self, "enable")
 
@@ -4568,7 +5406,7 @@ class GetServicesServiceOutlierDetectionConfigResult(dict):
     @pulumi.getter(name="failurePercentageMinimumHosts")
     def failure_percentage_minimum_hosts(self) -> _builtins.int:
         """
-        Failure percentage minimum hosts.
+        (Int) Failure percentage minimum hosts.
         """
         return pulumi.get(self, "failure_percentage_minimum_hosts")
 
@@ -4576,7 +5414,7 @@ class GetServicesServiceOutlierDetectionConfigResult(dict):
     @pulumi.getter(name="failurePercentageThreshold")
     def failure_percentage_threshold(self) -> _builtins.int:
         """
-        Failure percentage threshold.
+        (Int) Failure percentage threshold.
         """
         return pulumi.get(self, "failure_percentage_threshold")
 
@@ -4584,7 +5422,7 @@ class GetServicesServiceOutlierDetectionConfigResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.int:
         """
-        Detection interval.
+        (Int) Detection interval.
         """
         return pulumi.get(self, "interval")
 
@@ -4596,9 +5434,9 @@ class GetServicesServicePortResult(dict):
                  port: _builtins.int,
                  protocol: _builtins.str):
         """
-        :param _builtins.str name: Port name.
-        :param _builtins.int port: Port number.
-        :param _builtins.str protocol: Service protocol.
+        :param _builtins.str name: (String) Port name.
+        :param _builtins.int port: (Int) Port number.
+        :param _builtins.str protocol: (String) Protocol TCP|UDP.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "port", port)
@@ -4608,7 +5446,7 @@ class GetServicesServicePortResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Port name.
+        (String) Port name.
         """
         return pulumi.get(self, "name")
 
@@ -4616,7 +5454,7 @@ class GetServicesServicePortResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Port number.
+        (Int) Port number.
         """
         return pulumi.get(self, "port")
 
@@ -4624,7 +5462,7 @@ class GetServicesServicePortResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Service protocol.
+        (String) Protocol TCP|UDP.
         """
         return pulumi.get(self, "protocol")
 
@@ -4645,18 +5483,18 @@ class GetSourcesSourceResult(dict):
                  type: _builtins.str,
                  update_time: _builtins.int):
         """
-        :param _builtins.str association_reason: The reason for the association status.
-        :param _builtins.str association_status: The association status of the source.
-        :param _builtins.int create_time: The creation timestamp of the source.
+        :param _builtins.str association_reason: (String) The reason for the association status.
+        :param _builtins.str association_status: (String) The association status of the source.
+        :param _builtins.int create_time: (Int) The creation timestamp of the source.
         :param _builtins.str gateway_id: The ID of the gateway instance.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetSourcesSourceK8sSourceInfoArgs'] k8s_source_infos: The ACK cluster source information.
         :param Sequence['GetSourcesSourceNacosSourceInfoArgs'] nacos_source_infos: The MSE Nacos source information.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str source_id: The ID of the source.
-        :param _builtins.str source_name: The name of the source.
+        :param _builtins.str source_id: (String) The ID of the source.
+        :param _builtins.str source_name: (String) The name of the source.
         :param _builtins.str type: The type of the source. Valid values: `K8S`, `MSE_NACOS`.
-        :param _builtins.int update_time: The update timestamp of the source.
+        :param _builtins.int update_time: (Int) The update timestamp of the source.
         """
         pulumi.set(__self__, "association_reason", association_reason)
         pulumi.set(__self__, "association_status", association_status)
@@ -4675,7 +5513,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter(name="associationReason")
     def association_reason(self) -> _builtins.str:
         """
-        The reason for the association status.
+        (String) The reason for the association status.
         """
         return pulumi.get(self, "association_reason")
 
@@ -4683,7 +5521,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter(name="associationStatus")
     def association_status(self) -> _builtins.str:
         """
-        The association status of the source.
+        (String) The association status of the source.
         """
         return pulumi.get(self, "association_status")
 
@@ -4691,7 +5529,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The creation timestamp of the source.
+        (Int) The creation timestamp of the source.
         """
         return pulumi.get(self, "create_time")
 
@@ -4707,7 +5545,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -4739,7 +5577,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter(name="sourceId")
     def source_id(self) -> _builtins.str:
         """
-        The ID of the source.
+        (String) The ID of the source.
         """
         return pulumi.get(self, "source_id")
 
@@ -4747,7 +5585,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter(name="sourceName")
     def source_name(self) -> _builtins.str:
         """
-        The name of the source.
+        (String) The name of the source.
         """
         return pulumi.get(self, "source_name")
 
@@ -4763,7 +5601,7 @@ class GetSourcesSourceResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.int:
         """
-        The update timestamp of the source.
+        (Int) The update timestamp of the source.
         """
         return pulumi.get(self, "update_time")
 
@@ -4773,7 +5611,7 @@ class GetSourcesSourceK8sSourceInfoResult(dict):
     def __init__(__self__, *,
                  cluster_id: _builtins.str):
         """
-        :param _builtins.str cluster_id: The ID of the Nacos cluster.
+        :param _builtins.str cluster_id: (String) The ID of the Nacos cluster.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
 
@@ -4781,7 +5619,7 @@ class GetSourcesSourceK8sSourceInfoResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Nacos cluster.
+        (String) The ID of the Nacos cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -4793,9 +5631,9 @@ class GetSourcesSourceNacosSourceInfoResult(dict):
                  cluster_id: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.str address: The access address of the Nacos instance.
-        :param _builtins.str cluster_id: The ID of the Nacos cluster.
-        :param _builtins.str instance_id: The ID of the MSE Nacos instance.
+        :param _builtins.str address: (String) The access address of the Nacos instance.
+        :param _builtins.str cluster_id: (String) The ID of the Nacos cluster.
+        :param _builtins.str instance_id: (String) The ID of the MSE Nacos instance.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -4805,7 +5643,7 @@ class GetSourcesSourceNacosSourceInfoResult(dict):
     @pulumi.getter
     def address(self) -> _builtins.str:
         """
-        The access address of the Nacos instance.
+        (String) The access address of the Nacos instance.
         """
         return pulumi.get(self, "address")
 
@@ -4813,7 +5651,7 @@ class GetSourcesSourceNacosSourceInfoResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Nacos cluster.
+        (String) The ID of the Nacos cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -4821,7 +5659,7 @@ class GetSourcesSourceNacosSourceInfoResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the MSE Nacos instance.
+        (String) The ID of the MSE Nacos instance.
         """
         return pulumi.get(self, "instance_id")
 

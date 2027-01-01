@@ -54,7 +54,7 @@ class GetLifecycleHooksResult:
     @pulumi.getter
     def hooks(self) -> Sequence['outputs.GetLifecycleHooksHookResult']:
         """
-        A list of lifecycle hooks. Each element contains the following attributes:
+        A list of lifecycle hooks.
         """
         return pulumi.get(self, "hooks")
 
@@ -70,7 +70,7 @@ class GetLifecycleHooksResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of lifecycle hook ids.
+        (List) A list of lifecycle hook ids.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetLifecycleHooksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of lifecycle hook names.
+        (List) A list of lifecycle hook names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetLifecycleHooksResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> Optional[_builtins.str]:
         """
-        ID of the scaling group.
+        (String) ID of the scaling group.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -124,7 +124,7 @@ def get_lifecycle_hooks(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides available lifecycle hook resources.
 
-    > **NOTE:** Available in 1.72.0+
+    > **NOTE:** Available since v1.72.0+.
 
     ## Example Usage
 
@@ -167,7 +167,7 @@ def get_lifecycle_hooks_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[
     """
     This data source provides available lifecycle hook resources.
 
-    > **NOTE:** Available in 1.72.0+
+    > **NOTE:** Available since v1.72.0+.
 
     ## Example Usage
 

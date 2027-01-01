@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolLabelResult
     {
         /// <summary>
-        /// The key of a taint.
+        /// (String) The key of a taint.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of a taint.
+        /// (String) The value of a taint.
         /// </summary>
         public readonly string Value;
 

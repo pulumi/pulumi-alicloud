@@ -33,7 +33,7 @@ class ParameterArgs:
 
         :param pulumi.Input[_builtins.str] parameter_name: The name of the common parameter. The name must be `2` to `180` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/) and underscores (_). It cannot start with `ALIYUN`, `ACS`, `ALIBABA`, `ALICLOUD`, or `OOS`.
         :param pulumi.Input[_builtins.str] type: The data type of the common parameter. Valid values: `String` and `StringList`.
-        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
                * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
                * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
                * `MinLength`: The minimum length of the common parameter.
@@ -41,10 +41,10 @@ class ParameterArgs:
         :param pulumi.Input[_builtins.str] description: The description of the common parameter. The description must be `1` to `200` characters in length.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `value_wo_version`. Exactly one of `value` and `value_wo` can be set.
-        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         pulumi.set(__self__, "parameter_name", parameter_name)
         pulumi.set(__self__, "type", type)
@@ -91,7 +91,7 @@ class ParameterArgs:
     @pulumi.getter
     def constraints(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
         * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
         * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
         * `MinLength`: The minimum length of the common parameter.
@@ -143,7 +143,7 @@ class ParameterArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         """
         return pulumi.get(self, "value")
 
@@ -168,7 +168,7 @@ class ParameterArgs:
     @pulumi.getter(name="valueWoVersion")
     def value_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         return pulumi.get(self, "value_wo_version")
 
@@ -192,7 +192,7 @@ class _ParameterState:
         """
         Input properties used for looking up and filtering Parameter resources.
 
-        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
                * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
                * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
                * `MinLength`: The minimum length of the common parameter.
@@ -202,10 +202,10 @@ class _ParameterState:
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The data type of the common parameter. Valid values: `String` and `StringList`.
-        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `value_wo_version`. Exactly one of `value` and `value_wo` can be set.
-        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         if constraints is not None:
             pulumi.set(__self__, "constraints", constraints)
@@ -230,7 +230,7 @@ class _ParameterState:
     @pulumi.getter
     def constraints(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
         * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
         * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
         * `MinLength`: The minimum length of the common parameter.
@@ -306,7 +306,7 @@ class _ParameterState:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         """
         return pulumi.get(self, "value")
 
@@ -331,7 +331,7 @@ class _ParameterState:
     @pulumi.getter(name="valueWoVersion")
     def value_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         return pulumi.get(self, "value_wo_version")
 
@@ -365,6 +365,8 @@ class Parameter(pulumi.CustomResource):
 
         > **NOTE:** The `value_wo` and `value_wo_version` arguments require Terraform v1.11.0 or later. When `value_wo` is in use, `value` reads back empty because it is not stored in the state or plan.
 
+        > **NOTE:** The `value` and `constraints` arguments use different encodings. `value` is a plain string; when `type` is `StringList`, separate the elements with commas (for example, `cn-hangzhou,cn-beijing` contains two elements) instead of encoding them as a JSON array string. `constraints` is a JSON-encoded string object, which can be built with `jsonencode({...})` in HCL.
+
         ## Example Usage
 
         Basic Usage
@@ -386,6 +388,30 @@ class Parameter(pulumi.CustomResource):
             resource_group_id=default.groups[0].id)
         ```
 
+        ### StringList Usage With Constraints
+
+        The following example creates a `StringList` parameter whose value contains two regions and sets `constraints` as a JSON-encoded string object.
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_alicloud as alicloud
+
+        string_list = alicloud.oos.Parameter("string_list",
+            parameter_name="my-RegionList",
+            type="StringList",
+            value="cn-hangzhou,cn-beijing",
+            constraints=json.dumps({
+                "AllowedValues": [
+                    "cn-hangzhou",
+                    "cn-beijing",
+                ],
+                "AllowedPattern": "^cn-[a-z-]+(,cn-[a-z-]+)*$",
+            }))
+        ```
+
+        In this example, `value` is the comma-separated string `cn-hangzhou,cn-beijing` (two elements), and `constraints` is a JSON string object validated by the OOS service. An invalid value is `value = "cn-hangzhou,invalid-region"`, which does not satisfy the configured `constraints`. Do not use `value = jsonencode(["cn-hangzhou", "cn-beijing"])`: `jsonencode` produces a JSON array string such as `["cn-hangzhou","cn-beijing"]`, which is not the comma-separated `StringList` encoding.
+
         📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
@@ -399,7 +425,7 @@ class Parameter(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
                * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
                * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
                * `MinLength`: The minimum length of the common parameter.
@@ -409,10 +435,10 @@ class Parameter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The data type of the common parameter. Valid values: `String` and `StringList`.
-        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `value_wo_version`. Exactly one of `value` and `value_wo` can be set.
-        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         ...
     @overload
@@ -429,6 +455,8 @@ class Parameter(pulumi.CustomResource):
 
         > **NOTE:** The `value_wo` and `value_wo_version` arguments require Terraform v1.11.0 or later. When `value_wo` is in use, `value` reads back empty because it is not stored in the state or plan.
 
+        > **NOTE:** The `value` and `constraints` arguments use different encodings. `value` is a plain string; when `type` is `StringList`, separate the elements with commas (for example, `cn-hangzhou,cn-beijing` contains two elements) instead of encoding them as a JSON array string. `constraints` is a JSON-encoded string object, which can be built with `jsonencode({...})` in HCL.
+
         ## Example Usage
 
         Basic Usage
@@ -449,6 +477,30 @@ class Parameter(pulumi.CustomResource):
             },
             resource_group_id=default.groups[0].id)
         ```
+
+        ### StringList Usage With Constraints
+
+        The following example creates a `StringList` parameter whose value contains two regions and sets `constraints` as a JSON-encoded string object.
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_alicloud as alicloud
+
+        string_list = alicloud.oos.Parameter("string_list",
+            parameter_name="my-RegionList",
+            type="StringList",
+            value="cn-hangzhou,cn-beijing",
+            constraints=json.dumps({
+                "AllowedValues": [
+                    "cn-hangzhou",
+                    "cn-beijing",
+                ],
+                "AllowedPattern": "^cn-[a-z-]+(,cn-[a-z-]+)*$",
+            }))
+        ```
+
+        In this example, `value` is the comma-separated string `cn-hangzhou,cn-beijing` (two elements), and `constraints` is a JSON string object validated by the OOS service. An invalid value is `value = "cn-hangzhou,invalid-region"`, which does not satisfy the configured `constraints`. Do not use `value = jsonencode(["cn-hangzhou", "cn-beijing"])`: `jsonencode` produces a JSON array string such as `["cn-hangzhou","cn-beijing"]`, which is not the comma-separated `StringList` encoding.
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
@@ -535,7 +587,7 @@ class Parameter(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        :param pulumi.Input[_builtins.str] constraints: The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
                * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
                * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
                * `MinLength`: The minimum length of the common parameter.
@@ -545,10 +597,10 @@ class Parameter(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The data type of the common parameter. Valid values: `String` and `StringList`.
-        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        :param pulumi.Input[_builtins.str] value: The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only value of the common parameter. It is only sent to the server when the resource is created or updated and is never stored in the state or plan. The value must be `1` to `4096` characters in length. It requires Terraform v1.11.0 or later and must be used together with `value_wo_version`. Exactly one of `value` and `value_wo` can be set.
-        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        :param pulumi.Input[_builtins.int] value_wo_version: The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -593,7 +645,7 @@ class Parameter(pulumi.CustomResource):
     @pulumi.getter
     def constraints(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+        The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
         * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
         * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
         * `MinLength`: The minimum length of the common parameter.
@@ -645,7 +697,7 @@ class Parameter(pulumi.CustomResource):
     @pulumi.getter
     def value(self) -> pulumi.Output[_builtins.str]:
         """
-        The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `value_wo` can be set.
+        The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `value_wo` can be set.
         """
         return pulumi.get(self, "value")
 
@@ -662,7 +714,7 @@ class Parameter(pulumi.CustomResource):
     @pulumi.getter(name="valueWoVersion")
     def value_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes.
+        The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `value_wo` changes. This parameter must be specified together with `value_wo`.
         """
         return pulumi.get(self, "value_wo_version")
 

@@ -25,6 +25,7 @@ class AccountArgs:
                  account_type: pulumi.Input[_builtins.str],
                  db_instance_id: pulumi.Input[_builtins.str],
                  password: pulumi.Input[_builtins.str],
+                 deletion_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  dml_auth_setting: pulumi.Input[Optional['AccountDmlAuthSettingArgs']] = None):
         """
@@ -34,11 +35,20 @@ class AccountArgs:
         :param pulumi.Input[_builtins.str] account_type: The type of the database account. Valid values:
                - `NormalAccount`: Normal account number.
                - `SuperAccount`: The privileged account.
+               
+               > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
-        :param pulumi.Input[_builtins.str] password: Database account password. Set the following rules.
+        :param pulumi.Input[_builtins.str] password: Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
                - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
                - Oh-! @#$%^& *()_+-= is a special character.
                - Length is 8~32 characters.
+        :param pulumi.Input[_builtins.str] deletion_policy: The provider-local opt-out of the account delete. Valid values:
+               - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+               - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+               
+               The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+               
+               > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
         :param pulumi.Input[_builtins.str] description: Note information.
         :param pulumi.Input['AccountDmlAuthSettingArgs'] dml_auth_setting: Authorization information. See `dml_auth_setting` below.
         """
@@ -46,6 +56,8 @@ class AccountArgs:
         pulumi.set(__self__, "account_type", account_type)
         pulumi.set(__self__, "db_instance_id", db_instance_id)
         pulumi.set(__self__, "password", password)
+        if deletion_policy is not None:
+            pulumi.set(__self__, "deletion_policy", deletion_policy)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if dml_auth_setting is not None:
@@ -70,6 +82,8 @@ class AccountArgs:
         The type of the database account. Valid values:
         - `NormalAccount`: Normal account number.
         - `SuperAccount`: The privileged account.
+
+        > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         """
         return pulumi.get(self, "account_type")
 
@@ -93,7 +107,7 @@ class AccountArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[_builtins.str]:
         """
-        Database account password. Set the following rules.
+        Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
         - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
         - Oh-! @#$%^& *()_+-= is a special character.
         - Length is 8~32 characters.
@@ -103,6 +117,24 @@ class AccountArgs:
     @password.setter
     def password(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deletionPolicy")
+    def deletion_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The provider-local opt-out of the account delete. Valid values:
+        - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+        - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+
+        The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+
+        > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
+        """
+        return pulumi.get(self, "deletion_policy")
+
+    @deletion_policy.setter
+    def deletion_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "deletion_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -135,6 +167,7 @@ class _AccountState:
                  account: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  dml_auth_setting: pulumi.Input[Optional['AccountDmlAuthSettingArgs']] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None):
@@ -145,10 +178,19 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] account_type: The type of the database account. Valid values:
                - `NormalAccount`: Normal account number.
                - `SuperAccount`: The privileged account.
+               
+               > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
+        :param pulumi.Input[_builtins.str] deletion_policy: The provider-local opt-out of the account delete. Valid values:
+               - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+               - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+               
+               The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+               
+               > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
         :param pulumi.Input[_builtins.str] description: Note information.
         :param pulumi.Input['AccountDmlAuthSettingArgs'] dml_auth_setting: Authorization information. See `dml_auth_setting` below.
-        :param pulumi.Input[_builtins.str] password: Database account password. Set the following rules.
+        :param pulumi.Input[_builtins.str] password: Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
                - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
                - Oh-! @#$%^& *()_+-= is a special character.
                - Length is 8~32 characters.
@@ -159,6 +201,8 @@ class _AccountState:
             pulumi.set(__self__, "account_type", account_type)
         if db_instance_id is not None:
             pulumi.set(__self__, "db_instance_id", db_instance_id)
+        if deletion_policy is not None:
+            pulumi.set(__self__, "deletion_policy", deletion_policy)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if dml_auth_setting is not None:
@@ -185,6 +229,8 @@ class _AccountState:
         The type of the database account. Valid values:
         - `NormalAccount`: Normal account number.
         - `SuperAccount`: The privileged account.
+
+        > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         """
         return pulumi.get(self, "account_type")
 
@@ -203,6 +249,24 @@ class _AccountState:
     @db_instance_id.setter
     def db_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "db_instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deletionPolicy")
+    def deletion_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The provider-local opt-out of the account delete. Valid values:
+        - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+        - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+
+        The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+
+        > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
+        """
+        return pulumi.get(self, "deletion_policy")
+
+    @deletion_policy.setter
+    def deletion_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "deletion_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -232,7 +296,7 @@ class _AccountState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database account password. Set the following rules.
+        Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
         - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
         - Oh-! @#$%^& *()_+-= is a special character.
         - Length is 8~32 characters.
@@ -253,6 +317,7 @@ class Account(pulumi.CustomResource):
                  account: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  dml_auth_setting: pulumi.Input[Optional[Union['AccountDmlAuthSettingArgs', 'AccountDmlAuthSettingArgsDict', 'outputs.AccountDmlAuthSetting']]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
@@ -284,23 +349,57 @@ class Account(pulumi.CustomResource):
         vsw_ip_range_i = config.get("vswIpRangeI")
         if vsw_ip_range_i is None:
             vsw_ip_range_i = "172.16.1.0/24"
+        vsw_ip_range_l = config.get("vswIpRangeL")
+        if vsw_ip_range_l is None:
+            vsw_ip_range_l = "172.16.2.0/24"
+        vsw_ip_range_k = config.get("vswIpRangeK")
+        if vsw_ip_range_k is None:
+            vsw_ip_range_k = "172.16.3.0/24"
         vpc_ip_range = config.get("vpcIpRange")
         if vpc_ip_range is None:
             vpc_ip_range = "172.16.0.0/12"
         zone_id_i = config.get("zoneIdI")
         if zone_id_i is None:
             zone_id_i = "cn-beijing-i"
+        zone_id_l = config.get("zoneIdL")
+        if zone_id_l is None:
+            zone_id_l = "cn-beijing-l"
+        zone_id_k = config.get("zoneIdK")
+        if zone_id_k is None:
+            zone_id_k = "cn-beijing-k"
         defaultkt_k_lu_m = alicloud.vpc.Network("defaultktKLuM", cidr_block=vpc_ip_range)
         default_tqwn3k = alicloud.vpc.Switch("defaultTQWN3k",
             vpc_id=defaultkt_k_lu_m.id,
             zone_id=zone_id_i,
             cidr_block=vsw_ip_range_i)
+        defaultyly_lu8 = alicloud.vpc.Switch("defaultylyLu8",
+            vpc_id=defaultkt_k_lu_m.id,
+            zone_id=zone_id_l,
+            cidr_block=vsw_ip_range_l)
+        default_r_nb_ph8 = alicloud.vpc.Switch("defaultRNbPh8",
+            vpc_id=defaultkt_k_lu_m.id,
+            zone_id=zone_id_k,
+            cidr_block=vsw_ip_range_k)
         default_wrov_od = alicloud.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster("defaultWrovOd",
             zone_id=zone_id_i,
             vpc_id=defaultkt_k_lu_m.id,
             scale_min="8",
             scale_max="16",
-            vswitch_id=default_tqwn3k.id)
+            vswitch_id=default_tqwn3k.id,
+            multi_zones=[
+                {
+                    "zone_id": zone_id_i,
+                    "vswitch_ids": [default_tqwn3k.id],
+                },
+                {
+                    "zone_id": zone_id_l,
+                    "vswitch_ids": [defaultyly_lu8.id],
+                },
+                {
+                    "zone_id": zone_id_k,
+                    "vswitch_ids": [default_r_nb_ph8.id],
+                },
+            ])
         default = alicloud.clickhouseenterprisedbcluster.Account("default",
             account="abc",
             description="example_desc",
@@ -332,10 +431,19 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_type: The type of the database account. Valid values:
                - `NormalAccount`: Normal account number.
                - `SuperAccount`: The privileged account.
+               
+               > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
+        :param pulumi.Input[_builtins.str] deletion_policy: The provider-local opt-out of the account delete. Valid values:
+               - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+               - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+               
+               The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+               
+               > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
         :param pulumi.Input[_builtins.str] description: Note information.
         :param pulumi.Input[Union['AccountDmlAuthSettingArgs', 'AccountDmlAuthSettingArgsDict', 'outputs.AccountDmlAuthSetting']] dml_auth_setting: Authorization information. See `dml_auth_setting` below.
-        :param pulumi.Input[_builtins.str] password: Database account password. Set the following rules.
+        :param pulumi.Input[_builtins.str] password: Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
                - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
                - Oh-! @#$%^& *()_+-= is a special character.
                - Length is 8~32 characters.
@@ -373,23 +481,57 @@ class Account(pulumi.CustomResource):
         vsw_ip_range_i = config.get("vswIpRangeI")
         if vsw_ip_range_i is None:
             vsw_ip_range_i = "172.16.1.0/24"
+        vsw_ip_range_l = config.get("vswIpRangeL")
+        if vsw_ip_range_l is None:
+            vsw_ip_range_l = "172.16.2.0/24"
+        vsw_ip_range_k = config.get("vswIpRangeK")
+        if vsw_ip_range_k is None:
+            vsw_ip_range_k = "172.16.3.0/24"
         vpc_ip_range = config.get("vpcIpRange")
         if vpc_ip_range is None:
             vpc_ip_range = "172.16.0.0/12"
         zone_id_i = config.get("zoneIdI")
         if zone_id_i is None:
             zone_id_i = "cn-beijing-i"
+        zone_id_l = config.get("zoneIdL")
+        if zone_id_l is None:
+            zone_id_l = "cn-beijing-l"
+        zone_id_k = config.get("zoneIdK")
+        if zone_id_k is None:
+            zone_id_k = "cn-beijing-k"
         defaultkt_k_lu_m = alicloud.vpc.Network("defaultktKLuM", cidr_block=vpc_ip_range)
         default_tqwn3k = alicloud.vpc.Switch("defaultTQWN3k",
             vpc_id=defaultkt_k_lu_m.id,
             zone_id=zone_id_i,
             cidr_block=vsw_ip_range_i)
+        defaultyly_lu8 = alicloud.vpc.Switch("defaultylyLu8",
+            vpc_id=defaultkt_k_lu_m.id,
+            zone_id=zone_id_l,
+            cidr_block=vsw_ip_range_l)
+        default_r_nb_ph8 = alicloud.vpc.Switch("defaultRNbPh8",
+            vpc_id=defaultkt_k_lu_m.id,
+            zone_id=zone_id_k,
+            cidr_block=vsw_ip_range_k)
         default_wrov_od = alicloud.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster("defaultWrovOd",
             zone_id=zone_id_i,
             vpc_id=defaultkt_k_lu_m.id,
             scale_min="8",
             scale_max="16",
-            vswitch_id=default_tqwn3k.id)
+            vswitch_id=default_tqwn3k.id,
+            multi_zones=[
+                {
+                    "zone_id": zone_id_i,
+                    "vswitch_ids": [default_tqwn3k.id],
+                },
+                {
+                    "zone_id": zone_id_l,
+                    "vswitch_ids": [defaultyly_lu8.id],
+                },
+                {
+                    "zone_id": zone_id_k,
+                    "vswitch_ids": [default_r_nb_ph8.id],
+                },
+            ])
         default = alicloud.clickhouseenterprisedbcluster.Account("default",
             account="abc",
             description="example_desc",
@@ -433,6 +575,7 @@ class Account(pulumi.CustomResource):
                  account: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 deletion_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  dml_auth_setting: pulumi.Input[Optional[Union['AccountDmlAuthSettingArgs', 'AccountDmlAuthSettingArgsDict', 'outputs.AccountDmlAuthSetting']]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
@@ -454,6 +597,7 @@ class Account(pulumi.CustomResource):
             if db_instance_id is None and not opts.urn:
                 raise TypeError("Missing required property 'db_instance_id'")
             __props__.__dict__["db_instance_id"] = db_instance_id
+            __props__.__dict__["deletion_policy"] = deletion_policy
             __props__.__dict__["description"] = description
             __props__.__dict__["dml_auth_setting"] = dml_auth_setting
             if password is None and not opts.urn:
@@ -474,6 +618,7 @@ class Account(pulumi.CustomResource):
             account: pulumi.Input[Optional[_builtins.str]] = None,
             account_type: pulumi.Input[Optional[_builtins.str]] = None,
             db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_policy: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             dml_auth_setting: pulumi.Input[Optional[Union['AccountDmlAuthSettingArgs', 'AccountDmlAuthSettingArgsDict', 'outputs.AccountDmlAuthSetting']]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None) -> 'Account':
@@ -488,10 +633,19 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_type: The type of the database account. Valid values:
                - `NormalAccount`: Normal account number.
                - `SuperAccount`: The privileged account.
+               
+               > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         :param pulumi.Input[_builtins.str] db_instance_id: The cluster ID.
+        :param pulumi.Input[_builtins.str] deletion_policy: The provider-local opt-out of the account delete. Valid values:
+               - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+               - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+               
+               The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+               
+               > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
         :param pulumi.Input[_builtins.str] description: Note information.
         :param pulumi.Input[Union['AccountDmlAuthSettingArgs', 'AccountDmlAuthSettingArgsDict', 'outputs.AccountDmlAuthSetting']] dml_auth_setting: Authorization information. See `dml_auth_setting` below.
-        :param pulumi.Input[_builtins.str] password: Database account password. Set the following rules.
+        :param pulumi.Input[_builtins.str] password: Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
                - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
                - Oh-! @#$%^& *()_+-= is a special character.
                - Length is 8~32 characters.
@@ -503,6 +657,7 @@ class Account(pulumi.CustomResource):
         __props__.__dict__["account"] = account
         __props__.__dict__["account_type"] = account_type
         __props__.__dict__["db_instance_id"] = db_instance_id
+        __props__.__dict__["deletion_policy"] = deletion_policy
         __props__.__dict__["description"] = description
         __props__.__dict__["dml_auth_setting"] = dml_auth_setting
         __props__.__dict__["password"] = password
@@ -514,6 +669,7 @@ class Account(pulumi.CustomResource):
             account: pulumi.Input[Optional[_builtins.str]] = None,
             account_type: pulumi.Input[Optional[_builtins.str]] = None,
             db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            deletion_policy: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             dml_auth_setting: pulumi.Input[Optional[Union['AccountDmlAuthSettingArgs', 'AccountDmlAuthSettingArgsDict', 'outputs.AccountDmlAuthSetting']]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -521,6 +677,7 @@ class Account(pulumi.CustomResource):
         __props__["account"] = account
         __props__["accountType"] = account_type
         __props__["dbInstanceId"] = db_instance_id
+        __props__["deletionPolicy"] = deletion_policy
         __props__["description"] = description
         __props__["dmlAuthSetting"] = dml_auth_setting
         __props__["password"] = password
@@ -541,6 +698,8 @@ class Account(pulumi.CustomResource):
         The type of the database account. Valid values:
         - `NormalAccount`: Normal account number.
         - `SuperAccount`: The privileged account.
+
+        > **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletion_policy = "ABANDON"`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
         """
         return pulumi.get(self, "account_type")
 
@@ -551,6 +710,20 @@ class Account(pulumi.CustomResource):
         The cluster ID.
         """
         return pulumi.get(self, "db_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="deletionPolicy")
+    def deletion_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The provider-local opt-out of the account delete. Valid values:
+        - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `account_type` note above.
+        - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+
+        The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+
+        > **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
+        """
+        return pulumi.get(self, "deletion_policy")
 
     @_builtins.property
     @pulumi.getter
@@ -572,7 +745,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[_builtins.str]:
         """
-        Database account password. Set the following rules.
+        Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
         - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
         - Oh-! @#$%^& *()_+-= is a special character.
         - Length is 8~32 characters.

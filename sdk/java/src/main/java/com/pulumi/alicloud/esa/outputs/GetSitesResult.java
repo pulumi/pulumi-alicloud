@@ -18,12 +18,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSitesResult {
     /**
-     * @return Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+     * @return (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
      * 
      */
     private @Nullable String accessType;
     /**
-     * @return Acceleration area
+     * @return (String) Acceleration area
      * 
      */
     private @Nullable String coverage;
@@ -33,13 +33,13 @@ public final class GetSitesResult {
      */
     private String id;
     /**
-     * @return A list of Site IDs.
+     * @return (List) A list of Site IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Sites.
+     * @return (List) A list of name of Sites.
      * 
      */
     private List<String> names;
@@ -49,23 +49,23 @@ public final class GetSitesResult {
     private @Nullable Integer pageSize;
     private @Nullable String planSubscribeType;
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return Site Name
+     * @return (String) Site Name
      * 
      */
     private @Nullable String siteName;
     private @Nullable String siteSearchType;
     /**
-     * @return A list of Site Entries. Each element contains the following attributes:
+     * @return A list of Site Entries.
      * 
      */
     private List<GetSitesSite> sites;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private @Nullable String status;
@@ -73,14 +73,14 @@ public final class GetSitesResult {
 
     private GetSitesResult() {}
     /**
-     * @return Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+     * @return (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
      * 
      */
     public Optional<String> accessType() {
         return Optional.ofNullable(this.accessType);
     }
     /**
-     * @return Acceleration area
+     * @return (String) Acceleration area
      * 
      */
     public Optional<String> coverage() {
@@ -94,7 +94,7 @@ public final class GetSitesResult {
         return this.id;
     }
     /**
-     * @return A list of Site IDs.
+     * @return (List) A list of Site IDs.
      * 
      */
     public List<String> ids() {
@@ -104,7 +104,7 @@ public final class GetSitesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Sites.
+     * @return (List) A list of name of Sites.
      * 
      */
     public List<String> names() {
@@ -126,14 +126,14 @@ public final class GetSitesResult {
         return Optional.ofNullable(this.planSubscribeType);
     }
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Site Name
+     * @return (String) Site Name
      * 
      */
     public Optional<String> siteName() {
@@ -143,14 +143,14 @@ public final class GetSitesResult {
         return Optional.ofNullable(this.siteSearchType);
     }
     /**
-     * @return A list of Site Entries. Each element contains the following attributes:
+     * @return A list of Site Entries.
      * 
      */
     public List<GetSitesSite> sites() {
         return this.sites;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<String> status() {

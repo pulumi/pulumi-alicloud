@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides Auto Snapshot Policies available to the user.
         /// 
-        /// &gt; **NOTE**: Available in v1.153.0+.
+        /// &gt; **NOTE:** Available since v1.153.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides Auto Snapshot Policies available to the user.
         /// 
-        /// &gt; **NOTE**: Available in v1.153.0+.
+        /// &gt; **NOTE:** Available since v1.153.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// This data source provides Auto Snapshot Policies available to the user.
         /// 
-        /// &gt; **NOTE**: Available in v1.153.0+.
+        /// &gt; **NOTE:** Available since v1.153.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -199,16 +199,16 @@ namespace Pulumi.AliCloud.Nas
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Auto Snapshot Policy names.
+        /// (List) A list of Auto Snapshot Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Auto Snapshot Policies. Each element contains the following attributes:
+        /// A list of Auto Snapshot Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAutoSnapshotPoliciesPolicyResult> Policies;
         /// <summary>
-        /// The status of the automatic snapshot policy.
+        /// (String) The status of the automatic snapshot policy.
         /// </summary>
         public readonly string? Status;
 

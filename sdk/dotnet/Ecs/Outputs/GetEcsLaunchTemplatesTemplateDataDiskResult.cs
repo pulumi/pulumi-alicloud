@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsLaunchTemplatesTemplateDataDiskResult
     {
         /// <summary>
-        /// The category of the system disk.
+        /// (String) The category of the system disk.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// Specifies whether to release the system disk when the instance is released.
+        /// (Bool) Specifies whether to release the system disk when the instance is released.
         /// </summary>
         public readonly bool DeleteWithInstance;
         /// <summary>
-        /// System disk description.
+        /// (String) System disk description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Encrypted the data in this disk.
+        /// (Bool) Encrypted the data in this disk.
         /// </summary>
         public readonly bool Encrypted;
         /// <summary>
-        /// System disk name.
+        /// (String) System disk name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The performance level of the ESSD used as the system disk.
+        /// (String) The performance level of the ESSD used as the system disk.
         /// </summary>
         public readonly string PerformanceLevel;
         /// <summary>
-        /// Size of the system disk, measured in GB.
+        /// (Int) Size of the system disk, measured in GB.
         /// </summary>
         public readonly int Size;
         /// <summary>
-        /// The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+        /// (String) The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
         /// </summary>
         public readonly string SnapshotId;
 

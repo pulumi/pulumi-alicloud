@@ -64,14 +64,14 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      * 
      */
     @Import(name="nodeItems", required=true)
     private Output<List<DbInstanceEndpointNodeItemArgs>> nodeItems;
 
     /**
-     * @return The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * @return The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      * 
      */
     public Output<List<DbInstanceEndpointNodeItemArgs>> nodeItems() {
@@ -79,14 +79,14 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      * 
      */
     @Import(name="port", required=true)
     private Output<String> port;
 
     /**
-     * @return The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * @return The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      * 
      */
     public Output<String> port() {
@@ -217,7 +217,7 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class DbInstanceEndpointArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 

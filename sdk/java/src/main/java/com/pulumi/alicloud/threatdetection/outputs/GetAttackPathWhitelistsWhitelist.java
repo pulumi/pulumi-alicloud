@@ -13,22 +13,22 @@ import java.util.Objects;
 @CustomType
 public final class GetAttackPathWhitelistsWhitelist {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of attack path cloud product assets.
+     * @return The list of attack path cloud product assets.
      * 
      */
     private List<GetAttackPathWhitelistsWhitelistAttackPathAssetList> attackPathAssetLists;
     /**
-     * @return The ID of the attack path whitelist.
+     * @return (String) The ID of the attack path whitelist.
      * 
      */
     private String attackPathWhitelistId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The path name of the whitelist.
+     * @return (String) The path name of the whitelist.
      * 
      */
     private String pathName;
@@ -38,7 +38,7 @@ public final class GetAttackPathWhitelistsWhitelist {
      */
     private String pathType;
     /**
-     * @return The remarks of the whitelist.
+     * @return (String) The remarks of the whitelist.
      * 
      */
     private String remark;
@@ -48,35 +48,35 @@ public final class GetAttackPathWhitelistsWhitelist {
      */
     private String whitelistName;
     /**
-     * @return The type of the whitelist.
+     * @return (String) The type of the whitelist.
      * 
      */
     private String whitelistType;
 
     private GetAttackPathWhitelistsWhitelist() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of attack path cloud product assets.
+     * @return The list of attack path cloud product assets.
      * 
      */
     public List<GetAttackPathWhitelistsWhitelistAttackPathAssetList> attackPathAssetLists() {
         return this.attackPathAssetLists;
     }
     /**
-     * @return The ID of the attack path whitelist.
+     * @return (String) The ID of the attack path whitelist.
      * 
      */
     public String attackPathWhitelistId() {
         return this.attackPathWhitelistId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The path name of the whitelist.
+     * @return (String) The path name of the whitelist.
      * 
      */
     public String pathName() {
@@ -90,7 +90,7 @@ public final class GetAttackPathWhitelistsWhitelist {
         return this.pathType;
     }
     /**
-     * @return The remarks of the whitelist.
+     * @return (String) The remarks of the whitelist.
      * 
      */
     public String remark() {
@@ -104,7 +104,7 @@ public final class GetAttackPathWhitelistsWhitelist {
         return this.whitelistName;
     }
     /**
-     * @return The type of the whitelist.
+     * @return (String) The type of the whitelist.
      * 
      */
     public String whitelistType() {

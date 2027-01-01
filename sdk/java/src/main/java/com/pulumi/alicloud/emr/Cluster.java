@@ -152,7 +152,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultCluster = new Cluster("defaultCluster", ClusterArgs.builder()
- *             .name("terraform-create-cluster-test")
+ *             .name("terraform-create-cluster")
  *             .emrVer(default_.mainVersions()[0].emrVersion())
  *             .clusterType(default_.mainVersions()[0].clusterTypes()[0])
  *             .hostGroups(            
@@ -206,6 +206,7 @@ import javax.annotation.Nullable;
  * </pre>
  * 
  * ### 2. Scale Up
+ * 
  * The hosts of EMR Cluster are orginized as host group. Scaling up/down is operating host group.
  * 
  * In the case of scaling up cluster, we should add the nodeCount of some host group.
@@ -333,7 +334,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultCluster = new Cluster("defaultCluster", ClusterArgs.builder()
- *             .name("terraform-resize-cluster-test")
+ *             .name("terraform-resize-cluster")
  *             .emrVer(default_.mainVersions()[0].emrVersion())
  *             .clusterType(default_.mainVersions()[0].clusterTypes()[0])
  *             .hostGroups(            
@@ -512,7 +513,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultCluster = new Cluster("defaultCluster", ClusterArgs.builder()
- *             .name("terraform-resize-cluster-test")
+ *             .name("terraform-resize-cluster")
  *             .emrVer(default_.mainVersions()[0].emrVersion())
  *             .clusterType(default_.mainVersions()[0].clusterTypes()[0])
  *             .hostGroups(            
@@ -682,7 +683,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var gateway = new Cluster("gateway", ClusterArgs.builder()
- *             .name("terraform-gateway-cluster-test")
+ *             .name("terraform-gateway-cluster")
  *             .emrVer(default_.mainVersions()[0].emrVersion())
  *             .clusterType("GATEWAY")
  *             .hostGroups(ClusterHostGroupArgs.builder()
@@ -727,70 +728,70 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:emr/cluster:Cluster")
 public class Cluster extends com.pulumi.resources.CustomResource {
     /**
-     * Boot action parameters.
+     * Boot action parameters. See `bootstrapAction` below.
      * 
      */
     @Export(name="bootstrapActions", refs={List.class,ClusterBootstrapAction.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ClusterBootstrapAction>> bootstrapActions;
 
     /**
-     * @return Boot action parameters.
+     * @return Boot action parameters. See `bootstrapAction` below.
      * 
      */
     public Output<Optional<List<ClusterBootstrapAction>>> bootstrapActions() {
         return Codegen.optional(this.bootstrapActions);
     }
     /**
-     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      * 
      */
     @Export(name="chargeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> chargeType;
 
     /**
-     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+     * @return Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
      * 
      */
     public Output<Optional<String>> chargeType() {
         return Codegen.optional(this.chargeType);
     }
     /**
-     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      * 
      */
     @Export(name="clusterType", refs={String.class}, tree="[0]")
     private Output<String> clusterType;
 
     /**
-     * @return EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported &#39;GATEWAY&#39; available in 1.61.0+.
+     * @return EMR Cluster Type, e.g. HADOOP, KAFKA, DRUID, GATEWAY etc. You can find all valid EMR cluster type in emr web console. Supported `GATEWAY` available in 1.61.0+. Valid values: `HADOOP`, `KAFKA`, `DRUID`, `GATEWAY`, `FLINK`, `DATA_SCIENCE`, `PRESTO`, `SECURITY_CENTER`, `DSW`, `SHUFFLE_SERVICE`, `DATABRICKS_DATAINSIGHT`, `EMR_STUDIO`, `KUDU`, `ZOOKEEPER`.
      * 
      */
     public Output<String> clusterType() {
         return this.clusterType;
     }
     /**
-     * The custom configurations of emr-cluster service.
+     * The custom configurations of emr-cluster service. See `configs` below.
      * 
      */
     @Export(name="configs", refs={List.class,ClusterConfig.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ClusterConfig>> configs;
 
     /**
-     * @return The custom configurations of emr-cluster service.
+     * @return The custom configurations of emr-cluster service. See `configs` below.
      * 
      */
     public Output<Optional<List<ClusterConfig>>> configs() {
         return Codegen.optional(this.configs);
     }
     /**
-     * Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      * 
      */
     @Export(name="depositType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> depositType;
 
     /**
-     * @return Cluster deposit type, HALF_MANAGED or FULL_MANAGED.
+     * @return Cluster deposit type. Default Value: `HALF_MANAGED`. Valid values: `FULLY_MANAGED`, `HALF_MANAGED`.
      * 
      */
     public Output<Optional<String>> depositType() {
@@ -825,28 +826,28 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.emrVer;
     }
     /**
-     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      * 
      */
     @Export(name="highAvailabilityEnable", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> highAvailabilityEnable;
 
     /**
-     * @return High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes.
+     * @return High Available for HDFS and YARN. If this is set true, MASTER group must have two nodes. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> highAvailabilityEnable() {
         return Codegen.optional(this.highAvailabilityEnable);
     }
     /**
-     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      * 
      */
     @Export(name="hostGroups", refs={List.class,ClusterHostGroup.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ClusterHostGroup>> hostGroups;
 
     /**
-     * @return Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example).
+     * @return Groups of Host, You can specify MASTER as a group, CORE as a group (just like the above example). See `hostGroup` below.
      * 
      */
     public Output<Optional<List<ClusterHostGroup>>> hostGroups() {
@@ -895,42 +896,42 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.masterPwd);
     }
     /**
-     * The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      * 
      */
     @Export(name="metaStoreConf", refs={ClusterMetaStoreConf.class}, tree="[0]")
     private Output</* @Nullable */ ClusterMetaStoreConf> metaStoreConf;
 
     /**
-     * @return The configuration of emr-cluster service component metadata storage. If meta store type is ’user_rds’, this should be specified.
+     * @return The configuration of emr-cluster service component metadata storage. If meta store type is ’`userRds`’, this should be specified. See `metaStoreConf` below.
      * 
      */
     public Output<Optional<ClusterMetaStoreConf>> metaStoreConf() {
         return Codegen.optional(this.metaStoreConf);
     }
     /**
-     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      * 
      */
     @Export(name="metaStoreType", refs={String.class}, tree="[0]")
     private Output<String> metaStoreType;
 
     /**
-     * @return The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’user_rds’ .
+     * @return The type of emr-cluster service component metadata storage. ’dlf’ or ’local’ or ’`userRds`’ . Valid values: `local`, `userRds`, `dlf`.
      * 
      */
     public Output<String> metaStoreType() {
         return this.metaStoreType;
     }
     /**
-     * The configurations of emr-cluster service modification after cluster created.
+     * The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      * 
      */
     @Export(name="modifyClusterServiceConfig", refs={ClusterModifyClusterServiceConfig.class}, tree="[0]")
     private Output</* @Nullable */ ClusterModifyClusterServiceConfig> modifyClusterServiceConfig;
 
     /**
-     * @return The configurations of emr-cluster service modification after cluster created.
+     * @return The configurations of emr-cluster service modification after cluster created. See `modifyClusterServiceConfig` below.
      * 
      */
     public Output<Optional<ClusterModifyClusterServiceConfig>> modifyClusterServiceConfig() {
@@ -965,14 +966,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.optionSoftwareLists);
     }
     /**
-     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36.
+     * @return If charge type is PrePaid, this should be specified, unit is month. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36. Default Value: `1`.
      * 
      */
     public Output<Optional<Integer>> period() {

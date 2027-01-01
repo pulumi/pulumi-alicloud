@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionLayer {
     /**
-     * @return The resource identifier of the layer version.
+     * @return (String) The resource identifier of the layer version.
      * 
      */
     private String arn;
     /**
-     * @return The size of the layer code package. Unit: bytes.
+     * @return (String) The size of the layer code package. Unit: bytes.
      * 
      */
     private String size;
 
     private GetV3FunctionsFunctionLayer() {}
     /**
-     * @return The resource identifier of the layer version.
+     * @return (String) The resource identifier of the layer version.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return The size of the layer code package. Unit: bytes.
+     * @return (String) The size of the layer code package. Unit: bytes.
      * 
      */
     public String size() {

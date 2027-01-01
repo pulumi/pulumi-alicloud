@@ -77,11 +77,11 @@ export class Domain extends pulumi.CustomResource {
     }
 
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      */
     declare public /*out*/ readonly dnsServers: pulumi.Output<string[]>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     declare public /*out*/ readonly domainId: pulumi.Output<string>;
     /**
@@ -136,11 +136,11 @@ export class Domain extends pulumi.CustomResource {
  */
 export interface DomainState {
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      */
     dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The domain ID.
+     * (String) The domain ID.
      */
     domainId?: pulumi.Input<string | undefined>;
     /**

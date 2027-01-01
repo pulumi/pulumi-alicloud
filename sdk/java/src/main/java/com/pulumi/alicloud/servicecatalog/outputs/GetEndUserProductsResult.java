@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEndUserProductsResult {
     /**
-     * @return A list of End User Product Entries. Each element contains the following attributes:
+     * @return A list of End User Product Entries.
      * 
      */
     private List<GetEndUserProductsEndUserProduct> endUserProducts;
@@ -26,7 +26,7 @@ public final class GetEndUserProductsResult {
      */
     private String id;
     /**
-     * @return A list of End User Product IDs.
+     * @return (List) A list of End User Product IDs.
      * 
      */
     private List<String> ids;
@@ -39,7 +39,7 @@ public final class GetEndUserProductsResult {
 
     private GetEndUserProductsResult() {}
     /**
-     * @return A list of End User Product Entries. Each element contains the following attributes:
+     * @return A list of End User Product Entries.
      * 
      */
     public List<GetEndUserProductsEndUserProduct> endUserProducts() {
@@ -53,7 +53,7 @@ public final class GetEndUserProductsResult {
         return this.id;
     }
     /**
-     * @return A list of End User Product IDs.
+     * @return (List) A list of End User Product IDs.
      * 
      */
     public List<String> ids() {

@@ -66,19 +66,19 @@ type Instance struct {
 
 	// The name of the CEN instance.
 	CenInstanceName pulumi.StringOutput `pulumi:"cenInstanceName"`
-	// The time when the CEN instance was created.
+	// (String) The time when the CEN instance was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the CEN instance.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+	// . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+	// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
 	ProtectionLevel pulumi.StringOutput `pulumi:"protectionLevel"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+	// (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tags of the CEN instance.
 	//
@@ -118,19 +118,19 @@ func GetInstance(ctx *pulumi.Context,
 type instanceState struct {
 	// The name of the CEN instance.
 	CenInstanceName *string `pulumi:"cenInstanceName"`
-	// The time when the CEN instance was created.
+	// (String) The time when the CEN instance was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the CEN instance.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+	// . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
 	Name *string `pulumi:"name"`
-	// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+	// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
 	ProtectionLevel *string `pulumi:"protectionLevel"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+	// (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
 	Status *string `pulumi:"status"`
 	// The tags of the CEN instance.
 	//
@@ -141,19 +141,19 @@ type instanceState struct {
 type InstanceState struct {
 	// The name of the CEN instance.
 	CenInstanceName pulumi.StringPtrInput
-	// The time when the CEN instance was created.
+	// (String) The time when the CEN instance was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the CEN instance.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+	// . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
 	Name pulumi.StringPtrInput
-	// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+	// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
 	ProtectionLevel pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+	// (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
 	Status pulumi.StringPtrInput
 	// The tags of the CEN instance.
 	//
@@ -176,11 +176,11 @@ type instanceArgs struct {
 	CenInstanceName *string `pulumi:"cenInstanceName"`
 	// The description of the CEN instance.
 	Description *string `pulumi:"description"`
-	// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+	// . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
 	Name *string `pulumi:"name"`
-	// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+	// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
 	ProtectionLevel *string `pulumi:"protectionLevel"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -196,11 +196,11 @@ type InstanceArgs struct {
 	CenInstanceName pulumi.StringPtrInput
 	// The description of the CEN instance.
 	Description pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+	// . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
 	Name pulumi.StringPtrInput
-	// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+	// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
 	ProtectionLevel pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
@@ -302,7 +302,7 @@ func (o InstanceOutput) CenInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CenInstanceName }).(pulumi.StringOutput)
 }
 
-// The time when the CEN instance was created.
+// (String) The time when the CEN instance was created.
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -312,14 +312,14 @@ func (o InstanceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+// . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
 func (o InstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+// The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
 func (o InstanceOutput) ProtectionLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ProtectionLevel }).(pulumi.StringOutput)
 }
@@ -329,7 +329,7 @@ func (o InstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+// (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

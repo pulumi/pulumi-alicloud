@@ -18,18 +18,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDBClustersResult {
     /**
-     * @return A list of Adb Db Clusters. Each element contains the following attributes:
+     * @return A list of Adb Db Clusters.
      * 
      */
     private List<GetDBClustersCluster> clusters;
     /**
-     * @return The description of DBCluster.
+     * @return (String) The description of DBCluster.
      * 
      */
     private @Nullable String description;
     private @Nullable String descriptionRegex;
     /**
-     * @return A list of DBCluster descriptions.
+     * @return (List) A list of DBCluster descriptions.
      * 
      */
     private List<String> descriptions;
@@ -44,17 +44,17 @@ public final class GetDBClustersResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tags of the resource.
+     * @return (Map) The tags of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -62,14 +62,14 @@ public final class GetDBClustersResult {
 
     private GetDBClustersResult() {}
     /**
-     * @return A list of Adb Db Clusters. Each element contains the following attributes:
+     * @return A list of Adb Db Clusters.
      * 
      */
     public List<GetDBClustersCluster> clusters() {
         return this.clusters;
     }
     /**
-     * @return The description of DBCluster.
+     * @return (String) The description of DBCluster.
      * 
      */
     public Optional<String> description() {
@@ -79,7 +79,7 @@ public final class GetDBClustersResult {
         return Optional.ofNullable(this.descriptionRegex);
     }
     /**
-     * @return A list of DBCluster descriptions.
+     * @return (List) A list of DBCluster descriptions.
      * 
      */
     public List<String> descriptions() {
@@ -108,21 +108,21 @@ public final class GetDBClustersResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tags of the resource.
+     * @return (Map) The tags of the resource.
      * 
      */
     public Map<String,String> tags() {

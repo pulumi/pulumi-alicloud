@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         }
 
         /// <summary>
-        /// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+        /// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
         /// </summary>
         [Input("livenessProbeFailureThreshold")]
         public Input<int>? LivenessProbeFailureThreshold { get; set; }
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<int>? LivenessProbeHttpGetPort { get; set; }
 
         /// <summary>
-        /// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+        /// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
         /// </summary>
         [Input("livenessProbeHttpGetScheme")]
         public Input<string>? LivenessProbeHttpGetScheme { get; set; }
@@ -128,13 +128,13 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<int>? LivenessProbeInitialDelaySeconds { get; set; }
 
         /// <summary>
-        /// The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        /// The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         /// </summary>
         [Input("livenessProbePeriodSeconds")]
         public Input<int>? LivenessProbePeriodSeconds { get; set; }
 
         /// <summary>
-        /// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        /// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         /// </summary>
         [Input("livenessProbeSuccessThreshold")]
         public Input<int>? LivenessProbeSuccessThreshold { get; set; }
@@ -146,7 +146,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<int>? LivenessProbeTcpSocketPort { get; set; }
 
         /// <summary>
-        /// The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        /// The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         /// </summary>
         [Input("livenessProbeTimeoutSeconds")]
         public Input<int>? LivenessProbeTimeoutSeconds { get; set; }
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         }
 
         /// <summary>
-        /// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+        /// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
         /// </summary>
         [Input("readinessProbeFailureThreshold")]
         public Input<int>? ReadinessProbeFailureThreshold { get; set; }
@@ -206,7 +206,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<int>? ReadinessProbeHttpGetPort { get; set; }
 
         /// <summary>
-        /// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+        /// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
         /// </summary>
         [Input("readinessProbeHttpGetScheme")]
         public Input<string>? ReadinessProbeHttpGetScheme { get; set; }
@@ -218,13 +218,13 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<int>? ReadinessProbeInitialDelaySeconds { get; set; }
 
         /// <summary>
-        /// The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        /// The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         /// </summary>
         [Input("readinessProbePeriodSeconds")]
         public Input<int>? ReadinessProbePeriodSeconds { get; set; }
 
         /// <summary>
-        /// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        /// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         /// </summary>
         [Input("readinessProbeSuccessThreshold")]
         public Input<int>? ReadinessProbeSuccessThreshold { get; set; }
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<int>? ReadinessProbeTcpSocketPort { get; set; }
 
         /// <summary>
-        /// The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        /// The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         /// </summary>
         [Input("readinessProbeTimeoutSeconds")]
         public Input<int>? ReadinessProbeTimeoutSeconds { get; set; }
@@ -274,7 +274,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<bool>? Stdin { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the Interaction feature. Valid values: true, false.
+        /// Specifies whether to enable the Interaction feature. Valid values: `True`, `False`.
         /// </summary>
         [Input("tty")]
         public Input<bool>? Tty { get; set; }

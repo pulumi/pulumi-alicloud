@@ -45,18 +45,20 @@ class InstanceArgs:
 
         :param pulumi.Input[_builtins.str] instance_name: The name of the resource.
         :param pulumi.Input[_builtins.str] instance_type: The instance type. Value:
-               - Standard: Universal.
-               - Follower: Read-only slave instance.
-               - Warehouse: calculation group type.
-               - Shared: Shared.
-               - Serverless: (Available since v1.259.0) Serverless.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+               - `Standard`: Universal.
+               - `Follower`: Read-only slave instance.
+               - `Warehouse`: calculation group type.
+               - `Shared`: Shared.
+               - `Serverless`: (Available since v1.259.0) Serverless.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] zone_id: The zone Id. Refer to "Instructions for Use".
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default value is true. Value:
                - true: automatic payment
                - false: only generate orders, not pay
+               
                > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         :param pulumi.Input[_builtins.int] cold_storage_size: Instance low-frequency storage space. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         :param pulumi.Input[_builtins.int] cpu: Instance specifications. Value:
                - 8 cores 32 GB (number of compute nodes: 1)
@@ -65,6 +67,7 @@ class InstanceArgs:
                - 64 core 256 GB (number of compute nodes: 4)
                - 96 core 384 GB (number of computing nodes: 6)
                - 128 core 512 GB (number of compute nodes: 8)
+               
                > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         :param pulumi.Input[_builtins.int] duration: The buying cycle. Buy for 2 months. If the Payment type is PayAsYouGo (PostPaid), you do not need to specify it.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Default Value: `false`. Valid values: `true`, `false`.
@@ -73,16 +76,19 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] initial_databases: Initialize the database and split multiple database names ",".
         :param pulumi.Input[_builtins.str] leader_instance_id: The ID of the primary instance.
         :param pulumi.Input[_builtins.str] pricing_cycle: Billing cycle. Value:
-               - Month: monthly billing
-               - Hour: hourly billing
+               - `Month`: monthly billing
+               - `Hour`: hourly billing
+               
                > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] scale_type: Change matching type. Value:
-               - UPGRADE: UPGRADE
-               - DOWNGRADE: Downgrading
+               - `UPGRADE`: UPGRADE
+               - `DOWNGRADE`: Downgrading
+               
                > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         :param pulumi.Input[_builtins.int] storage_size: The standard storage space of the instance. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag.
         """
@@ -138,11 +144,11 @@ class InstanceArgs:
     def instance_type(self) -> pulumi.Input[_builtins.str]:
         """
         The instance type. Value:
-        - Standard: Universal.
-        - Follower: Read-only slave instance.
-        - Warehouse: calculation group type.
-        - Shared: Shared.
-        - Serverless: (Available since v1.259.0) Serverless.
+        - `Standard`: Universal.
+        - `Follower`: Read-only slave instance.
+        - `Warehouse`: calculation group type.
+        - `Shared`: Shared.
+        - `Serverless`: (Available since v1.259.0) Serverless.
         """
         return pulumi.get(self, "instance_type")
 
@@ -154,7 +160,7 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -181,6 +187,7 @@ class InstanceArgs:
         Whether to pay automatically. The default value is true. Value:
         - true: automatic payment
         - false: only generate orders, not pay
+
         > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         """
         return pulumi.get(self, "auto_pay")
@@ -194,6 +201,7 @@ class InstanceArgs:
     def cold_storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Instance low-frequency storage space. Unit: GB.
+
         > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         """
         return pulumi.get(self, "cold_storage_size")
@@ -213,6 +221,7 @@ class InstanceArgs:
         - 64 core 256 GB (number of compute nodes: 4)
         - 96 core 384 GB (number of computing nodes: 6)
         - 128 core 512 GB (number of compute nodes: 8)
+
         > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         """
         return pulumi.get(self, "cpu")
@@ -298,8 +307,9 @@ class InstanceArgs:
     def pricing_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Billing cycle. Value:
-        - Month: monthly billing
-        - Hour: hourly billing
+        - `Month`: monthly billing
+        - `Hour`: hourly billing
+
         > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         """
         return pulumi.get(self, "pricing_cycle")
@@ -325,8 +335,9 @@ class InstanceArgs:
     def scale_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Change matching type. Value:
-        - UPGRADE: UPGRADE
-        - DOWNGRADE: Downgrading
+        - `UPGRADE`: UPGRADE
+        - `DOWNGRADE`: Downgrading
+
         > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
         """
         return pulumi.get(self, "scale_type")
@@ -339,7 +350,7 @@ class InstanceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         """
         return pulumi.get(self, "status")
 
@@ -352,6 +363,7 @@ class InstanceArgs:
     def storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The standard storage space of the instance. Unit: GB.
+
         > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         """
         return pulumi.get(self, "storage_size")
@@ -403,8 +415,10 @@ class _InstanceState:
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default value is true. Value:
                - true: automatic payment
                - false: only generate orders, not pay
+               
                > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         :param pulumi.Input[_builtins.int] cold_storage_size: Instance low-frequency storage space. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         :param pulumi.Input[_builtins.int] cpu: Instance specifications. Value:
                - 8 cores 32 GB (number of compute nodes: 1)
@@ -413,8 +427,9 @@ class _InstanceState:
                - 64 core 256 GB (number of compute nodes: 4)
                - 96 core 384 GB (number of computing nodes: 6)
                - 128 core 512 GB (number of compute nodes: 8)
+               
                > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.int] duration: The buying cycle. Buy for 2 months. If the Payment type is PayAsYouGo (PostPaid), you do not need to specify it.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Default Value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceEndpointArgs']]] endpoints: List of domain names. See `endpoints` below.
@@ -422,25 +437,28 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] initial_databases: Initialize the database and split multiple database names ",".
         :param pulumi.Input[_builtins.str] instance_name: The name of the resource.
         :param pulumi.Input[_builtins.str] instance_type: The instance type. Value:
-               - Standard: Universal.
-               - Follower: Read-only slave instance.
-               - Warehouse: calculation group type.
-               - Shared: Shared.
-               - Serverless: (Available since v1.259.0) Serverless.
+               - `Standard`: Universal.
+               - `Follower`: Read-only slave instance.
+               - `Warehouse`: calculation group type.
+               - `Shared`: Shared.
+               - `Serverless`: (Available since v1.259.0) Serverless.
         :param pulumi.Input[_builtins.str] leader_instance_id: The ID of the primary instance.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: Billing cycle. Value:
-               - Month: monthly billing
-               - Hour: hourly billing
+               - `Month`: monthly billing
+               - `Hour`: hourly billing
+               
                > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.259.0) The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.259.0) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] scale_type: Change matching type. Value:
-               - UPGRADE: UPGRADE
-               - DOWNGRADE: Downgrading
+               - `UPGRADE`: UPGRADE
+               - `DOWNGRADE`: Downgrading
+               
                > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         :param pulumi.Input[_builtins.int] storage_size: The standard storage space of the instance. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag.
         :param pulumi.Input[_builtins.str] zone_id: The zone Id. Refer to "Instructions for Use".
@@ -495,6 +513,7 @@ class _InstanceState:
         Whether to pay automatically. The default value is true. Value:
         - true: automatic payment
         - false: only generate orders, not pay
+
         > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         """
         return pulumi.get(self, "auto_pay")
@@ -508,6 +527,7 @@ class _InstanceState:
     def cold_storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Instance low-frequency storage space. Unit: GB.
+
         > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         """
         return pulumi.get(self, "cold_storage_size")
@@ -527,6 +547,7 @@ class _InstanceState:
         - 64 core 256 GB (number of compute nodes: 4)
         - 96 core 384 GB (number of computing nodes: 6)
         - 128 core 512 GB (number of compute nodes: 8)
+
         > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         """
         return pulumi.get(self, "cpu")
@@ -539,7 +560,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -624,11 +645,11 @@ class _InstanceState:
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The instance type. Value:
-        - Standard: Universal.
-        - Follower: Read-only slave instance.
-        - Warehouse: calculation group type.
-        - Shared: Shared.
-        - Serverless: (Available since v1.259.0) Serverless.
+        - `Standard`: Universal.
+        - `Follower`: Read-only slave instance.
+        - `Warehouse`: calculation group type.
+        - `Shared`: Shared.
+        - `Serverless`: (Available since v1.259.0) Serverless.
         """
         return pulumi.get(self, "instance_type")
 
@@ -652,7 +673,7 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -665,8 +686,9 @@ class _InstanceState:
     def pricing_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Billing cycle. Value:
-        - Month: monthly billing
-        - Hour: hourly billing
+        - `Month`: monthly billing
+        - `Hour`: hourly billing
+
         > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         """
         return pulumi.get(self, "pricing_cycle")
@@ -679,7 +701,7 @@ class _InstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.259.0) The region ID.
+        (String, Available since v1.259.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -704,8 +726,9 @@ class _InstanceState:
     def scale_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Change matching type. Value:
-        - UPGRADE: UPGRADE
-        - DOWNGRADE: Downgrading
+        - `UPGRADE`: UPGRADE
+        - `DOWNGRADE`: Downgrading
+
         > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
         """
         return pulumi.get(self, "scale_type")
@@ -718,7 +741,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         """
         return pulumi.get(self, "status")
 
@@ -731,6 +754,7 @@ class _InstanceState:
     def storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The standard storage space of the instance. Unit: GB.
+
         > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         """
         return pulumi.get(self, "storage_size")
@@ -797,6 +821,8 @@ class Instance(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.213.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -858,8 +884,10 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default value is true. Value:
                - true: automatic payment
                - false: only generate orders, not pay
+               
                > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         :param pulumi.Input[_builtins.int] cold_storage_size: Instance low-frequency storage space. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         :param pulumi.Input[_builtins.int] cpu: Instance specifications. Value:
                - 8 cores 32 GB (number of compute nodes: 1)
@@ -868,6 +896,7 @@ class Instance(pulumi.CustomResource):
                - 64 core 256 GB (number of compute nodes: 4)
                - 96 core 384 GB (number of computing nodes: 6)
                - 128 core 512 GB (number of compute nodes: 8)
+               
                > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         :param pulumi.Input[_builtins.int] duration: The buying cycle. Buy for 2 months. If the Payment type is PayAsYouGo (PostPaid), you do not need to specify it.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Default Value: `false`. Valid values: `true`, `false`.
@@ -876,24 +905,27 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] initial_databases: Initialize the database and split multiple database names ",".
         :param pulumi.Input[_builtins.str] instance_name: The name of the resource.
         :param pulumi.Input[_builtins.str] instance_type: The instance type. Value:
-               - Standard: Universal.
-               - Follower: Read-only slave instance.
-               - Warehouse: calculation group type.
-               - Shared: Shared.
-               - Serverless: (Available since v1.259.0) Serverless.
+               - `Standard`: Universal.
+               - `Follower`: Read-only slave instance.
+               - `Warehouse`: calculation group type.
+               - `Shared`: Shared.
+               - `Serverless`: (Available since v1.259.0) Serverless.
         :param pulumi.Input[_builtins.str] leader_instance_id: The ID of the primary instance.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: Billing cycle. Value:
-               - Month: monthly billing
-               - Hour: hourly billing
+               - `Month`: monthly billing
+               - `Hour`: hourly billing
+               
                > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] scale_type: Change matching type. Value:
-               - UPGRADE: UPGRADE
-               - DOWNGRADE: Downgrading
+               - `UPGRADE`: UPGRADE
+               - `DOWNGRADE`: Downgrading
+               
                > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         :param pulumi.Input[_builtins.int] storage_size: The standard storage space of the instance. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag.
         :param pulumi.Input[_builtins.str] zone_id: The zone Id. Refer to "Instructions for Use".
@@ -910,6 +942,8 @@ class Instance(pulumi.CustomResource):
         For information about Hologres (Hologram) Instance and how to use it, see [What is Instance](https://www.alibabacloud.com/help/zh/hologres/developer-reference/api-hologram-2022-06-01-createinstance).
 
         > **NOTE:** Available since v1.213.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -1080,8 +1114,10 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_pay: Whether to pay automatically. The default value is true. Value:
                - true: automatic payment
                - false: only generate orders, not pay
+               
                > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         :param pulumi.Input[_builtins.int] cold_storage_size: Instance low-frequency storage space. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         :param pulumi.Input[_builtins.int] cpu: Instance specifications. Value:
                - 8 cores 32 GB (number of compute nodes: 1)
@@ -1090,8 +1126,9 @@ class Instance(pulumi.CustomResource):
                - 64 core 256 GB (number of compute nodes: 4)
                - 96 core 384 GB (number of computing nodes: 6)
                - 128 core 512 GB (number of compute nodes: 8)
+               
                > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.int] duration: The buying cycle. Buy for 2 months. If the Payment type is PayAsYouGo (PostPaid), you do not need to specify it.
         :param pulumi.Input[_builtins.bool] enable_ssl: Specifies whether to enable SSL encryption. Default Value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceEndpointArgs', 'InstanceEndpointArgsDict', 'outputs.InstanceEndpoint']]]] endpoints: List of domain names. See `endpoints` below.
@@ -1099,25 +1136,28 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] initial_databases: Initialize the database and split multiple database names ",".
         :param pulumi.Input[_builtins.str] instance_name: The name of the resource.
         :param pulumi.Input[_builtins.str] instance_type: The instance type. Value:
-               - Standard: Universal.
-               - Follower: Read-only slave instance.
-               - Warehouse: calculation group type.
-               - Shared: Shared.
-               - Serverless: (Available since v1.259.0) Serverless.
+               - `Standard`: Universal.
+               - `Follower`: Read-only slave instance.
+               - `Warehouse`: calculation group type.
+               - `Shared`: Shared.
+               - `Serverless`: (Available since v1.259.0) Serverless.
         :param pulumi.Input[_builtins.str] leader_instance_id: The ID of the primary instance.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         :param pulumi.Input[_builtins.str] pricing_cycle: Billing cycle. Value:
-               - Month: monthly billing
-               - Hour: hourly billing
+               - `Month`: monthly billing
+               - `Hour`: hourly billing
+               
                > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.259.0) The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.259.0) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] scale_type: Change matching type. Value:
-               - UPGRADE: UPGRADE
-               - DOWNGRADE: Downgrading
+               - `UPGRADE`: UPGRADE
+               - `DOWNGRADE`: Downgrading
+               
                > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         :param pulumi.Input[_builtins.int] storage_size: The standard storage space of the instance. Unit: GB.
+               
                > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tag.
         :param pulumi.Input[_builtins.str] zone_id: The zone Id. Refer to "Instructions for Use".
@@ -1204,6 +1244,7 @@ class Instance(pulumi.CustomResource):
         Whether to pay automatically. The default value is true. Value:
         - true: automatic payment
         - false: only generate orders, not pay
+
         > **NOTE:**  The default value is true. If the balance of your payment method is insufficient, you can set the parameter AutoPay to false, and an unpaid order will be generated. You can log in to the user Center to pay by yourself.
         """
         return pulumi.get(self, "auto_pay")
@@ -1213,6 +1254,7 @@ class Instance(pulumi.CustomResource):
     def cold_storage_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         Instance low-frequency storage space. Unit: GB.
+
         > **NOTE:**  PayAsYouGo (PostPaid) instances ignore this parameter.
         """
         return pulumi.get(self, "cold_storage_size")
@@ -1228,6 +1270,7 @@ class Instance(pulumi.CustomResource):
         - 64 core 256 GB (number of compute nodes: 4)
         - 96 core 384 GB (number of computing nodes: 6)
         - 128 core 512 GB (number of compute nodes: 8)
+
         > **NOTE:** Just fill in the audit number. Please submit a work order application for purchasing 1024 or above specifications. Shared instance types do not need to specify specifications. The specification of - 8 core 32GB (number of computing nodes: 1) is only for experience use and cannot be used for production.
         """
         return pulumi.get(self, "cpu")
@@ -1236,7 +1279,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1293,11 +1336,11 @@ class Instance(pulumi.CustomResource):
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
         The instance type. Value:
-        - Standard: Universal.
-        - Follower: Read-only slave instance.
-        - Warehouse: calculation group type.
-        - Shared: Shared.
-        - Serverless: (Available since v1.259.0) Serverless.
+        - `Standard`: Universal.
+        - `Follower`: Read-only slave instance.
+        - `Warehouse`: calculation group type.
+        - `Shared`: Shared.
+        - `Serverless`: (Available since v1.259.0) Serverless.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1313,7 +1356,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource.
+        The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1322,8 +1365,9 @@ class Instance(pulumi.CustomResource):
     def pricing_cycle(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Billing cycle. Value:
-        - Month: monthly billing
-        - Hour: hourly billing
+        - `Month`: monthly billing
+        - `Hour`: hourly billing
+
         > **NOTE:**  Subscription instances (PrePaid) only supports Month. PayAsYouGo instances (PostPaid) only supports Hour. The Shared type is automatically set to Hour without specifying it.
         """
         return pulumi.get(self, "pricing_cycle")
@@ -1332,7 +1376,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.259.0) The region ID.
+        (String, Available since v1.259.0) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -1349,8 +1393,9 @@ class Instance(pulumi.CustomResource):
     def scale_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Change matching type. Value:
-        - UPGRADE: UPGRADE
-        - DOWNGRADE: Downgrading
+        - `UPGRADE`: UPGRADE
+        - `DOWNGRADE`: Downgrading
+
         > **NOTE:** The upgrade specification cannot be less than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is larger than the original specification. The downgrading specification cannot be greater than the original specification. A blank field indicates that the original specification remains unchanged. On this basis, at least one specification is smaller than the original specification.
         """
         return pulumi.get(self, "scale_type")
@@ -1359,7 +1404,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Running`, `Allocating`, `Suspended`, `Creating`.
         """
         return pulumi.get(self, "status")
 
@@ -1368,6 +1413,7 @@ class Instance(pulumi.CustomResource):
     def storage_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         The standard storage space of the instance. Unit: GB.
+
         > **NOTE:**  PayAsYouGo instances (PostPaid) ignore this parameter.
         """
         return pulumi.get(self, "storage_size")

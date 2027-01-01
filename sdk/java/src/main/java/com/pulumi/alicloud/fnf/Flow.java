@@ -130,28 +130,28 @@ public class Flow extends com.pulumi.resources.CustomResource {
         return this.description;
     }
     /**
-     * The unique ID of the flow.
+     * (String) The unique ID of the flow.
      * 
      */
     @Export(name="flowId", refs={String.class}, tree="[0]")
     private Output<String> flowId;
 
     /**
-     * @return The unique ID of the flow.
+     * @return (String) The unique ID of the flow.
      * 
      */
     public Output<String> flowId() {
         return this.flowId;
     }
     /**
-     * The time when the flow was last modified.
+     * (String) The time when the flow was last modified.
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return The time when the flow was last modified.
+     * @return (String) The time when the flow was last modified.
      * 
      */
     public Output<String> lastModifiedTime() {

@@ -16,32 +16,32 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification {
     /**
-     * @return The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+     * @return (String) The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
      * 
      */
     private String customerGatewayId;
     /**
-     * @return Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+     * @return (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
      * 
      */
     private Boolean enableDpd;
     /**
-     * @return Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+     * @return (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
      * 
      */
     private Boolean enableNatTraversal;
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     private String internetIp;
     /**
-     * @return The role of Tunnel.
+     * @return (String) The role of Tunnel.
      * 
      */
     private String role;
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     private String state;
@@ -56,7 +56,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      */
     private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     private String tunnelId;
@@ -66,7 +66,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      */
     private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
     /**
-     * @return The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+     * @return (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
      * 
      */
     private Integer tunnelIndex;
@@ -76,49 +76,49 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      */
     private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     private String zoneNo;
 
     private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification() {}
     /**
-     * @return The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+     * @return (String) The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
      * 
      */
     public String customerGatewayId() {
         return this.customerGatewayId;
     }
     /**
-     * @return Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+     * @return (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
      * 
      */
     public Boolean enableDpd() {
         return this.enableDpd;
     }
     /**
-     * @return Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+     * @return (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
      * 
      */
     public Boolean enableNatTraversal() {
         return this.enableNatTraversal;
     }
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The role of Tunnel.
+     * @return (String) The role of Tunnel.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     public String state() {
@@ -139,7 +139,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
         return this.tunnelBgpConfig;
     }
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     public String tunnelId() {
@@ -153,7 +153,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
         return this.tunnelIkeConfig;
     }
     /**
-     * @return The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+     * @return (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
      * 
      */
     public Integer tunnelIndex() {
@@ -167,7 +167,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
         return this.tunnelIpsecConfig;
     }
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     public String zoneNo() {

@@ -78,7 +78,7 @@ class GetRegistryEnterpriseReposResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the Container Registry instance to which the Repository belongs.
+        (String) The ID of the Container Registry instance to which the Repository belongs.
         """
         return pulumi.get(self, "instance_id")
 
@@ -91,7 +91,7 @@ class GetRegistryEnterpriseReposResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Repository names.
+        (List) A list of Repository names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetRegistryEnterpriseReposResult:
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        The name of the namespace to which the Repository belongs.
+        (String) The name of the namespace to which the Repository belongs.
         """
         return pulumi.get(self, "namespace")
 
@@ -112,7 +112,7 @@ class GetRegistryEnterpriseReposResult:
     @pulumi.getter
     def repos(self) -> Sequence['outputs.GetRegistryEnterpriseReposRepoResult']:
         """
-        A list of Repositories. Each element contains the following attributes:
+        A list of Repositories.
         """
         return pulumi.get(self, "repos")
 

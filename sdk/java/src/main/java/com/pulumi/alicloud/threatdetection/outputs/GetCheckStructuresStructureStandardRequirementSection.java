@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCheckStructuresStructureStandardRequirementSection {
     /**
-     * @return The ID of the section for the check item.
+     * @return (Int) The ID of the section for the check item.
      * 
      */
     private Integer id;
     /**
-     * @return The display name of the section for the check item.
+     * @return (String) The display name of the section for the check item.
      * 
      */
     private String showName;
 
     private GetCheckStructuresStructureStandardRequirementSection() {}
     /**
-     * @return The ID of the section for the check item.
+     * @return (Int) The ID of the section for the check item.
      * 
      */
     public Integer id() {
         return this.id;
     }
     /**
-     * @return The display name of the section for the check item.
+     * @return (String) The display name of the section for the check item.
      * 
      */
     public String showName() {

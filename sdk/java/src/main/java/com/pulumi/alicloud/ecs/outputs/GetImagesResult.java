@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 public final class GetImagesResult {
     private @Nullable String actionType;
     /**
-     * @return The platform type of the image system: i386 or x86_64.
+     * @return (String) The platform type of the image system: i386 or `x8664`.
      * 
      */
     private @Nullable String architecture;
@@ -29,39 +29,59 @@ public final class GetImagesResult {
      */
     private String id;
     /**
-     * @return A list of image IDs.
+     * @return (List) A list of image IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String imageFamily;
+    /**
+     * @return (String) The ID of the image.
+     * 
+     */
     private @Nullable String imageId;
     private @Nullable String imageName;
     private @Nullable String imageOwnerId;
     /**
-     * @return A `diskDeviceMappings` block as defined below. A list of images.
+     * @return A list of images.
      * 
      */
     private List<GetImagesImage> images;
     private @Nullable String instanceType;
     private @Nullable Boolean isSupportCloudInit;
+    /**
+     * @return (Bool) Whether the image can be used on I/O optimized instances.
+     * 
+     */
     private @Nullable Boolean isSupportIoOptimized;
     private @Nullable Boolean mostRecent;
     private @Nullable String nameRegex;
+    /**
+     * @return (String) The type of the operating system.
+     * 
+     */
     private @Nullable String osType;
     private @Nullable String outputFile;
     private @Nullable String owners;
     private @Nullable String resourceGroupId;
     /**
-     * @return The snapshot ID.
+     * @return (String) The snapshot ID.
      * 
      */
     private @Nullable String snapshotId;
     /**
-     * @return The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+     * @return (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
      * 
      */
     private @Nullable String status;
+    /**
+     * @return (Optional, Map) A map of tags assigned to the image.
+     * 
+     */
     private @Nullable Map<String,String> tags;
+    /**
+     * @return (String) The usage of the image.
+     * 
+     */
     private @Nullable String usage;
 
     private GetImagesResult() {}
@@ -69,7 +89,7 @@ public final class GetImagesResult {
         return Optional.ofNullable(this.actionType);
     }
     /**
-     * @return The platform type of the image system: i386 or x86_64.
+     * @return (String) The platform type of the image system: i386 or `x8664`.
      * 
      */
     public Optional<String> architecture() {
@@ -86,7 +106,7 @@ public final class GetImagesResult {
         return this.id;
     }
     /**
-     * @return A list of image IDs.
+     * @return (List) A list of image IDs.
      * 
      */
     public List<String> ids() {
@@ -95,6 +115,10 @@ public final class GetImagesResult {
     public Optional<String> imageFamily() {
         return Optional.ofNullable(this.imageFamily);
     }
+    /**
+     * @return (String) The ID of the image.
+     * 
+     */
     public Optional<String> imageId() {
         return Optional.ofNullable(this.imageId);
     }
@@ -105,7 +129,7 @@ public final class GetImagesResult {
         return Optional.ofNullable(this.imageOwnerId);
     }
     /**
-     * @return A `diskDeviceMappings` block as defined below. A list of images.
+     * @return A list of images.
      * 
      */
     public List<GetImagesImage> images() {
@@ -117,6 +141,10 @@ public final class GetImagesResult {
     public Optional<Boolean> isSupportCloudInit() {
         return Optional.ofNullable(this.isSupportCloudInit);
     }
+    /**
+     * @return (Bool) Whether the image can be used on I/O optimized instances.
+     * 
+     */
     public Optional<Boolean> isSupportIoOptimized() {
         return Optional.ofNullable(this.isSupportIoOptimized);
     }
@@ -126,6 +154,10 @@ public final class GetImagesResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (String) The type of the operating system.
+     * 
+     */
     public Optional<String> osType() {
         return Optional.ofNullable(this.osType);
     }
@@ -139,22 +171,30 @@ public final class GetImagesResult {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The snapshot ID.
+     * @return (String) The snapshot ID.
      * 
      */
     public Optional<String> snapshotId() {
         return Optional.ofNullable(this.snapshotId);
     }
     /**
-     * @return The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+     * @return (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (Optional, Map) A map of tags assigned to the image.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
+    /**
+     * @return (String) The usage of the image.
+     * 
+     */
     public Optional<String> usage() {
         return Optional.ofNullable(this.usage);
     }

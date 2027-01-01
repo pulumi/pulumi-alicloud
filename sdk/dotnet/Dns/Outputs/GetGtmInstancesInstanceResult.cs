@@ -18,55 +18,55 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGtmInstancesInstanceAlertConfigResult> AlertConfigs;
         /// <summary>
-        /// The alert group.
+        /// (List) The alert group.
         /// </summary>
         public readonly ImmutableArray<string> AlertGroups;
         /// <summary>
-        /// The access type of the CNAME domain name.
+        /// (String) The access type of the CNAME domain name.
         /// </summary>
         public readonly string CnameType;
         /// <summary>
-        /// The CreateTime of the Gtm Instance.
+        /// (String) The CreateTime of the Gtm Instance.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ExpireTime of the Gtm Instance.
+        /// (String) The ExpireTime of the Gtm Instance.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Gtm Instance.
+        /// (String) The ID of the Gtm Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Gtm Instance.
+        /// (String) The ID of the Gtm Instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the Gtm Instance.
+        /// (String) The name of the Gtm Instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The version of the instance.
+        /// (String) The version of the instance.
         /// </summary>
         public readonly string PackageEdition;
         /// <summary>
-        /// The paymentype of the resource.
+        /// (String) The paymentype of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The Public Network domain name access method.
+        /// (String) The Public Network domain name access method.
         /// </summary>
         public readonly string PublicCnameMode;
         /// <summary>
-        /// The CNAME access domain name.
+        /// (String) The CNAME access domain name.
         /// </summary>
         public readonly string PublicRr;
         /// <summary>
-        /// The website domain name that the user uses on the Internet.
+        /// (String) The website domain name that the user uses on the Internet.
         /// </summary>
         public readonly string PublicUserDomainName;
         /// <summary>
-        /// The domain name that is used to access GTM over the Internet.
+        /// (String) The domain name that is used to access GTM over the Internet.
         /// </summary>
         public readonly string PublicZoneName;
         /// <summary>
@@ -74,11 +74,11 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The type of the access policy.
+        /// (String) The type of the access policy.
         /// </summary>
         public readonly string StrategyMode;
         /// <summary>
-        /// The global time to live.
+        /// (Int) The global time to live.
         /// </summary>
         public readonly int Ttl;
 

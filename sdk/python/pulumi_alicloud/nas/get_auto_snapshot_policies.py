@@ -72,7 +72,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Auto Snapshot Policy names.
+        (List) A list of Auto Snapshot Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -85,7 +85,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetAutoSnapshotPoliciesPolicyResult']:
         """
-        A list of Auto Snapshot Policies. Each element contains the following attributes:
+        A list of Auto Snapshot Policies.
         """
         return pulumi.get(self, "policies")
 
@@ -93,7 +93,7 @@ class GetAutoSnapshotPoliciesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the automatic snapshot policy.
+        (String) The status of the automatic snapshot policy.
         """
         return pulumi.get(self, "status")
 
@@ -121,7 +121,7 @@ def get_auto_snapshot_policies(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides Auto Snapshot Policies available to the user.
 
-    > **NOTE**: Available in v1.153.0+.
+    > **NOTE:** Available since v1.153.0+.
 
     ## Example Usage
 
@@ -163,7 +163,7 @@ def get_auto_snapshot_policies_output(ids: pulumi.Input[Optional[Sequence[pulumi
     """
     This data source provides Auto Snapshot Policies available to the user.
 
-    > **NOTE**: Available in v1.153.0+.
+    > **NOTE:** Available since v1.153.0+.
 
     ## Example Usage
 

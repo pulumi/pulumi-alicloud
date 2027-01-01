@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetDatasetsDatasetResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string DatasetName;
         /// <summary>
-        /// The description of the dataset.
+        /// (String) The description of the dataset.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource. It is formatted as `&lt;workspace&gt;:&lt;dataset_name&gt;`.
+        /// (String) The ID of the resource. It is formatted as `&lt;workspace&gt;:&lt;dataset_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The last modified time of the resource.
+        /// (String) The last modified time of the resource.
         /// </summary>
         public readonly string UpdateTime;
         /// <summary>

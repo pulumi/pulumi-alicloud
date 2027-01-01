@@ -13,22 +13,22 @@ import java.util.Objects;
 @CustomType
 public final class GetIpaDomainsDomain {
     /**
-     * @return CertName.
+     * @return (String) CertName.
      * 
      */
     private String certName;
     /**
-     * @return The CNAME assigned to the domain name.
+     * @return (String) The CNAME assigned to the domain name.
      * 
      */
     private String cname;
     /**
-     * @return The time when the accelerated domain name was created.
+     * @return (String) The time when the accelerated domain name was created.
      * 
      */
     private String createTime;
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     private String description;
@@ -38,17 +38,17 @@ public final class GetIpaDomainsDomain {
      */
     private String domainName;
     /**
-     * @return The ID of the Ipa Domain.
+     * @return (String) The ID of the Ipa Domain.
      * 
      */
     private String id;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The accelerated region.
+     * @return (String) The accelerated region.
      * 
      */
     private String scope;
@@ -58,12 +58,12 @@ public final class GetIpaDomainsDomain {
      */
     private List<GetIpaDomainsDomainSource> sources;
     /**
-     * @return Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+     * @return (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
      * 
      */
     private String sslProtocol;
     /**
-     * @return Indicates the public key of the certificate if the HTTPS protocol is enabled.
+     * @return (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
      * 
      */
     private String sslPub;
@@ -75,28 +75,28 @@ public final class GetIpaDomainsDomain {
 
     private GetIpaDomainsDomain() {}
     /**
-     * @return CertName.
+     * @return (String) CertName.
      * 
      */
     public String certName() {
         return this.certName;
     }
     /**
-     * @return The CNAME assigned to the domain name.
+     * @return (String) The CNAME assigned to the domain name.
      * 
      */
     public String cname() {
         return this.cname;
     }
     /**
-     * @return The time when the accelerated domain name was created.
+     * @return (String) The time when the accelerated domain name was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     public String description() {
@@ -110,21 +110,21 @@ public final class GetIpaDomainsDomain {
         return this.domainName;
     }
     /**
-     * @return The ID of the Ipa Domain.
+     * @return (String) The ID of the Ipa Domain.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The accelerated region.
+     * @return (String) The accelerated region.
      * 
      */
     public String scope() {
@@ -138,14 +138,14 @@ public final class GetIpaDomainsDomain {
         return this.sources;
     }
     /**
-     * @return Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+     * @return (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
      * 
      */
     public String sslProtocol() {
         return this.sslProtocol;
     }
     /**
-     * @return Indicates the public key of the certificate if the HTTPS protocol is enabled.
+     * @return (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
      * 
      */
     public String sslPub() {

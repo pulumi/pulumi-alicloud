@@ -34,14 +34,14 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
     }
 
     /**
-     * The time when the VPN gateway was created.
+     * (Int) The time when the VPN gateway was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the VPN gateway was created.
+     * @return (Int) The time when the VPN gateway was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -79,14 +79,16 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
     }
 
     /**
-     * VPN gateway type
+     * The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      * 
      */
     @Import(name="gatewayType")
     private @Nullable Output<String> gatewayType;
 
     /**
-     * @return VPN gateway type
+     * @return The VPN gateway type. Supported values:
+     * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
      * 
      */
     public Optional<Output<String>> gatewayType() {
@@ -94,14 +96,14 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
     }
 
     /**
-     * Type of Gateway
+     * The network type of the VPN gateway. Supported values:
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return Type of Gateway
+     * @return The network type of the VPN gateway. Supported values:
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -109,14 +111,29 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
     }
 
     /**
-     * The status of the resource.
+     * The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
+    }
+
+    /**
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -169,14 +186,16 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
     }
 
     /**
-     * The Type of Vpn
+     * The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      * 
      */
     @Import(name="vpnType")
     private @Nullable Output<String> vpnType;
 
     /**
-     * @return The Type of Vpn
+     * @return The type of the enhanced VPN gateway. Supported values:
+     * - `Normal`: Normal type (default).
      * 
      */
     public Optional<Output<String>> vpnType() {
@@ -207,6 +226,7 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         this.disasterRecoveryVswitchId = $.disasterRecoveryVswitchId;
         this.gatewayType = $.gatewayType;
         this.networkType = $.networkType;
+        this.resourceGroupId = $.resourceGroupId;
         this.status = $.status;
         this.tags = $.tags;
         this.vpcId = $.vpcId;
@@ -255,7 +275,7 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createTime The time when the VPN gateway was created.
+         * @param createTime (Int) The time when the VPN gateway was created.
          * 
          * @return builder
          * 
@@ -266,7 +286,7 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param createTime The time when the VPN gateway was created.
+         * @param createTime (Int) The time when the VPN gateway was created.
          * 
          * @return builder
          * 
@@ -318,7 +338,8 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param gatewayType VPN gateway type
+         * @param gatewayType The VPN gateway type. Supported values:
+         * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
          * 
          * @return builder
          * 
@@ -329,7 +350,8 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param gatewayType VPN gateway type
+         * @param gatewayType The VPN gateway type. Supported values:
+         * - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
          * 
          * @return builder
          * 
@@ -339,7 +361,7 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param networkType Type of Gateway
+         * @param networkType The network type of the VPN gateway. Supported values:
          * 
          * @return builder
          * 
@@ -350,7 +372,7 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param networkType Type of Gateway
+         * @param networkType The network type of the VPN gateway. Supported values:
          * 
          * @return builder
          * 
@@ -360,7 +382,28 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the resource.
+         * @param resourceGroupId The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
+        }
+
+        /**
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -371,7 +414,7 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -444,7 +487,8 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param vpnType The Type of Vpn
+         * @param vpnType The type of the enhanced VPN gateway. Supported values:
+         * - `Normal`: Normal type (default).
          * 
          * @return builder
          * 
@@ -455,7 +499,8 @@ public final class GatewayEnhancedVpnGatewayState extends com.pulumi.resources.R
         }
 
         /**
-         * @param vpnType The Type of Vpn
+         * @param vpnType The type of the enhanced VPN gateway. Supported values:
+         * - `Normal`: Normal type (default).
          * 
          * @return builder
          * 

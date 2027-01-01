@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Compute.Outputs
     public sealed class GetNestServiceInstancesServiceInstanceResult
     {
         /// <summary>
-        /// Whether the service instance has the O&amp;M function.
+        /// (Bool) Whether the service instance has the O&amp;M function.
         /// </summary>
         public readonly bool EnableInstanceOps;
         /// <summary>
-        /// The ID of the Service Instance.
+        /// (String) The ID of the Service Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the imported service instance.
+        /// (String) The ID of the imported service instance.
         /// </summary>
         public readonly string OperatedServiceInstanceId;
         /// <summary>
-        /// The end time of O&amp;M.
+        /// (String) The end time of O&amp;M.
         /// </summary>
         public readonly string OperationEndTime;
         /// <summary>
-        /// The start time of O&amp;M.
+        /// (String) The start time of O&amp;M.
         /// </summary>
         public readonly string OperationStartTime;
         /// <summary>
-        /// The parameters entered by the deployment service instance.
+        /// (String) The parameters entered by the deployment service instance.
         /// </summary>
         public readonly string Parameters;
         /// <summary>
-        /// The list of imported resources.
+        /// (String) The list of imported resources.
         /// </summary>
         public readonly string Resources;
         /// <summary>
-        /// The ID of the Service Instance.
+        /// (String) The ID of the Service Instance.
         /// </summary>
         public readonly string ServiceInstanceId;
         /// <summary>
-        /// The name of the Service Instance.
+        /// (String) The name of the Service Instance.
         /// </summary>
         public readonly string ServiceInstanceName;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Compute.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNestServiceInstancesServiceInstanceServiceResult> Services;
         /// <summary>
-        /// The source of the Service Instance.
+        /// (String) The source of the Service Instance.
         /// </summary>
         public readonly string Source;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Compute.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The name of the template.
+        /// (String) The name of the template.
         /// </summary>
         public readonly string TemplateName;
 

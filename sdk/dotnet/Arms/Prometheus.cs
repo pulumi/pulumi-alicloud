@@ -149,7 +149,13 @@ namespace Pulumi.AliCloud.Arms
         public Output<string?> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The child instance json string of the globalView instance.
+        /// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+        /// - `clusterId`: The ID of the child Prometheus instance.
+        /// - `regionId`: The region ID of the child instance.
+        /// - `sourceName`: The name of the child instance.
+        /// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+        /// - `userId`: The ID of the account that owns the child instance.
+        /// - `dataSource`: The data source of the child instance.
         /// </summary>
         [Output("subClustersJson")]
         public Output<string?> SubClustersJson { get; private set; } = null!;
@@ -273,7 +279,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The child instance json string of the globalView instance.
+        /// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+        /// - `clusterId`: The ID of the child Prometheus instance.
+        /// - `regionId`: The region ID of the child instance.
+        /// - `sourceName`: The name of the child instance.
+        /// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+        /// - `userId`: The ID of the account that owns the child instance.
+        /// - `dataSource`: The data source of the child instance.
         /// </summary>
         [Input("subClustersJson")]
         public Input<string>? SubClustersJson { get; set; }
@@ -365,7 +377,13 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The child instance json string of the globalView instance.
+        /// The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+        /// - `clusterId`: The ID of the child Prometheus instance.
+        /// - `regionId`: The region ID of the child instance.
+        /// - `sourceName`: The name of the child instance.
+        /// - `sourceType`: The source type, for example `AlibabaPrometheus`.
+        /// - `userId`: The ID of the account that owns the child instance.
+        /// - `dataSource`: The data source of the child instance.
         /// </summary>
         [Input("subClustersJson")]
         public Input<string>? SubClustersJson { get; set; }

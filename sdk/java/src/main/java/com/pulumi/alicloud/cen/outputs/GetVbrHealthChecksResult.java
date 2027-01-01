@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVbrHealthChecksResult {
     /**
-     * @return The ID of the Cloud Enterprise Network (CEN) instance.
+     * @return (String) The ID of the Cloud Enterprise Network (CEN) instance.
      * 
      */
     private @Nullable String cenId;
     /**
-     * @return A list of CEN VBR Heath Checks. Each element contains the following attributes:
+     * @return A list of CEN VBR Heath Checks.
      * 
      */
     private List<GetVbrHealthChecksCheck> checks;
@@ -31,33 +31,33 @@ public final class GetVbrHealthChecksResult {
      */
     private String id;
     /**
-     * @return A list of the CEN VBR Heath Check IDs.
+     * @return (List) A list of the CEN VBR Heath Check IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the VBR instance.
+     * @return (String) The ID of the VBR instance.
      * 
      */
     private @Nullable String vbrInstanceId;
     private @Nullable Integer vbrInstanceOwnerId;
     /**
-     * @return The ID of the region where the VBR instance is deployed.
+     * @return (String) The ID of the region where the VBR instance is deployed.
      * 
      */
     private String vbrInstanceRegionId;
 
     private GetVbrHealthChecksResult() {}
     /**
-     * @return The ID of the Cloud Enterprise Network (CEN) instance.
+     * @return (String) The ID of the Cloud Enterprise Network (CEN) instance.
      * 
      */
     public Optional<String> cenId() {
         return Optional.ofNullable(this.cenId);
     }
     /**
-     * @return A list of CEN VBR Heath Checks. Each element contains the following attributes:
+     * @return A list of CEN VBR Heath Checks.
      * 
      */
     public List<GetVbrHealthChecksCheck> checks() {
@@ -71,7 +71,7 @@ public final class GetVbrHealthChecksResult {
         return this.id;
     }
     /**
-     * @return A list of the CEN VBR Heath Check IDs.
+     * @return (List) A list of the CEN VBR Heath Check IDs.
      * 
      */
     public List<String> ids() {
@@ -81,7 +81,7 @@ public final class GetVbrHealthChecksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the VBR instance.
+     * @return (String) The ID of the VBR instance.
      * 
      */
     public Optional<String> vbrInstanceId() {
@@ -91,7 +91,7 @@ public final class GetVbrHealthChecksResult {
         return Optional.ofNullable(this.vbrInstanceOwnerId);
     }
     /**
-     * @return The ID of the region where the VBR instance is deployed.
+     * @return (String) The ID of the region where the VBR instance is deployed.
      * 
      */
     public String vbrInstanceRegionId() {

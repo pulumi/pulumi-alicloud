@@ -62,14 +62,14 @@ public final class GatewayVcoRouteState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the vpn route entry.
+     * (String) The status of the vpn route entry.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the vpn route entry.
+     * @return (String) The status of the vpn route entry.
      * 
      */
     public Optional<Output<String>> status() {
@@ -199,7 +199,7 @@ public final class GatewayVcoRouteState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the vpn route entry.
+         * @param status (String) The status of the vpn route entry.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class GatewayVcoRouteState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the vpn route entry.
+         * @param status (String) The status of the vpn route entry.
          * 
          * @return builder
          * 

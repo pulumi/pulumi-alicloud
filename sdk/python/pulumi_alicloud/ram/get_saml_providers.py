@@ -77,7 +77,7 @@ class GetSamlProvidersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SAML Provider names.
+        (List) A list of SAML Provider names.
         """
         return pulumi.get(self, "names")
 
@@ -90,7 +90,7 @@ class GetSamlProvidersResult:
     @pulumi.getter
     def providers(self) -> Sequence['outputs.GetSamlProvidersProviderResult']:
         """
-        A list of Ram Saml Providers. Each element contains the following attributes:
+        A list of Ram Saml Providers.
         """
         return pulumi.get(self, "providers")
 

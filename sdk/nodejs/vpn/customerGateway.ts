@@ -85,7 +85,7 @@ export class CustomerGateway extends pulumi.CustomResource {
      */
     declare public readonly asn: pulumi.Output<string | undefined>;
     /**
-     * The time when the customer gateway was created.
+     * (Int) The time when the customer gateway was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -101,11 +101,15 @@ export class CustomerGateway extends pulumi.CustomResource {
      */
     declare public readonly ipAddress: pulumi.Output<string>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     */
+    declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
      * tag.
      *
@@ -132,6 +136,7 @@ export class CustomerGateway extends pulumi.CustomResource {
             resourceInputs["description"] = state?.description;
             resourceInputs["ipAddress"] = state?.ipAddress;
             resourceInputs["name"] = state?.name;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["tags"] = state?.tags;
         } else {
             const args = argsOrState as CustomerGatewayArgs | undefined;
@@ -143,6 +148,7 @@ export class CustomerGateway extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["ipAddress"] = args?.ipAddress;
             resourceInputs["name"] = args?.name;
+            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["createTime"] = undefined /*out*/;
         }
@@ -160,7 +166,7 @@ export interface CustomerGatewayState {
      */
     asn?: pulumi.Input<string | undefined>;
     /**
-     * The time when the customer gateway was created.
+     * (Int) The time when the customer gateway was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -176,11 +182,15 @@ export interface CustomerGatewayState {
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * tag.
      *
@@ -210,11 +220,15 @@ export interface CustomerGatewayArgs {
      */
     ipAddress: pulumi.Input<string>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
     /**
      * tag.
      *

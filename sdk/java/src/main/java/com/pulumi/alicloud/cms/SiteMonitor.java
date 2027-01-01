@@ -167,7 +167,7 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.alertIds);
     }
     /**
-     * (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
      * 
      * @deprecated Field `createTime` has been deprecated from provider version 1.262.0.
      * 
@@ -177,7 +177,7 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
     private Output<String> createTime;
 
     /**
-     * @return (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+     * @return (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
      * 
      */
     public Output<String> createTime() {
@@ -198,14 +198,18 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.customSchedule);
     }
     /**
-     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      * 
      */
     @Export(name="interval", refs={String.class}, tree="[0]")
     private Output<String> interval;
 
     /**
-     * @return The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * @return The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      * 
      */
     public Output<String> interval() {
@@ -285,7 +289,7 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
         return this.taskName;
     }
     /**
-     * (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+     * (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
      * @deprecated Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
@@ -295,7 +299,7 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
     private Output<String> taskState;
 
     /**
-     * @return (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+     * @return (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
      */
     public Output<String> taskState() {
@@ -316,7 +320,7 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
         return this.taskType;
     }
     /**
-     * (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
      * @deprecated Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
@@ -326,7 +330,7 @@ public class SiteMonitor extends com.pulumi.resources.CustomResource {
     private Output<String> updateTime;
 
     /**
-     * @return (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+     * @return (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
      */
     public Output<String> updateTime() {

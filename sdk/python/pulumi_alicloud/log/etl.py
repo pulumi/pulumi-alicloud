@@ -53,7 +53,7 @@ class EtlArgs:
         :param pulumi.Input[Sequence[pulumi.Input['EtlEtlSinkArgs']]] etl_sinks: Target logstore configuration for delivery after data processing. See `etl_sinks` below.
         :param pulumi.Input[_builtins.str] logstore: The source logstore of the processing job.
         :param pulumi.Input[_builtins.str] project: The name of the project where the etl job is located.
-        :param pulumi.Input[_builtins.str] script: Processing operation grammar.
+        :param pulumi.Input[_builtins.str] script: The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         :param pulumi.Input[_builtins.str] access_key_id: Source logstore access key id.
         :param pulumi.Input[_builtins.str] access_key_secret: Source logstore access key secret.
         :param pulumi.Input[_builtins.int] create_time: The etl job create time.
@@ -71,6 +71,8 @@ class EtlArgs:
         :param pulumi.Input[_builtins.str] schedule: Job scheduling type, the default value is Resident.
         :param pulumi.Input[_builtins.str] status: Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
         :param pulumi.Input[_builtins.int] to_time: Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+               
+               > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         :param pulumi.Input[_builtins.int] version: Log etl job version. the default value is `2`.
         """
         pulumi.set(__self__, "display_name", display_name)
@@ -180,7 +182,7 @@ class EtlArgs:
     @pulumi.getter
     def script(self) -> pulumi.Input[_builtins.str]:
         """
-        Processing operation grammar.
+        The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         """
         return pulumi.get(self, "script")
 
@@ -385,6 +387,8 @@ class EtlArgs:
     def to_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+
+        > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         """
         return pulumi.get(self, "to_time")
 
@@ -455,9 +459,11 @@ class _EtlState:
         :param pulumi.Input[_builtins.str] project: The name of the project where the etl job is located.
         :param pulumi.Input[_builtins.str] role_arn: Sts role info under source logstore. `role_arn` and `(access_key_id, access_key_secret)` fill in at most one. If you do not fill in both, then you must fill in `(kms_encrypted_access_key_id, kms_encrypted_access_key_secret, kms_encryption_access_key_id_context, kms_encryption_access_key_secret_context)` to use KMS to get the key pair.
         :param pulumi.Input[_builtins.str] schedule: Job scheduling type, the default value is Resident.
-        :param pulumi.Input[_builtins.str] script: Processing operation grammar.
+        :param pulumi.Input[_builtins.str] script: The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         :param pulumi.Input[_builtins.str] status: Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
         :param pulumi.Input[_builtins.int] to_time: Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+               
+               > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         :param pulumi.Input[_builtins.int] version: Log etl job version. the default value is `2`.
         """
         if access_key_id is not None:
@@ -753,7 +759,7 @@ class _EtlState:
     @pulumi.getter
     def script(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Processing operation grammar.
+        The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         """
         return pulumi.get(self, "script")
 
@@ -778,6 +784,8 @@ class _EtlState:
     def to_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+
+        > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         """
         return pulumi.get(self, "to_time")
 
@@ -940,9 +948,11 @@ class Etl(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project: The name of the project where the etl job is located.
         :param pulumi.Input[_builtins.str] role_arn: Sts role info under source logstore. `role_arn` and `(access_key_id, access_key_secret)` fill in at most one. If you do not fill in both, then you must fill in `(kms_encrypted_access_key_id, kms_encrypted_access_key_secret, kms_encryption_access_key_id_context, kms_encryption_access_key_secret_context)` to use KMS to get the key pair.
         :param pulumi.Input[_builtins.str] schedule: Job scheduling type, the default value is Resident.
-        :param pulumi.Input[_builtins.str] script: Processing operation grammar.
+        :param pulumi.Input[_builtins.str] script: The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         :param pulumi.Input[_builtins.str] status: Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
         :param pulumi.Input[_builtins.int] to_time: Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+               
+               > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         :param pulumi.Input[_builtins.int] version: Log etl job version. the default value is `2`.
         """
         ...
@@ -1187,9 +1197,11 @@ class Etl(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project: The name of the project where the etl job is located.
         :param pulumi.Input[_builtins.str] role_arn: Sts role info under source logstore. `role_arn` and `(access_key_id, access_key_secret)` fill in at most one. If you do not fill in both, then you must fill in `(kms_encrypted_access_key_id, kms_encrypted_access_key_secret, kms_encryption_access_key_id_context, kms_encryption_access_key_secret_context)` to use KMS to get the key pair.
         :param pulumi.Input[_builtins.str] schedule: Job scheduling type, the default value is Resident.
-        :param pulumi.Input[_builtins.str] script: Processing operation grammar.
+        :param pulumi.Input[_builtins.str] script: The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         :param pulumi.Input[_builtins.str] status: Log project tags. the default value is RUNNING, Only 4 values are supported: `STARTING`，`RUNNING`，`STOPPING`，`STOPPED`.
         :param pulumi.Input[_builtins.int] to_time: Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+               
+               > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         :param pulumi.Input[_builtins.int] version: Log etl job version. the default value is `2`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1440,7 +1452,7 @@ class Etl(pulumi.CustomResource):
     @pulumi.getter
     def script(self) -> pulumi.Output[_builtins.str]:
         """
-        Processing operation grammar.
+        The content of the data processing script. The script syntax is specified by `lang`, for example the SPL expression `* | extend key='value'` or `e_set('new','test')`.
         """
         return pulumi.get(self, "script")
 
@@ -1457,6 +1469,8 @@ class Etl(pulumi.CustomResource):
     def to_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         Deadline of processing job, if not set the value is 0, indicates that new data will be processed continuously.
+
+        > **NOTE:** `from_time` and `to_time` no modification allowed after successful creation.
         """
         return pulumi.get(self, "to_time")
 

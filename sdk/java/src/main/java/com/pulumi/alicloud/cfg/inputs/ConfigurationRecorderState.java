@@ -19,14 +19,14 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
     public static final ConfigurationRecorderState Empty = new ConfigurationRecorderState();
 
     /**
-     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      * 
      */
     @Import(name="enterpriseEdition")
     private @Nullable Output<Boolean> enterpriseEdition;
 
     /**
-     * @return Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * @return Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      * 
      */
     public Optional<Output<Boolean>> enterpriseEdition() {
@@ -34,14 +34,14 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+     * (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
      * 
      */
     @Import(name="organizationEnableStatus")
     private @Nullable Output<String> organizationEnableStatus;
 
     /**
-     * @return Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+     * @return (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
      * 
      */
     public Optional<Output<String>> organizationEnableStatus() {
@@ -49,14 +49,14 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the Enterprise management account.
+     * (Int) The ID of the Enterprise management account.
      * 
      */
     @Import(name="organizationMasterId")
     private @Nullable Output<Integer> organizationMasterId;
 
     /**
-     * @return The ID of the Enterprise management account.
+     * @return (Int) The ID of the Enterprise management account.
      * 
      */
     public Optional<Output<Integer>> organizationMasterId() {
@@ -83,14 +83,14 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+     * (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+     * @return (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
      * 
      */
     public Optional<Output<String>> status() {
@@ -126,7 +126,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+         * @param enterpriseEdition Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param organizationEnableStatus Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+         * @param organizationEnableStatus (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param organizationEnableStatus Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+         * @param organizationEnableStatus (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param organizationMasterId The ID of the Enterprise management account.
+         * @param organizationMasterId (Int) The ID of the Enterprise management account.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param organizationMasterId The ID of the Enterprise management account.
+         * @param organizationMasterId (Int) The ID of the Enterprise management account.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+         * @param status (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class ConfigurationRecorderState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+         * @param status (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
          * 
          * @return builder
          * 

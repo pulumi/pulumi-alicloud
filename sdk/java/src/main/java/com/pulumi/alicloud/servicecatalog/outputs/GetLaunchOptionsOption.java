@@ -18,17 +18,17 @@ public final class GetLaunchOptionsOption {
      */
     private List<GetLaunchOptionsOptionConstraintSummary> constraintSummaries;
     /**
-     * @return ID of Service Catalog Launch Option.
+     * @return (String) ID of Service Catalog Launch Option.
      * 
      */
     private String id;
     /**
-     * @return Product mix ID.
+     * @return (String) Product mix ID.
      * 
      */
     private String portfolioId;
     /**
-     * @return Product portfolio name.
+     * @return (String) Product portfolio name.
      * 
      */
     private String portfolioName;
@@ -42,21 +42,21 @@ public final class GetLaunchOptionsOption {
         return this.constraintSummaries;
     }
     /**
-     * @return ID of Service Catalog Launch Option.
+     * @return (String) ID of Service Catalog Launch Option.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Product mix ID.
+     * @return (String) Product mix ID.
      * 
      */
     public String portfolioId() {
         return this.portfolioId;
     }
     /**
-     * @return Product portfolio name.
+     * @return (String) Product portfolio name.
      * 
      */
     public String portfolioName() {

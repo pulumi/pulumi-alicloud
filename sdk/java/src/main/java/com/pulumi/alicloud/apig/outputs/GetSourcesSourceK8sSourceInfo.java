@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetSourcesSourceK8sSourceInfo {
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     private String clusterId;
 
     private GetSourcesSourceK8sSourceInfo() {}
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     public String clusterId() {

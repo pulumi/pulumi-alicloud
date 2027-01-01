@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
     public sealed class GetServiceMetricAlarmRulesRuleEscalationsWarnResult
     {
         /// <summary>
-        /// Comparison operator for the Warn-level threshold.
+        /// (String) Comparison operator for the Warn-level threshold.
         /// </summary>
         public readonly string ComparisonOperator;
         /// <summary>
-        /// Precondition for triggering a Warn-level alert.
+        /// (String) Precondition for triggering a Warn-level alert.
         /// </summary>
         public readonly string PreCondition;
         /// <summary>
-        /// Statistical method for Warn-level alerts.
+        /// (String) Statistical method for Warn-level alerts.
         /// </summary>
         public readonly string Statistics;
         /// <summary>
-        /// Threshold for Warn-level alerts.
+        /// (String) Threshold for Warn-level alerts.
         /// </summary>
         public readonly string Threshold;
         /// <summary>
-        /// The number of times the alert condition must be met before an alert notification is sent.
+        /// (Int) The number of times the alert condition must be met before an alert notification is sent.
         /// </summary>
         public readonly int Times;
 

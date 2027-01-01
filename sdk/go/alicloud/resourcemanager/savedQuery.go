@@ -66,7 +66,7 @@ import (
 type SavedQuery struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Query Description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -112,7 +112,7 @@ func GetSavedQuery(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SavedQuery resources.
 type savedQueryState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Query Description.
 	Description *string `pulumi:"description"`
@@ -123,7 +123,7 @@ type savedQueryState struct {
 }
 
 type SavedQueryState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Query Description.
 	Description pulumi.StringPtrInput
@@ -249,7 +249,7 @@ func (o SavedQueryOutput) ToSavedQueryOutputWithContext(ctx context.Context) Sav
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o SavedQueryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SavedQuery) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

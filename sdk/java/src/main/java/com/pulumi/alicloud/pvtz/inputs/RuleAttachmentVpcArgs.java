@@ -30,14 +30,18 @@ public final class RuleAttachmentVpcArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+     * The ID of the VPC.
+     * 
+     * &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
      * 
      */
     @Import(name="vpcId", required=true)
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+     * @return The ID of the VPC.
+     * 
+     * &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
      * 
      */
     public Output<String> vpcId() {
@@ -91,7 +95,9 @@ public final class RuleAttachmentVpcArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param vpcId The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+         * @param vpcId The ID of the VPC.
+         * 
+         * &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
          * 
          * @return builder
          * 
@@ -102,7 +108,9 @@ public final class RuleAttachmentVpcArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param vpcId The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+         * @param vpcId The ID of the VPC.
+         * 
+         * &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
          * 
          * @return builder
          * 

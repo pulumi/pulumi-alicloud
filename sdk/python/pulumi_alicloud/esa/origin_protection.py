@@ -20,17 +20,18 @@ __all__ = ['OriginProtectionArgs', 'OriginProtection']
 class OriginProtectionArgs:
     def __init__(__self__, *,
                  site_id: pulumi.Input[_builtins.str],
+                 auto_confirm_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_converge: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OriginProtection resource.
 
-        :param pulumi.Input[_builtins.str] site_id: Site Id
-        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status.
-               
-               - on
-               - off
+        :param pulumi.Input[_builtins.str] site_id: Site Id. Must be a positive integer (`>= 1`).
+        :param pulumi.Input[_builtins.str] auto_confirm_ip_list: Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status. Valid values:
         """
         pulumi.set(__self__, "site_id", site_id)
+        if auto_confirm_ip_list is not None:
+            pulumi.set(__self__, "auto_confirm_ip_list", auto_confirm_ip_list)
         if origin_converge is not None:
             pulumi.set(__self__, "origin_converge", origin_converge)
 
@@ -38,7 +39,7 @@ class OriginProtectionArgs:
     @pulumi.getter(name="siteId")
     def site_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Site Id
+        Site Id. Must be a positive integer (`>= 1`).
         """
         return pulumi.get(self, "site_id")
 
@@ -47,13 +48,22 @@ class OriginProtectionArgs:
         pulumi.set(self, "site_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="autoConfirmIpList")
+    def auto_confirm_ip_list(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        """
+        return pulumi.get(self, "auto_confirm_ip_list")
+
+    @auto_confirm_ip_list.setter
+    def auto_confirm_ip_list(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_confirm_ip_list", value)
+
+    @_builtins.property
     @pulumi.getter(name="originConverge")
     def origin_converge(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP convergence status.
-
-        - on
-        - off
+        The IP convergence status. Valid values:
         """
         return pulumi.get(self, "origin_converge")
 
@@ -65,30 +75,40 @@ class OriginProtectionArgs:
 @pulumi.input_type
 class _OriginProtectionState:
     def __init__(__self__, *,
+                 auto_confirm_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_converge: pulumi.Input[Optional[_builtins.str]] = None,
                  site_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OriginProtection resources.
 
-        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status.
-               
-               - on
-               - off
-        :param pulumi.Input[_builtins.str] site_id: Site Id
+        :param pulumi.Input[_builtins.str] auto_confirm_ip_list: Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status. Valid values:
+        :param pulumi.Input[_builtins.str] site_id: Site Id. Must be a positive integer (`>= 1`).
         """
+        if auto_confirm_ip_list is not None:
+            pulumi.set(__self__, "auto_confirm_ip_list", auto_confirm_ip_list)
         if origin_converge is not None:
             pulumi.set(__self__, "origin_converge", origin_converge)
         if site_id is not None:
             pulumi.set(__self__, "site_id", site_id)
 
     @_builtins.property
+    @pulumi.getter(name="autoConfirmIpList")
+    def auto_confirm_ip_list(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        """
+        return pulumi.get(self, "auto_confirm_ip_list")
+
+    @auto_confirm_ip_list.setter
+    def auto_confirm_ip_list(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_confirm_ip_list", value)
+
+    @_builtins.property
     @pulumi.getter(name="originConverge")
     def origin_converge(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP convergence status.
-
-        - on
-        - off
+        The IP convergence status. Valid values:
         """
         return pulumi.get(self, "origin_converge")
 
@@ -100,7 +120,7 @@ class _OriginProtectionState:
     @pulumi.getter(name="siteId")
     def site_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Site Id
+        Site Id. Must be a positive integer (`>= 1`).
         """
         return pulumi.get(self, "site_id")
 
@@ -115,6 +135,7 @@ class OriginProtection(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_confirm_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_converge: pulumi.Input[Optional[_builtins.str]] = None,
                  site_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -124,6 +145,10 @@ class OriginProtection(pulumi.CustomResource):
         For information about ESA Origin Protection and how to use it, see [What is Origin Protection](https://next.api.alibabacloud.com/document/ESA/2024-09-10/CreateOriginProtection).
 
         > **NOTE:** Available since v1.256.0.
+
+        > **NOTE:** `auto_confirm_ip_list` and `origin_converge` cannot both be set to `on`. The Provider rejects this combination with a `FunctionArgConflict.OriginProtection` diagnostic during planning when both values are known, and again before Create or Update requests when final values are available.
+
+        > **NOTE:** After an ambiguous Create failure, the Provider reads the remote protection before retrying and adopts the SiteId when it observes `on`. An already dispatched Create request and any ambiguous outcome are reconciled for up to 30 seconds beyond the create deadline. If a delayed response or recovery read confirms the protection within that window, the Provider uses the remaining settlement budget to finish the configured trailing Update and Read before returning; it never starts another Create. The API does not provide an operation token, so if another actor concurrently changes the Site to `on` during this window, that change is indistinguishable from the Provider's own request and the SiteId is also adopted. Manage each Site with only one Terraform configuration, or use `pulumi import` to take ownership explicitly.
 
         ## Example Usage
 
@@ -137,15 +162,24 @@ class OriginProtection(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_site = alicloud.esa.Site("default",
-            site_name="chenxin0116.site",
-            instance_id=default.sites[0].instance_id,
+        example = alicloud.esa.RatePlanInstance("example",
+            type="NS",
+            auto_renew=False,
+            period=1,
+            payment_type="Subscription",
             coverage="overseas",
-            access_type="NS")
+            plan_name="basic",
+            auto_pay=True)
+        default = alicloud.esa.Site("default",
+            site_name=example.id.apply(lambda id: f"tf-example-{id}.com"),
+            instance_id=example.id,
+            coverage="overseas",
+            access_type="NS",
+            flatten_mode="flatten_at_root")
         default_origin_protection = alicloud.esa.OriginProtection("default",
-            origin_converge="on",
-            site_id=default_site.id)
+            origin_converge="off",
+            auto_confirm_ip_list="on",
+            site_id=default.id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -161,11 +195,9 @@ class OriginProtection(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status.
-               
-               - on
-               - off
-        :param pulumi.Input[_builtins.str] site_id: Site Id
+        :param pulumi.Input[_builtins.str] auto_confirm_ip_list: Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status. Valid values:
+        :param pulumi.Input[_builtins.str] site_id: Site Id. Must be a positive integer (`>= 1`).
         """
         ...
     @overload
@@ -180,6 +212,10 @@ class OriginProtection(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.256.0.
 
+        > **NOTE:** `auto_confirm_ip_list` and `origin_converge` cannot both be set to `on`. The Provider rejects this combination with a `FunctionArgConflict.OriginProtection` diagnostic during planning when both values are known, and again before Create or Update requests when final values are available.
+
+        > **NOTE:** After an ambiguous Create failure, the Provider reads the remote protection before retrying and adopts the SiteId when it observes `on`. An already dispatched Create request and any ambiguous outcome are reconciled for up to 30 seconds beyond the create deadline. If a delayed response or recovery read confirms the protection within that window, the Provider uses the remaining settlement budget to finish the configured trailing Update and Read before returning; it never starts another Create. The API does not provide an operation token, so if another actor concurrently changes the Site to `on` during this window, that change is indistinguishable from the Provider's own request and the SiteId is also adopted. Manage each Site with only one Terraform configuration, or use `pulumi import` to take ownership explicitly.
+
         ## Example Usage
 
         Basic Usage
@@ -192,15 +228,24 @@ class OriginProtection(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_site = alicloud.esa.Site("default",
-            site_name="chenxin0116.site",
-            instance_id=default.sites[0].instance_id,
+        example = alicloud.esa.RatePlanInstance("example",
+            type="NS",
+            auto_renew=False,
+            period=1,
+            payment_type="Subscription",
             coverage="overseas",
-            access_type="NS")
+            plan_name="basic",
+            auto_pay=True)
+        default = alicloud.esa.Site("default",
+            site_name=example.id.apply(lambda id: f"tf-example-{id}.com"),
+            instance_id=example.id,
+            coverage="overseas",
+            access_type="NS",
+            flatten_mode="flatten_at_root")
         default_origin_protection = alicloud.esa.OriginProtection("default",
-            origin_converge="on",
-            site_id=default_site.id)
+            origin_converge="off",
+            auto_confirm_ip_list="on",
+            site_id=default.id)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -229,6 +274,7 @@ class OriginProtection(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_confirm_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
                  origin_converge: pulumi.Input[Optional[_builtins.str]] = None,
                  site_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -240,6 +286,7 @@ class OriginProtection(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = OriginProtectionArgs.__new__(OriginProtectionArgs)
 
+            __props__.__dict__["auto_confirm_ip_list"] = auto_confirm_ip_list
             __props__.__dict__["origin_converge"] = origin_converge
             if site_id is None and not opts.urn:
                 raise TypeError("Missing required property 'site_id'")
@@ -254,6 +301,7 @@ class OriginProtection(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_confirm_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
             origin_converge: pulumi.Input[Optional[_builtins.str]] = None,
             site_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'OriginProtection':
         """
@@ -263,16 +311,15 @@ class OriginProtection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status.
-               
-               - on
-               - off
-        :param pulumi.Input[_builtins.str] site_id: Site Id
+        :param pulumi.Input[_builtins.str] auto_confirm_ip_list: Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        :param pulumi.Input[_builtins.str] origin_converge: The IP convergence status. Valid values:
+        :param pulumi.Input[_builtins.str] site_id: Site Id. Must be a positive integer (`>= 1`).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _OriginProtectionState.__new__(_OriginProtectionState)
 
+        __props__.__dict__["auto_confirm_ip_list"] = auto_confirm_ip_list
         __props__.__dict__["origin_converge"] = origin_converge
         __props__.__dict__["site_id"] = site_id
         return OriginProtection(resource_name, opts=opts, __props__=__props__)
@@ -280,21 +327,28 @@ class OriginProtection(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_confirm_ip_list: pulumi.Input[Optional[_builtins.str]] = None,
             origin_converge: pulumi.Input[Optional[_builtins.str]] = None,
             site_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["autoConfirmIpList"] = auto_confirm_ip_list
         __props__["originConverge"] = origin_converge
         __props__["siteId"] = site_id
         return pulumi.runtime.exists_resource(None, 'alicloud:esa/originProtection:OriginProtection', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
-    @pulumi.getter(name="originConverge")
-    def origin_converge(self) -> pulumi.Output[Optional[_builtins.str]]:
+    @pulumi.getter(name="autoConfirmIpList")
+    def auto_confirm_ip_list(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP convergence status.
+        Specifies whether to automatically enable the latest origin IP list. Defaults to `off`. Valid values:
+        """
+        return pulumi.get(self, "auto_confirm_ip_list")
 
-        - on
-        - off
+    @_builtins.property
+    @pulumi.getter(name="originConverge")
+    def origin_converge(self) -> pulumi.Output[_builtins.str]:
+        """
+        The IP convergence status. Valid values:
         """
         return pulumi.get(self, "origin_converge")
 
@@ -302,7 +356,7 @@ class OriginProtection(pulumi.CustomResource):
     @pulumi.getter(name="siteId")
     def site_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Site Id
+        Site Id. Must be a positive integer (`>= 1`).
         """
         return pulumi.get(self, "site_id")
 

@@ -15,6 +15,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.237.0.
  *
+ * > **NOTE:** `alicloud.sls.OssExportSink` and `alicloud.log.OssExport` provide the same capability of shipping data from a Logstore to OSS. This resource is based on the new SLS OSS export interface (CreateOSSExport of SLS API 2020-12-30), while `alicloud.log.OssExport` is based on the old interface and is no longer maintained. It is recommended to use this resource for new configurations. For details about the deprecated `alicloud.log.OssExport`, see alicloud_log_oss_export.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -80,7 +82,7 @@ import * as utilities from "../utilities";
  *             }),
  *             bufferInterval: "300",
  *             bufferSize: "256",
- *             endpoint: "https://oss-cn-shanghai-internal.aliyuncs.com",
+ *             endpoint: "https://oss-cn-hangzhou-internal.aliyuncs.com",
  *         },
  *         fromTime: 1732165733,
  *         toTime: 1732166733,
@@ -144,7 +146,7 @@ export class OssExportSink extends pulumi.CustomResource {
      */
     declare public readonly configuration: pulumi.Output<outputs.sls.OssExportSinkConfiguration>;
     /**
-     * Creation time. Example value: 1718787534
+     * (Int) Creation time. Example value: 1718787534
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -164,7 +166,7 @@ export class OssExportSink extends pulumi.CustomResource {
      */
     declare public readonly project: pulumi.Output<string>;
     /**
-     * The status of the post task. Example value: RUNNING
+     * (String) The status of the post task. Example value: RUNNING
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -224,7 +226,7 @@ export interface OssExportSinkState {
      */
     configuration?: pulumi.Input<inputs.sls.OssExportSinkConfiguration | undefined>;
     /**
-     * Creation time. Example value: 1718787534
+     * (Int) Creation time. Example value: 1718787534
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -244,7 +246,7 @@ export interface OssExportSinkState {
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The status of the post task. Example value: RUNNING
+     * (String) The status of the post task. Example value: RUNNING
      */
     status?: pulumi.Input<string | undefined>;
 }

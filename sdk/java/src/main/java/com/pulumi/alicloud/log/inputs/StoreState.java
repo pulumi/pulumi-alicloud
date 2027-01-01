@@ -21,14 +21,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     public static final StoreState Empty = new StoreState();
 
     /**
-     * Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+     * Whether to append the log receive time and client IP address to logs. Defaults to `true`.
      * 
      */
     @Import(name="appendMeta")
     private @Nullable Output<Boolean> appendMeta;
 
     /**
-     * @return Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+     * @return Whether to append the log receive time and client IP address to logs. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> appendMeta() {
@@ -51,14 +51,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+     * (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+     * @return (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -81,14 +81,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+     * Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
      * 
      */
     @Import(name="encryptConf")
     private @Nullable Output<StoreEncryptConfArgs> encryptConf;
 
     /**
-     * @return Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+     * @return Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
      * 
      */
     public Optional<Output<StoreEncryptConfArgs>> encryptConf() {
@@ -96,14 +96,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+     * The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
      * 
      */
     @Import(name="hotTtl")
     private @Nullable Output<Integer> hotTtl;
 
     /**
-     * @return The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+     * @return The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
      * 
      */
     public Optional<Output<Integer>> hotTtl() {
@@ -186,7 +186,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.215.0. New field &#39;logstore_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.215.0. New field &#39;logstore_name&#39; instead.
      * 
@@ -196,7 +196,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.215.0. New field &#39;logstore_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.215.0. New field &#39;logstore_name&#39; instead.
      * 
@@ -207,7 +207,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;project&#39; has been deprecated from provider version 1.215.0. New field &#39;project_name&#39; instead.
+     * . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
      * 
      * @deprecated Field &#39;project&#39; has been deprecated since provider version 1.215.0. New field &#39;project_name&#39; instead.
      * 
@@ -217,7 +217,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> project;
 
     /**
-     * @return . Field &#39;project&#39; has been deprecated from provider version 1.215.0. New field &#39;project_name&#39; instead.
+     * @return . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
      * 
      * @deprecated Field &#39;project&#39; has been deprecated since provider version 1.215.0. New field &#39;project_name&#39; instead.
      * 
@@ -243,14 +243,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+     * The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
      * 
      */
     @Import(name="retentionPeriod")
     private @Nullable Output<Integer> retentionPeriod;
 
     /**
-     * @return The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+     * @return The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
      * 
      */
     public Optional<Output<Integer>> retentionPeriod() {
@@ -258,14 +258,14 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of shards in this log store. Default to 2. You can modify it by &#34;Split&#34; or &#34;Merge&#34; operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+     * The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
      * 
      */
     @Import(name="shardCount")
     private @Nullable Output<Integer> shardCount;
 
     /**
-     * @return The number of shards in this log store. Default to 2. You can modify it by &#34;Split&#34; or &#34;Merge&#34; operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+     * @return The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
      * 
      */
     public Optional<Output<Integer>> shardCount() {
@@ -348,7 +348,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appendMeta Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+         * @param appendMeta Whether to append the log receive time and client IP address to logs. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appendMeta Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+         * @param appendMeta Whether to append the log receive time and client IP address to logs. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+         * @param createTime (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
          * 
          * @return builder
          * 
@@ -401,7 +401,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+         * @param createTime (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
          * 
          * @return builder
          * 
@@ -432,7 +432,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptConf Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+         * @param encryptConf Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
          * 
          * @return builder
          * 
@@ -443,7 +443,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptConf Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+         * @param encryptConf Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hotTtl The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+         * @param hotTtl The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hotTtl The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+         * @param hotTtl The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
          * 
          * @return builder
          * 
@@ -579,7 +579,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.215.0. New field &#39;logstore_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
          * 
          * @return builder
          * 
@@ -593,7 +593,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.215.0. New field &#39;logstore_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
          * 
          * @return builder
          * 
@@ -606,7 +606,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project . Field &#39;project&#39; has been deprecated from provider version 1.215.0. New field &#39;project_name&#39; instead.
+         * @param project . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
          * 
          * @return builder
          * 
@@ -620,7 +620,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project . Field &#39;project&#39; has been deprecated from provider version 1.215.0. New field &#39;project_name&#39; instead.
+         * @param project . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
          * 
          * @return builder
          * 
@@ -654,7 +654,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retentionPeriod The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+         * @param retentionPeriod The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
          * 
          * @return builder
          * 
@@ -665,7 +665,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param retentionPeriod The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+         * @param retentionPeriod The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
          * 
          * @return builder
          * 
@@ -675,7 +675,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shardCount The number of shards in this log store. Default to 2. You can modify it by &#34;Split&#34; or &#34;Merge&#34; operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+         * @param shardCount The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
          * 
          * @return builder
          * 
@@ -686,7 +686,7 @@ public final class StoreState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shardCount The number of shards in this log store. Default to 2. You can modify it by &#34;Split&#34; or &#34;Merge&#34; operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+         * @param shardCount The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
          * 
          * @return builder
          * 

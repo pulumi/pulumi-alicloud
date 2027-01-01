@@ -469,7 +469,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class GetScalingConfigurationsResult
     {
         /// <summary>
-        /// A list of scaling rules. Each element contains the following attributes:
+        /// A list of scaling rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingConfigurationsConfigurationResult> Configurations;
         /// <summary>
@@ -477,17 +477,17 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of scaling configuration ids.
+        /// (List) A list of scaling configuration ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of scaling configuration names.
+        /// (List) A list of scaling configuration names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the scaling group.
+        /// (String) ID of the scaling group.
         /// </summary>
         public readonly string? ScalingGroupId;
 

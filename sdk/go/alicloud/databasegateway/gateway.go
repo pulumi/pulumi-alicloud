@@ -16,7 +16,7 @@ import (
 //
 // For information about Database Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/doc-detail/123415.htm).
 //
-// > **NOTE:** Available in v1.135.0+.
+// > **NOTE:** Available since v1.135.0+.
 //
 // ## Example Usage
 //
@@ -62,7 +62,7 @@ type Gateway struct {
 	GatewayDesc pulumi.StringPtrOutput `pulumi:"gatewayDesc"`
 	// The name of the Gateway.
 	GatewayName pulumi.StringOutput `pulumi:"gatewayName"`
-	// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+	// (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -103,7 +103,7 @@ type gatewayState struct {
 	GatewayDesc *string `pulumi:"gatewayDesc"`
 	// The name of the Gateway.
 	GatewayName *string `pulumi:"gatewayName"`
-	// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+	// (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	Status *string `pulumi:"status"`
 }
 
@@ -112,7 +112,7 @@ type GatewayState struct {
 	GatewayDesc pulumi.StringPtrInput
 	// The name of the Gateway.
 	GatewayName pulumi.StringPtrInput
-	// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+	// (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 	Status pulumi.StringPtrInput
 }
 
@@ -238,7 +238,7 @@ func (o GatewayOutput) GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.GatewayName }).(pulumi.StringOutput)
 }
 
-// The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+// (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
 func (o GatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class GetDdosCooPortsPortResult
     {
         /// <summary>
-        /// The source station port.
+        /// (String) The source station port.
         /// </summary>
         public readonly string BackendPort;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly string FrontendProtocol;
         /// <summary>
-        /// The ID of the Port.
+        /// (String) The ID of the Port.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ddos.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// List of source IP addresses.
+        /// (List) List of source IP addresses.
         /// </summary>
         public readonly ImmutableArray<string> RealServers;
 

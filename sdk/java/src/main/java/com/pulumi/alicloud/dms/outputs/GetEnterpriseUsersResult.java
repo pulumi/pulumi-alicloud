@@ -21,13 +21,13 @@ public final class GetEnterpriseUsersResult {
      */
     private String id;
     /**
-     * @return A list of DMS Enterprise User IDs (UID).
+     * @return (List) A list of DMS Enterprise User IDs (UID).
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of DMS Enterprise User names.
+     * @return (List) A list of DMS Enterprise User names.
      * 
      */
     private List<String> names;
@@ -35,13 +35,13 @@ public final class GetEnterpriseUsersResult {
     private @Nullable String role;
     private @Nullable String searchKey;
     /**
-     * @return The status of the user.
+     * @return (String) The status of the user.
      * 
      */
     private @Nullable String status;
     private @Nullable Integer tid;
     /**
-     * @return A list of DMS Enterprise Users. Each element contains the following attributes:
+     * @return A list of DMS Enterprise Users.
      * 
      */
     private List<GetEnterpriseUsersUser> users;
@@ -55,7 +55,7 @@ public final class GetEnterpriseUsersResult {
         return this.id;
     }
     /**
-     * @return A list of DMS Enterprise User IDs (UID).
+     * @return (List) A list of DMS Enterprise User IDs (UID).
      * 
      */
     public List<String> ids() {
@@ -65,7 +65,7 @@ public final class GetEnterpriseUsersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of DMS Enterprise User names.
+     * @return (List) A list of DMS Enterprise User names.
      * 
      */
     public List<String> names() {
@@ -81,7 +81,7 @@ public final class GetEnterpriseUsersResult {
         return Optional.ofNullable(this.searchKey);
     }
     /**
-     * @return The status of the user.
+     * @return (String) The status of the user.
      * 
      */
     public Optional<String> status() {
@@ -91,7 +91,7 @@ public final class GetEnterpriseUsersResult {
         return Optional.ofNullable(this.tid);
     }
     /**
-     * @return A list of DMS Enterprise Users. Each element contains the following attributes:
+     * @return A list of DMS Enterprise Users.
      * 
      */
     public List<GetEnterpriseUsersUser> users() {

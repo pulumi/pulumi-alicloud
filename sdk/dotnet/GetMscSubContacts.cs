@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud
     public sealed class GetMscSubContactsResult
     {
         /// <summary>
-        /// A list of Msc Sub Contacts. Each element contains the following attributes:
+        /// A list of Msc Sub Contacts.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMscSubContactsContactResult> Contacts;
         /// <summary>
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Contact names.
+        /// (List) A list of Contact names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

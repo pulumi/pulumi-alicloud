@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAutoSnapShotPoliciesResult {
     /**
-     * @return A list of Auto Snap Shot Policy Entries. Each element contains the following attributes:
+     * @return A list of Auto Snap Shot Policy Entries.
      * 
      */
     private List<GetAutoSnapShotPoliciesAutoSnapShotPolicy> autoSnapShotPolicies;
@@ -26,13 +26,13 @@ public final class GetAutoSnapShotPoliciesResult {
      */
     private String id;
     /**
-     * @return A list of Auto Snap Shot Policy IDs.
+     * @return (List) A list of Auto Snap Shot Policy IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Auto Snap Shot Policy names.
+     * @return (List) A list of Auto Snap Shot Policy names.
      * 
      */
     private List<String> names;
@@ -42,7 +42,7 @@ public final class GetAutoSnapShotPoliciesResult {
 
     private GetAutoSnapShotPoliciesResult() {}
     /**
-     * @return A list of Auto Snap Shot Policy Entries. Each element contains the following attributes:
+     * @return A list of Auto Snap Shot Policy Entries.
      * 
      */
     public List<GetAutoSnapShotPoliciesAutoSnapShotPolicy> autoSnapShotPolicies() {
@@ -56,7 +56,7 @@ public final class GetAutoSnapShotPoliciesResult {
         return this.id;
     }
     /**
-     * @return A list of Auto Snap Shot Policy IDs.
+     * @return (List) A list of Auto Snap Shot Policy IDs.
      * 
      */
     public List<String> ids() {
@@ -66,7 +66,7 @@ public final class GetAutoSnapShotPoliciesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Auto Snap Shot Policy names.
+     * @return (List) A list of Auto Snap Shot Policy names.
      * 
      */
     public List<String> names() {

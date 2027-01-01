@@ -74,13 +74,13 @@ type TransitRouter struct {
 
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringOutput `pulumi:"cenId"`
-	// (Available since v1.247.0) The time when the transit router was created.
+	// (String, Available since v1.247.0) The time when the transit router was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The dry run.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// (Available since v1.247.0) The ID of the region where the transit router is deployed.
+	// (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The status of the transit router.
+	// (String) The status of the transit router.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Specifies whether to enable the multicast feature for the Enterprise Edition transit router. Valid values:
 	SupportMulticast pulumi.BoolOutput `pulumi:"supportMulticast"`
@@ -89,12 +89,12 @@ type TransitRouter struct {
 	// The description of the Enterprise Edition transit router instance.
 	// The description must be 1 to 256 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
 	TransitRouterDescription pulumi.StringPtrOutput `pulumi:"transitRouterDescription"`
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId pulumi.StringOutput `pulumi:"transitRouterId"`
 	// The name of the Enterprise Edition transit router.
 	// The name must be 1 to 128 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
 	TransitRouterName pulumi.StringPtrOutput `pulumi:"transitRouterName"`
-	// The edition of the transit router.
+	// (String) The edition of the transit router.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -133,13 +133,13 @@ func GetTransitRouter(ctx *pulumi.Context,
 type transitRouterState struct {
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
-	// (Available since v1.247.0) The time when the transit router was created.
+	// (String, Available since v1.247.0) The time when the transit router was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The dry run.
 	DryRun *bool `pulumi:"dryRun"`
-	// (Available since v1.247.0) The ID of the region where the transit router is deployed.
+	// (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
 	RegionId *string `pulumi:"regionId"`
-	// The status of the transit router.
+	// (String) The status of the transit router.
 	Status *string `pulumi:"status"`
 	// Specifies whether to enable the multicast feature for the Enterprise Edition transit router. Valid values:
 	SupportMulticast *bool `pulumi:"supportMulticast"`
@@ -148,25 +148,25 @@ type transitRouterState struct {
 	// The description of the Enterprise Edition transit router instance.
 	// The description must be 1 to 256 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
 	TransitRouterDescription *string `pulumi:"transitRouterDescription"`
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId *string `pulumi:"transitRouterId"`
 	// The name of the Enterprise Edition transit router.
 	// The name must be 1 to 128 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
 	TransitRouterName *string `pulumi:"transitRouterName"`
-	// The edition of the transit router.
+	// (String) The edition of the transit router.
 	Type *string `pulumi:"type"`
 }
 
 type TransitRouterState struct {
 	// The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId pulumi.StringPtrInput
-	// (Available since v1.247.0) The time when the transit router was created.
+	// (String, Available since v1.247.0) The time when the transit router was created.
 	CreateTime pulumi.StringPtrInput
 	// The dry run.
 	DryRun pulumi.BoolPtrInput
-	// (Available since v1.247.0) The ID of the region where the transit router is deployed.
+	// (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
 	RegionId pulumi.StringPtrInput
-	// The status of the transit router.
+	// (String) The status of the transit router.
 	Status pulumi.StringPtrInput
 	// Specifies whether to enable the multicast feature for the Enterprise Edition transit router. Valid values:
 	SupportMulticast pulumi.BoolPtrInput
@@ -175,12 +175,12 @@ type TransitRouterState struct {
 	// The description of the Enterprise Edition transit router instance.
 	// The description must be 1 to 256 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
 	TransitRouterDescription pulumi.StringPtrInput
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId pulumi.StringPtrInput
 	// The name of the Enterprise Edition transit router.
 	// The name must be 1 to 128 characters in length, and cannot start with http:// or https://. You can also leave this parameter empty.
 	TransitRouterName pulumi.StringPtrInput
-	// The edition of the transit router.
+	// (String) The edition of the transit router.
 	Type pulumi.StringPtrInput
 }
 
@@ -321,7 +321,7 @@ func (o TransitRouterOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringOutput { return v.CenId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.247.0) The time when the transit router was created.
+// (String, Available since v1.247.0) The time when the transit router was created.
 func (o TransitRouterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -331,12 +331,12 @@ func (o TransitRouterOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.247.0) The ID of the region where the transit router is deployed.
+// (String, Available since v1.247.0) The ID of the region where the transit router is deployed.
 func (o TransitRouterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the transit router.
+// (String) The status of the transit router.
 func (o TransitRouterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -357,7 +357,7 @@ func (o TransitRouterOutput) TransitRouterDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringPtrOutput { return v.TransitRouterDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the transit router.
+// (String) The ID of the transit router.
 func (o TransitRouterOutput) TransitRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringOutput { return v.TransitRouterId }).(pulumi.StringOutput)
 }
@@ -368,7 +368,7 @@ func (o TransitRouterOutput) TransitRouterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringPtrOutput { return v.TransitRouterName }).(pulumi.StringPtrOutput)
 }
 
-// The edition of the transit router.
+// (String) The edition of the transit router.
 func (o TransitRouterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouter) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

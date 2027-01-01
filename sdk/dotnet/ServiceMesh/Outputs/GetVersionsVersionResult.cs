@@ -15,16 +15,16 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     {
         /// <summary>
         /// The edition of the ASM instance. Valid values:
-        /// - Default: Standard Edition
-        /// - Pro: Professional Edition
+        /// - `Default`: `Standard` Edition
+        /// - `Pro`: Professional Edition
         /// </summary>
         public readonly string Edition;
         /// <summary>
-        /// The ASM version id. It formats as `&lt;edition&gt;:&lt;version&gt;`.
+        /// (String) The ASM version id. It formats as `&lt;edition&gt;:&lt;version&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+        /// (String) The AMS version.
         /// </summary>
         public readonly string Version;
 

@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+        /// (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Public Ip Address Pool Cidr Block.
+        /// (String) The ID of the Public Ip Address Pool Cidr Block.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The number of occupied IP addresses in the CIDR block.
+        /// (Int) The number of occupied IP addresses in the CIDR block.
         /// </summary>
         public readonly int TotalIpNum;
         /// <summary>
-        /// The total number of available IP addresses in the CIDR block.
+        /// (Int) The total number of available IP addresses in the CIDR block.
         /// </summary>
         public readonly int UsedIpNum;
 

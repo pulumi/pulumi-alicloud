@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterRouteTablePropagationsPropagation {
     /**
-     * @return The ID of the network instance connection.
+     * @return (String) The ID of the network instance connection.
      * 
      */
     private String id;
     /**
-     * @return The ID of the network instance.
+     * @return (String) The ID of the network instance.
      * 
      */
     private String resourceId;
     /**
-     * @return The type of the network instance.
+     * @return (String) The type of the network instance.
      * 
      */
     private String resourceType;
@@ -43,21 +43,21 @@ public final class GetTransitRouterRouteTablePropagationsPropagation {
 
     private GetTransitRouterRouteTablePropagationsPropagation() {}
     /**
-     * @return The ID of the network instance connection.
+     * @return (String) The ID of the network instance connection.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the network instance.
+     * @return (String) The ID of the network instance.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return The type of the network instance.
+     * @return (String) The type of the network instance.
      * 
      */
     public String resourceType() {

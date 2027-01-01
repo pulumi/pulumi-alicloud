@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupInitContainerPort {
     /**
-     * @return The port number. Valid values: 1 to 65535.
+     * @return (Int) The port number. Valid values: `1` to `65535`.
      * 
      */
     private Integer port;
     /**
-     * @return Valid values: `TCP` and `UDP`.
+     * @return (String) Valid values: `TCP` and `UDP`.
      * 
      */
     private String protocol;
 
     private GetContainerGroupsGroupInitContainerPort() {}
     /**
-     * @return The port number. Valid values: 1 to 65535.
+     * @return (Int) The port number. Valid values: `1` to `65535`.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Valid values: `TCP` and `UDP`.
+     * @return (String) Valid values: `TCP` and `UDP`.
      * 
      */
     public String protocol() {

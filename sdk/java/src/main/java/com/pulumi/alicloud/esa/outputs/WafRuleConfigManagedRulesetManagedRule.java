@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 public final class WafRuleConfigManagedRulesetManagedRule {
     private @Nullable String action;
     /**
-     * @return The internal unique ID of the WAF rule.
+     * @return (Int) The internal unique ID of the WAF rule.
      * 
      */
     private @Nullable Integer id;
@@ -29,7 +29,7 @@ public final class WafRuleConfigManagedRulesetManagedRule {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return The internal unique ID of the WAF rule.
+     * @return (Int) The internal unique ID of the WAF rule.
      * 
      */
     public Optional<Integer> id() {

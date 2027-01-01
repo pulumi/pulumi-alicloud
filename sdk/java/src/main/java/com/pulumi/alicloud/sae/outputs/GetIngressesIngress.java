@@ -12,98 +12,98 @@ import java.util.Objects;
 @CustomType
 public final class GetIngressesIngress {
     /**
-     * @return Cert Id.
+     * @return (String) Cert Id.
      * 
      */
     private String certId;
     /**
-     * @return Default Rule.
+     * @return (String) Default Rule.
      * 
      */
     private String defaultRule;
     /**
-     * @return Description.
+     * @return (String) Description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Ingress.
+     * @return (String) The ID of the Ingress.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String ingressId;
     /**
-     * @return SLB listening port.
+     * @return (Int) SLB listening port.
      * 
      */
     private Integer listenerPort;
     /**
-     * @return The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+     * @return The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
      * 
      */
     private String namespaceId;
     /**
-     * @return SLB ID.
+     * @return (String) SLB ID.
      * 
      */
     private String slbId;
 
     private GetIngressesIngress() {}
     /**
-     * @return Cert Id.
+     * @return (String) Cert Id.
      * 
      */
     public String certId() {
         return this.certId;
     }
     /**
-     * @return Default Rule.
+     * @return (String) Default Rule.
      * 
      */
     public String defaultRule() {
         return this.defaultRule;
     }
     /**
-     * @return Description.
+     * @return (String) Description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Ingress.
+     * @return (String) The ID of the Ingress.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String ingressId() {
         return this.ingressId;
     }
     /**
-     * @return SLB listening port.
+     * @return (Int) SLB listening port.
      * 
      */
     public Integer listenerPort() {
         return this.listenerPort;
     }
     /**
-     * @return The Id of Namespace.It can contain 2 to 32 characters.The value is in format {RegionId}:{namespace}.
+     * @return The Id of Namespace.It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`
      * 
      */
     public String namespaceId() {
         return this.namespaceId;
     }
     /**
-     * @return SLB ID.
+     * @return (String) SLB ID.
      * 
      */
     public String slbId() {

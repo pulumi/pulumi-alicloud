@@ -44,12 +44,12 @@ class StackArgs:
         """
         The set of arguments for constructing a Stack resource.
 
-        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created.
+        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
+        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         :param pulumi.Input[_builtins.str] deletion_protection: Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
         :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default to: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
-        :param pulumi.Input[Sequence[pulumi.Input['StackParameterArgs']]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        :param pulumi.Input[Sequence[pulumi.Input['StackParameterArgs']]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
         :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to enable replacement update after a resource attribute that does not support modification update is changed. Modification update keeps the physical ID of the resource unchanged. However, the resource is deleted and then recreated, and its physical ID is changed if replacement update is enabled.
         :param pulumi.Input[_builtins.bool] retain_all_resources: The retain all resources.
@@ -109,7 +109,7 @@ class StackArgs:
     @pulumi.getter(name="stackName")
     def stack_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         """
         return pulumi.get(self, "stack_name")
 
@@ -121,7 +121,7 @@ class StackArgs:
     @pulumi.getter(name="createOption")
     def create_option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to delete the stack after it is created.
+        Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         """
         return pulumi.get(self, "create_option")
 
@@ -169,7 +169,7 @@ class StackArgs:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StackParameterArgs']]]]:
         """
-        The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -373,21 +373,21 @@ class _StackState:
         """
         Input properties used for looking up and filtering Stack resources.
 
-        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created.
+        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         :param pulumi.Input[_builtins.str] deletion_protection: Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
         :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default to: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
-        :param pulumi.Input[Sequence[pulumi.Input['StackParameterArgs']]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        :param pulumi.Input[Sequence[pulumi.Input['StackParameterArgs']]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
         :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to enable replacement update after a resource attribute that does not support modification update is changed. Modification update keeps the physical ID of the resource unchanged. However, the resource is deleted and then recreated, and its physical ID is changed if replacement update is enabled.
         :param pulumi.Input[_builtins.bool] retain_all_resources: The retain all resources.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Specifies whether to retain the resources in the stack.
-        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.str] stack_policy_body: The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The structure that contains the body of the temporary overriding stack policy. The stack policy body must be 1 to 16,384 bytes in length.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The URL of the file that contains the temporary overriding stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
         :param pulumi.Input[_builtins.str] stack_policy_url: The URL of the file that contains the stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
-        :param pulumi.Input[_builtins.str] status: The status of Stack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Stack.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length. If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.
         :param pulumi.Input[_builtins.str] template_url: The URL of the file that contains the template body. The URL must point to a template located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/template/demo and oss://ros/template/demo?RegionId=cn-hangzhou. The template must be 1 to 524,288 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
@@ -442,7 +442,7 @@ class _StackState:
     @pulumi.getter(name="createOption")
     def create_option(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to delete the stack after it is created.
+        Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         """
         return pulumi.get(self, "create_option")
 
@@ -490,7 +490,7 @@ class _StackState:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StackParameterArgs']]]]:
         """
-        The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -550,7 +550,7 @@ class _StackState:
     @pulumi.getter(name="stackName")
     def stack_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         """
         return pulumi.get(self, "stack_name")
 
@@ -610,7 +610,7 @@ class _StackState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Stack.
+        (String) The status of Stack.
         """
         return pulumi.get(self, "status")
 
@@ -734,18 +734,18 @@ class Stack(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         example = alicloud.ros.Stack("example",
-            stack_name="tf-testaccstack",
+            stack_name="tfaccstack",
             template_body=\"\"\"    {
-            \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+              \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
             }
         \"\"\",
             stack_policy_body=\"\"\"    {
-            \\t\\"Statement\\": [{
-            \\t\\t\\"Action\\": \\"Update:Delete\\",
-            \\t\\t\\"Resource\\": \\"*\\",
-            \\t\\t\\"Effect\\": \\"Allow\\",
-            \\t\\t\\"Principal\\": \\"*\\"
-            \\t}]
+              \\"Statement\\": [{
+                \\"Action\\": \\"Update:Delete\\",
+                \\"Resource\\": \\"*\\",
+                \\"Effect\\": \\"Allow\\",
+                \\"Principal\\": \\"*\\"
+              }]
             }
         \"\"\")
         ```
@@ -763,16 +763,16 @@ class Stack(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created.
+        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         :param pulumi.Input[_builtins.str] deletion_protection: Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
         :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default to: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StackParameterArgs', 'StackParameterArgsDict', 'outputs.StackParameter']]]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StackParameterArgs', 'StackParameterArgsDict', 'outputs.StackParameter']]]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
         :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to enable replacement update after a resource attribute that does not support modification update is changed. Modification update keeps the physical ID of the resource unchanged. However, the resource is deleted and then recreated, and its physical ID is changed if replacement update is enabled.
         :param pulumi.Input[_builtins.bool] retain_all_resources: The retain all resources.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Specifies whether to retain the resources in the stack.
-        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.str] stack_policy_body: The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The structure that contains the body of the temporary overriding stack policy. The stack policy body must be 1 to 16,384 bytes in length.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The URL of the file that contains the temporary overriding stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
@@ -806,18 +806,18 @@ class Stack(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         example = alicloud.ros.Stack("example",
-            stack_name="tf-testaccstack",
+            stack_name="tfaccstack",
             template_body=\"\"\"    {
-            \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+              \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
             }
         \"\"\",
             stack_policy_body=\"\"\"    {
-            \\t\\"Statement\\": [{
-            \\t\\t\\"Action\\": \\"Update:Delete\\",
-            \\t\\t\\"Resource\\": \\"*\\",
-            \\t\\t\\"Effect\\": \\"Allow\\",
-            \\t\\t\\"Principal\\": \\"*\\"
-            \\t}]
+              \\"Statement\\": [{
+                \\"Action\\": \\"Update:Delete\\",
+                \\"Resource\\": \\"*\\",
+                \\"Effect\\": \\"Allow\\",
+                \\"Principal\\": \\"*\\"
+              }]
             }
         \"\"\")
         ```
@@ -938,21 +938,21 @@ class Stack(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created.
+        :param pulumi.Input[_builtins.str] create_option: Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         :param pulumi.Input[_builtins.str] deletion_protection: Specifies whether to enable deletion protection on the stack. Valid values: `Disabled`, `Enabled`. Default to: `Disabled`
         :param pulumi.Input[_builtins.bool] disable_rollback: Specifies whether to disable rollback on stack creation failure. Default to: `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_urls: The callback URL for receiving stack event N. Only HTTP POST is supported. Maximum value of N: 5.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StackParameterArgs', 'StackParameterArgsDict', 'outputs.StackParameter']]]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StackParameterArgs', 'StackParameterArgsDict', 'outputs.StackParameter']]]] parameters: The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         :param pulumi.Input[_builtins.str] ram_role_name: The name of the RAM role. ROS assumes the specified RAM role to create the stack and call API operations by using the credentials of the role.
         :param pulumi.Input[_builtins.str] replacement_option: Specifies whether to enable replacement update after a resource attribute that does not support modification update is changed. Modification update keeps the physical ID of the resource unchanged. However, the resource is deleted and then recreated, and its physical ID is changed if replacement update is enabled.
         :param pulumi.Input[_builtins.bool] retain_all_resources: The retain all resources.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Specifies whether to retain the resources in the stack.
-        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param pulumi.Input[_builtins.str] stack_name: The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.str] stack_policy_body: The structure that contains the stack policy body. The stack policy body must be 1 to 16,384 bytes in length.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_body: The structure that contains the body of the temporary overriding stack policy. The stack policy body must be 1 to 16,384 bytes in length.
         :param pulumi.Input[_builtins.str] stack_policy_during_update_url: The URL of the file that contains the temporary overriding stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
         :param pulumi.Input[_builtins.str] stack_policy_url: The URL of the file that contains the stack policy. The URL must point to a policy located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/stack-policy/demo and oss://ros/stack-policy/demo?RegionId=cn-hangzhou. The policy can be up to 16,384 bytes in length and the URL can be up to 1,350 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
-        :param pulumi.Input[_builtins.str] status: The status of Stack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Stack.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length. If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.
         :param pulumi.Input[_builtins.str] template_url: The URL of the file that contains the template body. The URL must point to a template located in an HTTP or HTTPS web server or an Alibaba Cloud OSS bucket. Examples: oss://ros/template/demo and oss://ros/template/demo?RegionId=cn-hangzhou. The template must be 1 to 524,288 bytes in length. If the region of the OSS bucket is not specified, the RegionId value is used by default.
@@ -1039,7 +1039,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="createOption")
     def create_option(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to delete the stack after it is created.
+        Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
         """
         return pulumi.get(self, "create_option")
 
@@ -1071,7 +1071,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter
     def parameters(self) -> pulumi.Output[Optional[Sequence['outputs.StackParameter']]]:
         """
-        The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+        The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
         """
         return pulumi.get(self, "parameters")
 
@@ -1111,7 +1111,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="stackName")
     def stack_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
         """
         return pulumi.get(self, "stack_name")
 
@@ -1151,7 +1151,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Stack.
+        (String) The status of Stack.
         """
         return pulumi.get(self, "status")
 

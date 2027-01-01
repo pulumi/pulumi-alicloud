@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleActionIntegrationConfig {
     /**
-     * @return List of actions.
+     * @return (List) List of actions.
      * 
      */
     private List<String> actions;
     /**
-     * @return Specifies whether the alert rule is enabled.
+     * @return (Bool) Specifies whether to enable ARMS integration.
      * 
      */
     private Boolean enabled;
 
     private GetAlertRulesV2RuleActionIntegrationConfig() {}
     /**
-     * @return List of actions.
+     * @return (List) List of actions.
      * 
      */
     public List<String> actions() {
         return this.actions;
     }
     /**
-     * @return Specifies whether the alert rule is enabled.
+     * @return (Bool) Specifies whether to enable ARMS integration.
      * 
      */
     public Boolean enabled() {

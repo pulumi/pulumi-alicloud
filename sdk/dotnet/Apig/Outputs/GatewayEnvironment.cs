@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GatewayEnvironment
     {
         /// <summary>
-        /// The alias of the environment.
+        /// (String) The alias of the environment.
         /// </summary>
         public readonly string? Alias;
         /// <summary>
-        /// The ID of the environment.
+        /// (String) The ID of the environment.
         /// </summary>
         public readonly string? EnvironmentId;
         /// <summary>
-        /// The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         public readonly string? Name;
 

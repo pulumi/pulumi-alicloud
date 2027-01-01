@@ -14,378 +14,386 @@ import java.util.Objects;
 @CustomType
 public final class GetBackupJobsJob {
     /**
-     * @return The actual data volume of the backup task (After deduplication) . Unit byte.
+     * @return (String) The actual data volume of the backup task (After deduplication) . Unit byte.
      * 
      */
     private String actualBytes;
     /**
-     * @return The actual number of items in the backup task. (Currently only file backup is available).
+     * @return (String) The actual number of items in the backup task. (Currently only file backup is available).
      * 
      */
     private String actualItems;
     /**
-     * @return The name of backup job.
+     * @return (String) The name of backup job.
      * 
      */
     private String backJobName;
     /**
-     * @return The ID of the backup job.
+     * @return (String) The ID of the backup job.
      * 
      */
     private String backupJobId;
     /**
-     * @return Backup type. Valid values: `COMPLETE`(full backup).
+     * @return (String) Backup type. Valid values: `COMPLETE`(full backup).
      * 
      */
     private String backupType;
     /**
-     * @return The name of target OSS bucket.
+     * @return (String) The name of target OSS bucket.
      * 
      */
     private String bucket;
     /**
-     * @return The amount of backup data (Incremental). Unit byte.
+     * @return (String) The amount of backup data (Incremental). Unit byte.
      * 
      */
     private String bytesDone;
     /**
-     * @return The total amount of data sources. Unit byte.
+     * @return (String) The total amount of data sources. Unit byte.
      * 
      */
     private String bytesTotal;
     /**
-     * @return The completion time of backup job. UNIX time seconds.
+     * @return (String) The completion time of backup job. UNIX time seconds.
      * 
      */
     private String completeTime;
     /**
-     * @return The creation time of backup job. UNIX time seconds.
+     * @return (String) The creation time of backup job. UNIX time seconds.
      * 
      */
     private String createTime;
     /**
-     * @return The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+     * @return (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
      * 
      */
     private String crossAccountRoleName;
     /**
-     * @return The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+     * @return (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
      * 
      */
     private String crossAccountType;
     /**
-     * @return The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+     * @return (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
      * 
      */
     private Integer crossAccountUserId;
     /**
-     * @return Error message.
+     * @return (String) Error message.
      * 
      */
     private String errorMessage;
     /**
-     * @return Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
+     * @return (String) Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
      * 
      */
     private String exclude;
     /**
-     * @return The ID of destination file system.
+     * @return (String) The ID of destination file system.
      * 
      */
     private String fileSystemId;
     /**
-     * @return The ID of the backup job.
+     * @return (String) The ID of the backup job.
      * 
      */
     private String id;
     /**
-     * @return Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
+     * @return (String) Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
      * 
      */
     private String include;
     /**
-     * @return The ID of target ECS instance.
+     * @return (String) The ID of target ECS instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The number of items restore job recovered.
+     * @return (String) The number of items restore job recovered.
      * 
      */
     private String itemsDone;
     /**
-     * @return The total number of items restore job recovered.
+     * @return (String) The total number of items restore job recovered.
      * 
      */
     private String itemsTotal;
     /**
-     * @return File system creation time. UNIX time in seconds.
+     * @return (String) File system creation time. UNIX time in seconds.
      * 
      */
     private String nasCreateTime;
+    /**
+     * @return The details about the Table store instance.
+     * 
+     */
     private List<GetBackupJobsJobOtsDetail> otsDetails;
     /**
-     * @return List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+     * @return (List) List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
      * 
      */
     private List<String> paths;
     /**
-     * @return The ID of a backup plan.
+     * @return (String) The ID of a backup plan.
      * 
      */
     private String planId;
     /**
-     * @return The prefix of Oss bucket files.
+     * @return (String) The prefix of Oss bucket files.
      * 
      */
     private String prefix;
     /**
-     * @return Backup progress. The value is 100%*100.
+     * @return (String) Backup progress. The value is 100%*100.
      * 
      */
     private String progress;
     /**
-     * @return The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
+     * @return The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
      * 
      */
     private String sourceType;
     /**
-     * @return The scheduled backup start time. UNIX time seconds.
+     * @return (String) The scheduled backup start time. UNIX time seconds.
      * 
      */
     private String startTime;
     /**
-     * @return The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
+     * @return The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
      * 
      */
     private String status;
     /**
-     * @return The update time of backup job. UNIX time seconds.
+     * @return (String) The update time of backup job. UNIX time seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of backup vault.
+     * @return (String) The ID of backup vault.
      * 
      */
     private String vaultId;
 
     private GetBackupJobsJob() {}
     /**
-     * @return The actual data volume of the backup task (After deduplication) . Unit byte.
+     * @return (String) The actual data volume of the backup task (After deduplication) . Unit byte.
      * 
      */
     public String actualBytes() {
         return this.actualBytes;
     }
     /**
-     * @return The actual number of items in the backup task. (Currently only file backup is available).
+     * @return (String) The actual number of items in the backup task. (Currently only file backup is available).
      * 
      */
     public String actualItems() {
         return this.actualItems;
     }
     /**
-     * @return The name of backup job.
+     * @return (String) The name of backup job.
      * 
      */
     public String backJobName() {
         return this.backJobName;
     }
     /**
-     * @return The ID of the backup job.
+     * @return (String) The ID of the backup job.
      * 
      */
     public String backupJobId() {
         return this.backupJobId;
     }
     /**
-     * @return Backup type. Valid values: `COMPLETE`(full backup).
+     * @return (String) Backup type. Valid values: `COMPLETE`(full backup).
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return The name of target OSS bucket.
+     * @return (String) The name of target OSS bucket.
      * 
      */
     public String bucket() {
         return this.bucket;
     }
     /**
-     * @return The amount of backup data (Incremental). Unit byte.
+     * @return (String) The amount of backup data (Incremental). Unit byte.
      * 
      */
     public String bytesDone() {
         return this.bytesDone;
     }
     /**
-     * @return The total amount of data sources. Unit byte.
+     * @return (String) The total amount of data sources. Unit byte.
      * 
      */
     public String bytesTotal() {
         return this.bytesTotal;
     }
     /**
-     * @return The completion time of backup job. UNIX time seconds.
+     * @return (String) The completion time of backup job. UNIX time seconds.
      * 
      */
     public String completeTime() {
         return this.completeTime;
     }
     /**
-     * @return The creation time of backup job. UNIX time seconds.
+     * @return (String) The creation time of backup job. UNIX time seconds.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+     * @return (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
      * 
      */
     public String crossAccountRoleName() {
         return this.crossAccountRoleName;
     }
     /**
-     * @return The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+     * @return (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
      * 
      */
     public String crossAccountType() {
         return this.crossAccountType;
     }
     /**
-     * @return The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+     * @return (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
      * 
      */
     public Integer crossAccountUserId() {
         return this.crossAccountUserId;
     }
     /**
-     * @return Error message.
+     * @return (String) Error message.
      * 
      */
     public String errorMessage() {
         return this.errorMessage;
     }
     /**
-     * @return Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
+     * @return (String) Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
      * 
      */
     public String exclude() {
         return this.exclude;
     }
     /**
-     * @return The ID of destination file system.
+     * @return (String) The ID of destination file system.
      * 
      */
     public String fileSystemId() {
         return this.fileSystemId;
     }
     /**
-     * @return The ID of the backup job.
+     * @return (String) The ID of the backup job.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
+     * @return (String) Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
      * 
      */
     public String include() {
         return this.include;
     }
     /**
-     * @return The ID of target ECS instance.
+     * @return (String) The ID of target ECS instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The number of items restore job recovered.
+     * @return (String) The number of items restore job recovered.
      * 
      */
     public String itemsDone() {
         return this.itemsDone;
     }
     /**
-     * @return The total number of items restore job recovered.
+     * @return (String) The total number of items restore job recovered.
      * 
      */
     public String itemsTotal() {
         return this.itemsTotal;
     }
     /**
-     * @return File system creation time. UNIX time in seconds.
+     * @return (String) File system creation time. UNIX time in seconds.
      * 
      */
     public String nasCreateTime() {
         return this.nasCreateTime;
     }
+    /**
+     * @return The details about the Table store instance.
+     * 
+     */
     public List<GetBackupJobsJobOtsDetail> otsDetails() {
         return this.otsDetails;
     }
     /**
-     * @return List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+     * @return (List) List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
      * 
      */
     public List<String> paths() {
         return this.paths;
     }
     /**
-     * @return The ID of a backup plan.
+     * @return (String) The ID of a backup plan.
      * 
      */
     public String planId() {
         return this.planId;
     }
     /**
-     * @return The prefix of Oss bucket files.
+     * @return (String) The prefix of Oss bucket files.
      * 
      */
     public String prefix() {
         return this.prefix;
     }
     /**
-     * @return Backup progress. The value is 100%*100.
+     * @return (String) Backup progress. The value is 100%*100.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
+     * @return The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The scheduled backup start time. UNIX time seconds.
+     * @return (String) The scheduled backup start time. UNIX time seconds.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
+     * @return The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The update time of backup job. UNIX time seconds.
+     * @return (String) The update time of backup job. UNIX time seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of backup vault.
+     * @return (String) The ID of backup vault.
      * 
      */
     public String vaultId() {

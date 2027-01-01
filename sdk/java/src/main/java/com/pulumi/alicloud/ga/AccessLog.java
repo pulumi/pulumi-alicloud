@@ -242,14 +242,14 @@ public class AccessLog extends com.pulumi.resources.CustomResource {
         return this.slsRegionId;
     }
     /**
-     * Whether access log is enabled.
+     * (String) Whether access log is enabled.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Whether access log is enabled.
+     * @return (String) Whether access log is enabled.
      * 
      */
     public Output<String> status() {

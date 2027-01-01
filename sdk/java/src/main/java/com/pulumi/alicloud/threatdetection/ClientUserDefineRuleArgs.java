@@ -18,18 +18,14 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
     public static final ClientUserDefineRuleArgs Empty = new ClientUserDefineRuleArgs();
 
     /**
-     * The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * The operation type. Supported values:
      * 
      */
     @Import(name="actionType", required=true)
     private Output<Integer> actionType;
 
     /**
-     * @return The operation type. Value:
-     * - **0**: plus White
-     * - **1**: Plus Black.
+     * @return The operation type. Supported values:
      * 
      */
     public Output<Integer> actionType() {
@@ -158,9 +154,6 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
 
     /**
      * The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      * 
      */
     @Import(name="platform", required=true)
@@ -168,9 +161,6 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
 
     /**
      * @return The operating system type. Value:
-     * - **windows**:widows
-     * - **linux**:linux
-     * - **all**: all.
      * 
      */
     public Output<String> platform() {
@@ -238,28 +228,14 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * The rule type. Supported values:
      * 
      */
     @Import(name="type", required=true)
     private Output<Integer> type;
 
     /**
-     * @return The rule type. Value:
-     * - **1**: Process hash
-     * - **2**: command line
-     * - **3**: Process network
-     * - **4**: File reading and writing
-     * - **5**: Operate the registry
-     * - **6**: Load Dynamic Link Library
-     * - **7**: File Rename.
+     * @return The rule type. Supported values:
      * 
      */
     public Output<Integer> type() {
@@ -305,9 +281,7 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param actionType The operation type. Value:
-         * - **0**: plus White
-         * - **1**: Plus Black.
+         * @param actionType The operation type. Supported values:
          * 
          * @return builder
          * 
@@ -318,9 +292,7 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param actionType The operation type. Value:
-         * - **0**: plus White
-         * - **1**: Plus Black.
+         * @param actionType The operation type. Supported values:
          * 
          * @return builder
          * 
@@ -499,9 +471,6 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param platform The operating system type. Value:
-         * - **windows**:widows
-         * - **linux**:linux
-         * - **all**: all.
          * 
          * @return builder
          * 
@@ -513,9 +482,6 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param platform The operating system type. Value:
-         * - **windows**:widows
-         * - **linux**:linux
-         * - **all**: all.
          * 
          * @return builder
          * 
@@ -609,14 +575,7 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The rule type. Value:
-         * - **1**: Process hash
-         * - **2**: command line
-         * - **3**: Process network
-         * - **4**: File reading and writing
-         * - **5**: Operate the registry
-         * - **6**: Load Dynamic Link Library
-         * - **7**: File Rename.
+         * @param type The rule type. Supported values:
          * 
          * @return builder
          * 
@@ -627,14 +586,7 @@ public final class ClientUserDefineRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The rule type. Value:
-         * - **1**: Process hash
-         * - **2**: command line
-         * - **3**: Process network
-         * - **4**: File reading and writing
-         * - **5**: Operate the registry
-         * - **6**: Load Dynamic Link Library
-         * - **7**: File Rename.
+         * @param type The rule type. Supported values:
          * 
          * @return builder
          * 

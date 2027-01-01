@@ -182,14 +182,14 @@ public class VpcAccess extends com.pulumi.resources.CustomResource {
         return this.port;
     }
     /**
-     * The ID of the Vpc Access.
+     * (String) The ID of the Vpc Access.
      * 
      */
     @Export(name="vpcAccessId", refs={String.class}, tree="[0]")
     private Output<String> vpcAccessId;
 
     /**
-     * @return The ID of the Vpc Access.
+     * @return (String) The ID of the Vpc Access.
      * 
      */
     public Output<String> vpcAccessId() {

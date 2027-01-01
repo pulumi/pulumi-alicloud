@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetInterRegionTrafficQosPoliciesPolicy {
     /**
-     * @return The ID of the Inter Region Traffic Qos Policy.
+     * @return (String) The ID of the Inter Region Traffic Qos Policy.
      * 
      */
     private String id;
     /**
-     * @return The description of the Inter Region Traffic Qos Policy.
+     * @return (String) The description of the Inter Region Traffic Qos Policy.
      * 
      */
     private String interRegionTrafficQosPolicyDescription;
     /**
-     * @return The ID of the Inter Region Traffic Qos Policy.
+     * @return (String) The ID of the Inter Region Traffic Qos Policy.
      * 
      */
     private String interRegionTrafficQosPolicyId;
     /**
-     * @return The name of the Inter Region Traffic Qos Policy.
+     * @return (String) The name of the Inter Region Traffic Qos Policy.
      * 
      */
     private String interRegionTrafficQosPolicyName;
     /**
-     * @return The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+     * @return The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
      * 
      */
     private String status;
@@ -48,35 +48,35 @@ public final class GetInterRegionTrafficQosPoliciesPolicy {
 
     private GetInterRegionTrafficQosPoliciesPolicy() {}
     /**
-     * @return The ID of the Inter Region Traffic Qos Policy.
+     * @return (String) The ID of the Inter Region Traffic Qos Policy.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The description of the Inter Region Traffic Qos Policy.
+     * @return (String) The description of the Inter Region Traffic Qos Policy.
      * 
      */
     public String interRegionTrafficQosPolicyDescription() {
         return this.interRegionTrafficQosPolicyDescription;
     }
     /**
-     * @return The ID of the Inter Region Traffic Qos Policy.
+     * @return (String) The ID of the Inter Region Traffic Qos Policy.
      * 
      */
     public String interRegionTrafficQosPolicyId() {
         return this.interRegionTrafficQosPolicyId;
     }
     /**
-     * @return The name of the Inter Region Traffic Qos Policy.
+     * @return (String) The name of the Inter Region Traffic Qos Policy.
      * 
      */
     public String interRegionTrafficQosPolicyName() {
         return this.interRegionTrafficQosPolicyName;
     }
     /**
-     * @return The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+     * @return The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
      * 
      */
     public String status() {

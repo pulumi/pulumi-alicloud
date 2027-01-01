@@ -204,14 +204,14 @@ public class DiAlarmRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Resource attribute field representing resource level ID
+     * (Int) Resource attribute field representing resource level ID
      * 
      */
     @Export(name="diAlarmRuleId", refs={Integer.class}, tree="[0]")
     private Output<Integer> diAlarmRuleId;
 
     /**
-     * @return Resource attribute field representing resource level ID
+     * @return (Int) Resource attribute field representing resource level ID
      * 
      */
     public Output<Integer> diAlarmRuleId() {
@@ -252,20 +252,20 @@ public class DiAlarmRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enabled);
     }
     /**
-     * Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      * 
      */
     @Export(name="metricType", refs={String.class}, tree="[0]")
     private Output<String> metricType;
 
     /**
-     * @return Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * @return Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      * 
      */
     public Output<String> metricType() {

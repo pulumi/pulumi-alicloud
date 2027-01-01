@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Brain
     ///     var example = new AliCloud.Brain.IndustrialPidProject("example", new()
     ///     {
     ///         PidOrganizationId = "3e74e684-cbb5-xxxx",
-    ///         PidProjectName = "tf-testAcc",
+    ///         PidProjectName = "tf-example",
     ///     });
     /// 
     /// });

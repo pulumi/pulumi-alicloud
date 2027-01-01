@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class AlarmCompositeExpression
     {
         /// <summary>
-        /// The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`, `||`.
+        /// The relationship between the trigger conditions for multiple metrics. Valid values: `&amp;&amp;`.
         /// </summary>
         public readonly string? ExpressionListJoin;
         /// <summary>

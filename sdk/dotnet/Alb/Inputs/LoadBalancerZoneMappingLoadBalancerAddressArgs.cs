@@ -13,31 +13,31 @@ namespace Pulumi.AliCloud.Alb.Inputs
     public sealed class LoadBalancerZoneMappingLoadBalancerAddressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// An IP address of the IPv4 type.
+        /// (String) An IP address of the IPv4 type.
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// The elastic IP identifier.
+        /// (String) The elastic IP identifier.
         /// </summary>
         [Input("allocationId")]
         public Input<string>? AllocationId { get; set; }
 
         /// <summary>
-        /// The type of the public EIP. Value:
+        /// (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
         /// </summary>
         [Input("eipType")]
         public Input<string>? EipType { get; set; }
 
         /// <summary>
-        /// IPv4 private network address.
+        /// (String) IPv4 private network address.
         /// </summary>
         [Input("intranetAddress")]
         public Input<string>? IntranetAddress { get; set; }
 
         /// <summary>
-        /// The private network IPv4 address detection status of the application-oriented load balancing instance.
+        /// (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
         /// </summary>
         [Input("intranetAddressHcStatus")]
         public Input<string>? IntranetAddressHcStatus { get; set; }
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Alb.Inputs
         private InputList<string>? _ipv4LocalAddresses;
 
         /// <summary>
-        /// IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+        /// (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
         /// </summary>
         public InputList<string> Ipv4LocalAddresses
         {
@@ -55,13 +55,13 @@ namespace Pulumi.AliCloud.Alb.Inputs
         }
 
         /// <summary>
-        /// An IP address of the IPv6 type.
+        /// (String) An IP address of the IPv6 type.
         /// </summary>
         [Input("ipv6Address")]
         public Input<string>? Ipv6Address { get; set; }
 
         /// <summary>
-        /// The IPv6 address detection status of the application-based load balancing instance.
+        /// (String) The IPv6 address detection status of the application-based load balancing instance.
         /// </summary>
         [Input("ipv6AddressHcStatus")]
         public Input<string>? Ipv6AddressHcStatus { get; set; }
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Alb.Inputs
         private InputList<string>? _ipv6LocalAddresses;
 
         /// <summary>
-        /// IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+        /// (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
         /// </summary>
         public InputList<string> Ipv6LocalAddresses
         {

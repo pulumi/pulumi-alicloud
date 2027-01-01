@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.EventBridge
         public Output<string> ConnectionName { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the Api Destination.
+        /// (Int) The creation time of the Api Destination.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.EventBridge
         public Input<string>? ConnectionName { get; set; }
 
         /// <summary>
-        /// The creation time of the Api Destination.
+        /// (Int) The creation time of the Api Destination.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }

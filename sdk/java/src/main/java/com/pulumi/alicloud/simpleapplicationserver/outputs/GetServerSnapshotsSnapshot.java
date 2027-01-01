@@ -11,42 +11,42 @@ import java.util.Objects;
 @CustomType
 public final class GetServerSnapshotsSnapshot {
     /**
-     * @return The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the source disk. This parameter has a value even after the source disk is released.
+     * @return The ID of the disk.
      * 
      */
     private String diskId;
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     private String id;
     /**
-     * @return The progress of snapshot creation.
+     * @return (String) The progress of snapshot creation.
      * 
      */
     private String progress;
     /**
-     * @return The remarks of the snapshot.
+     * @return (String) The remarks of the snapshot.
      * 
      */
     private String remark;
     /**
-     * @return The ID of the snapshot.
+     * @return (String) The ID of the snapshot.
      * 
      */
     private String snapshotId;
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     private String snapshotName;
     /**
-     * @return A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+     * @return (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
      * 
      */
     private String sourceDiskType;
@@ -58,56 +58,56 @@ public final class GetServerSnapshotsSnapshot {
 
     private GetServerSnapshotsSnapshot() {}
     /**
-     * @return The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the source disk. This parameter has a value even after the source disk is released.
+     * @return The ID of the disk.
      * 
      */
     public String diskId() {
         return this.diskId;
     }
     /**
-     * @return The ID of the Snapshot.
+     * @return (String) The ID of the Snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The progress of snapshot creation.
+     * @return (String) The progress of snapshot creation.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The remarks of the snapshot.
+     * @return (String) The remarks of the snapshot.
      * 
      */
     public String remark() {
         return this.remark;
     }
     /**
-     * @return The ID of the snapshot.
+     * @return (String) The ID of the snapshot.
      * 
      */
     public String snapshotId() {
         return this.snapshotId;
     }
     /**
-     * @return The name of the snapshot.
+     * @return (String) The name of the snapshot.
      * 
      */
     public String snapshotName() {
         return this.snapshotName;
     }
     /**
-     * @return A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+     * @return (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
      * 
      */
     public String sourceDiskType() {

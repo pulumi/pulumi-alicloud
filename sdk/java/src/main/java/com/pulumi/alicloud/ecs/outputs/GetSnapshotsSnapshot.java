@@ -13,227 +13,325 @@ import java.util.Objects;
 
 @CustomType
 public final class GetSnapshotsSnapshot {
+    /**
+     * @return The category of the snapshot. Valid values: `flash`, `standard`.
+     * 
+     */
     private String category;
     /**
-     * @return Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+     * @return (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
      * 
      */
     private String creationTime;
     /**
-     * @return Description of the snapshot.
+     * @return (String) Description of the snapshot.
      * 
      */
     private String description;
+    /**
+     * @return (String) The source disk ID.
+     * 
+     */
     private String diskId;
     /**
-     * @return Whether the snapshot is encrypted or not.
+     * @return Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
      * 
      */
     private Boolean encrypted;
     /**
-     * @return ID of the snapshot.
+     * @return (String) ID of the snapshot.
      * 
      */
     private String id;
+    /**
+     * @return (Bool) Whether instant access is enabled.
+     * 
+     */
     private Boolean instantAccess;
+    /**
+     * @return (Int) The retention days of instant access.
+     * 
+     */
     private Integer instantAccessRetentionDays;
     /**
-     * @return Name of the snapshot.
+     * @return (String) Name of the snapshot.
      * 
      */
     private String name;
     /**
-     * @return Product code on the image market place.
+     * @return (String) Product code on the image market place.
      * 
      */
     private String productCode;
     /**
-     * @return Progress of snapshot creation, presented in percentage.
+     * @return (String) Progress of snapshot creation, presented in percentage.
      * 
      */
     private String progress;
     /**
-     * @return The remaining time of a snapshot creation task, in seconds.
+     * @return (Int) The remaining time of a snapshot creation task, in seconds.
      * 
      */
     private Integer remainTime;
+    /**
+     * @return The resource group ID.
+     * 
+     */
     private String resourceGroupId;
     /**
-     * @return The number of days that an automatic snapshot retains in the console for your instance.
+     * @return (Int) The number of days that an automatic snapshot retains in the console for your instance.
      * 
      */
     private Integer retentionDays;
+    /**
+     * @return (String) The ID of the snapshot.
+     * 
+     */
     private String snapshotId;
+    /**
+     * @return The name of the snapshot.
+     * 
+     */
     private String snapshotName;
+    /**
+     * @return (String) The SN of the snapshot.
+     * 
+     */
     private String snapshotSn;
+    /**
+     * @return The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
+     * 
+     */
     private String snapshotType;
     /**
-     * @return Source disk ID, which is retained after the source disk of the snapshot is deleted.
+     * @return (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
      * 
      */
     private String sourceDiskId;
     /**
-     * @return Size of the source disk, measured in GB.
+     * @return (String) Size of the source disk, measured in GB.
      * 
      */
     private String sourceDiskSize;
     /**
-     * @return Source disk attribute. Value range: `System`,`Data`.
+     * @return The type of source disk:
+     * * `System`: The snapshots are created for system disks.
+     * * `Data`: The snapshots are created for data disks.
      * 
      */
     private String sourceDiskType;
+    /**
+     * @return (String) The source storage type.
+     * 
+     */
     private String sourceStorageType;
     /**
-     * @return The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+     * @return The specified snapshot status. Default value: `all`. Optional values:
      * 
      */
     private String status;
     /**
-     * @return A map of tags assigned to the snapshot.
+     * @return A map of tags assigned to snapshots.
      * 
      */
     private Map<String,String> tags;
+    /**
+     * @return The snapshot category. Default value: `all`. Optional values:
+     * * auto: Auto snapshots.
+     * * user: Manual snapshots.
+     * * all: Auto and manual snapshots.
+     * 
+     */
     private String type;
     /**
-     * @return Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+     * @return The usage of the snapshot:
      * 
      */
     private String usage;
 
     private GetSnapshotsSnapshot() {}
+    /**
+     * @return The category of the snapshot. Valid values: `flash`, `standard`.
+     * 
+     */
     public String category() {
         return this.category;
     }
     /**
-     * @return Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
+     * @return (String) Creation time. Time of creation. It is represented according to ISO8601, and UTC time is used. Format: YYYY-MM-DDThh:mmZ.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Description of the snapshot.
+     * @return (String) Description of the snapshot.
      * 
      */
     public String description() {
         return this.description;
     }
+    /**
+     * @return (String) The source disk ID.
+     * 
+     */
     public String diskId() {
         return this.diskId;
     }
     /**
-     * @return Whether the snapshot is encrypted or not.
+     * @return Queries the encrypted snapshots. Optional values: `true`: Encrypted snapshots. `false`: No encryption attribute limit. Default value: `false`.
      * 
      */
     public Boolean encrypted() {
         return this.encrypted;
     }
     /**
-     * @return ID of the snapshot.
+     * @return (String) ID of the snapshot.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (Bool) Whether instant access is enabled.
+     * 
+     */
     public Boolean instantAccess() {
         return this.instantAccess;
     }
+    /**
+     * @return (Int) The retention days of instant access.
+     * 
+     */
     public Integer instantAccessRetentionDays() {
         return this.instantAccessRetentionDays;
     }
     /**
-     * @return Name of the snapshot.
+     * @return (String) Name of the snapshot.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Product code on the image market place.
+     * @return (String) Product code on the image market place.
      * 
      */
     public String productCode() {
         return this.productCode;
     }
     /**
-     * @return Progress of snapshot creation, presented in percentage.
+     * @return (String) Progress of snapshot creation, presented in percentage.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The remaining time of a snapshot creation task, in seconds.
+     * @return (Int) The remaining time of a snapshot creation task, in seconds.
      * 
      */
     public Integer remainTime() {
         return this.remainTime;
     }
+    /**
+     * @return The resource group ID.
+     * 
+     */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The number of days that an automatic snapshot retains in the console for your instance.
+     * @return (Int) The number of days that an automatic snapshot retains in the console for your instance.
      * 
      */
     public Integer retentionDays() {
         return this.retentionDays;
     }
+    /**
+     * @return (String) The ID of the snapshot.
+     * 
+     */
     public String snapshotId() {
         return this.snapshotId;
     }
+    /**
+     * @return The name of the snapshot.
+     * 
+     */
     public String snapshotName() {
         return this.snapshotName;
     }
+    /**
+     * @return (String) The SN of the snapshot.
+     * 
+     */
     public String snapshotSn() {
         return this.snapshotSn;
     }
+    /**
+     * @return The type of the snapshot. Valid values: `auto`, `user`, `all`. Default Value: `all`.
+     * 
+     */
     public String snapshotType() {
         return this.snapshotType;
     }
     /**
-     * @return Source disk ID, which is retained after the source disk of the snapshot is deleted.
+     * @return (String) Source disk ID, which is retained after the source disk of the snapshot is deleted.
      * 
      */
     public String sourceDiskId() {
         return this.sourceDiskId;
     }
     /**
-     * @return Size of the source disk, measured in GB.
+     * @return (String) Size of the source disk, measured in GB.
      * 
      */
     public String sourceDiskSize() {
         return this.sourceDiskSize;
     }
     /**
-     * @return Source disk attribute. Value range: `System`,`Data`.
+     * @return The type of source disk:
+     * * `System`: The snapshots are created for system disks.
+     * * `Data`: The snapshots are created for data disks.
      * 
      */
     public String sourceDiskType() {
         return this.sourceDiskType;
     }
+    /**
+     * @return (String) The source storage type.
+     * 
+     */
     public String sourceStorageType() {
         return this.sourceStorageType;
     }
     /**
-     * @return The snapshot status. Value range: `progressing`, `accomplished` and `failed`.
+     * @return The specified snapshot status. Default value: `all`. Optional values:
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return A map of tags assigned to the snapshot.
+     * @return A map of tags assigned to snapshots.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
+    /**
+     * @return The snapshot category. Default value: `all`. Optional values:
+     * * auto: Auto snapshots.
+     * * user: Manual snapshots.
+     * * all: Auto and manual snapshots.
+     * 
+     */
     public String type() {
         return this.type;
     }
     /**
-     * @return Whether the snapshots are used to create resources or not. Value range: `image`, `disk`, `imageDisk` and `none`.
+     * @return The usage of the snapshot:
      * 
      */
     public String usage() {

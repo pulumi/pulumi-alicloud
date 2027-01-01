@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Methods;
         /// <summary>
-        /// The public network request URL.
+        /// (List) The public network request URL.
         /// </summary>
         public readonly ImmutableArray<string> PublicWebHookUrls;
         /// <summary>
@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// The intranet request URL.
+        /// (List) The intranet request URL.
         /// </summary>
         public readonly ImmutableArray<string> VpcWebHookUrls;
 

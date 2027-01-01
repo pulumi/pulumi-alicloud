@@ -147,16 +147,16 @@ type EciScalingConfiguration struct {
 	AutoCreateEip pulumi.BoolPtrOutput `pulumi:"autoCreateEip"`
 	// Whether to automatically match the image cache.
 	AutoMatchImageCache pulumi.BoolPtrOutput `pulumi:"autoMatchImageCache"`
-	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
 	// name_prefix: the prefix of the hostname.
 	// (AUTO_INCREMENT): the sort method. This is a static field.
-	// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-	// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+	// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+	// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
 	// name_suffix: the suffix of the hostname. This field is optional.
 	ContainerGroupName pulumi.StringPtrOutput `pulumi:"containerGroupName"`
 	// The list of containers. See `containers` below for details.
 	Containers EciScalingConfigurationContainerArrayOutput `pulumi:"containers"`
-	// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+	// Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
 	CostOptimization pulumi.BoolPtrOutput `pulumi:"costOptimization"`
 	// The amount of CPU resources allocated to the container group.
 	Cpu pulumi.Float64PtrOutput `pulumi:"cpu"`
@@ -170,7 +170,9 @@ type EciScalingConfiguration struct {
 	// The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dnsConfigOptions` below for
 	// details.
 	DnsConfigOptions EciScalingConfigurationDnsConfigOptionArrayOutput `pulumi:"dnsConfigOptions"`
-	// dns policy of contain group.
+	// The DNS policy of the container group. Valid values:
+	// - `Default`: Inherit the DNS settings of the runtime environment.
+	// - `None`: Use the DNS settings specified by the DNS configuration parameters.
 	DnsPolicy pulumi.StringPtrOutput `pulumi:"dnsPolicy"`
 	// egress bandwidth.
 	EgressBandwidth pulumi.IntPtrOutput `pulumi:"egressBandwidth"`
@@ -181,7 +183,7 @@ type EciScalingConfiguration struct {
 	// The size of ephemeral storage.
 	EphemeralStorage pulumi.IntPtrOutput `pulumi:"ephemeralStorage"`
 	// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-	// Default to false.
+	// Default to `false`.
 	ForceDelete pulumi.BoolPtrOutput `pulumi:"forceDelete"`
 	// HostAliases. See `hostAliases` below.
 	HostAliases EciScalingConfigurationHostAliasArrayOutput `pulumi:"hostAliases"`
@@ -196,7 +198,7 @@ type EciScalingConfiguration struct {
 	IngressBandwidth pulumi.IntPtrOutput `pulumi:"ingressBandwidth"`
 	// The list of initContainers. See `initContainers` below for details.
 	InitContainers EciScalingConfigurationInitContainerArrayOutput `pulumi:"initContainers"`
-	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel pulumi.StringPtrOutput `pulumi:"instanceFamilyLevel"`
 	// The specified ECS instance types. You can specify up to five ECS instance types.
 	InstanceTypes pulumi.StringArrayOutput `pulumi:"instanceTypes"`
@@ -206,7 +208,7 @@ type EciScalingConfiguration struct {
 	LoadBalancerWeight pulumi.IntPtrOutput `pulumi:"loadBalancerWeight"`
 	// The amount of memory resources allocated to the container group.
 	Memory pulumi.Float64PtrOutput `pulumi:"memory"`
-	// Specifies whether to overwrite the data. Valid values: true, false.
+	// Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
 	Override pulumi.BoolPtrOutput `pulumi:"override"`
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringPtrOutput `pulumi:"ramRoleName"`
@@ -288,16 +290,16 @@ type eciScalingConfigurationState struct {
 	AutoCreateEip *bool `pulumi:"autoCreateEip"`
 	// Whether to automatically match the image cache.
 	AutoMatchImageCache *bool `pulumi:"autoMatchImageCache"`
-	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
 	// name_prefix: the prefix of the hostname.
 	// (AUTO_INCREMENT): the sort method. This is a static field.
-	// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-	// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+	// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+	// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
 	// name_suffix: the suffix of the hostname. This field is optional.
 	ContainerGroupName *string `pulumi:"containerGroupName"`
 	// The list of containers. See `containers` below for details.
 	Containers []EciScalingConfigurationContainer `pulumi:"containers"`
-	// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+	// Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
 	CostOptimization *bool `pulumi:"costOptimization"`
 	// The amount of CPU resources allocated to the container group.
 	Cpu *float64 `pulumi:"cpu"`
@@ -311,7 +313,9 @@ type eciScalingConfigurationState struct {
 	// The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dnsConfigOptions` below for
 	// details.
 	DnsConfigOptions []EciScalingConfigurationDnsConfigOption `pulumi:"dnsConfigOptions"`
-	// dns policy of contain group.
+	// The DNS policy of the container group. Valid values:
+	// - `Default`: Inherit the DNS settings of the runtime environment.
+	// - `None`: Use the DNS settings specified by the DNS configuration parameters.
 	DnsPolicy *string `pulumi:"dnsPolicy"`
 	// egress bandwidth.
 	EgressBandwidth *int `pulumi:"egressBandwidth"`
@@ -322,7 +326,7 @@ type eciScalingConfigurationState struct {
 	// The size of ephemeral storage.
 	EphemeralStorage *int `pulumi:"ephemeralStorage"`
 	// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-	// Default to false.
+	// Default to `false`.
 	ForceDelete *bool `pulumi:"forceDelete"`
 	// HostAliases. See `hostAliases` below.
 	HostAliases []EciScalingConfigurationHostAlias `pulumi:"hostAliases"`
@@ -337,7 +341,7 @@ type eciScalingConfigurationState struct {
 	IngressBandwidth *int `pulumi:"ingressBandwidth"`
 	// The list of initContainers. See `initContainers` below for details.
 	InitContainers []EciScalingConfigurationInitContainer `pulumi:"initContainers"`
-	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel *string `pulumi:"instanceFamilyLevel"`
 	// The specified ECS instance types. You can specify up to five ECS instance types.
 	InstanceTypes []string `pulumi:"instanceTypes"`
@@ -347,7 +351,7 @@ type eciScalingConfigurationState struct {
 	LoadBalancerWeight *int `pulumi:"loadBalancerWeight"`
 	// The amount of memory resources allocated to the container group.
 	Memory *float64 `pulumi:"memory"`
-	// Specifies whether to overwrite the data. Valid values: true, false.
+	// Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
 	Override *bool `pulumi:"override"`
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName *string `pulumi:"ramRoleName"`
@@ -397,16 +401,16 @@ type EciScalingConfigurationState struct {
 	AutoCreateEip pulumi.BoolPtrInput
 	// Whether to automatically match the image cache.
 	AutoMatchImageCache pulumi.BoolPtrInput
-	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
 	// name_prefix: the prefix of the hostname.
 	// (AUTO_INCREMENT): the sort method. This is a static field.
-	// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-	// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+	// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+	// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
 	// name_suffix: the suffix of the hostname. This field is optional.
 	ContainerGroupName pulumi.StringPtrInput
 	// The list of containers. See `containers` below for details.
 	Containers EciScalingConfigurationContainerArrayInput
-	// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+	// Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
 	CostOptimization pulumi.BoolPtrInput
 	// The amount of CPU resources allocated to the container group.
 	Cpu pulumi.Float64PtrInput
@@ -420,7 +424,9 @@ type EciScalingConfigurationState struct {
 	// The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dnsConfigOptions` below for
 	// details.
 	DnsConfigOptions EciScalingConfigurationDnsConfigOptionArrayInput
-	// dns policy of contain group.
+	// The DNS policy of the container group. Valid values:
+	// - `Default`: Inherit the DNS settings of the runtime environment.
+	// - `None`: Use the DNS settings specified by the DNS configuration parameters.
 	DnsPolicy pulumi.StringPtrInput
 	// egress bandwidth.
 	EgressBandwidth pulumi.IntPtrInput
@@ -431,7 +437,7 @@ type EciScalingConfigurationState struct {
 	// The size of ephemeral storage.
 	EphemeralStorage pulumi.IntPtrInput
 	// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-	// Default to false.
+	// Default to `false`.
 	ForceDelete pulumi.BoolPtrInput
 	// HostAliases. See `hostAliases` below.
 	HostAliases EciScalingConfigurationHostAliasArrayInput
@@ -446,7 +452,7 @@ type EciScalingConfigurationState struct {
 	IngressBandwidth pulumi.IntPtrInput
 	// The list of initContainers. See `initContainers` below for details.
 	InitContainers EciScalingConfigurationInitContainerArrayInput
-	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel pulumi.StringPtrInput
 	// The specified ECS instance types. You can specify up to five ECS instance types.
 	InstanceTypes pulumi.StringArrayInput
@@ -456,7 +462,7 @@ type EciScalingConfigurationState struct {
 	LoadBalancerWeight pulumi.IntPtrInput
 	// The amount of memory resources allocated to the container group.
 	Memory pulumi.Float64PtrInput
-	// Specifies whether to overwrite the data. Valid values: true, false.
+	// Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
 	Override pulumi.BoolPtrInput
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringPtrInput
@@ -516,16 +522,16 @@ type eciScalingConfigurationArgs struct {
 	AutoCreateEip *bool `pulumi:"autoCreateEip"`
 	// Whether to automatically match the image cache.
 	AutoMatchImageCache *bool `pulumi:"autoMatchImageCache"`
-	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
 	// name_prefix: the prefix of the hostname.
 	// (AUTO_INCREMENT): the sort method. This is a static field.
-	// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-	// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+	// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+	// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
 	// name_suffix: the suffix of the hostname. This field is optional.
 	ContainerGroupName *string `pulumi:"containerGroupName"`
 	// The list of containers. See `containers` below for details.
 	Containers []EciScalingConfigurationContainer `pulumi:"containers"`
-	// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+	// Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
 	CostOptimization *bool `pulumi:"costOptimization"`
 	// The amount of CPU resources allocated to the container group.
 	Cpu *float64 `pulumi:"cpu"`
@@ -539,7 +545,9 @@ type eciScalingConfigurationArgs struct {
 	// The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dnsConfigOptions` below for
 	// details.
 	DnsConfigOptions []EciScalingConfigurationDnsConfigOption `pulumi:"dnsConfigOptions"`
-	// dns policy of contain group.
+	// The DNS policy of the container group. Valid values:
+	// - `Default`: Inherit the DNS settings of the runtime environment.
+	// - `None`: Use the DNS settings specified by the DNS configuration parameters.
 	DnsPolicy *string `pulumi:"dnsPolicy"`
 	// egress bandwidth.
 	EgressBandwidth *int `pulumi:"egressBandwidth"`
@@ -550,7 +558,7 @@ type eciScalingConfigurationArgs struct {
 	// The size of ephemeral storage.
 	EphemeralStorage *int `pulumi:"ephemeralStorage"`
 	// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-	// Default to false.
+	// Default to `false`.
 	ForceDelete *bool `pulumi:"forceDelete"`
 	// HostAliases. See `hostAliases` below.
 	HostAliases []EciScalingConfigurationHostAlias `pulumi:"hostAliases"`
@@ -565,7 +573,7 @@ type eciScalingConfigurationArgs struct {
 	IngressBandwidth *int `pulumi:"ingressBandwidth"`
 	// The list of initContainers. See `initContainers` below for details.
 	InitContainers []EciScalingConfigurationInitContainer `pulumi:"initContainers"`
-	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel *string `pulumi:"instanceFamilyLevel"`
 	// The specified ECS instance types. You can specify up to five ECS instance types.
 	InstanceTypes []string `pulumi:"instanceTypes"`
@@ -575,7 +583,7 @@ type eciScalingConfigurationArgs struct {
 	LoadBalancerWeight *int `pulumi:"loadBalancerWeight"`
 	// The amount of memory resources allocated to the container group.
 	Memory *float64 `pulumi:"memory"`
-	// Specifies whether to overwrite the data. Valid values: true, false.
+	// Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
 	Override *bool `pulumi:"override"`
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName *string `pulumi:"ramRoleName"`
@@ -626,16 +634,16 @@ type EciScalingConfigurationArgs struct {
 	AutoCreateEip pulumi.BoolPtrInput
 	// Whether to automatically match the image cache.
 	AutoMatchImageCache pulumi.BoolPtrInput
-	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+	// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
 	// name_prefix: the prefix of the hostname.
 	// (AUTO_INCREMENT): the sort method. This is a static field.
-	// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-	// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+	// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+	// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
 	// name_suffix: the suffix of the hostname. This field is optional.
 	ContainerGroupName pulumi.StringPtrInput
 	// The list of containers. See `containers` below for details.
 	Containers EciScalingConfigurationContainerArrayInput
-	// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+	// Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
 	CostOptimization pulumi.BoolPtrInput
 	// The amount of CPU resources allocated to the container group.
 	Cpu pulumi.Float64PtrInput
@@ -649,7 +657,9 @@ type EciScalingConfigurationArgs struct {
 	// The options. Each option is a name-value pair. The value in the name-value pair is optional.   See `dnsConfigOptions` below for
 	// details.
 	DnsConfigOptions EciScalingConfigurationDnsConfigOptionArrayInput
-	// dns policy of contain group.
+	// The DNS policy of the container group. Valid values:
+	// - `Default`: Inherit the DNS settings of the runtime environment.
+	// - `None`: Use the DNS settings specified by the DNS configuration parameters.
 	DnsPolicy pulumi.StringPtrInput
 	// egress bandwidth.
 	EgressBandwidth pulumi.IntPtrInput
@@ -660,7 +670,7 @@ type EciScalingConfigurationArgs struct {
 	// The size of ephemeral storage.
 	EphemeralStorage pulumi.IntPtrInput
 	// The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-	// Default to false.
+	// Default to `false`.
 	ForceDelete pulumi.BoolPtrInput
 	// HostAliases. See `hostAliases` below.
 	HostAliases EciScalingConfigurationHostAliasArrayInput
@@ -675,7 +685,7 @@ type EciScalingConfigurationArgs struct {
 	IngressBandwidth pulumi.IntPtrInput
 	// The list of initContainers. See `initContainers` below for details.
 	InitContainers EciScalingConfigurationInitContainerArrayInput
-	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+	// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 	InstanceFamilyLevel pulumi.StringPtrInput
 	// The specified ECS instance types. You can specify up to five ECS instance types.
 	InstanceTypes pulumi.StringArrayInput
@@ -685,7 +695,7 @@ type EciScalingConfigurationArgs struct {
 	LoadBalancerWeight pulumi.IntPtrInput
 	// The amount of memory resources allocated to the container group.
 	Memory pulumi.Float64PtrInput
-	// Specifies whether to overwrite the data. Valid values: true, false.
+	// Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
 	Override pulumi.BoolPtrInput
 	// The RAM role that the container group assumes. ECI and ECS share the same RAM role.
 	RamRoleName pulumi.StringPtrInput
@@ -838,11 +848,11 @@ func (o EciScalingConfigurationOutput) AutoMatchImageCache() pulumi.BoolPtrOutpu
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.BoolPtrOutput { return v.AutoMatchImageCache }).(pulumi.BoolPtrOutput)
 }
 
-// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: name_prefix(AUTO_INCREMENT)[begin_number,bits]name_suffix.
+// The name series of the elastic container instances created from the scaling configuration. If you want to use an ordered instance name, specify the value for this parameter in the following format: `namePrefix`\(AUTO_INCREMENT\)[`beginNumber`,bits]`nameSuffix`.
 // name_prefix: the prefix of the hostname.
 // (AUTO_INCREMENT): the sort method. This is a static field.
-// begin_number: the start value of the sequential values. Valid values: 0 to 999999.
-// bits: the number of digits in sequential values. Valid values: 1 to 6. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
+// begin_number: the start value of the sequential values. Valid values: `0` to `999999`.
+// bits: the number of digits in sequential values. Valid values: `1` to `6`. If the number of digits in the specified beginNumber value is greater than the value of the bits field, the bits field is automatically set to 6.
 // name_suffix: the suffix of the hostname. This field is optional.
 func (o EciScalingConfigurationOutput) ContainerGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.StringPtrOutput { return v.ContainerGroupName }).(pulumi.StringPtrOutput)
@@ -853,7 +863,7 @@ func (o EciScalingConfigurationOutput) Containers() EciScalingConfigurationConta
 	return o.ApplyT(func(v *EciScalingConfiguration) EciScalingConfigurationContainerArrayOutput { return v.Containers }).(EciScalingConfigurationContainerArrayOutput)
 }
 
-// Indicates whether the Cost Optimization feature is enabled. Valid values: true,false.
+// Indicates whether the Cost Optimization feature is enabled. Valid values: `true`,`false`.
 func (o EciScalingConfigurationOutput) CostOptimization() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.BoolPtrOutput { return v.CostOptimization }).(pulumi.BoolPtrOutput)
 }
@@ -887,7 +897,9 @@ func (o EciScalingConfigurationOutput) DnsConfigOptions() EciScalingConfiguratio
 	}).(EciScalingConfigurationDnsConfigOptionArrayOutput)
 }
 
-// dns policy of contain group.
+// The DNS policy of the container group. Valid values:
+// - `Default`: Inherit the DNS settings of the runtime environment.
+// - `None`: Use the DNS settings specified by the DNS configuration parameters.
 func (o EciScalingConfigurationOutput) DnsPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.StringPtrOutput { return v.DnsPolicy }).(pulumi.StringPtrOutput)
 }
@@ -913,7 +925,7 @@ func (o EciScalingConfigurationOutput) EphemeralStorage() pulumi.IntPtrOutput {
 }
 
 // The eci scaling configuration will be deleted forcibly with deleting its scaling group.
-// Default to false.
+// Default to `false`.
 func (o EciScalingConfigurationOutput) ForceDelete() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.BoolPtrOutput { return v.ForceDelete }).(pulumi.BoolPtrOutput)
 }
@@ -953,7 +965,7 @@ func (o EciScalingConfigurationOutput) InitContainers() EciScalingConfigurationI
 	}).(EciScalingConfigurationInitContainerArrayOutput)
 }
 
-// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: EntryLevel, EnterpriseLevel, CreditEntryLevel.
+// The level of the instance family, which is used to filter instance types that meet the specified criteria. This parameter takes effect only if you set CostOptimization to true. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
 func (o EciScalingConfigurationOutput) InstanceFamilyLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.StringPtrOutput { return v.InstanceFamilyLevel }).(pulumi.StringPtrOutput)
 }
@@ -978,7 +990,7 @@ func (o EciScalingConfigurationOutput) Memory() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.Float64PtrOutput { return v.Memory }).(pulumi.Float64PtrOutput)
 }
 
-// Specifies whether to overwrite the data. Valid values: true, false.
+// Specifies whether to overwrite the data. Valid values: `true`, `false`. Default Value: `false`.
 func (o EciScalingConfigurationOutput) Override() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EciScalingConfiguration) pulumi.BoolPtrOutput { return v.Override }).(pulumi.BoolPtrOutput)
 }

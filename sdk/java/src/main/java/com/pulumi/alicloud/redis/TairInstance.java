@@ -6,6 +6,7 @@ package com.pulumi.alicloud.redis;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.redis.TairInstanceArgs;
 import com.pulumi.alicloud.redis.inputs.TairInstanceState;
+import com.pulumi.alicloud.redis.outputs.TairInstanceAdditionalBandwidth;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -29,6 +30,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v1.294.0. To destroy it, convert the instance to `PayAsYouGo` by setting `paymentType = &#34;PayAsYouGo&#34;` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
  * 
+ * &gt; **NOTE:** Refreshing an instance calls the `DescribeRoleZoneInfo` operation to read the additional bandwidth purchased for its data shards, so the RAM policy used by Terraform must allow `kvstore:DescribeRoleZoneInfo` in addition to the instance query permissions.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -42,11 +45,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.kvstore.KvstoreFunctions;
  * import com.pulumi.alicloud.kvstore.inputs.GetZonesArgs;
- * import com.pulumi.alicloud.vpc.VpcFunctions;
- * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
- * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
- * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
- * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
+ * import com.pulumi.alicloud.vpc.Network;
+ * import com.pulumi.alicloud.vpc.NetworkArgs;
+ * import com.pulumi.alicloud.vpc.Switch;
+ * import com.pulumi.alicloud.vpc.SwitchArgs;
  * import com.pulumi.alicloud.redis.TairInstance;
  * import com.pulumi.alicloud.redis.TairInstanceArgs;
  * import java.util.ArrayList;
@@ -68,32 +70,31 @@ import javax.annotation.Nullable;
  *             .productType("Tair_rdb")
  *             .build());
  * 
- *         final var defaultGetNetworks = VpcFunctions.getNetworks(GetNetworksArgs.builder()
- *             .nameRegex("default-NODELETING")
+ *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
+ *             .vpcName(name)
+ *             .cidrBlock("172.16.0.0/16")
  *             .build());
  * 
- *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
- *             .vpcId(defaultGetNetworks.ids()[0])
+ *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+ *             .vpcId(defaultNetwork.id())
+ *             .cidrBlock("172.16.0.0/24")
  *             .zoneId(default_.zones()[0].id())
- *             .build());
- * 
- *         final var vswitchId = defaultGetSwitches.ids()[0];
- * 
- *         final var zoneId = default_.zones()[0].id();
- * 
- *         final var defaultGetResourceGroups = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
+ *             .vswitchName(name)
  *             .build());
  * 
  *         var defaultTairInstance = new TairInstance("defaultTairInstance", TairInstanceArgs.builder()
- *             .paymentType("Subscription")
- *             .period(1)
+ *             .paymentType("PayAsYouGo")
  *             .instanceType("tair_rdb")
- *             .zoneId(zoneId)
+ *             .zoneId(default_.zones()[0].id())
  *             .instanceClass("tair.rdb.2g")
  *             .shardCount(2)
- *             .vswitchId(vswitchId)
- *             .vpcId(defaultGetNetworks.ids()[0])
+ *             .vswitchId(defaultSwitch.id())
+ *             .vpcId(defaultNetwork.id())
  *             .tairInstanceName(name)
+ *             .backupTime("02:00Z-03:00Z")
+ *             .backupPeriods(            
+ *                 "Monday",
+ *                 "Tuesday")
  *             .build());
  * 
  *     }
@@ -115,42 +116,60 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:redis/tairInstance:TairInstance")
 public class TairInstance extends com.pulumi.resources.CustomResource {
     /**
-     * The architecture of the instance.  cluster, standard, rwsplit.
+     * The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     * 
+     * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     * 
+     */
+    @Export(name="additionalBandwidths", refs={List.class,TairInstanceAdditionalBandwidth.class}, tree="[0,1]")
+    private Output<List<TairInstanceAdditionalBandwidth>> additionalBandwidths;
+
+    /**
+     * @return The additional bandwidth to add to each data shard of the instance. Unit: MB/s. Setting this block adjusts the shard bandwidth to the specification default plus the configured value, which also changes the total `bandwidth` of the instance. See `additionalBandwidth` below.
+     * 
+     * &gt; **NOTE:** The purchased bandwidth is read back from the `DescribeRoleZoneInfo` API as each data node&#39;s `CurrentBandWidth` minus its `DefaultBandWidth` (the specification default) for the shards managed by this resource, so bandwidth changed outside Terraform is detected on refresh. Removing a block does not release the purchased bandwidth of that shard; set its `bandwidth` to `0` explicitly to release it. **NOTE:** The additional bandwidth is purchased for a limited order duration (the API default is 1 day) and must be renewed with the `RenewAdditionalBandwidth` operation before it expires; this resource does not manage the renewal or the order duration. The additional bandwidth is charged on a pay-as-you-go basis.
+     * 
+     */
+    public Output<List<TairInstanceAdditionalBandwidth>> additionalBandwidths() {
+        return this.additionalBandwidths;
+    }
+    /**
+     * (String) The architecture of the instance.  cluster, standard, rwsplit.
      * 
      */
     @Export(name="architectureType", refs={String.class}, tree="[0]")
     private Output<String> architectureType;
 
     /**
-     * @return The architecture of the instance.  cluster, standard, rwsplit.
+     * @return (String) The architecture of the instance.  cluster, standard, rwsplit.
      * 
      */
     public Output<String> architectureType() {
         return this.architectureType;
     }
     /**
-     * Specifies whether to enable auto-renewal for the instance. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal).
      * 
      */
     @Export(name="autoRenew", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> autoRenew;
 
     /**
-     * @return Specifies whether to enable auto-renewal for the instance. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * @return Specifies whether to enable auto-renewal for the instance. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal).
      * 
      */
     public Output<Optional<String>> autoRenew() {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: 1, 2, 3, 6, and 12. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1`, `2`, `3`, `6`, and `12`. This parameter is required only if the AutoRenew parameter is set to true.
      * 
      */
     @Export(name="autoRenewPeriod", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> autoRenewPeriod;
 
     /**
-     * @return The subscription duration that is supported by auto-renewal. Unit: months. Valid values: 1, 2, 3, 6, and 12. This parameter is required only if the AutoRenew parameter is set to true.
+     * @return The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1`, `2`, `3`, `6`, and `12`. This parameter is required only if the AutoRenew parameter is set to true.
      * 
      */
     public Output<Optional<String>> autoRenewPeriod() {
@@ -173,6 +192,80 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> backupId() {
         return Codegen.optional(this.backupId);
+    }
+    /**
+     * Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. This parameter must be specified together with `backupTime`.
+     * 
+     */
+    @Export(name="backupPeriods", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> backupPeriods;
+
+    /**
+     * @return Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. This parameter must be specified together with `backupTime`.
+     * 
+     */
+    public Output<List<String>> backupPeriods() {
+        return this.backupPeriods;
+    }
+    /**
+     * Backup time. The format is `HH:mmZ-HH:mmZ` (UTC), such as `07:00Z-08:00Z`. The start and end times must be on the hour, and the interval between them must be 1 hour. This parameter must be specified together with `backupPeriod`.
+     * 
+     */
+    @Export(name="backupTime", refs={String.class}, tree="[0]")
+    private Output<String> backupTime;
+
+    /**
+     * @return Backup time. The format is `HH:mmZ-HH:mmZ` (UTC), such as `07:00Z-08:00Z`. The start and end times must be on the hour, and the interval between them must be 1 hour. This parameter must be specified together with `backupPeriod`.
+     * 
+     */
+    public Output<String> backupTime() {
+        return this.backupTime;
+    }
+    /**
+     * Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     * 
+     * &gt; **NOTE:** This attribute is write-only and cannot be read back; Terraform keeps the configured value in the state.
+     * 
+     */
+    @Export(name="bandwidthBurst", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> bandwidthBurst;
+
+    /**
+     * @return Specifies whether to enable Elastic Burst for the instance. After it is enabled, the instance can temporarily burst beyond the default bandwidth limit during bandwidth auto scaling.
+     * 
+     * &gt; **NOTE:** This attribute is write-only and cannot be read back; Terraform keeps the configured value in the state.
+     * 
+     */
+    public Output<Optional<Boolean>> bandwidthBurst() {
+        return Codegen.optional(this.bandwidthBurst);
+    }
+    /**
+     * (String) The common name of the CA certificate.
+     * 
+     */
+    @Export(name="caCertCommonName", refs={String.class}, tree="[0]")
+    private Output<String> caCertCommonName;
+
+    /**
+     * @return (String) The common name of the CA certificate.
+     * 
+     */
+    public Output<String> caCertCommonName() {
+        return this.caCertCommonName;
+    }
+    /**
+     * (String) The download URL of the CA certificate. This attribute is populated when `sslEnabled` is set to `Enable`.
+     * 
+     */
+    @Export(name="caCertDownloadUrl", refs={String.class}, tree="[0]")
+    private Output<String> caCertDownloadUrl;
+
+    /**
+     * @return (String) The download URL of the CA certificate. This attribute is populated when `sslEnabled` is set to `Enable`.
+     * 
+     */
+    public Output<String> caCertDownloadUrl() {
+        return this.caCertDownloadUrl;
     }
     /**
      * This parameter is supported for specific new cluster instances. You can query the backup set ID by calling the DescribeClusterBackupList operation. If this parameter is supported, you can specify the backup set ID. In this case, you do not need to specify the BackupId parameter. If this parameter is not supported, set the BackupId parameter to the IDs of backup sets in all shards of the source instance, separated by commas (,).
@@ -203,14 +296,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return this.config;
     }
     /**
-     * The internal endpoint of the instance.
+     * (String) The internal endpoint of the instance.
      * 
      */
     @Export(name="connectionDomain", refs={String.class}, tree="[0]")
     private Output<String> connectionDomain;
 
     /**
-     * @return The internal endpoint of the instance.
+     * @return (String) The internal endpoint of the instance.
      * 
      */
     public Output<String> connectionDomain() {
@@ -231,28 +324,28 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.connectionStringPrefix);
     }
     /**
-     * The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the instance was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The time when to change the configurations. Default value: Immediately. Valid values: Immediately (The configurations are immediately changed), MaintainTime (The configurations are changed within the maintenance window).
+     * The time when to change the configurations. Default value: `Immediately`. Valid values: `Immediately`, `MaintainTime`.
      * 
      */
     @Export(name="effectiveTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> effectiveTime;
 
     /**
-     * @return The time when to change the configurations. Default value: Immediately. Valid values: Immediately (The configurations are immediately changed), MaintainTime (The configurations are changed within the maintenance window).
+     * @return The time when to change the configurations. Default value: `Immediately`. Valid values: `Immediately`, `MaintainTime`.
      * 
      */
     public Output<Optional<String>> effectiveTime() {
@@ -327,14 +420,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * Specifies whether to forcefully change the configurations of the instance. Default value: true. Valid values: false (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
+     * Specifies whether to forcefully change the configurations of the instance. Default value: `true`. Valid values: `false` (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
      * 
      */
     @Export(name="forceUpgrade", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> forceUpgrade;
 
     /**
-     * @return Specifies whether to forcefully change the configurations of the instance. Default value: true. Valid values: false (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
+     * @return Specifies whether to forcefully change the configurations of the instance. Default value: `true`. Valid values: `false` (The system does not forcefully change the configurations), true (The system forcefully changes the configurations).
      * 
      */
     public Output<Optional<Boolean>> forceUpgrade() {
@@ -381,14 +474,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return this.instanceClass;
     }
     /**
-     * The storage medium of the instance. Valid values: tair_rdb, tair_scm, tair_essd.
+     * The storage medium of the instance. Valid values: `tairRdb`, `tairScm`, `tairEssd`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The storage medium of the instance. Valid values: tair_rdb, tair_scm, tair_essd.
+     * @return The storage medium of the instance. Valid values: `tairRdb`, `tairScm`, `tairEssd`.
      * 
      */
     public Output<String> instanceType() {
@@ -437,14 +530,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return this.maintainStartTime;
     }
     /**
-     * The maximum number of connections supported by the instance.
+     * (Int) The maximum number of connections supported by the instance.
      * 
      */
     @Export(name="maxConnections", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxConnections;
 
     /**
-     * @return The maximum number of connections supported by the instance.
+     * @return (Int) The maximum number of connections supported by the instance.
      * 
      */
     public Output<Integer> maxConnections() {
@@ -465,70 +558,70 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.modifyMode);
     }
     /**
-     * The network type of the instance.  CLASSIC(classic network), VPC.
+     * (String) The network type of the instance.  CLASSIC(classic network), VPC.
      * 
      */
     @Export(name="networkType", refs={String.class}, tree="[0]")
     private Output<String> networkType;
 
     /**
-     * @return The network type of the instance.  CLASSIC(classic network), VPC.
+     * @return (String) The network type of the instance.  CLASSIC(classic network), VPC.
      * 
      */
     public Output<String> networkType() {
         return this.networkType;
     }
     /**
-     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone).
+     * The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone). Valid values: `MASTER_SLAVE`, `STAND_ALONE`, `double`, `single`.
      * 
      */
     @Export(name="nodeType", refs={String.class}, tree="[0]")
     private Output<String> nodeType;
 
     /**
-     * @return The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone).
+     * @return The node type. For cloud-native instances, input MASTER_SLAVE (master-replica) or STAND_ALONE (standalone). For classic instances, input double (master-replica) or single (standalone). Valid values: `MASTER_SLAVE`, `STAND_ALONE`, `double`, `single`.
      * 
      */
     public Output<String> nodeType() {
         return this.nodeType;
     }
     /**
-     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance, valid values: yes, no. The default value is no.
+     * sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the &lt;https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance&gt;, valid values: `yes`, no. The default value is no.
      * 
      */
     @Export(name="paramNoLooseSentinelEnabled", refs={String.class}, tree="[0]")
     private Output<String> paramNoLooseSentinelEnabled;
 
     /**
-     * @return sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance, valid values: yes, no. The default value is no.
+     * @return sentinel compatibility mode, applicable to non-cluster instances. For more information about parameters, see yes or no in the &lt;https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance&gt;, valid values: `yes`, no. The default value is no.
      * 
      */
     public Output<String> paramNoLooseSentinelEnabled() {
         return this.paramNoLooseSentinelEnabled;
     }
     /**
-     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance
+     * Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see &lt;https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance&gt;
      * 
      */
     @Export(name="paramNoLooseSentinelPasswordFreeAccess", refs={String.class}, tree="[0]")
     private Output<String> paramNoLooseSentinelPasswordFreeAccess;
 
     /**
-     * @return Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance
+     * @return Whether to allow Sentinel commands to be executed without secrets when Sentinel mode is enabled. Value: yes: enabled. After the command is enabled, you can directly run the Sentinel command in the VPC without enabling the password-free feature. no: the default value, disabled. For parameters, see &lt;https://help.aliyun.com/zh/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance&gt;
      * 
      */
     public Output<String> paramNoLooseSentinelPasswordFreeAccess() {
         return this.paramNoLooseSentinelPasswordFreeAccess;
     }
     /**
-     * After sentinel mode and the# no_loose_sentinel-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See https://help.aliyun.com/zh/redis/user-guide/parameter-support for details
+     * After sentinel mode and the# `noLooseSentinel`-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See &lt;https://help.aliyun.com/zh/redis/user-guide/parameter-support&gt; for details
      * 
      */
     @Export(name="paramNoLooseSentinelPasswordFreeCommands", refs={String.class}, tree="[0]")
     private Output<String> paramNoLooseSentinelPasswordFreeCommands;
 
     /**
-     * @return After sentinel mode and the# no_loose_sentinel-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See https://help.aliyun.com/zh/redis/user-guide/parameter-support for details
+     * @return After sentinel mode and the# `noLooseSentinel`-password-free-access parameter are enabled, you can use this parameter to add additional secret-free command lists (empty by default). After setting, you can execute the corresponding command on any connection without secret, please operate carefully. Commands are written in lowercase letters, and multiple commands are separated by commas (,). See &lt;https://help.aliyun.com/zh/redis/user-guide/parameter-support&gt; for details
      * 
      */
     public Output<String> paramNoLooseSentinelPasswordFreeCommands() {
@@ -537,7 +630,7 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
     /**
      * The value is semisync or async. The default value is async.
      * 
-     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to &lt;https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance&gt;.
      * 
      */
     @Export(name="paramReplMode", refs={String.class}, tree="[0]")
@@ -546,35 +639,35 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
     /**
      * @return The value is semisync or async. The default value is async.
      * 
-     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The default data synchronization mode is asynchronous replication. To modify the data synchronization mode, refer to &lt;https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance&gt;.
      * 
      */
     public Output<String> paramReplMode() {
         return this.paramReplMode;
     }
     /**
-     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: &lt;https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance&gt;.
      * 
      */
     @Export(name="paramSemisyncReplTimeout", refs={String.class}, tree="[0]")
     private Output<String> paramSemisyncReplTimeout;
 
     /**
-     * @return The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance.
+     * @return The degradation threshold time of the semi-synchronous replication mode. This parameter value is required only when semi-synchronous replication is enabled. The unit is milliseconds, and the range is 10ms to 60000ms. The default value is 500ms. Please refer to: &lt;https://www.alibabacloud.com/help/en/redis/user-guide/modify-the-synchronization-mode-of-a-persistent-memory-optimized-instance&gt;.
      * 
      */
     public Output<String> paramSemisyncReplTimeout() {
         return this.paramSemisyncReplTimeout;
     }
     /**
-     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance. The value is 0 or 1. The default value is 0.
+     * sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see &lt;https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance&gt;. The value is 0 or 1. The default value is 0.
      * 
      */
     @Export(name="paramSentinelCompatEnable", refs={String.class}, tree="[0]")
     private Output<String> paramSentinelCompatEnable;
 
     /**
-     * @return sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance. The value is 0 or 1. The default value is 0.
+     * @return sentinel compatibility mode, applicable to instances in the cluster architecture proxy connection mode or read/write splitting architecture. For more information about the parameters, see &lt;https://www.alibabacloud.com/help/en/redis/user-guide/use-the-sentinel-compatible-mode-to-connect-to-an-apsaradb-for-redis-instance&gt;. The value is 0 or 1. The default value is 0.
      * 
      */
     public Output<String> paramSentinelCompatEnable() {
@@ -595,49 +688,79 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.password);
     }
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password`.
+     * 
+     */
+    @Export(name="passwordWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It conflicts with `password`.
+     * 
+     */
+    public Output<Optional<String>> passwordWo() {
+        return Codegen.optional(this.passwordWo);
+    }
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    @Export(name="passwordWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> passwordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     * 
+     */
+    public Output<Optional<Integer>> passwordWoVersion() {
+        return Codegen.optional(this.passwordWoVersion);
+    }
+    /**
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription.
+     * @return Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default Subscription. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * The subscription duration. Unit: months. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24,36, and 60. This parameter is required only if you set the PaymentType parameter to Subscription.
+     * The subscription duration. Unit: months. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`,`36`, and `60`. This parameter is required only if you set the PaymentType parameter to Subscription.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The subscription duration. Unit: months. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24,36, and 60. This parameter is required only if you set the PaymentType parameter to Subscription.
+     * @return The subscription duration. Unit: months. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`,`36`, and `60`. This parameter is required only if you set the PaymentType parameter to Subscription.
      * 
      */
     public Output<Optional<Integer>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * The Tair service port. The service port of the instance. Valid values: 1024 to 65535. Default value: 6379.
+     * The Tair service port. The service port of the instance. Valid values: `1024` to `65535`. Default value: `6379`.
      * 
      */
     @Export(name="port", refs={Integer.class}, tree="[0]")
     private Output<Integer> port;
 
     /**
-     * @return The Tair service port. The service port of the instance. Valid values: 1024 to 65535. Default value: 6379.
+     * @return The Tair service port. The service port of the instance. Valid values: `1024` to `65535`. Default value: `6379`.
      * 
      */
     public Output<Integer> port() {
         return this.port;
     }
     /**
-     * Number of read-only nodes in the primary zone. Valid values: 0 to 5. This parameter is only applicable to the following conditions:
+     * Number of read-only nodes in the primary zone. Valid values: `0` to `5`. This parameter is only applicable to the following conditions:
      * 
      * If the instance is in the cloud disk version standard architecture, you can set this parameter to a value greater than 0 to enable the read/write splitting architecture.
      * 
@@ -648,7 +771,7 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> readOnlyCount;
 
     /**
-     * @return Number of read-only nodes in the primary zone. Valid values: 0 to 5. This parameter is only applicable to the following conditions:
+     * @return Number of read-only nodes in the primary zone. Valid values: `0` to `5`. This parameter is only applicable to the following conditions:
      * 
      * If the instance is in the cloud disk version standard architecture, you can set this parameter to a value greater than 0 to enable the read/write splitting architecture.
      * 
@@ -673,18 +796,32 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.recoverConfigMode);
     }
     /**
-     * Region Id
+     * (String) Region Id
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return Region Id
+     * @return (String) Region Id
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
+    }
+    /**
+     * The number of replica nodes in the primary zone. This parameter is available only when you create a cloud-native cluster instance in the multi-replica mode. Valid values: `1` to `4`. If you create a multi-zone instance, you can use this parameter together with the `slaveReplicaCount` parameter to customize the numbers of replica nodes in the primary and secondary zones. The sum of the values of this parameter and the `slaveReplicaCount` parameter cannot exceed `4`. Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes.
+     * 
+     */
+    @Export(name="replicaCount", refs={Integer.class}, tree="[0]")
+    private Output<Integer> replicaCount;
+
+    /**
+     * @return The number of replica nodes in the primary zone. This parameter is available only when you create a cloud-native cluster instance in the multi-replica mode. Valid values: `1` to `4`. If you create a multi-zone instance, you can use this parameter together with the `slaveReplicaCount` parameter to customize the numbers of replica nodes in the primary and secondary zones. The sum of the values of this parameter and the `slaveReplicaCount` parameter cannot exceed `4`. Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes.
+     * 
+     */
+    public Output<Integer> replicaCount() {
+        return this.replicaCount;
     }
     /**
      * The ID of the resource group to which the instance belongs.
@@ -783,14 +920,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return this.securityIps;
     }
     /**
-     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to tair_scm. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
+     * The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to `tairScm`. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
      * 
      */
     @Export(name="shardCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> shardCount;
 
     /**
-     * @return The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to tair_scm. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
+     * @return The number of data nodes in the instance. When 1 is passed, it means that the instance created is a standard architecture with only one data node. You can create an instance in the standard architecture that contains only a single data node. 2 to 32: You can create an instance in the cluster architecture that contains the specified number of data nodes. Only persistent memory-optimized instances can use the cluster architecture. Therefore, you can set this parameter to an integer from 2 to 32 only if you set the InstanceType parameter to `tairScm`. It is not allowed to modify the number of shards by modifying this parameter after creating a master-slave architecture instance with or without passing 1.
      * 
      */
     public Output<Integer> shardCount() {
@@ -815,6 +952,20 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.slaveReadOnlyCount);
     }
     /**
+     * The number of replica nodes in the secondary zone. If you create a multi-zone instance, the sum of the values of this parameter and the `replicaCount` parameter cannot exceed `4`. The value `0` is not supported in this configuration: `CreateTairInstance` rejects it with `InvalidParameter`, and `ModifyInstanceSpec` rejects it with `SlaveReplicaCountCanNotBeZero` (the API suggests `MigrateToOtherZone` instead). Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes in the secondary zone.
+     * 
+     */
+    @Export(name="slaveReplicaCount", refs={Integer.class}, tree="[0]")
+    private Output<Integer> slaveReplicaCount;
+
+    /**
+     * @return The number of replica nodes in the secondary zone. If you create a multi-zone instance, the sum of the values of this parameter and the `replicaCount` parameter cannot exceed `4`. The value `0` is not supported in this configuration: `CreateTairInstance` rejects it with `InvalidParameter`, and `ModifyInstanceSpec` rejects it with `SlaveReplicaCountCanNotBeZero` (the API suggests `MigrateToOtherZone` instead). Removing this parameter from the configuration keeps the current value instead of resetting it; set a new value explicitly to change the number of replica nodes in the secondary zone.
+     * 
+     */
+    public Output<Integer> slaveReplicaCount() {
+        return this.slaveReplicaCount;
+    }
+    /**
      * If you want to create an instance based on the backup set of an existing instance, set this parameter to the ID of the source instance. preceding three parameters. After you specify the SrcDBInstanceId parameter, use the BackupId, ClusterBackupId (recommended for cloud-native cluster instances), or RestoreTime parameter to specify the backup set or the specific point in time that you want to use to create an instance. The SrcDBInstanceId parameter must be used in combination with one of the preceding three parameters.
      * 
      */
@@ -829,35 +980,49 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.srcDbInstanceId);
     }
     /**
-     * Modifies SSL encryption configurations. Valid values: 1. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
+     * Modifies SSL encryption configurations. Valid values: `Disable`, `Enable`, `Update`. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
      * 
      */
     @Export(name="sslEnabled", refs={String.class}, tree="[0]")
     private Output<String> sslEnabled;
 
     /**
-     * @return Modifies SSL encryption configurations. Valid values: 1. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
+     * @return Modifies SSL encryption configurations. Valid values: `Disable`, `Enable`, `Update`. Disable (The SSL encryption is disabled) 2. Enable (The SSL encryption is enabled)  3. Update (The SSL certificate is updated)
      * 
      */
     public Output<String> sslEnabled() {
         return this.sslEnabled;
     }
     /**
-     * The status of the resource
+     * (String) The expiration time of the SSL certificate.
+     * 
+     */
+    @Export(name="sslExpiredTime", refs={String.class}, tree="[0]")
+    private Output<String> sslExpiredTime;
+
+    /**
+     * @return (String) The expiration time of the SSL certificate.
+     * 
+     */
+    public Output<String> sslExpiredTime() {
+        return this.sslExpiredTime;
+    }
+    /**
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The storage type. Valid values: PL1, PL2, and PL3. This parameter is available only when the value of InstanceType is tair_essd, that is, when an ESSD disk instance is selected.
+     * The storage type. Valid values: `PL1`, `PL2`, and `PL3`. This parameter is available only when the value of InstanceType is `tairEssd`, that is, when an ESSD disk instance is selected.
      * 
      * If the ESSD instance type is 4C, 8C, or 16C, you can specify the storage type as PL1.
      * 
@@ -870,7 +1035,7 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> storagePerformanceLevel;
 
     /**
-     * @return The storage type. Valid values: PL1, PL2, and PL3. This parameter is available only when the value of InstanceType is tair_essd, that is, when an ESSD disk instance is selected.
+     * @return The storage type. Valid values: `PL1`, `PL2`, and `PL3`. This parameter is available only when the value of InstanceType is `tairEssd`, that is, when an ESSD disk instance is selected.
      * 
      * If the ESSD instance type is 4C, 8C, or 16C, you can specify the storage type as PL1.
      * 
@@ -883,14 +1048,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.storagePerformanceLevel);
     }
     /**
-     * Different specifications have different value ranges. When the instanceType value is tairEssd and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see-https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
+     * Different specifications have different value ranges. When the `instanceType` value is `tairEssd` and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see &lt;https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type&gt;. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
      * 
      */
     @Export(name="storageSizeGb", refs={Integer.class}, tree="[0]")
     private Output<Integer> storageSizeGb;
 
     /**
-     * @return Different specifications have different value ranges. When the instanceType value is tairEssd and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see-https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
+     * @return Different specifications have different value ranges. When the `instanceType` value is `tairEssd` and the disk type is ESSD, this attribute takes effect and is required. When a Tair disk is an SSD, see &lt;https://help.aliyun.com/zh/redis/product-overview/capacity-storage-type&gt;. The capacity field is defined as different fixed values according to different specifications, and does not need to be specified.
      * 
      */
     public Output<Integer> storageSizeGb() {
@@ -911,14 +1076,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The ID of the resource.
+     * (String) The ID of the resource.
      * 
      */
     @Export(name="tairInstanceId", refs={String.class}, tree="[0]")
     private Output<String> tairInstanceId;
 
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public Output<String> tairInstanceId() {
@@ -939,7 +1104,7 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tairInstanceName);
     }
     /**
-     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `enabled`.
+     * Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `disabled`, `enabled`. Valid values: `enabled`, `disabled`.
      * 
      * &gt; **NOTE:**  After TDE is enabled, it cannot be disabled. Evaluate the potential impact on your business before enabling this feature. For more information, see [Enable Transparent Data Encryption (TDE)](https://help.aliyun.com/document_detail/265913.html).
      * 
@@ -948,7 +1113,7 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
     private Output<String> tdeStatus;
 
     /**
-     * @return Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `enabled`.
+     * @return Specifies whether to enable Transparent Data Encryption (TDE). Valid value: `disabled`, `enabled`. Valid values: `enabled`, `disabled`.
      * 
      * &gt; **NOTE:**  After TDE is enabled, it cannot be disabled. Evaluate the potential impact on your business before enabling this feature. For more information, see [Enable Transparent Data Encryption (TDE)](https://help.aliyun.com/document_detail/265913.html).
      * 
@@ -957,14 +1122,14 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         return this.tdeStatus;
     }
     /**
-     * The VPC authentication mode. Valid values: Open (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
+     * The VPC authentication mode. Valid values: `Open` (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
      * 
      */
     @Export(name="vpcAuthMode", refs={String.class}, tree="[0]")
     private Output<String> vpcAuthMode;
 
     /**
-     * @return The VPC authentication mode. Valid values: Open (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
+     * @return The VPC authentication mode. Valid values: `Open` (enables password authentication), Close (disables password authentication and enables [password-free access](https://www.alibabacloud.com/help/en/apsaradb-for-redis/latest/enable-password-free-access)).
      * 
      */
     public Output<String> vpcAuthMode() {
@@ -1053,7 +1218,8 @@ public class TairInstance extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "password"
+                "password",
+                "passwordWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

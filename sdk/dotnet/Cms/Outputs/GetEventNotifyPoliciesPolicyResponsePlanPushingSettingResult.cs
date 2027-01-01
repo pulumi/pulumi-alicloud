@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyResponsePlanPushingSettingResult
     {
         /// <summary>
-        /// The list of alert action integration IDs triggered by alerts.
+        /// (List) The list of alert action integration IDs triggered by alerts.
         /// </summary>
         public readonly ImmutableArray<string> AlertActionIds;
         /// <summary>
-        /// The list of action integration IDs triggered upon recovery.
+        /// (List) The list of action integration IDs triggered upon recovery.
         /// </summary>
         public readonly ImmutableArray<string> RestoreActionIds;
 

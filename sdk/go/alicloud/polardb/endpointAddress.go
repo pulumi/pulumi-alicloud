@@ -103,17 +103,17 @@ type EndpointAddress struct {
 
 	// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 	ConnectionPrefix pulumi.StringOutput `pulumi:"connectionPrefix"`
-	// Connection cluster or endpoint string.
+	// (String) Connection cluster or endpoint string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
 	// The Id of endpoint that can run database.
 	DbEndpointId pulumi.StringOutput `pulumi:"dbEndpointId"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
 	NetType pulumi.StringPtrOutput `pulumi:"netType"`
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port pulumi.StringOutput `pulumi:"port"`
 }
 
@@ -155,34 +155,34 @@ func GetEndpointAddress(ctx *pulumi.Context,
 type endpointAddressState struct {
 	// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
-	// Connection cluster or endpoint string.
+	// (String) Connection cluster or endpoint string.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The Id of cluster that can run database.
 	DbClusterId *string `pulumi:"dbClusterId"`
 	// The Id of endpoint that can run database.
 	DbEndpointId *string `pulumi:"dbEndpointId"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress *string `pulumi:"ipAddress"`
-	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
 	NetType *string `pulumi:"netType"`
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port *string `pulumi:"port"`
 }
 
 type EndpointAddressState struct {
 	// Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
 	ConnectionPrefix pulumi.StringPtrInput
-	// Connection cluster or endpoint string.
+	// (String) Connection cluster or endpoint string.
 	ConnectionString pulumi.StringPtrInput
 	// The Id of cluster that can run database.
 	DbClusterId pulumi.StringPtrInput
 	// The Id of endpoint that can run database.
 	DbEndpointId pulumi.StringPtrInput
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringPtrInput
-	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
 	NetType pulumi.StringPtrInput
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port pulumi.StringPtrInput
 }
 
@@ -203,9 +203,9 @@ type endpointAddressArgs struct {
 	DbClusterId string `pulumi:"dbClusterId"`
 	// The Id of endpoint that can run database.
 	DbEndpointId string `pulumi:"dbEndpointId"`
-	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
 	NetType *string `pulumi:"netType"`
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port *string `pulumi:"port"`
 }
 
@@ -217,9 +217,9 @@ type EndpointAddressArgs struct {
 	DbClusterId pulumi.StringInput
 	// The Id of endpoint that can run database.
 	DbEndpointId pulumi.StringInput
-	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+	// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
 	NetType pulumi.StringPtrInput
-	// Port of the specified endpoint. Valid values: 3000 to 5999.
+	// Port of the specified endpoint. Valid values: `3000` to `5999`.
 	Port pulumi.StringPtrInput
 }
 
@@ -315,7 +315,7 @@ func (o EndpointAddressOutput) ConnectionPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *EndpointAddress) pulumi.StringOutput { return v.ConnectionPrefix }).(pulumi.StringOutput)
 }
 
-// Connection cluster or endpoint string.
+// (String) Connection cluster or endpoint string.
 func (o EndpointAddressOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *EndpointAddress) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -330,17 +330,17 @@ func (o EndpointAddressOutput) DbEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EndpointAddress) pulumi.StringOutput { return v.DbEndpointId }).(pulumi.StringOutput)
 }
 
-// The ip address of connection string.
+// (String) The ip address of connection string.
 func (o EndpointAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *EndpointAddress) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
 func (o EndpointAddressOutput) NetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EndpointAddress) pulumi.StringPtrOutput { return v.NetType }).(pulumi.StringPtrOutput)
 }
 
-// Port of the specified endpoint. Valid values: 3000 to 5999.
+// Port of the specified endpoint. Valid values: `3000` to `5999`.
 func (o EndpointAddressOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *EndpointAddress) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }

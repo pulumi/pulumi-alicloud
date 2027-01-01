@@ -120,19 +120,19 @@ func (o DbClusterDesiredParamArrayOutput) Index(i pulumi.IntInput) DbClusterDesi
 }
 
 type DbClusterParamChangeLog struct {
-	// The id of parameter change.
+	// (Int) The id of parameter change.
 	ConfigId *int `pulumi:"configId"`
-	// When the parameter change is created.
+	// (String) When the parameter change is created.
 	GmtCreated *string `pulumi:"gmtCreated"`
-	// When the parameter change is modified.
+	// (String) When the parameter change is modified.
 	GmtModified *string `pulumi:"gmtModified"`
-	// Whether the parameter changing is applied.
+	// (Bool) Whether the parameter changing is applied.
 	IsApplied *bool `pulumi:"isApplied"`
-	// Changed parameter name.
+	// (String) Changed parameter name.
 	Name *string `pulumi:"name"`
-	// The new value of parameter.
+	// (String) The new value of parameter.
 	NewValue *string `pulumi:"newValue"`
-	// The old value of parameter.
+	// (String) The old value of parameter.
 	OldValue *string `pulumi:"oldValue"`
 }
 
@@ -148,19 +148,19 @@ type DbClusterParamChangeLogInput interface {
 }
 
 type DbClusterParamChangeLogArgs struct {
-	// The id of parameter change.
+	// (Int) The id of parameter change.
 	ConfigId pulumi.IntPtrInput `pulumi:"configId"`
-	// When the parameter change is created.
+	// (String) When the parameter change is created.
 	GmtCreated pulumi.StringPtrInput `pulumi:"gmtCreated"`
-	// When the parameter change is modified.
+	// (String) When the parameter change is modified.
 	GmtModified pulumi.StringPtrInput `pulumi:"gmtModified"`
-	// Whether the parameter changing is applied.
+	// (Bool) Whether the parameter changing is applied.
 	IsApplied pulumi.BoolPtrInput `pulumi:"isApplied"`
-	// Changed parameter name.
+	// (String) Changed parameter name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The new value of parameter.
+	// (String) The new value of parameter.
 	NewValue pulumi.StringPtrInput `pulumi:"newValue"`
-	// The old value of parameter.
+	// (String) The old value of parameter.
 	OldValue pulumi.StringPtrInput `pulumi:"oldValue"`
 }
 
@@ -215,37 +215,37 @@ func (o DbClusterParamChangeLogOutput) ToDbClusterParamChangeLogOutputWithContex
 	return o
 }
 
-// The id of parameter change.
+// (Int) The id of parameter change.
 func (o DbClusterParamChangeLogOutput) ConfigId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *int { return v.ConfigId }).(pulumi.IntPtrOutput)
 }
 
-// When the parameter change is created.
+// (String) When the parameter change is created.
 func (o DbClusterParamChangeLogOutput) GmtCreated() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *string { return v.GmtCreated }).(pulumi.StringPtrOutput)
 }
 
-// When the parameter change is modified.
+// (String) When the parameter change is modified.
 func (o DbClusterParamChangeLogOutput) GmtModified() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *string { return v.GmtModified }).(pulumi.StringPtrOutput)
 }
 
-// Whether the parameter changing is applied.
+// (Bool) Whether the parameter changing is applied.
 func (o DbClusterParamChangeLogOutput) IsApplied() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *bool { return v.IsApplied }).(pulumi.BoolPtrOutput)
 }
 
-// Changed parameter name.
+// (String) Changed parameter name.
 func (o DbClusterParamChangeLogOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The new value of parameter.
+// (String) The new value of parameter.
 func (o DbClusterParamChangeLogOutput) NewValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *string { return v.NewValue }).(pulumi.StringPtrOutput)
 }
 
-// The old value of parameter.
+// (String) The old value of parameter.
 func (o DbClusterParamChangeLogOutput) OldValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbClusterParamChangeLog) *string { return v.OldValue }).(pulumi.StringPtrOutput)
 }
@@ -377,15 +377,15 @@ func (o DbInstanceDesiredSecurityIpListArrayOutput) Index(i pulumi.IntInput) DbI
 }
 
 type DbInstanceInstanceNetInfo struct {
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	ConnectionString *string `pulumi:"connectionString"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	DbIp *string `pulumi:"dbIp"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetType *string `pulumi:"netType"`
 	// A list for port provides SelectDB service.
 	PortLists []DbInstanceInstanceNetInfoPortList `pulumi:"portLists"`
-	// The VPC ID.
+	// (String) The VPC ID.
 	VpcInstanceId *string `pulumi:"vpcInstanceId"`
 	// The ID of vswitch for DBInstance.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -403,15 +403,15 @@ type DbInstanceInstanceNetInfoInput interface {
 }
 
 type DbInstanceInstanceNetInfoArgs struct {
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	ConnectionString pulumi.StringPtrInput `pulumi:"connectionString"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	DbIp pulumi.StringPtrInput `pulumi:"dbIp"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetType pulumi.StringPtrInput `pulumi:"netType"`
 	// A list for port provides SelectDB service.
 	PortLists DbInstanceInstanceNetInfoPortListArrayInput `pulumi:"portLists"`
-	// The VPC ID.
+	// (String) The VPC ID.
 	VpcInstanceId pulumi.StringPtrInput `pulumi:"vpcInstanceId"`
 	// The ID of vswitch for DBInstance.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
@@ -468,17 +468,17 @@ func (o DbInstanceInstanceNetInfoOutput) ToDbInstanceInstanceNetInfoOutputWithCo
 	return o
 }
 
-// The connection string of the instance.
+// (String) The connection string of the instance.
 func (o DbInstanceInstanceNetInfoOutput) ConnectionString() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceInstanceNetInfo) *string { return v.ConnectionString }).(pulumi.StringPtrOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o DbInstanceInstanceNetInfoOutput) DbIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceInstanceNetInfo) *string { return v.DbIp }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the instance.
+// (String) The network type of the instance.
 func (o DbInstanceInstanceNetInfoOutput) NetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceInstanceNetInfo) *string { return v.NetType }).(pulumi.StringPtrOutput)
 }
@@ -488,7 +488,7 @@ func (o DbInstanceInstanceNetInfoOutput) PortLists() DbInstanceInstanceNetInfoPo
 	return o.ApplyT(func(v DbInstanceInstanceNetInfo) []DbInstanceInstanceNetInfoPortList { return v.PortLists }).(DbInstanceInstanceNetInfoPortListArrayOutput)
 }
 
-// The VPC ID.
+// (String) The VPC ID.
 func (o DbInstanceInstanceNetInfoOutput) VpcInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceInstanceNetInfo) *string { return v.VpcInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -519,9 +519,9 @@ func (o DbInstanceInstanceNetInfoArrayOutput) Index(i pulumi.IntInput) DbInstanc
 }
 
 type DbInstanceInstanceNetInfoPortList struct {
-	// The port that is used to connect.
+	// (String) The port that is used to connect.
 	Port *string `pulumi:"port"`
-	// The protocol of the port.
+	// (String) The protocol of the port.
 	Protocol *string `pulumi:"protocol"`
 }
 
@@ -537,9 +537,9 @@ type DbInstanceInstanceNetInfoPortListInput interface {
 }
 
 type DbInstanceInstanceNetInfoPortListArgs struct {
-	// The port that is used to connect.
+	// (String) The port that is used to connect.
 	Port pulumi.StringPtrInput `pulumi:"port"`
-	// The protocol of the port.
+	// (String) The protocol of the port.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
 
@@ -594,12 +594,12 @@ func (o DbInstanceInstanceNetInfoPortListOutput) ToDbInstanceInstanceNetInfoPort
 	return o
 }
 
-// The port that is used to connect.
+// (String) The port that is used to connect.
 func (o DbInstanceInstanceNetInfoPortListOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceInstanceNetInfoPortList) *string { return v.Port }).(pulumi.StringPtrOutput)
 }
 
-// The protocol of the port.
+// (String) The protocol of the port.
 func (o DbInstanceInstanceNetInfoPortListOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceInstanceNetInfoPortList) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -625,15 +625,15 @@ func (o DbInstanceInstanceNetInfoPortListArrayOutput) Index(i pulumi.IntInput) D
 }
 
 type DbInstanceSecurityIpList struct {
-	// Security group name.
+	// (String) Security group name.
 	GroupName *string `pulumi:"groupName"`
-	// The tag of Security group.
+	// (String) The tag of Security group.
 	GroupTag *string `pulumi:"groupTag"`
-	// The network type of Security group.
+	// (String) The network type of Security group.
 	ListNetType *string `pulumi:"listNetType"`
-	// The IP list of Security group. Each single IP value should be Separated by comma.
+	// (String) The IP list of Security group. Each single IP value should be Separated by comma.
 	SecurityIpList *string `pulumi:"securityIpList"`
-	// The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+	// (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
 	SecurityIpType *string `pulumi:"securityIpType"`
 }
 
@@ -649,15 +649,15 @@ type DbInstanceSecurityIpListInput interface {
 }
 
 type DbInstanceSecurityIpListArgs struct {
-	// Security group name.
+	// (String) Security group name.
 	GroupName pulumi.StringPtrInput `pulumi:"groupName"`
-	// The tag of Security group.
+	// (String) The tag of Security group.
 	GroupTag pulumi.StringPtrInput `pulumi:"groupTag"`
-	// The network type of Security group.
+	// (String) The network type of Security group.
 	ListNetType pulumi.StringPtrInput `pulumi:"listNetType"`
-	// The IP list of Security group. Each single IP value should be Separated by comma.
+	// (String) The IP list of Security group. Each single IP value should be Separated by comma.
 	SecurityIpList pulumi.StringPtrInput `pulumi:"securityIpList"`
-	// The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+	// (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
 	SecurityIpType pulumi.StringPtrInput `pulumi:"securityIpType"`
 }
 
@@ -712,27 +712,27 @@ func (o DbInstanceSecurityIpListOutput) ToDbInstanceSecurityIpListOutputWithCont
 	return o
 }
 
-// Security group name.
+// (String) Security group name.
 func (o DbInstanceSecurityIpListOutput) GroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceSecurityIpList) *string { return v.GroupName }).(pulumi.StringPtrOutput)
 }
 
-// The tag of Security group.
+// (String) The tag of Security group.
 func (o DbInstanceSecurityIpListOutput) GroupTag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceSecurityIpList) *string { return v.GroupTag }).(pulumi.StringPtrOutput)
 }
 
-// The network type of Security group.
+// (String) The network type of Security group.
 func (o DbInstanceSecurityIpListOutput) ListNetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceSecurityIpList) *string { return v.ListNetType }).(pulumi.StringPtrOutput)
 }
 
-// The IP list of Security group. Each single IP value should be Separated by comma.
+// (String) The IP list of Security group. Each single IP value should be Separated by comma.
 func (o DbInstanceSecurityIpListOutput) SecurityIpList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceSecurityIpList) *string { return v.SecurityIpList }).(pulumi.StringPtrOutput)
 }
 
-// The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+// (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
 func (o DbInstanceSecurityIpListOutput) SecurityIpType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstanceSecurityIpList) *string { return v.SecurityIpType }).(pulumi.StringPtrOutput)
 }
@@ -758,41 +758,41 @@ func (o DbInstanceSecurityIpListArrayOutput) Index(i pulumi.IntInput) DbInstance
 }
 
 type GetDbClustersCluster struct {
-	// The cache size for DBCluster.
+	// (Int) The cache size for DBCluster.
 	CacheSize int `pulumi:"cacheSize"`
-	// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 	Cpu int `pulumi:"cpu"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// (String) The DBCluster class. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
 	DbClusterClass string `pulumi:"dbClusterClass"`
-	// The DBCluster description.
+	// (String) The DBCluster description.
 	DbClusterDescription string `pulumi:"dbClusterDescription"`
-	// The cluster ID.
+	// (String) The cluster ID.
 	DbClusterId string `pulumi:"dbClusterId"`
-	// The instance ID.
+	// (String) The instance ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The Engine of the DBCluster.
+	// (String) The Engine of the DBCluster.
 	Engine string `pulumi:"engine"`
-	// The engine version of the DBCluster.
+	// (String) The engine version of the DBCluster.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The resource ID in terraform of DBCluster. It formats as <db_instance_id>:<db_cluster_id>.
+	// (String) The resource ID in terraform of DBCluster. It formats as `<db_instance_id>:<db_cluster_id>`.
 	Id string `pulumi:"id"`
-	// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 	Memory int `pulumi:"memory"`
 	// The configuration change logs of parameters.
 	ParamChangeLogs []GetDbClustersClusterParamChangeLog `pulumi:"paramChangeLogs"`
 	// The details about each parameter in DBCluster returned.
 	Params []GetDbClustersClusterParam `pulumi:"params"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// The ID of region for the cluster.
+	// (String) The ID of region for the cluster.
 	RegionId string `pulumi:"regionId"`
-	// The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+	// (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
 	Status string `pulumi:"status"`
-	// The ID of the VPC for the cluster.
+	// (String) The ID of the VPC for the cluster.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of zone for the cluster.
+	// (String) The ID of zone for the cluster.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -808,41 +808,41 @@ type GetDbClustersClusterInput interface {
 }
 
 type GetDbClustersClusterArgs struct {
-	// The cache size for DBCluster.
+	// (Int) The cache size for DBCluster.
 	CacheSize pulumi.IntInput `pulumi:"cacheSize"`
-	// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 	Cpu pulumi.IntInput `pulumi:"cpu"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+	// (String) The DBCluster class. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
 	DbClusterClass pulumi.StringInput `pulumi:"dbClusterClass"`
-	// The DBCluster description.
+	// (String) The DBCluster description.
 	DbClusterDescription pulumi.StringInput `pulumi:"dbClusterDescription"`
-	// The cluster ID.
+	// (String) The cluster ID.
 	DbClusterId pulumi.StringInput `pulumi:"dbClusterId"`
-	// The instance ID.
+	// (String) The instance ID.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The Engine of the DBCluster.
+	// (String) The Engine of the DBCluster.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The engine version of the DBCluster.
+	// (String) The engine version of the DBCluster.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The resource ID in terraform of DBCluster. It formats as <db_instance_id>:<db_cluster_id>.
+	// (String) The resource ID in terraform of DBCluster. It formats as `<db_instance_id>:<db_cluster_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+	// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 	Memory pulumi.IntInput `pulumi:"memory"`
 	// The configuration change logs of parameters.
 	ParamChangeLogs GetDbClustersClusterParamChangeLogArrayInput `pulumi:"paramChangeLogs"`
 	// The details about each parameter in DBCluster returned.
 	Params GetDbClustersClusterParamArrayInput `pulumi:"params"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The ID of region for the cluster.
+	// (String) The ID of region for the cluster.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+	// (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the VPC for the cluster.
+	// (String) The ID of the VPC for the cluster.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of zone for the cluster.
+	// (String) The ID of zone for the cluster.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -897,57 +897,57 @@ func (o GetDbClustersClusterOutput) ToGetDbClustersClusterOutputWithContext(ctx 
 	return o
 }
 
-// The cache size for DBCluster.
+// (Int) The cache size for DBCluster.
 func (o GetDbClustersClusterOutput) CacheSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) int { return v.CacheSize }).(pulumi.IntOutput)
 }
 
-// The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
+// (Int) The cpu resource amount of DBCluster. Depends on `dbClusterClass`.
 func (o GetDbClustersClusterOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) int { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetDbClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The DBCluster class. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+// (String) The DBCluster class. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
 func (o GetDbClustersClusterOutput) DbClusterClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterClass }).(pulumi.StringOutput)
 }
 
-// The DBCluster description.
+// (String) The DBCluster description.
 func (o GetDbClustersClusterOutput) DbClusterDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterDescription }).(pulumi.StringOutput)
 }
 
-// The cluster ID.
+// (String) The cluster ID.
 func (o GetDbClustersClusterOutput) DbClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbClusterId }).(pulumi.StringOutput)
 }
 
-// The instance ID.
+// (String) The instance ID.
 func (o GetDbClustersClusterOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The Engine of the DBCluster.
+// (String) The Engine of the DBCluster.
 func (o GetDbClustersClusterOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engine version of the DBCluster.
+// (String) The engine version of the DBCluster.
 func (o GetDbClustersClusterOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of DBCluster. It formats as <db_instance_id>:<db_cluster_id>.
+// (String) The resource ID in terraform of DBCluster. It formats as `<db_instance_id>:<db_cluster_id>`.
 func (o GetDbClustersClusterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The memory resource amount of DBCluster. Depends on `dbClusterClass`.
+// (Int) The memory resource amount of DBCluster. Depends on `dbClusterClass`.
 func (o GetDbClustersClusterOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) int { return v.Memory }).(pulumi.IntOutput)
 }
@@ -962,27 +962,27 @@ func (o GetDbClustersClusterOutput) Params() GetDbClustersClusterParamArrayOutpu
 	return o.ApplyT(func(v GetDbClustersCluster) []GetDbClustersClusterParam { return v.Params }).(GetDbClustersClusterParamArrayOutput)
 }
 
-// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 func (o GetDbClustersClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of region for the cluster.
+// (String) The ID of region for the cluster.
 func (o GetDbClustersClusterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+// (String) The status of the DBCluster. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
 func (o GetDbClustersClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC for the cluster.
+// (String) The ID of the VPC for the cluster.
 func (o GetDbClustersClusterOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of zone for the cluster.
+// (String) The ID of zone for the cluster.
 func (o GetDbClustersClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersCluster) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1008,21 +1008,21 @@ func (o GetDbClustersClusterArrayOutput) Index(i pulumi.IntInput) GetDbClustersC
 }
 
 type GetDbClustersClusterParam struct {
-	// The comments on the parameter.
+	// (String) The comments on the parameter.
 	Comment string `pulumi:"comment"`
-	// The default value of the parameter.
+	// (String) The default value of the parameter.
 	DefaultValue string `pulumi:"defaultValue"`
-	// Indicates whether the parameter immediately takes effect without requiring a restart.
+	// (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
 	IsDynamic int `pulumi:"isDynamic"`
-	// Indicates whether the parameter is modifiable.
+	// (Int) Indicates whether the parameter is modifiable.
 	IsUserModifiable int `pulumi:"isUserModifiable"`
-	// Changed parameter name.
+	// (String) Changed parameter name.
 	Name string `pulumi:"name"`
-	// The value range of the parameter.
+	// (String) The value range of the parameter.
 	Optional string `pulumi:"optional"`
-	// The category of the parameter.
+	// (String) The category of the parameter.
 	ParamCategory string `pulumi:"paramCategory"`
-	// The new value of Parameter.
+	// (String) The new value of Parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -1038,21 +1038,21 @@ type GetDbClustersClusterParamInput interface {
 }
 
 type GetDbClustersClusterParamArgs struct {
-	// The comments on the parameter.
+	// (String) The comments on the parameter.
 	Comment pulumi.StringInput `pulumi:"comment"`
-	// The default value of the parameter.
+	// (String) The default value of the parameter.
 	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
-	// Indicates whether the parameter immediately takes effect without requiring a restart.
+	// (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
 	IsDynamic pulumi.IntInput `pulumi:"isDynamic"`
-	// Indicates whether the parameter is modifiable.
+	// (Int) Indicates whether the parameter is modifiable.
 	IsUserModifiable pulumi.IntInput `pulumi:"isUserModifiable"`
-	// Changed parameter name.
+	// (String) Changed parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value range of the parameter.
+	// (String) The value range of the parameter.
 	Optional pulumi.StringInput `pulumi:"optional"`
-	// The category of the parameter.
+	// (String) The category of the parameter.
 	ParamCategory pulumi.StringInput `pulumi:"paramCategory"`
-	// The new value of Parameter.
+	// (String) The new value of Parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -1107,42 +1107,42 @@ func (o GetDbClustersClusterParamOutput) ToGetDbClustersClusterParamOutputWithCo
 	return o
 }
 
-// The comments on the parameter.
+// (String) The comments on the parameter.
 func (o GetDbClustersClusterParamOutput) Comment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) string { return v.Comment }).(pulumi.StringOutput)
 }
 
-// The default value of the parameter.
+// (String) The default value of the parameter.
 func (o GetDbClustersClusterParamOutput) DefaultValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) string { return v.DefaultValue }).(pulumi.StringOutput)
 }
 
-// Indicates whether the parameter immediately takes effect without requiring a restart.
+// (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
 func (o GetDbClustersClusterParamOutput) IsDynamic() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) int { return v.IsDynamic }).(pulumi.IntOutput)
 }
 
-// Indicates whether the parameter is modifiable.
+// (Int) Indicates whether the parameter is modifiable.
 func (o GetDbClustersClusterParamOutput) IsUserModifiable() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) int { return v.IsUserModifiable }).(pulumi.IntOutput)
 }
 
-// Changed parameter name.
+// (String) Changed parameter name.
 func (o GetDbClustersClusterParamOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value range of the parameter.
+// (String) The value range of the parameter.
 func (o GetDbClustersClusterParamOutput) Optional() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) string { return v.Optional }).(pulumi.StringOutput)
 }
 
-// The category of the parameter.
+// (String) The category of the parameter.
 func (o GetDbClustersClusterParamOutput) ParamCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) string { return v.ParamCategory }).(pulumi.StringOutput)
 }
 
-// The new value of Parameter.
+// (String) The new value of Parameter.
 func (o GetDbClustersClusterParamOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParam) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -1168,19 +1168,19 @@ func (o GetDbClustersClusterParamArrayOutput) Index(i pulumi.IntInput) GetDbClus
 }
 
 type GetDbClustersClusterParamChangeLog struct {
-	// The id of parameter change.
+	// (Int) The id of parameter change.
 	ConfigId int `pulumi:"configId"`
-	// When the parameter change is created.
+	// (String) When the parameter change is created.
 	GmtCreated string `pulumi:"gmtCreated"`
-	// When the parameter change is modified.
+	// (String) When the parameter change is modified.
 	GmtModified string `pulumi:"gmtModified"`
-	// Whether the parameter changing is applied.
+	// (Int) Whether the parameter changing is applied.
 	IsApplied int `pulumi:"isApplied"`
-	// Changed parameter name.
+	// (String) Changed parameter name.
 	Name string `pulumi:"name"`
-	// The new value of parameter.
+	// (String) The new value of parameter.
 	NewValue string `pulumi:"newValue"`
-	// The old value of parameter.
+	// (String) The old value of parameter.
 	OldValue string `pulumi:"oldValue"`
 }
 
@@ -1196,19 +1196,19 @@ type GetDbClustersClusterParamChangeLogInput interface {
 }
 
 type GetDbClustersClusterParamChangeLogArgs struct {
-	// The id of parameter change.
+	// (Int) The id of parameter change.
 	ConfigId pulumi.IntInput `pulumi:"configId"`
-	// When the parameter change is created.
+	// (String) When the parameter change is created.
 	GmtCreated pulumi.StringInput `pulumi:"gmtCreated"`
-	// When the parameter change is modified.
+	// (String) When the parameter change is modified.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// Whether the parameter changing is applied.
+	// (Int) Whether the parameter changing is applied.
 	IsApplied pulumi.IntInput `pulumi:"isApplied"`
-	// Changed parameter name.
+	// (String) Changed parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The new value of parameter.
+	// (String) The new value of parameter.
 	NewValue pulumi.StringInput `pulumi:"newValue"`
-	// The old value of parameter.
+	// (String) The old value of parameter.
 	OldValue pulumi.StringInput `pulumi:"oldValue"`
 }
 
@@ -1263,37 +1263,37 @@ func (o GetDbClustersClusterParamChangeLogOutput) ToGetDbClustersClusterParamCha
 	return o
 }
 
-// The id of parameter change.
+// (Int) The id of parameter change.
 func (o GetDbClustersClusterParamChangeLogOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) int { return v.ConfigId }).(pulumi.IntOutput)
 }
 
-// When the parameter change is created.
+// (String) When the parameter change is created.
 func (o GetDbClustersClusterParamChangeLogOutput) GmtCreated() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) string { return v.GmtCreated }).(pulumi.StringOutput)
 }
 
-// When the parameter change is modified.
+// (String) When the parameter change is modified.
 func (o GetDbClustersClusterParamChangeLogOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// Whether the parameter changing is applied.
+// (Int) Whether the parameter changing is applied.
 func (o GetDbClustersClusterParamChangeLogOutput) IsApplied() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) int { return v.IsApplied }).(pulumi.IntOutput)
 }
 
-// Changed parameter name.
+// (String) Changed parameter name.
 func (o GetDbClustersClusterParamChangeLogOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The new value of parameter.
+// (String) The new value of parameter.
 func (o GetDbClustersClusterParamChangeLogOutput) NewValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) string { return v.NewValue }).(pulumi.StringOutput)
 }
 
-// The old value of parameter.
+// (String) The old value of parameter.
 func (o GetDbClustersClusterParamChangeLogOutput) OldValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbClustersClusterParamChangeLog) string { return v.OldValue }).(pulumi.StringOutput)
 }
@@ -1319,57 +1319,57 @@ func (o GetDbClustersClusterParamChangeLogArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetDbInstancesInstance struct {
-	// The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
 	CacheSizePostpaid int `pulumi:"cacheSizePostpaid"`
-	// The sum of cache size for every `Subscription` clusters in DBInstance.
+	// (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
 	CacheSizePrepaid int `pulumi:"cacheSizePrepaid"`
-	// The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
 	ClusterCountPostpaid int `pulumi:"clusterCountPostpaid"`
-	// The sum of cluster counts for `Subscription` clusters in DBInstance.
+	// (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
 	ClusterCountPrepaid int `pulumi:"clusterCountPrepaid"`
-	// The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
 	CpuPostpaid int `pulumi:"cpuPostpaid"`
-	// The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+	// (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
 	CpuPrepaid int `pulumi:"cpuPrepaid"`
-	// The DBInstance description.
+	// (String) The DBInstance description.
 	DbInstanceDescription string `pulumi:"dbInstanceDescription"`
-	// The instance ID.
+	// (String) The instance ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The Engine of the DBInstance.
+	// (String) The Engine of the DBInstance.
 	Engine string `pulumi:"engine"`
-	// The engine minor version of the DBInstance.
+	// (String) The engine minor version of the DBInstance.
 	EngineMinorVersion string `pulumi:"engineMinorVersion"`
-	// The engine version of the DBInstance.
+	// (String) The engine version of the DBInstance.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The time when DBInstance is created.
+	// (String) The time when DBInstance is created.
 	GmtCreated string `pulumi:"gmtCreated"`
-	// The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+	// (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
 	GmtExpired string `pulumi:"gmtExpired"`
-	// The time when DBInstance is modified.
+	// (String) The time when DBInstance is modified.
 	GmtModified string `pulumi:"gmtModified"`
-	// The resource ID in terraform of DBInstance.
+	// (String) The resource ID in terraform of DBInstance.
 	Id string `pulumi:"id"`
-	// The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+	// (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
 	LockMode string `pulumi:"lockMode"`
-	// The reason why the instance is locked.
+	// (String) The reason why the instance is locked.
 	LockReason string `pulumi:"lockReason"`
-	// The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
 	MemoryPostpaid int `pulumi:"memoryPostpaid"`
-	// The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+	// (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
 	MemoryPrepaid int `pulumi:"memoryPrepaid"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// The ID of region for DBInstance.
+	// (String) The ID of region for DBInstance.
 	RegionId string `pulumi:"regionId"`
-	// The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+	// (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
 	Status string `pulumi:"status"`
-	// The sub domain of DBInstance.
+	// (String) The sub domain of DBInstance.
 	SubDomain string `pulumi:"subDomain"`
-	// The ID of the VPC for DBInstance.
+	// (String) The ID of the VPC for DBInstance.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of vswitch for DBInstance.
+	// (String) The ID of vswitch for DBInstance.
 	VswitchId string `pulumi:"vswitchId"`
-	// The ID of zone for DBInstance.
+	// (String) The ID of zone for DBInstance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1385,57 +1385,57 @@ type GetDbInstancesInstanceInput interface {
 }
 
 type GetDbInstancesInstanceArgs struct {
-	// The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
 	CacheSizePostpaid pulumi.IntInput `pulumi:"cacheSizePostpaid"`
-	// The sum of cache size for every `Subscription` clusters in DBInstance.
+	// (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
 	CacheSizePrepaid pulumi.IntInput `pulumi:"cacheSizePrepaid"`
-	// The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
 	ClusterCountPostpaid pulumi.IntInput `pulumi:"clusterCountPostpaid"`
-	// The sum of cluster counts for `Subscription` clusters in DBInstance.
+	// (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
 	ClusterCountPrepaid pulumi.IntInput `pulumi:"clusterCountPrepaid"`
-	// The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
 	CpuPostpaid pulumi.IntInput `pulumi:"cpuPostpaid"`
-	// The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+	// (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
 	CpuPrepaid pulumi.IntInput `pulumi:"cpuPrepaid"`
-	// The DBInstance description.
+	// (String) The DBInstance description.
 	DbInstanceDescription pulumi.StringInput `pulumi:"dbInstanceDescription"`
-	// The instance ID.
+	// (String) The instance ID.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The Engine of the DBInstance.
+	// (String) The Engine of the DBInstance.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The engine minor version of the DBInstance.
+	// (String) The engine minor version of the DBInstance.
 	EngineMinorVersion pulumi.StringInput `pulumi:"engineMinorVersion"`
-	// The engine version of the DBInstance.
+	// (String) The engine version of the DBInstance.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The time when DBInstance is created.
+	// (String) The time when DBInstance is created.
 	GmtCreated pulumi.StringInput `pulumi:"gmtCreated"`
-	// The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+	// (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
 	GmtExpired pulumi.StringInput `pulumi:"gmtExpired"`
-	// The time when DBInstance is modified.
+	// (String) The time when DBInstance is modified.
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The resource ID in terraform of DBInstance.
+	// (String) The resource ID in terraform of DBInstance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+	// (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The reason why the instance is locked.
+	// (String) The reason why the instance is locked.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+	// (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
 	MemoryPostpaid pulumi.IntInput `pulumi:"memoryPostpaid"`
-	// The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+	// (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
 	MemoryPrepaid pulumi.IntInput `pulumi:"memoryPrepaid"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The ID of region for DBInstance.
+	// (String) The ID of region for DBInstance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+	// (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The sub domain of DBInstance.
+	// (String) The sub domain of DBInstance.
 	SubDomain pulumi.StringInput `pulumi:"subDomain"`
-	// The ID of the VPC for DBInstance.
+	// (String) The ID of the VPC for DBInstance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of vswitch for DBInstance.
+	// (String) The ID of vswitch for DBInstance.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The ID of zone for DBInstance.
+	// (String) The ID of zone for DBInstance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1490,132 +1490,132 @@ func (o GetDbInstancesInstanceOutput) ToGetDbInstancesInstanceOutputWithContext(
 	return o
 }
 
-// The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+// (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) CacheSizePostpaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.CacheSizePostpaid }).(pulumi.IntOutput)
 }
 
-// The sum of cache size for every `Subscription` clusters in DBInstance.
+// (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) CacheSizePrepaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.CacheSizePrepaid }).(pulumi.IntOutput)
 }
 
-// The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+// (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) ClusterCountPostpaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.ClusterCountPostpaid }).(pulumi.IntOutput)
 }
 
-// The sum of cluster counts for `Subscription` clusters in DBInstance.
+// (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) ClusterCountPrepaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.ClusterCountPrepaid }).(pulumi.IntOutput)
 }
 
-// The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+// (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) CpuPostpaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.CpuPostpaid }).(pulumi.IntOutput)
 }
 
-// The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+// (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) CpuPrepaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.CpuPrepaid }).(pulumi.IntOutput)
 }
 
-// The DBInstance description.
+// (String) The DBInstance description.
 func (o GetDbInstancesInstanceOutput) DbInstanceDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceDescription }).(pulumi.StringOutput)
 }
 
-// The instance ID.
+// (String) The instance ID.
 func (o GetDbInstancesInstanceOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The Engine of the DBInstance.
+// (String) The Engine of the DBInstance.
 func (o GetDbInstancesInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engine minor version of the DBInstance.
+// (String) The engine minor version of the DBInstance.
 func (o GetDbInstancesInstanceOutput) EngineMinorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.EngineMinorVersion }).(pulumi.StringOutput)
 }
 
-// The engine version of the DBInstance.
+// (String) The engine version of the DBInstance.
 func (o GetDbInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The time when DBInstance is created.
+// (String) The time when DBInstance is created.
 func (o GetDbInstancesInstanceOutput) GmtCreated() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.GmtCreated }).(pulumi.StringOutput)
 }
 
-// The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+// (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
 func (o GetDbInstancesInstanceOutput) GmtExpired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.GmtExpired }).(pulumi.StringOutput)
 }
 
-// The time when DBInstance is modified.
+// (String) The time when DBInstance is modified.
 func (o GetDbInstancesInstanceOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of DBInstance.
+// (String) The resource ID in terraform of DBInstance.
 func (o GetDbInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+// (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
 func (o GetDbInstancesInstanceOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The reason why the instance is locked.
+// (String) The reason why the instance is locked.
 func (o GetDbInstancesInstanceOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+// (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) MemoryPostpaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.MemoryPostpaid }).(pulumi.IntOutput)
 }
 
-// The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+// (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
 func (o GetDbInstancesInstanceOutput) MemoryPrepaid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.MemoryPrepaid }).(pulumi.IntOutput)
 }
 
-// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
+// (String) The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 func (o GetDbInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of region for DBInstance.
+// (String) The ID of region for DBInstance.
 func (o GetDbInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
+// (String) The status of the DBInstance. Valid values: `ACTIVATION`,`CREATING`,`DELETING`,`RESTARTING`,`ORDER_PREPARING`.
 func (o GetDbInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The sub domain of DBInstance.
+// (String) The sub domain of DBInstance.
 func (o GetDbInstancesInstanceOutput) SubDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.SubDomain }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC for DBInstance.
+// (String) The ID of the VPC for DBInstance.
 func (o GetDbInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of vswitch for DBInstance.
+// (String) The ID of vswitch for DBInstance.
 func (o GetDbInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The ID of zone for DBInstance.
+// (String) The ID of zone for DBInstance.
 func (o GetDbInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }

@@ -25,8 +25,13 @@ __all__ = [
     'RocketMQInstanceNetworkInfoVpcInfoVswitch',
     'RocketMQInstanceProductInfo',
     'RocketMQInstanceSoftware',
+    'GetConsumerGroupsGroupResult',
     'GetGroupsGroupResult',
     'GetInstancesInstanceResult',
+    'GetRocketMQInstancesInstanceResult',
+    'GetRocketMQInstancesInstanceProductInfoResult',
+    'GetRocketMQInstancesInstanceTagResult',
+    'GetRocketMQTopicsTopicResult',
     'GetTopicsTopicResult',
 ]
 
@@ -60,7 +65,7 @@ class ConsumerGroupConsumeRetryPolicy(dict):
         """
         :param _builtins.str dead_letter_target_topic: The dead-letter topic. If the consumer fails to consume a message in an abnormal situation and the message is still unsuccessful after retrying, the message will be delivered to the dead letter Topic for subsequent business recovery or backtracking.
         :param _builtins.int max_retry_times: Maximum number of retries.
-        :param _builtins.str retry_policy: Consume retry policy.
+        :param _builtins.str retry_policy: Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
         """
         if dead_letter_target_topic is not None:
             pulumi.set(__self__, "dead_letter_target_topic", dead_letter_target_topic)
@@ -89,7 +94,7 @@ class ConsumerGroupConsumeRetryPolicy(dict):
     @pulumi.getter(name="retryPolicy")
     def retry_policy(self) -> Optional[_builtins.str]:
         """
-        Consume retry policy.
+        Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
         """
         return pulumi.get(self, "retry_policy")
 
@@ -232,9 +237,9 @@ class RocketMQInstanceNetworkInfoEndpoint(dict):
                  endpoint_url: Optional[_builtins.str] = None,
                  ip_white_lists: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str endpoint_type: Access point type.
-        :param _builtins.str endpoint_url: Access point address.
-        :param Sequence[_builtins.str] ip_white_lists: White list of access addresses.
+        :param _builtins.str endpoint_type: (String) Access point type.
+        :param _builtins.str endpoint_url: (String) Access point address.
+        :param Sequence[_builtins.str] ip_white_lists: (List) White list of access addresses.
         """
         if endpoint_type is not None:
             pulumi.set(__self__, "endpoint_type", endpoint_type)
@@ -247,7 +252,7 @@ class RocketMQInstanceNetworkInfoEndpoint(dict):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> Optional[_builtins.str]:
         """
-        Access point type.
+        (String) Access point type.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -255,7 +260,7 @@ class RocketMQInstanceNetworkInfoEndpoint(dict):
     @pulumi.getter(name="endpointUrl")
     def endpoint_url(self) -> Optional[_builtins.str]:
         """
-        Access point address.
+        (String) Access point address.
         """
         return pulumi.get(self, "endpoint_url")
 
@@ -263,7 +268,7 @@ class RocketMQInstanceNetworkInfoEndpoint(dict):
     @pulumi.getter(name="ipWhiteLists")
     def ip_white_lists(self) -> Optional[Sequence[_builtins.str]]:
         """
-        White list of access addresses.
+        (List) White list of access addresses.
         """
         return pulumi.get(self, "ip_white_lists")
 
@@ -385,7 +390,7 @@ class RocketMQInstanceNetworkInfoVpcInfo(dict):
         :param _builtins.str vpc_id: Proprietary Network.
         :param _builtins.str security_group_ids: Security group id.
         :param _builtins.str vswitch_id: VPC switch id.
-        :param Sequence['RocketMQInstanceNetworkInfoVpcInfoVswitchArgs'] vswitches: Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+        :param Sequence['RocketMQInstanceNetworkInfoVpcInfoVswitchArgs'] vswitches: Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if security_group_ids is not None:
@@ -424,7 +429,7 @@ class RocketMQInstanceNetworkInfoVpcInfo(dict):
     @pulumi.getter
     def vswitches(self) -> Optional[Sequence['outputs.RocketMQInstanceNetworkInfoVpcInfoVswitch']]:
         """
-        Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+        Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
         """
         return pulumi.get(self, "vswitches")
 
@@ -509,12 +514,12 @@ class RocketMQInstanceProductInfo(dict):
                  trace_on: Optional[_builtins.bool] = None):
         """
         :param _builtins.str msg_process_spec: Message sending and receiving calculation specifications. For details about the upper limit for sending and receiving messages, see [Instance Specifications](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/instance-specifications).
-        :param _builtins.bool auto_scaling: is open auto scaling.
+        :param _builtins.bool auto_scaling: is open auto scaling. If not specified, the value on the server side is retained.
         :param _builtins.int message_retention_time: Duration of message retention. Unit: hours.  For the range of values, please refer to [Usage Limits](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/usage-limits)>Resource Quotas>Limitations on Message Retention.  The message storage in AlibabaCloud RocketMQ is fully implemented in a serverless and elastic manner, with charges based on the actual storage space. You can control the storage capacity of messages by adjusting the duration of message retention. For more information, please see [Storage Fees](https://help.aliyun.com/zh/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/product-overview/storage-fees).
         :param _builtins.float send_receive_ratio: message send receive ratio.  Value range: [0.05, 0.5].
         :param _builtins.bool storage_encryption: Specifies whether to enable the encryption at rest feature. Valid values: `true`, `false`.
         :param _builtins.str storage_secret_key: The key for encryption at rest.
-        :param _builtins.bool support_auto_scaling: is support auto scaling.
+        :param _builtins.bool support_auto_scaling: (Bool) is support auto scaling.
         :param _builtins.bool trace_on: Whether to enable the message trace function. Valid values: `true`, `false`.
         """
         pulumi.set(__self__, "msg_process_spec", msg_process_spec)
@@ -545,7 +550,7 @@ class RocketMQInstanceProductInfo(dict):
     @pulumi.getter(name="autoScaling")
     def auto_scaling(self) -> Optional[_builtins.bool]:
         """
-        is open auto scaling.
+        is open auto scaling. If not specified, the value on the server side is retained.
         """
         return pulumi.get(self, "auto_scaling")
 
@@ -585,7 +590,7 @@ class RocketMQInstanceProductInfo(dict):
     @pulumi.getter(name="supportAutoScaling")
     def support_auto_scaling(self) -> Optional[_builtins.bool]:
         """
-        is support auto scaling.
+        (Bool) is support auto scaling.
         """
         return pulumi.get(self, "support_auto_scaling")
 
@@ -626,9 +631,9 @@ class RocketMQInstanceSoftware(dict):
                  software_version: Optional[_builtins.str] = None,
                  upgrade_method: Optional[_builtins.str] = None):
         """
-        :param _builtins.str maintain_time: Upgrade time period.
-        :param _builtins.str software_version: Software version.
-        :param _builtins.str upgrade_method: Upgrade method.
+        :param _builtins.str maintain_time: The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+        :param _builtins.str software_version: (String) Software version.
+        :param _builtins.str upgrade_method: (String) Upgrade method.
         """
         if maintain_time is not None:
             pulumi.set(__self__, "maintain_time", maintain_time)
@@ -639,9 +644,10 @@ class RocketMQInstanceSoftware(dict):
 
     @_builtins.property
     @pulumi.getter(name="maintainTime")
+    @_utilities.deprecated("""The RocketMQ API has deprecated maintainTime. Remove maintain_time from configuration; existing state remains readable.""")
     def maintain_time(self) -> Optional[_builtins.str]:
         """
-        Upgrade time period.
+        The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
         """
         return pulumi.get(self, "maintain_time")
 
@@ -649,7 +655,7 @@ class RocketMQInstanceSoftware(dict):
     @pulumi.getter(name="softwareVersion")
     def software_version(self) -> Optional[_builtins.str]:
         """
-        Software version.
+        (String) Software version.
         """
         return pulumi.get(self, "software_version")
 
@@ -657,9 +663,126 @@ class RocketMQInstanceSoftware(dict):
     @pulumi.getter(name="upgradeMethod")
     def upgrade_method(self) -> Optional[_builtins.str]:
         """
-        Upgrade method.
+        (String) Upgrade method.
         """
         return pulumi.get(self, "upgrade_method")
+
+
+@pulumi.output_type
+class GetConsumerGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 consumer_group_id: _builtins.str,
+                 create_time: _builtins.str,
+                 instance_id: _builtins.str,
+                 max_receive_tps: _builtins.int,
+                 message_model: _builtins.str,
+                 region_id: _builtins.str,
+                 remark: _builtins.str,
+                 status: _builtins.str,
+                 topic_name: _builtins.str,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str consumer_group_id: (String) The ID of the consumer group.
+        :param _builtins.str create_time: (String) The time when the consumer group was created.
+        :param _builtins.str instance_id: The ID of the RocketMQ 5.0 instance.
+        :param _builtins.int max_receive_tps: (Int) The maximum receive TPS of the consumer group.
+        :param _builtins.str message_model: (String) The consumption model of the consumer group, for example `LITE_SELECTIVE`. The value is empty for consumer groups that are not lite consumer groups.
+        :param _builtins.str region_id: (String) The region ID of the consumer group.
+        :param _builtins.str remark: (String) The remark of the consumer group.
+        :param _builtins.str status: (String) The status of the consumer group. Valid values: `CREATING` and `RUNNING`.
+        :param _builtins.str topic_name: (String) The name of the lite topic associated with the consumer group. The value is empty for consumer groups that are not bound to a lite topic.
+        :param _builtins.str update_time: (String) The time when the consumer group was last updated.
+        """
+        pulumi.set(__self__, "consumer_group_id", consumer_group_id)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "max_receive_tps", max_receive_tps)
+        pulumi.set(__self__, "message_model", message_model)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "remark", remark)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "topic_name", topic_name)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="consumerGroupId")
+    def consumer_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the consumer group.
+        """
+        return pulumi.get(self, "consumer_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The time when the consumer group was created.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the RocketMQ 5.0 instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="maxReceiveTps")
+    def max_receive_tps(self) -> _builtins.int:
+        """
+        (Int) The maximum receive TPS of the consumer group.
+        """
+        return pulumi.get(self, "max_receive_tps")
+
+    @_builtins.property
+    @pulumi.getter(name="messageModel")
+    def message_model(self) -> _builtins.str:
+        """
+        (String) The consumption model of the consumer group, for example `LITE_SELECTIVE`. The value is empty for consumer groups that are not lite consumer groups.
+        """
+        return pulumi.get(self, "message_model")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the consumer group.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> _builtins.str:
+        """
+        (String) The remark of the consumer group.
+        """
+        return pulumi.get(self, "remark")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the consumer group. Valid values: `CREATING` and `RUNNING`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="topicName")
+    def topic_name(self) -> _builtins.str:
+        """
+        (String) The name of the lite topic associated with the consumer group. The value is empty for consumer groups that are not bound to a lite topic.
+        """
+        return pulumi.get(self, "topic_name")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (String) The time when the consumer group was last updated.
+        """
+        return pulumi.get(self, "update_time")
 
 
 @pulumi.output_type
@@ -674,13 +797,13 @@ class GetGroupsGroupResult(dict):
                  remark: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str group_name: The name of the group.
+        :param _builtins.str group_name: (String) The name of the group.
         :param _builtins.str group_type: Specify the protocol applicable to the created Group ID. Valid values: `tcp`, `http`. Default to `tcp`.
-        :param _builtins.str id: The name of the group.
-        :param _builtins.bool independent_naming: Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+        :param _builtins.str id: (String) The name of the group.
+        :param _builtins.bool independent_naming: (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
         :param _builtins.str instance_id: ID of the ONS Instance that owns the groups.
-        :param _builtins.str owner: The ID of the group owner, which is the Alibaba Cloud UID.
-        :param _builtins.str remark: Remark of the group.
+        :param _builtins.str owner: (String) The ID of the group owner, which is the Alibaba Cloud UID.
+        :param _builtins.str remark: (String) Remark of the group.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the Ons instance.
         """
         pulumi.set(__self__, "group_name", group_name)
@@ -696,7 +819,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="groupName")
     def group_name(self) -> _builtins.str:
         """
-        The name of the group.
+        (String) The name of the group.
         """
         return pulumi.get(self, "group_name")
 
@@ -712,7 +835,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The name of the group.
+        (String) The name of the group.
         """
         return pulumi.get(self, "id")
 
@@ -720,7 +843,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter(name="independentNaming")
     def independent_naming(self) -> _builtins.bool:
         """
-        Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+        (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
         """
         return pulumi.get(self, "independent_naming")
 
@@ -736,7 +859,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        The ID of the group owner, which is the Alibaba Cloud UID.
+        (String) The ID of the group owner, which is the Alibaba Cloud UID.
         """
         return pulumi.get(self, "owner")
 
@@ -744,7 +867,7 @@ class GetGroupsGroupResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        Remark of the group.
+        (String) Remark of the group.
         """
         return pulumi.get(self, "remark")
 
@@ -775,20 +898,20 @@ class GetInstancesInstanceResult(dict):
                  tags: Mapping[str, _builtins.str],
                  tcp_endpoint: _builtins.str):
         """
-        :param _builtins.str http_internal_endpoint: The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
-        :param _builtins.str http_internet_endpoint: The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
-        :param _builtins.str http_internet_secure_endpoint: The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
-        :param _builtins.str id: ID of the instance.
-        :param _builtins.bool independent_naming: Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
-        :param _builtins.str instance_id: ID of the instance.
-        :param _builtins.str instance_name: Name of the instance.
-        :param _builtins.int instance_status: The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
-        :param _builtins.int instance_type: The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
-        :param _builtins.str release_time: The automatic release time of an Enterprise Platinum Edition instance.
-        :param _builtins.str remark: This attribute is a concise description of instance.
+        :param _builtins.str http_internal_endpoint: (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+        :param _builtins.str http_internet_endpoint: (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+        :param _builtins.str http_internet_secure_endpoint: (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+        :param _builtins.str id: (String) ID of the instance.
+        :param _builtins.bool independent_naming: (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+        :param _builtins.str instance_id: (String) ID of the instance.
+        :param _builtins.str instance_name: (String) Name of the instance.
+        :param _builtins.int instance_status: (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        :param _builtins.int instance_type: (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        :param _builtins.str release_time: (String) The automatic release time of an Enterprise Platinum Edition instance.
+        :param _builtins.str remark: (String) This attribute is a concise description of instance.
         :param _builtins.int status: The status of Ons instance. Valid values: `0` deploying, `2` arrears, `5` running, `7` upgrading.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the Ons instance.
-        :param _builtins.str tcp_endpoint: The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+        :param _builtins.str tcp_endpoint: (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
         """
         pulumi.set(__self__, "http_internal_endpoint", http_internal_endpoint)
         pulumi.set(__self__, "http_internet_endpoint", http_internet_endpoint)
@@ -809,7 +932,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="httpInternalEndpoint")
     def http_internal_endpoint(self) -> _builtins.str:
         """
-        The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+        (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
         """
         return pulumi.get(self, "http_internal_endpoint")
 
@@ -817,7 +940,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="httpInternetEndpoint")
     def http_internet_endpoint(self) -> _builtins.str:
         """
-        The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+        (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
         """
         return pulumi.get(self, "http_internet_endpoint")
 
@@ -825,7 +948,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="httpInternetSecureEndpoint")
     def http_internet_secure_endpoint(self) -> _builtins.str:
         """
-        The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+        (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
         """
         return pulumi.get(self, "http_internet_secure_endpoint")
 
@@ -833,7 +956,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -841,7 +964,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="independentNaming")
     def independent_naming(self) -> _builtins.bool:
         """
-        Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+        (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
         """
         return pulumi.get(self, "independent_naming")
 
@@ -849,7 +972,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -857,7 +980,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        Name of the instance.
+        (String) Name of the instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -865,7 +988,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceStatus")
     def instance_status(self) -> _builtins.int:
         """
-        The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
         """
         return pulumi.get(self, "instance_status")
 
@@ -873,7 +996,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.int:
         """
-        The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+        (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
         """
         return pulumi.get(self, "instance_type")
 
@@ -881,7 +1004,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="releaseTime")
     def release_time(self) -> _builtins.str:
         """
-        The automatic release time of an Enterprise Platinum Edition instance.
+        (String) The automatic release time of an Enterprise Platinum Edition instance.
         """
         return pulumi.get(self, "release_time")
 
@@ -889,7 +1012,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        This attribute is a concise description of instance.
+        (String) This attribute is a concise description of instance.
         """
         return pulumi.get(self, "remark")
 
@@ -913,9 +1036,422 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="tcpEndpoint")
     def tcp_endpoint(self) -> _builtins.str:
         """
-        The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+        (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
         """
         return pulumi.get(self, "tcp_endpoint")
+
+
+@pulumi.output_type
+class GetRocketMQInstancesInstanceResult(dict):
+    def __init__(__self__, *,
+                 commodity_code: _builtins.str,
+                 create_time: _builtins.str,
+                 expire_time: _builtins.str,
+                 group_count: _builtins.int,
+                 instance_id: _builtins.str,
+                 instance_name: _builtins.str,
+                 payment_type: _builtins.str,
+                 product_infos: Sequence['outputs.GetRocketMQInstancesInstanceProductInfoResult'],
+                 region_id: _builtins.str,
+                 release_time: _builtins.str,
+                 remark: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 series_code: _builtins.str,
+                 service_code: _builtins.str,
+                 start_time: _builtins.str,
+                 status: _builtins.str,
+                 sub_series_code: _builtins.str,
+                 tags: Sequence['outputs.GetRocketMQInstancesInstanceTagResult'],
+                 topic_count: _builtins.int,
+                 update_time: _builtins.str,
+                 user_id: _builtins.str):
+        """
+        :param _builtins.str commodity_code: (String) The commodity code of the instance.
+        :param _builtins.str create_time: (String) The time when the instance was created.
+        :param _builtins.str expire_time: (String) The time when the instance expires.
+        :param _builtins.int group_count: (Int) The number of consumer groups in the instance.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str payment_type: (String) The payment type of the instance. Valid values: `Subscription` and `PayAsYouGo`.
+        :param Sequence['GetRocketMQInstancesInstanceProductInfoArgs'] product_infos: (List) A list with one element that contains the product information of the instance.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str release_time: (String) The time when the instance was released.
+        :param _builtins.str remark: (String) The remark of the instance.
+        :param _builtins.str resource_group_id: The ID of the resource group that the instances belong to. The value is sent to the server as `resourceGroupId` and is also applied on the provider side.
+        :param _builtins.str series_code: (String) The series code of the instance.
+        :param _builtins.str service_code: (String) The service code of the instance.
+        :param _builtins.str start_time: (String) The time when the instance was started.
+        :param _builtins.str status: (String) The status of the instance. Valid values: `CREATING`, `CHANGING`, `RUNNING`, `STOPPED` and `RELEASED`.
+        :param _builtins.str sub_series_code: (String) The sub-series code of the instance. Valid values: `cluster_ha` (cluster high-availability), `single_node` (single node) and `serverless` (serverless).
+        :param Sequence['GetRocketMQInstancesInstanceTagArgs'] tags: A map of tags assigned to the instances. An instance must carry every configured tag to be returned.
+        :param _builtins.int topic_count: (Int) The number of topics in the instance.
+        :param _builtins.str update_time: (String) The time when the instance was last updated.
+        :param _builtins.str user_id: (String) The ID of the user that owns the instance.
+        """
+        pulumi.set(__self__, "commodity_code", commodity_code)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "expire_time", expire_time)
+        pulumi.set(__self__, "group_count", group_count)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_name", instance_name)
+        pulumi.set(__self__, "payment_type", payment_type)
+        pulumi.set(__self__, "product_infos", product_infos)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "release_time", release_time)
+        pulumi.set(__self__, "remark", remark)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "series_code", series_code)
+        pulumi.set(__self__, "service_code", service_code)
+        pulumi.set(__self__, "start_time", start_time)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "sub_series_code", sub_series_code)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "topic_count", topic_count)
+        pulumi.set(__self__, "update_time", update_time)
+        pulumi.set(__self__, "user_id", user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="commodityCode")
+    def commodity_code(self) -> _builtins.str:
+        """
+        (String) The commodity code of the instance.
+        """
+        return pulumi.get(self, "commodity_code")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The time when the instance was created.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="expireTime")
+    def expire_time(self) -> _builtins.str:
+        """
+        (String) The time when the instance expires.
+        """
+        return pulumi.get(self, "expire_time")
+
+    @_builtins.property
+    @pulumi.getter(name="groupCount")
+    def group_count(self) -> _builtins.int:
+        """
+        (Int) The number of consumer groups in the instance.
+        """
+        return pulumi.get(self, "group_count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceName")
+    def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of the instance.
+        """
+        return pulumi.get(self, "instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="paymentType")
+    def payment_type(self) -> _builtins.str:
+        """
+        (String) The payment type of the instance. Valid values: `Subscription` and `PayAsYouGo`.
+        """
+        return pulumi.get(self, "payment_type")
+
+    @_builtins.property
+    @pulumi.getter(name="productInfos")
+    def product_infos(self) -> Sequence['outputs.GetRocketMQInstancesInstanceProductInfoResult']:
+        """
+        (List) A list with one element that contains the product information of the instance.
+        """
+        return pulumi.get(self, "product_infos")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the instance.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseTime")
+    def release_time(self) -> _builtins.str:
+        """
+        (String) The time when the instance was released.
+        """
+        return pulumi.get(self, "release_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> _builtins.str:
+        """
+        (String) The remark of the instance.
+        """
+        return pulumi.get(self, "remark")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        The ID of the resource group that the instances belong to. The value is sent to the server as `resourceGroupId` and is also applied on the provider side.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="seriesCode")
+    def series_code(self) -> _builtins.str:
+        """
+        (String) The series code of the instance.
+        """
+        return pulumi.get(self, "series_code")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCode")
+    def service_code(self) -> _builtins.str:
+        """
+        (String) The service code of the instance.
+        """
+        return pulumi.get(self, "service_code")
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> _builtins.str:
+        """
+        (String) The time when the instance was started.
+        """
+        return pulumi.get(self, "start_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the instance. Valid values: `CREATING`, `CHANGING`, `RUNNING`, `STOPPED` and `RELEASED`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="subSeriesCode")
+    def sub_series_code(self) -> _builtins.str:
+        """
+        (String) The sub-series code of the instance. Valid values: `cluster_ha` (cluster high-availability), `single_node` (single node) and `serverless` (serverless).
+        """
+        return pulumi.get(self, "sub_series_code")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetRocketMQInstancesInstanceTagResult']:
+        """
+        A map of tags assigned to the instances. An instance must carry every configured tag to be returned.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="topicCount")
+    def topic_count(self) -> _builtins.int:
+        """
+        (Int) The number of topics in the instance.
+        """
+        return pulumi.get(self, "topic_count")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (String) The time when the instance was last updated.
+        """
+        return pulumi.get(self, "update_time")
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> _builtins.str:
+        """
+        (String) The ID of the user that owns the instance.
+        """
+        return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class GetRocketMQInstancesInstanceProductInfoResult(dict):
+    def __init__(__self__, *,
+                 capacity_type: _builtins.str,
+                 trace_on: _builtins.bool):
+        """
+        :param _builtins.str capacity_type: (String) The capacity mode of the instance. Valid values: `provisioned` (reserved capacity plus elastic capacity) and `ondemand` (pay-as-you-go).
+        :param _builtins.bool trace_on: (Bool) Whether the message trace feature is enabled.
+        """
+        pulumi.set(__self__, "capacity_type", capacity_type)
+        pulumi.set(__self__, "trace_on", trace_on)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityType")
+    def capacity_type(self) -> _builtins.str:
+        """
+        (String) The capacity mode of the instance. Valid values: `provisioned` (reserved capacity plus elastic capacity) and `ondemand` (pay-as-you-go).
+        """
+        return pulumi.get(self, "capacity_type")
+
+    @_builtins.property
+    @pulumi.getter(name="traceOn")
+    def trace_on(self) -> _builtins.bool:
+        """
+        (Bool) Whether the message trace feature is enabled.
+        """
+        return pulumi.get(self, "trace_on")
+
+
+@pulumi.output_type
+class GetRocketMQInstancesInstanceTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: (String) The key of the tag.
+        :param _builtins.str value: (String) The value of the tag.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        (String) The key of the tag.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (String) The value of the tag.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetRocketMQTopicsTopicResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 instance_id: _builtins.str,
+                 lite_topic_expiration: _builtins.int,
+                 max_send_tps: _builtins.int,
+                 message_type: _builtins.str,
+                 region_id: _builtins.str,
+                 remark: _builtins.str,
+                 status: _builtins.str,
+                 topic_name: _builtins.str,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str create_time: (String) The time when the topic was created.
+        :param _builtins.str instance_id: The ID of the RocketMQ 5.0 instance.
+        :param _builtins.int lite_topic_expiration: (Int) The expiration time of the lite topic. Unit: minutes.
+        :param _builtins.int max_send_tps: (Int) The maximum send TPS of the topic.
+        :param _builtins.str message_type: (String) The message type of the topic. Valid values: `NORMAL`, `FIFO`, `DELAY` and `TRANSACTION`.
+        :param _builtins.str region_id: (String) The region ID of the topic.
+        :param _builtins.str remark: (String) The remark of the topic.
+        :param _builtins.str status: (String) The status of the topic. Valid values: `CREATING` and `RUNNING`.
+        :param _builtins.str topic_name: (String) The name of the topic.
+        :param _builtins.str update_time: (String) The time when the topic was last updated.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "lite_topic_expiration", lite_topic_expiration)
+        pulumi.set(__self__, "max_send_tps", max_send_tps)
+        pulumi.set(__self__, "message_type", message_type)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "remark", remark)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "topic_name", topic_name)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The time when the topic was created.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the RocketMQ 5.0 instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="liteTopicExpiration")
+    def lite_topic_expiration(self) -> _builtins.int:
+        """
+        (Int) The expiration time of the lite topic. Unit: minutes.
+        """
+        return pulumi.get(self, "lite_topic_expiration")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSendTps")
+    def max_send_tps(self) -> _builtins.int:
+        """
+        (Int) The maximum send TPS of the topic.
+        """
+        return pulumi.get(self, "max_send_tps")
+
+    @_builtins.property
+    @pulumi.getter(name="messageType")
+    def message_type(self) -> _builtins.str:
+        """
+        (String) The message type of the topic. Valid values: `NORMAL`, `FIFO`, `DELAY` and `TRANSACTION`.
+        """
+        return pulumi.get(self, "message_type")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the topic.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> _builtins.str:
+        """
+        (String) The remark of the topic.
+        """
+        return pulumi.get(self, "remark")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the topic. Valid values: `CREATING` and `RUNNING`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="topicName")
+    def topic_name(self) -> _builtins.str:
+        """
+        (String) The name of the topic.
+        """
+        return pulumi.get(self, "topic_name")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (String) The time when the topic was last updated.
+        """
+        return pulumi.get(self, "update_time")
 
 
 @pulumi.output_type
@@ -934,18 +1470,18 @@ class GetTopicsTopicResult(dict):
                  topic: _builtins.str,
                  topic_name: _builtins.str):
         """
-        :param _builtins.str id: The id of the topic.
-        :param _builtins.bool independent_naming: Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        :param _builtins.str id: (String) The id of the topic.
+        :param _builtins.bool independent_naming: (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         :param _builtins.str instance_id: ID of the ONS Instance that owns the topics.
-        :param _builtins.int message_type: The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
-        :param _builtins.str owner: The ID of the topic owner, which is the Alibaba Cloud UID.
-        :param _builtins.int perm: This attribute is used to set the read-write mode for the topic.
-        :param _builtins.int relation: The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
-        :param _builtins.str relation_name: The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
-        :param _builtins.str remark: Remark of the topic.
+        :param _builtins.int message_type: (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        :param _builtins.str owner: (String) The ID of the topic owner, which is the Alibaba Cloud UID.
+        :param _builtins.int perm: (Int) This attribute is used to set the read-write mode for the topic.
+        :param _builtins.int relation: (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        :param _builtins.str relation_name: (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+        :param _builtins.str remark: (String) Remark of the topic.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the Ons instance.
-        :param _builtins.str topic: The name of the topic.
-        :param _builtins.str topic_name: The name of the topic.
+        :param _builtins.str topic: (String) The name of the topic.
+        :param _builtins.str topic_name: (String) The name of the topic.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "independent_naming", independent_naming)
@@ -964,7 +1500,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the topic.
+        (String) The id of the topic.
         """
         return pulumi.get(self, "id")
 
@@ -972,7 +1508,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="independentNaming")
     def independent_naming(self) -> _builtins.bool:
         """
-        Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         """
         return pulumi.get(self, "independent_naming")
 
@@ -988,7 +1524,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="messageType")
     def message_type(self) -> _builtins.int:
         """
-        The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         """
         return pulumi.get(self, "message_type")
 
@@ -996,7 +1532,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        The ID of the topic owner, which is the Alibaba Cloud UID.
+        (String) The ID of the topic owner, which is the Alibaba Cloud UID.
         """
         return pulumi.get(self, "owner")
 
@@ -1004,7 +1540,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def perm(self) -> _builtins.int:
         """
-        This attribute is used to set the read-write mode for the topic.
+        (Int) This attribute is used to set the read-write mode for the topic.
         """
         return pulumi.get(self, "perm")
 
@@ -1012,7 +1548,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.int:
         """
-        The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         """
         return pulumi.get(self, "relation")
 
@@ -1020,7 +1556,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="relationName")
     def relation_name(self) -> _builtins.str:
         """
-        The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+        (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
         """
         return pulumi.get(self, "relation_name")
 
@@ -1028,7 +1564,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        Remark of the topic.
+        (String) Remark of the topic.
         """
         return pulumi.get(self, "remark")
 
@@ -1044,7 +1580,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter
     def topic(self) -> _builtins.str:
         """
-        The name of the topic.
+        (String) The name of the topic.
         """
         return pulumi.get(self, "topic")
 
@@ -1052,7 +1588,7 @@ class GetTopicsTopicResult(dict):
     @pulumi.getter(name="topicName")
     def topic_name(self) -> _builtins.str:
         """
-        The name of the topic.
+        (String) The name of the topic.
         """
         return pulumi.get(self, "topic_name")
 

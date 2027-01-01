@@ -71,7 +71,7 @@ class GetBasicAcceleratorsResult:
     @pulumi.getter
     def accelerators(self) -> Sequence['outputs.GetBasicAcceleratorsAcceleratorResult']:
         """
-        A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+        A list of Global Accelerator Basic Accelerators.
         """
         return pulumi.get(self, "accelerators")
 
@@ -79,7 +79,7 @@ class GetBasicAcceleratorsResult:
     @pulumi.getter(name="bandwidthBillingType")
     def bandwidth_billing_type(self) -> Optional[_builtins.str]:
         """
-        The bandwidth billing method.
+        (String) The bandwidth billing method.
         """
         return pulumi.get(self, "bandwidth_billing_type")
 
@@ -105,7 +105,7 @@ class GetBasicAcceleratorsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Global Accelerator Basic Accelerator names.
+        (List) A list of Global Accelerator Basic Accelerator names.
         """
         return pulumi.get(self, "names")
 
@@ -128,7 +128,7 @@ class GetBasicAcceleratorsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Global Accelerator Basic Accelerator instance.
+        (String) The status of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "status")
 
@@ -187,7 +187,7 @@ def get_basic_accelerators(accelerator_id: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] ids: A list of Global Accelerator Basic Accelerator IDs.
     :param _builtins.str name_regex: A regex string to filter results by Global Accelerator Basic Accelerator name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
     """
     __args__ = dict()
     __args__['acceleratorId'] = accelerator_id
@@ -248,7 +248,7 @@ def get_basic_accelerators_output(accelerator_id: pulumi.Input[Optional[_builtin
     :param Sequence[_builtins.str] ids: A list of Global Accelerator Basic Accelerator IDs.
     :param _builtins.str name_regex: A regex string to filter results by Global Accelerator Basic Accelerator name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+    :param _builtins.str status: The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
     """
     __args__ = dict()
     __args__['acceleratorId'] = accelerator_id

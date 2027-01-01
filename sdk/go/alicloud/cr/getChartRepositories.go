@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.149.0+.
+// > **NOTE:** Available since v1.149.0+.
 //
 // ## Example Usage
 //
@@ -59,7 +59,7 @@ func GetChartRepositories(ctx *pulumi.Context, args *GetChartRepositoriesArgs, o
 
 // A collection of arguments for invoking getChartRepositories.
 type GetChartRepositoriesArgs struct {
-	// A list of matched Container Registry Enterprise Edition repositories.
+	// A list of Chart Repository IDs.
 	Ids []string `pulumi:"ids"`
 	// InstanceId.
 	InstanceId string `pulumi:"instanceId"`
@@ -72,12 +72,16 @@ type GetChartRepositoriesArgs struct {
 // A collection of values returned by getChartRepositories.
 type GetChartRepositoriesResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id           string                           `pulumi:"id"`
-	Ids          []string                         `pulumi:"ids"`
-	InstanceId   string                           `pulumi:"instanceId"`
-	NameRegex    *string                          `pulumi:"nameRegex"`
-	Names        []string                         `pulumi:"names"`
-	OutputFile   *string                          `pulumi:"outputFile"`
+	Id string `pulumi:"id"`
+	// (List) A list of matched Container Registry Enterprise Edition repositories.
+	Ids []string `pulumi:"ids"`
+	// (String) The ID of the Container Registry instance.
+	InstanceId string  `pulumi:"instanceId"`
+	NameRegex  *string `pulumi:"nameRegex"`
+	// (List) A list of repository names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Cr Chart Repositories.
 	Repositories []GetChartRepositoriesRepository `pulumi:"repositories"`
 }
 
@@ -88,7 +92,7 @@ func GetChartRepositoriesOutput(ctx *pulumi.Context, args GetChartRepositoriesOu
 
 // A collection of arguments for invoking getChartRepositories.
 type GetChartRepositoriesOutputArgs struct {
-	// A list of matched Container Registry Enterprise Edition repositories.
+	// A list of Chart Repository IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// InstanceId.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -122,10 +126,12 @@ func (o GetChartRepositoriesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (List) A list of matched Container Registry Enterprise Edition repositories.
 func (o GetChartRepositoriesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of the Container Registry instance.
 func (o GetChartRepositoriesResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -134,6 +140,7 @@ func (o GetChartRepositoriesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of repository names.
 func (o GetChartRepositoriesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -142,6 +149,7 @@ func (o GetChartRepositoriesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Cr Chart Repositories.
 func (o GetChartRepositoriesResultOutput) Repositories() GetChartRepositoriesRepositoryArrayOutput {
 	return o.ApplyT(func(v GetChartRepositoriesResult) []GetChartRepositoriesRepository { return v.Repositories }).(GetChartRepositoriesRepositoryArrayOutput)
 }

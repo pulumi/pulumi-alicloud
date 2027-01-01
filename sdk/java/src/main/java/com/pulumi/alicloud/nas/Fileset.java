@@ -109,14 +109,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nas/fileset:Fileset")
 public class Fileset extends com.pulumi.resources.CustomResource {
     /**
-     * The time when Fileset was created.
+     * (String) The time when Fileset was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when Fileset was created.
+     * @return (String) The time when Fileset was created.
      * 
      */
     public Output<String> createTime() {
@@ -197,28 +197,28 @@ public class Fileset extends com.pulumi.resources.CustomResource {
         return this.fileSystemPath;
     }
     /**
-     * Fileset ID
+     * (String) Fileset ID
      * 
      */
     @Export(name="filesetId", refs={String.class}, tree="[0]")
     private Output<String> filesetId;
 
     /**
-     * @return Fileset ID
+     * @return (String) Fileset ID
      * 
      */
     public Output<String> filesetId() {
         return this.filesetId;
     }
     /**
-     * The status of Fileset. Includes:
+     * (String) The status of Fileset. Includes:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Fileset. Includes:
+     * @return (String) The status of Fileset. Includes:
      * 
      */
     public Output<String> status() {

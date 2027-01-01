@@ -83,8 +83,7 @@ namespace Pulumi.AliCloud.MaxCompute
     public partial class Role : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Policy Authorization
-        /// Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        /// Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/&lt;project&gt;/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         /// </summary>
         [Output("policy")]
         public Output<string?> Policy { get; private set; } = null!;
@@ -104,7 +103,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<string> RoleName { get; private set; } = null!;
 
         /// <summary>
-        /// Role type Valid values: admin/resource
+        /// Role type Valid values: `Admin`/`Resource`
         /// 
         /// &gt; **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         /// </summary>
@@ -158,8 +157,7 @@ namespace Pulumi.AliCloud.MaxCompute
     public sealed class RoleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Policy Authorization
-        /// Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        /// Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/&lt;project&gt;/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
@@ -179,7 +177,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string> RoleName { get; set; } = null!;
 
         /// <summary>
-        /// Role type Valid values: admin/resource
+        /// Role type Valid values: `Admin`/`Resource`
         /// 
         /// &gt; **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         /// </summary>
@@ -195,8 +193,7 @@ namespace Pulumi.AliCloud.MaxCompute
     public sealed class RoleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Policy Authorization
-        /// Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+        /// Policy authorization, as a JSON string. The policy contains a `Version` field (for example `"1"`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/&lt;project&gt;/tables/*`). For example: `{"Version":"1","Statement":[{"Effect":"Allow","Action":["odps:*"],"Resource":["acs:odps:*:projects/project_name/authorization/roles"]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
@@ -216,7 +213,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? RoleName { get; set; }
 
         /// <summary>
-        /// Role type Valid values: admin/resource
+        /// Role type Valid values: `Admin`/`Resource`
         /// 
         /// &gt; **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
         /// </summary>

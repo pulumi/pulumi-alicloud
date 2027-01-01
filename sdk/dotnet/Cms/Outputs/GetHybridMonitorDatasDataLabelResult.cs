@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetHybridMonitorDatasDataLabelResult
     {
         /// <summary>
-        /// Label key.
+        /// (String) Label key.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Label value.
+        /// (String) Label value.
         /// </summary>
         public readonly string Value;
 

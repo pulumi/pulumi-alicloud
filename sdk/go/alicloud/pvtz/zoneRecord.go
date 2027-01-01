@@ -16,6 +16,8 @@ import (
 //
 // > **NOTE:** Terraform will auto Create a Private Zone Record while it uses `pvtz.ZoneRecord` to build a Private Zone Record resource.
 //
+// > **NOTE:** Available since v1.13.0.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -33,7 +35,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			zone, err := pvtz.NewZone(ctx, "zone", &pvtz.ZoneArgs{
-//				ZoneName: pulumi.String("foo.test.com"),
+//				ZoneName: pulumi.String("terraform-example.com"),
 //			})
 //			if err != nil {
 //				return err
@@ -43,6 +45,42 @@ import (
 //				Rr:     pulumi.String("www"),
 //				Type:   pulumi.String("CNAME"),
 //				Value:  pulumi.String("bbb.test.com"),
+//				Ttl:    pulumi.Int(60),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// # AAAA (IPv6) Record
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/pvtz"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zone, err := pvtz.NewZone(ctx, "zone", &pvtz.ZoneArgs{
+//				ZoneName: pulumi.String("terraform-example-aaaa.com"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = pvtz.NewZoneRecord(ctx, "foo", &pvtz.ZoneRecordArgs{
+//				ZoneId: zone.ID(),
+//				Rr:     pulumi.String("www"),
+//				Type:   pulumi.String("AAAA"),
+//				Value:  pulumi.String("2001:db8::1"),
 //				Ttl:    pulumi.Int(60),
 //			})
 //			if err != nil {
@@ -68,26 +106,27 @@ type ZoneRecord struct {
 
 	// User language.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
 	Priority pulumi.IntPtrOutput `pulumi:"priority"`
-	// The Private Zone Record ID.
+	// (String) The Private Zone Record ID.
 	RecordId pulumi.StringOutput `pulumi:"recordId"`
 	// The remark of the Private Zone Record.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
-	// The resource record of the Private Zone Record.
+	// The resource record of the Private Zone Record. This parameter conflicts with `rr`.
 	//
 	// Deprecated: Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
 	ResourceRecord pulumi.StringOutput `pulumi:"resourceRecord"`
-	// The rr of the Private Zone Record.
+	// The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
 	Rr pulumi.StringOutput `pulumi:"rr"`
-	// Resolve record status. Value:
-	// - ENABLE: enable resolution.
-	// - DISABLE: pause parsing.
+	// Resolve record status. Default value: `ENABLE`. Supported values:
+	// - `ENABLE`: enable resolution.
+	// - `DISABLE`: pause parsing.
 	Status pulumi.StringPtrOutput `pulumi:"status"`
 	// The ttl of the Private Zone Record. Default to `60`.
 	Ttl pulumi.IntPtrOutput `pulumi:"ttl"`
-	// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
-	Type         pulumi.StringOutput    `pulumi:"type"`
+	// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+	Type pulumi.StringOutput `pulumi:"type"`
+	// The user client ip of the Private Zone Record.
 	UserClientIp pulumi.StringPtrOutput `pulumi:"userClientIp"`
 	// The value of the Private Zone Record.
 	Value pulumi.StringOutput `pulumi:"value"`
@@ -136,26 +175,27 @@ func GetZoneRecord(ctx *pulumi.Context,
 type zoneRecordState struct {
 	// User language.
 	Lang *string `pulumi:"lang"`
-	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
 	Priority *int `pulumi:"priority"`
-	// The Private Zone Record ID.
+	// (String) The Private Zone Record ID.
 	RecordId *string `pulumi:"recordId"`
 	// The remark of the Private Zone Record.
 	Remark *string `pulumi:"remark"`
-	// The resource record of the Private Zone Record.
+	// The resource record of the Private Zone Record. This parameter conflicts with `rr`.
 	//
 	// Deprecated: Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
 	ResourceRecord *string `pulumi:"resourceRecord"`
-	// The rr of the Private Zone Record.
+	// The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
 	Rr *string `pulumi:"rr"`
-	// Resolve record status. Value:
-	// - ENABLE: enable resolution.
-	// - DISABLE: pause parsing.
+	// Resolve record status. Default value: `ENABLE`. Supported values:
+	// - `ENABLE`: enable resolution.
+	// - `DISABLE`: pause parsing.
 	Status *string `pulumi:"status"`
 	// The ttl of the Private Zone Record. Default to `60`.
 	Ttl *int `pulumi:"ttl"`
-	// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
-	Type         *string `pulumi:"type"`
+	// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+	Type *string `pulumi:"type"`
+	// The user client ip of the Private Zone Record.
 	UserClientIp *string `pulumi:"userClientIp"`
 	// The value of the Private Zone Record.
 	Value *string `pulumi:"value"`
@@ -166,26 +206,27 @@ type zoneRecordState struct {
 type ZoneRecordState struct {
 	// User language.
 	Lang pulumi.StringPtrInput
-	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
 	Priority pulumi.IntPtrInput
-	// The Private Zone Record ID.
+	// (String) The Private Zone Record ID.
 	RecordId pulumi.StringPtrInput
 	// The remark of the Private Zone Record.
 	Remark pulumi.StringPtrInput
-	// The resource record of the Private Zone Record.
+	// The resource record of the Private Zone Record. This parameter conflicts with `rr`.
 	//
 	// Deprecated: Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
 	ResourceRecord pulumi.StringPtrInput
-	// The rr of the Private Zone Record.
+	// The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
 	Rr pulumi.StringPtrInput
-	// Resolve record status. Value:
-	// - ENABLE: enable resolution.
-	// - DISABLE: pause parsing.
+	// Resolve record status. Default value: `ENABLE`. Supported values:
+	// - `ENABLE`: enable resolution.
+	// - `DISABLE`: pause parsing.
 	Status pulumi.StringPtrInput
 	// The ttl of the Private Zone Record. Default to `60`.
 	Ttl pulumi.IntPtrInput
-	// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
-	Type         pulumi.StringPtrInput
+	// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+	Type pulumi.StringPtrInput
+	// The user client ip of the Private Zone Record.
 	UserClientIp pulumi.StringPtrInput
 	// The value of the Private Zone Record.
 	Value pulumi.StringPtrInput
@@ -206,24 +247,25 @@ func ZoneRecordExists(ctx *pulumi.Context,
 type zoneRecordArgs struct {
 	// User language.
 	Lang *string `pulumi:"lang"`
-	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
 	Priority *int `pulumi:"priority"`
 	// The remark of the Private Zone Record.
 	Remark *string `pulumi:"remark"`
-	// The resource record of the Private Zone Record.
+	// The resource record of the Private Zone Record. This parameter conflicts with `rr`.
 	//
 	// Deprecated: Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
 	ResourceRecord *string `pulumi:"resourceRecord"`
-	// The rr of the Private Zone Record.
+	// The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
 	Rr *string `pulumi:"rr"`
-	// Resolve record status. Value:
-	// - ENABLE: enable resolution.
-	// - DISABLE: pause parsing.
+	// Resolve record status. Default value: `ENABLE`. Supported values:
+	// - `ENABLE`: enable resolution.
+	// - `DISABLE`: pause parsing.
 	Status *string `pulumi:"status"`
 	// The ttl of the Private Zone Record. Default to `60`.
 	Ttl *int `pulumi:"ttl"`
-	// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
-	Type         string  `pulumi:"type"`
+	// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+	Type string `pulumi:"type"`
+	// The user client ip of the Private Zone Record.
 	UserClientIp *string `pulumi:"userClientIp"`
 	// The value of the Private Zone Record.
 	Value string `pulumi:"value"`
@@ -235,24 +277,25 @@ type zoneRecordArgs struct {
 type ZoneRecordArgs struct {
 	// User language.
 	Lang pulumi.StringPtrInput
-	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+	// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
 	Priority pulumi.IntPtrInput
 	// The remark of the Private Zone Record.
 	Remark pulumi.StringPtrInput
-	// The resource record of the Private Zone Record.
+	// The resource record of the Private Zone Record. This parameter conflicts with `rr`.
 	//
 	// Deprecated: Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
 	ResourceRecord pulumi.StringPtrInput
-	// The rr of the Private Zone Record.
+	// The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
 	Rr pulumi.StringPtrInput
-	// Resolve record status. Value:
-	// - ENABLE: enable resolution.
-	// - DISABLE: pause parsing.
+	// Resolve record status. Default value: `ENABLE`. Supported values:
+	// - `ENABLE`: enable resolution.
+	// - `DISABLE`: pause parsing.
 	Status pulumi.StringPtrInput
 	// The ttl of the Private Zone Record. Default to `60`.
 	Ttl pulumi.IntPtrInput
-	// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
-	Type         pulumi.StringInput
+	// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
+	Type pulumi.StringInput
+	// The user client ip of the Private Zone Record.
 	UserClientIp pulumi.StringPtrInput
 	// The value of the Private Zone Record.
 	Value pulumi.StringInput
@@ -352,12 +395,12 @@ func (o ZoneRecordOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: [1-99]. Default to 1.
+// The priority of the Private Zone Record. At present, only can "MX" record support it. Valid values: `1-99`. Default to `1`.
 func (o ZoneRecordOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.IntPtrOutput { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// The Private Zone Record ID.
+// (String) The Private Zone Record ID.
 func (o ZoneRecordOutput) RecordId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringOutput { return v.RecordId }).(pulumi.StringOutput)
 }
@@ -367,21 +410,21 @@ func (o ZoneRecordOutput) Remark() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringPtrOutput { return v.Remark }).(pulumi.StringPtrOutput)
 }
 
-// The resource record of the Private Zone Record.
+// The resource record of the Private Zone Record. This parameter conflicts with `rr`.
 //
 // Deprecated: Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.
 func (o ZoneRecordOutput) ResourceRecord() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringOutput { return v.ResourceRecord }).(pulumi.StringOutput)
 }
 
-// The rr of the Private Zone Record.
+// The rr of the Private Zone Record. This parameter conflicts with `resourceRecord`.
 func (o ZoneRecordOutput) Rr() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringOutput { return v.Rr }).(pulumi.StringOutput)
 }
 
-// Resolve record status. Value:
-// - ENABLE: enable resolution.
-// - DISABLE: pause parsing.
+// Resolve record status. Default value: `ENABLE`. Supported values:
+// - `ENABLE`: enable resolution.
+// - `DISABLE`: pause parsing.
 func (o ZoneRecordOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringPtrOutput { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -391,11 +434,12 @@ func (o ZoneRecordOutput) Ttl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.IntPtrOutput { return v.Ttl }).(pulumi.IntPtrOutput)
 }
 
-// The type of the Private Zone Record. Valid values: A, CNAME, TXT, MX, PTR, SRV.
+// The type of the Private Zone Record. Valid values: `A`, `AAAA`, `CNAME`, `MX`, `PTR`, `SRV`, `TXT`.
 func (o ZoneRecordOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
+// The user client ip of the Private Zone Record.
 func (o ZoneRecordOutput) UserClientIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZoneRecord) pulumi.StringPtrOutput { return v.UserClientIp }).(pulumi.StringPtrOutput)
 }

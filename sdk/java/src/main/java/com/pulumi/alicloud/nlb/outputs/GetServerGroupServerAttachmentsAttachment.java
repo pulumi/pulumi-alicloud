@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupServerAttachmentsAttachment {
     /**
-     * @return The description of the backend server.
+     * @return (String) The description of the backend server.
      * 
      */
     private String description;
     /**
-     * @return The ID of the server group. The value is formulated as `&lt;server_group_id&gt;:&lt;server_id&gt;:&lt;server_type&gt;:&lt;port&gt;`.
+     * @return (String) The ID of the server group. The value is formulated as `&lt;server_group_id&gt;:&lt;server_id&gt;:&lt;server_type&gt;:&lt;port&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The port used by the backend server.
+     * @return (Int) The port used by the backend server.
      * 
      */
     private Integer port;
@@ -32,53 +32,53 @@ public final class GetServerGroupServerAttachmentsAttachment {
      */
     private String serverGroupId;
     /**
-     * @return The ID of the server.
+     * @return (String) The ID of the server.
      * 
      */
     private String serverId;
     /**
-     * @return The IP address of the backend server.
+     * @return (String) The IP address of the backend server.
      * 
      */
     private String serverIp;
     /**
-     * @return The type of the backend server.
+     * @return (String) The type of the backend server.
      * 
      */
     private String serverType;
     /**
-     * @return Indicates the status of the backend server.
+     * @return (String) Indicates the status of the backend server.
      * 
      */
     private String status;
     /**
-     * @return The weight of the backend server.
+     * @return (Int) The weight of the backend server.
      * 
      */
     private Integer weight;
     /**
-     * @return The zone ID of the server.
+     * @return (String) The zone ID of the server.
      * 
      */
     private String zoneId;
 
     private GetServerGroupServerAttachmentsAttachment() {}
     /**
-     * @return The description of the backend server.
+     * @return (String) The description of the backend server.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the server group. The value is formulated as `&lt;server_group_id&gt;:&lt;server_id&gt;:&lt;server_type&gt;:&lt;port&gt;`.
+     * @return (String) The ID of the server group. The value is formulated as `&lt;server_group_id&gt;:&lt;server_id&gt;:&lt;server_type&gt;:&lt;port&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The port used by the backend server.
+     * @return (Int) The port used by the backend server.
      * 
      */
     public Integer port() {
@@ -92,42 +92,42 @@ public final class GetServerGroupServerAttachmentsAttachment {
         return this.serverGroupId;
     }
     /**
-     * @return The ID of the server.
+     * @return (String) The ID of the server.
      * 
      */
     public String serverId() {
         return this.serverId;
     }
     /**
-     * @return The IP address of the backend server.
+     * @return (String) The IP address of the backend server.
      * 
      */
     public String serverIp() {
         return this.serverIp;
     }
     /**
-     * @return The type of the backend server.
+     * @return (String) The type of the backend server.
      * 
      */
     public String serverType() {
         return this.serverType;
     }
     /**
-     * @return Indicates the status of the backend server.
+     * @return (String) Indicates the status of the backend server.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The weight of the backend server.
+     * @return (Int) The weight of the backend server.
      * 
      */
     public Integer weight() {
         return this.weight;
     }
     /**
-     * @return The zone ID of the server.
+     * @return (String) The zone ID of the server.
      * 
      */
     public String zoneId() {

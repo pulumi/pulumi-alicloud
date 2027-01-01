@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetCommonBandwidthPackagesPackageResult
     {
         /// <summary>
-        /// The peak bandwidth of the Internet Shared Bandwidth instance.
+        /// (String) The peak bandwidth of the Internet Shared Bandwidth instance.
         /// </summary>
         public readonly string Bandwidth;
         /// <summary>
-        /// The resource ID of bandwidth package.
+        /// (String) The resource ID of bandwidth package.
         /// </summary>
         public readonly string BandwidthPackageId;
         /// <summary>
@@ -26,67 +26,67 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string BandwidthPackageName;
         /// <summary>
-        /// The business status of the Common Bandwidth Package instance.
+        /// (String) The business status of the Common Bandwidth Package instance.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// The deletion protection of bandwidth package.
+        /// (Bool) The deletion protection of bandwidth package.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>
-        /// The description of the Common Bandwidth Package instance.
+        /// (String) The description of the Common Bandwidth Package instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The expired time of bandwidth package.
+        /// (String) The expired time of bandwidth package.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// Is has reservation data.
+        /// (Bool) Is has reservation data.
         /// </summary>
         public readonly bool HasReservationData;
         /// <summary>
-        /// ID of the Common Bandwidth Package.
+        /// (String) ID of the Common Bandwidth Package.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The internet charge type of bandwidth package.
+        /// (String) The internet charge type of bandwidth package.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// ISP of the Common Bandwidth Package.
+        /// (String) ISP of the Common Bandwidth Package.
         /// </summary>
         public readonly string Isp;
         /// <summary>
-        /// Name of the Common Bandwidth Package.
+        /// (String) Name of the Common Bandwidth Package.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The payment type of bandwidth package.
+        /// (String) The payment type of bandwidth package.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Public ip addresses that in the Common Bandwidth Pakcage.
+        /// The `PublicIpAddresses` mapping.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCommonBandwidthPackagesPackagePublicIpAddressResult> PublicIpAddresses;
         /// <summary>
-        /// The ratio of bandwidth package.
+        /// (Int) The ratio of bandwidth package.
         /// </summary>
         public readonly int Ratio;
         /// <summary>
-        /// The active time of reservation.
+        /// (String) The active time of reservation.
         /// </summary>
         public readonly string ReservationActiveTime;
         /// <summary>
-        /// The bandwidth of reservation.
+        /// (String) The bandwidth of reservation.
         /// </summary>
         public readonly string ReservationBandwidth;
         /// <summary>
-        /// The charge type of reservation internet.
+        /// (String) The charge type of reservation internet.
         /// </summary>
         public readonly string ReservationInternetChargeType;
         /// <summary>
-        /// The type of reservation order.
+        /// (String) The type of reservation order.
         /// </summary>
         public readonly string ReservationOrderType;
         /// <summary>
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The service managed.
+        /// (Int) The service managed.
         /// </summary>
         public readonly int ServiceManaged;
         /// <summary>

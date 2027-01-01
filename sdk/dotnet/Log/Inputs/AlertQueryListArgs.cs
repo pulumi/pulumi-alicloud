@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Log.Inputs
         public Input<string>? Logstore { get; set; }
 
         /// <summary>
-        /// default disable, whether to use power sql. support auto, enable, disable.
+        /// default disable, whether to use power sql. support auto, enable, disable. Valid values: `Auto`, `Enable`, `Disable`.
         /// </summary>
         [Input("powerSqlMode")]
         public Input<string>? PowerSqlMode { get; set; }

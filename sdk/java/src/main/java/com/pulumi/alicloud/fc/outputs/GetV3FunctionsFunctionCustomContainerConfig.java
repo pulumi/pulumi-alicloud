@@ -21,22 +21,22 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      */
     private GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo;
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+     * @return (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
      * 
      */
     private String accelerationType;
     /**
-     * @return ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+     * @return (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
      * 
      */
     private String acrInstanceId;
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     private List<String> commands;
     /**
-     * @return Container start command.
+     * @return (List) Container start command.
      * 
      */
     private List<String> entrypoints;
@@ -46,12 +46,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      */
     private GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig;
     /**
-     * @return The container Image address.
+     * @return (String) The container Image address.
      * 
      */
     private String image;
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     private Integer port;
@@ -61,7 +61,7 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      */
     private List<GetV3FunctionsFunctionCustomContainerConfigRegistryConfig> registryConfigs;
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     private String resolvedImageUri;
@@ -75,28 +75,28 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         return this.accelerationInfo;
     }
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+     * @return (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
      * 
      */
     public String accelerationType() {
         return this.accelerationType;
     }
     /**
-     * @return ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+     * @return (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
      * 
      */
     public String acrInstanceId() {
         return this.acrInstanceId;
     }
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return Container start command.
+     * @return (List) Container start command.
      * 
      */
     public List<String> entrypoints() {
@@ -110,14 +110,14 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         return this.healthCheckConfig;
     }
     /**
-     * @return The container Image address.
+     * @return (String) The container Image address.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     public Integer port() {
@@ -131,7 +131,7 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         return this.registryConfigs;
     }
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     public String resolvedImageUri() {

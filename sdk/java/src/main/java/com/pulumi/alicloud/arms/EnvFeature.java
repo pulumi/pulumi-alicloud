@@ -218,28 +218,28 @@ public class EnvFeature extends com.pulumi.resources.CustomResource {
         return this.featureVersion;
     }
     /**
-     * Namespace.
+     * (String) Namespace.
      * 
      */
     @Export(name="namespace", refs={String.class}, tree="[0]")
     private Output<String> namespace;
 
     /**
-     * @return Namespace.
+     * @return (String) Namespace.
      * 
      */
     public Output<String> namespace() {
         return this.namespace;
     }
     /**
-     * Status.
+     * (String) Status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status.
+     * @return (String) Status.
      * 
      */
     public Output<String> status() {

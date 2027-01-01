@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Mns
         /// 
         /// For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
         /// 
-        /// &gt; **NOTE:** Deprecated since v1.252.0.
+        /// &gt; **DEPRECATED:** Deprecated since v1.252.0.
         /// 
         /// &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
         /// 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Mns
         /// 
         /// For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
         /// 
-        /// &gt; **NOTE:** Deprecated since v1.252.0.
+        /// &gt; **DEPRECATED:** Deprecated since v1.252.0.
         /// 
         /// &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Mns
         /// 
         /// For information about MNS and how to use it, see [What is MNS](https://www.alibabacloud.com/help/en/product/27412.htm).
         /// 
-        /// &gt; **NOTE:** Deprecated since v1.252.0.
+        /// &gt; **DEPRECATED:** Deprecated since v1.252.0.
         /// 
         /// &gt; **DEPRECATED:**  This datasource has been deprecated from version `1.252.0`. Please use new resource alicloud_message_service_service.
         /// 
@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.Mns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

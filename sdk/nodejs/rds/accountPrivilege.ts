@@ -127,11 +127,11 @@ export class AccountPrivilege extends pulumi.CustomResource {
     /**
      * The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to "ReadOnly".
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      */
     declare public readonly privilege: pulumi.Output<string | undefined>;
 
@@ -192,11 +192,11 @@ export interface AccountPrivilegeState {
     /**
      * The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to "ReadOnly".
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      */
     privilege?: pulumi.Input<string | undefined>;
 }
@@ -220,11 +220,11 @@ export interface AccountPrivilegeArgs {
     /**
      * The privilege of one account access database. Valid values:
      * - ReadOnly: This value is only for MySQL, MariaDB and SQL Server
-     * - ReadWrite: This value is only for MySQL, MariaDB and SQL Server
-     * - DDLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DMLOnly: (Available in 1.64.0+) This value is only for MySQL and MariaDB
-     * - DBOwner: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
-     *   Default to "ReadOnly".
+     * - `ReadWrite`: This value is only for MySQL, MariaDB and SQL Server
+     * - `DDLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DMLOnly`: (Available in 1.64.0+) This value is only for MySQL and MariaDB
+     * - `DBOwner`: (Available in 1.64.0+) This value is only for SQL Server and PostgreSQL.
+     *   Default to `ReadOnly`.
      */
     privilege?: pulumi.Input<string | undefined>;
 }

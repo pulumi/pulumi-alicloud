@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventRulesRuleEventPatternResult
     {
         /// <summary>
-        /// The list of event types.
+        /// (List) The list of event types.
         /// </summary>
         public readonly ImmutableArray<string> EventTypeLists;
         /// <summary>
@@ -22,19 +22,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEventRulesRuleEventPatternKeywordFilterResult> KeywordFilters;
         /// <summary>
-        /// The list of event levels.
+        /// (List) The list of event levels.
         /// </summary>
         public readonly ImmutableArray<string> LevelLists;
         /// <summary>
-        /// The list of event names.
+        /// (List) The list of event names.
         /// </summary>
         public readonly ImmutableArray<string> NameLists;
         /// <summary>
-        /// The type of the cloud service.
+        /// (String) The type of the cloud service.
         /// </summary>
         public readonly string Product;
         /// <summary>
-        /// The SQL condition that is used to filter events.
+        /// (String) The SQL condition that is used to filter events.
         /// </summary>
         public readonly string SqlFilter;
 

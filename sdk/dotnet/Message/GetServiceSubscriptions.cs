@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Message
         /// <summary>
         /// This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Message
         /// <summary>
         /// This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Message
         /// <summary>
         /// This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -244,22 +244,22 @@ namespace Pulumi.AliCloud.Message
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Subscription names.
+        /// (List) A list of Subscription names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The name of the subscription.
+        /// (String) The name of the subscription.
         /// </summary>
         public readonly string? SubscriptionName;
         /// <summary>
-        /// A list of Subscriptions. Each element contains the following attributes:
+        /// A list of Subscriptions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceSubscriptionsSubscriptionResult> Subscriptions;
         /// <summary>
-        /// The name of the topic.
+        /// (String) The name of the topic.
         /// </summary>
         public readonly string TopicName;
 

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Terraform will auto build common bandwidth package instance while it uses `alicloud.vpc.CommonBandwithPackage` to build a common bandwidth package resource.
  *
- * For additional details, see the documentation[https://help.aliyun.com/zh/internet-shared-bandwidth/user-guide/internet-shared-bandwidth-overview?spm=a2c4g.11186623.help-menu-55092.d_1_0.492c69ffKLbVqS].
+ * For additional details, see [the documentation](https://www.alibabacloud.com/help/product/55092.html).
  *
  * For information about EIP Bandwidth Plan (CBWP) Common Bandwidth Package and how to use it, see [What is Common Bandwidth Package](https://www.alibabacloud.com/help/en/eip-bandwidth-plan).
  *
@@ -105,7 +105,7 @@ export class CommonBandwithPackage extends pulumi.CustomResource {
      */
     declare public readonly bandwidthPackageName: pulumi.Output<string>;
     /**
-     * The creation time.
+     * (String) The creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -122,7 +122,7 @@ export class CommonBandwithPackage extends pulumi.CustomResource {
      */
     declare public readonly force: pulumi.Output<string | undefined>;
     /**
-     * Billing method of Internet Shared Bandwidth. Valid values:
+     * Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      *
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -131,7 +131,7 @@ export class CommonBandwithPackage extends pulumi.CustomResource {
      */
     declare public readonly internetChargeType: pulumi.Output<string | undefined>;
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      *
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -149,13 +149,13 @@ export class CommonBandwithPackage extends pulumi.CustomResource {
      */
     declare public readonly isp: pulumi.Output<string>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+     * (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
      */
     declare public /*out*/ readonly paymentType: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export class CommonBandwithPackage extends pulumi.CustomResource {
      */
     declare public readonly ratio: pulumi.Output<number>;
     /**
-     * The pagination token that is used in the next request to retrieve a new page of results.
+     * (String) The pagination token that is used in the next request to retrieve a new page of results.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export class CommonBandwithPackage extends pulumi.CustomResource {
      */
     declare public readonly securityProtectionTypes: pulumi.Output<string[] | undefined>;
     /**
-     * The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+     * (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -267,7 +267,7 @@ export interface CommonBandwithPackageState {
      */
     bandwidthPackageName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time.
+     * (String) The creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -284,7 +284,7 @@ export interface CommonBandwithPackageState {
      */
     force?: pulumi.Input<string | undefined>;
     /**
-     * Billing method of Internet Shared Bandwidth. Valid values:
+     * Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      *
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -293,7 +293,7 @@ export interface CommonBandwithPackageState {
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      *
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -311,13 +311,13 @@ export interface CommonBandwithPackageState {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
+     * (String) The billing type of the Internet Shared Bandwidth instance. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -329,7 +329,7 @@ export interface CommonBandwithPackageState {
      */
     ratio?: pulumi.Input<number | undefined>;
     /**
-     * The pagination token that is used in the next request to retrieve a new page of results.
+     * (String) The pagination token that is used in the next request to retrieve a new page of results.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -343,7 +343,7 @@ export interface CommonBandwithPackageState {
      */
     securityProtectionTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the Internet Shared Bandwidth instance. Default value: `Available`.
+     * (String) The status of the Internet Shared Bandwidth instance. Default value: `Available`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -385,7 +385,7 @@ export interface CommonBandwithPackageArgs {
      */
     force?: pulumi.Input<string | undefined>;
     /**
-     * Billing method of Internet Shared Bandwidth. Valid values:
+     * Billing method of Internet Shared Bandwidth. Valid values: `PayBy95`, `PayByBandwidth`, `PayByTraffic`, `PayByDominantTraffic`, `PayByOld95`.
      * `PayByTraffic`: billed by primary traffic.
      *
      * - `PayByBandwidth` (default): Billing by bandwidth.
@@ -394,7 +394,7 @@ export interface CommonBandwithPackageArgs {
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
-     * The line type. Valid values:
+     * The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
      *
      * - `BGP` (default) All regions support BGP (Multi-ISP).
      * - `BGP_PRO` BGP (Multi-ISP) Pro lines are available in the China (Hong Kong), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
@@ -412,7 +412,7 @@ export interface CommonBandwithPackageArgs {
      */
     isp?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.120.0. New field 'bandwidth_package_name' instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `bandwidthPackageName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.120.0. New field 'bandwidth_package_name' instead.
      */

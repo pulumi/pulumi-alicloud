@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oos
     /// 
     /// For information about OOS State Configuration and how to use it, see [What is State Configuration](https://www.alibabacloud.com/help/en/doc-detail/208728.html).
     /// 
-    /// &gt; **NOTE:** Available in v1.147.0+.
+    /// &gt; **NOTE:** Available since v1.147.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -112,7 +112,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string> Targets { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the template.
+        /// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         /// </summary>
         [Output("templateName")]
         public Output<string> TemplateName { get; private set; } = null!;
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string> Targets { get; set; } = null!;
 
         /// <summary>
-        /// The name of the template.
+        /// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         /// </summary>
         [Input("templateName", required: true)]
         public Input<string> TemplateName { get; set; } = null!;
@@ -298,7 +298,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? Targets { get; set; }
 
         /// <summary>
-        /// The name of the template.
+        /// The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
         /// </summary>
         [Input("templateName")]
         public Input<string>? TemplateName { get; set; }

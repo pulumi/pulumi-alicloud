@@ -9,5 +9,6 @@ import typing
 from .account import *
 from .baseline import *
 from .get_baselines import *
+from .service_activation import *
 from ._inputs import *
 from . import outputs

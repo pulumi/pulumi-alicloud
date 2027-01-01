@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.132.0.
  *
- * > **NOTE:** Deprecated since v1.249.0.
+ * > **DEPRECATED:** Deprecated since v1.249.0.
  *
  * > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource alicloud.hbr.Policy and alicloud_hbr_policy_binding.
  *
@@ -86,15 +86,18 @@ import * as utilities from "../utilities";
  * ## Notice
  *
  * **About Backup path rules:**
+ *
  * 1. If there is no wildcard `*`, you can enter 8 items of path.
  * 2. When using wildcard `*`, only one item of path can be input, and wildcards like `/*&#47;*` are supported.
  * 3. Each item of path only supports absolute paths, for example starting with `/`, `\`, `C:\`, `D:\`.
  *
  * **About Restrictions:**
+ *
  * 1. When using `VSS`: multiple paths, UNC paths, wildcards, and excluded files not supported.
  * 2. When using `UNC`: VSS not supported, wildcards not supported, and files to be excluded are not supported.
  *
  * **About include/exclude path rules:**
+ *
  * 1. Supports up to 8 paths, including paths using wildcards `*`.
  * 2. If the path does not contain `/`, then `*` matches multiple path names or file names, for example `*abc*` will match `/abc/`, `/d/eabcd/`, `/a/abc`; `*.txt` will match all files with an extension `.txt`.
  * 3. If the path contains `/`, each `*` only matches a single-level path or file name. For example, `/a/*&#47;*&#47;` share will match `/a/b/c/share`, but not `/a/d/share`.
@@ -189,11 +192,14 @@ export class EcsBackupPlan extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+     * Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+     * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
      */
     declare public readonly options: pulumi.Output<string | undefined>;
     /**
-     * List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+     * List of backup path. e.g. `["/home", "/var"]`.
+     *
+     * > **NOTE:** If `path` is empty, it means that all directories will be backed up.
      */
     declare public readonly paths: pulumi.Output<string[] | undefined>;
     /**
@@ -210,7 +216,7 @@ export class EcsBackupPlan extends pulumi.CustomResource {
      */
     declare public readonly speedLimit: pulumi.Output<string | undefined>;
     /**
-     * Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+     * Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
      *
      * @deprecated Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
      */
@@ -338,11 +344,14 @@ export interface EcsBackupPlanState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+     * Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+     * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
      */
     options?: pulumi.Input<string | undefined>;
     /**
-     * List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+     * List of backup path. e.g. `["/home", "/var"]`.
+     *
+     * > **NOTE:** If `path` is empty, it means that all directories will be backed up.
      */
     paths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -359,7 +368,7 @@ export interface EcsBackupPlanState {
      */
     speedLimit?: pulumi.Input<string | undefined>;
     /**
-     * Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+     * Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
      *
      * @deprecated Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
      */
@@ -415,11 +424,14 @@ export interface EcsBackupPlanArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * Windows operating system with application consistency using VSS, e.g: `{\"UseVSS\":false}`.
+     * Windows operating system with application consistency using VSS, for example `{"UseVSS":false}`.
+     * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
      */
     options?: pulumi.Input<string | undefined>;
     /**
-     * List of backup path. e.g. `["/home", "/var"]`. **Note** If `path` is empty, it means that all directories will be backed up.
+     * List of backup path. e.g. `["/home", "/var"]`.
+     *
+     * > **NOTE:** If `path` is empty, it means that all directories will be backed up.
      */
     paths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -436,7 +448,7 @@ export interface EcsBackupPlanArgs {
      */
     speedLimit?: pulumi.Input<string | undefined>;
     /**
-     * Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+     * Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
      *
      * @deprecated Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
      */

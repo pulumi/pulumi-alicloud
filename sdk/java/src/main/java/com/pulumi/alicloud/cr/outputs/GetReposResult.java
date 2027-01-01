@@ -22,24 +22,24 @@ public final class GetReposResult {
      */
     private String id;
     /**
-     * @return A list of matched Container Registry Repositories. Its element is set to `names`.
+     * @return (List) A list of matched Container Registry Repositories. Its element is set to `names`.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of repository names.
+     * @return (List) A list of repository names.
      * 
      */
     private List<String> names;
     /**
-     * @return Name of container registry namespace where repo is located.
+     * @return (String) Name of container registry namespace where repo is located.
      * 
      */
     private @Nullable String namespace;
     private @Nullable String outputFile;
     /**
-     * @return A list of matched Container Registry Namespaces. Each element contains the following attributes:
+     * @return A list of matched Container Registry Namespaces.
      * 
      */
     private List<GetReposRepo> repos;
@@ -56,7 +56,7 @@ public final class GetReposResult {
         return this.id;
     }
     /**
-     * @return A list of matched Container Registry Repositories. Its element is set to `names`.
+     * @return (List) A list of matched Container Registry Repositories. Its element is set to `names`.
      * 
      */
     public List<String> ids() {
@@ -66,14 +66,14 @@ public final class GetReposResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of repository names.
+     * @return (List) A list of repository names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return Name of container registry namespace where repo is located.
+     * @return (String) Name of container registry namespace where repo is located.
      * 
      */
     public Optional<String> namespace() {
@@ -83,7 +83,7 @@ public final class GetReposResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of matched Container Registry Namespaces. Each element contains the following attributes:
+     * @return A list of matched Container Registry Namespaces.
      * 
      */
     public List<GetReposRepo> repos() {

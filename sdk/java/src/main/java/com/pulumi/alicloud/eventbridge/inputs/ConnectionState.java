@@ -48,14 +48,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the Connection.
+     * (String) The creation time of the Connection.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the Connection.
+     * @return (String) The creation time of the Connection.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -163,7 +163,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the Connection.
+         * @param createTime (String) The creation time of the Connection.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the Connection.
+         * @param createTime (String) The creation time of the Connection.
          * 
          * @return builder
          * 

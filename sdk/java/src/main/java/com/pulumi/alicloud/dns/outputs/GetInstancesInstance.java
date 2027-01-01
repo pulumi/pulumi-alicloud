@@ -11,82 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return DNS security level.
+     * @return (String) DNS security level.
      * 
      */
     private String dnsSecurity;
+    /**
+     * @return (String) The domain name bound to the instance.
+     * 
+     */
     private String domain;
     /**
-     * @return Number of domain names bound.
+     * @return (String) Number of domain names bound.
      * 
      */
     private String domainNumbers;
     /**
-     * @return Id of the instance.
+     * @return (String) Id of the instance.
      * 
      */
     private String id;
     /**
-     * @return Id of the instance resource.
+     * @return (String) Id of the instance resource.
      * 
      */
     private String instanceId;
+    /**
+     * @return (String) The billing method of the instance.
+     * 
+     */
     private String paymentType;
     /**
-     * @return Paid package version.
+     * @return (String) Paid package version.
      * 
      */
     private String versionCode;
     /**
-     * @return Paid package version name.
+     * @return (String) Paid package version name.
      * 
      */
     private String versionName;
 
     private GetInstancesInstance() {}
     /**
-     * @return DNS security level.
+     * @return (String) DNS security level.
      * 
      */
     public String dnsSecurity() {
         return this.dnsSecurity;
     }
+    /**
+     * @return (String) The domain name bound to the instance.
+     * 
+     */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return Number of domain names bound.
+     * @return (String) Number of domain names bound.
      * 
      */
     public String domainNumbers() {
         return this.domainNumbers;
     }
     /**
-     * @return Id of the instance.
+     * @return (String) Id of the instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Id of the instance resource.
+     * @return (String) Id of the instance resource.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
+    /**
+     * @return (String) The billing method of the instance.
+     * 
+     */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Paid package version.
+     * @return (String) Paid package version.
      * 
      */
     public String versionCode() {
         return this.versionCode;
     }
     /**
-     * @return Paid package version name.
+     * @return (String) Paid package version name.
      * 
      */
     public String versionName() {

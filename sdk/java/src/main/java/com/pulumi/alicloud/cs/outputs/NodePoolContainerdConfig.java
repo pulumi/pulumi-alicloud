@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodePoolContainerdConfig {
     /**
-     * @return Whether to ignore volumes defined in the image. Valid values: lowercase `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+     * @return Whether to ignore volumes defined in the image. Valid values: `lowercase` `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
      * 
      */
     private @Nullable String ignoreImageDefinedVolume;
@@ -51,7 +51,7 @@ public final class NodePoolContainerdConfig {
 
     private NodePoolContainerdConfig() {}
     /**
-     * @return Whether to ignore volumes defined in the image. Valid values: lowercase `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+     * @return Whether to ignore volumes defined in the image. Valid values: `lowercase` `&#34;true&#34;`, `&#34;false&#34;` or `&#34;&#34;`. If not set (or set to `&#34;&#34;`), this option is not written to the node containerd configuration. Explicitly setting it (including `&#34;false&#34;`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
      * 
      */
     public Optional<String> ignoreImageDefinedVolume() {

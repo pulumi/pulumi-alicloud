@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRule {
     /**
-     * @return The List of the VPC. See the following `Block bindVpcs`. **NOTE:** Available in v1.158.0+.
+     * @return The List of the VPC.
      * 
      */
     private List<GetRulesRuleBindVpc> bindVpcs;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
@@ -29,47 +29,51 @@ public final class GetRulesRule {
      */
     private String endpointId;
     /**
-     * @return The Name of the Endpoint.
+     * @return (String) The Name of the Endpoint.
      * 
      */
     private String endpointName;
+    /**
+     * @return Forwarding targets.
+     * 
+     */
     private List<GetRulesRuleForwardIp> forwardIps;
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String ruleId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String ruleName;
     /**
-     * @return The type of the rule.
+     * @return (String) The type of the rule.
      * 
      */
     private String type;
     /**
-     * @return The name of the forwarding zone.
+     * @return (String) The name of the forwarding zone.
      * 
      */
     private String zoneName;
 
     private GetRulesRule() {}
     /**
-     * @return The List of the VPC. See the following `Block bindVpcs`. **NOTE:** Available in v1.158.0+.
+     * @return The List of the VPC.
      * 
      */
     public List<GetRulesRuleBindVpc> bindVpcs() {
         return this.bindVpcs;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
@@ -83,45 +87,49 @@ public final class GetRulesRule {
         return this.endpointId;
     }
     /**
-     * @return The Name of the Endpoint.
+     * @return (String) The Name of the Endpoint.
      * 
      */
     public String endpointName() {
         return this.endpointName;
     }
+    /**
+     * @return Forwarding targets.
+     * 
+     */
     public List<GetRulesRuleForwardIp> forwardIps() {
         return this.forwardIps;
     }
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String ruleId() {
         return this.ruleId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String ruleName() {
         return this.ruleName;
     }
     /**
-     * @return The type of the rule.
+     * @return (String) The type of the rule.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The name of the forwarding zone.
+     * @return (String) The name of the forwarding zone.
      * 
      */
     public String zoneName() {

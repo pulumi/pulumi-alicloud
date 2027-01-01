@@ -31,10 +31,10 @@ class GetProductProductResult(dict):
                  name: _builtins.str,
                  skuses: Sequence['outputs.GetProductProductSkusResult']):
         """
-        :param _builtins.str code: The code of the product.
-        :param _builtins.str description: The description of the product.
-        :param _builtins.str name: The name of the product.
-        :param Sequence['GetProductProductSkusArgs'] skuses: A list of one element containing sku attributes of an object. Each element contains the following attributes:
+        :param _builtins.str code: (String) The code of the product.
+        :param _builtins.str description: (String) The description of the product.
+        :param _builtins.str name: (String) The name of the product.
+        :param Sequence['GetProductProductSkusArgs'] skuses: A list of one element containing sku attributes of an object.
         """
         pulumi.set(__self__, "code", code)
         pulumi.set(__self__, "description", description)
@@ -45,7 +45,7 @@ class GetProductProductResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.str:
         """
-        The code of the product.
+        (String) The code of the product.
         """
         return pulumi.get(self, "code")
 
@@ -53,7 +53,7 @@ class GetProductProductResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the product.
+        (String) The description of the product.
         """
         return pulumi.get(self, "description")
 
@@ -61,7 +61,7 @@ class GetProductProductResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the product.
+        (String) The name of the product.
         """
         return pulumi.get(self, "name")
 
@@ -69,7 +69,7 @@ class GetProductProductResult(dict):
     @pulumi.getter
     def skuses(self) -> Sequence['outputs.GetProductProductSkusResult']:
         """
-        A list of one element containing sku attributes of an object. Each element contains the following attributes:
+        A list of one element containing sku attributes of an object.
         """
         return pulumi.get(self, "skuses")
 
@@ -82,10 +82,10 @@ class GetProductProductSkusResult(dict):
                  sku_code: _builtins.str,
                  sku_name: _builtins.str):
         """
-        :param Sequence['GetProductProductSkusImageArgs'] images: The list of custom ECS images, Each element contains the following attributes:
-        :param Sequence['GetProductProductSkusPackageVersionArgs'] package_versions: The list of package version details of this product sku, Each element contains the following attributes:
-        :param _builtins.str sku_code: The sku code of this product sku.
-        :param _builtins.str sku_name: The sku name of this product sku.
+        :param Sequence['GetProductProductSkusImageArgs'] images: The list of custom ECS images,
+        :param Sequence['GetProductProductSkusPackageVersionArgs'] package_versions: The list of package version details of this product sku,
+        :param _builtins.str sku_code: (String) The sku code of this product sku.
+        :param _builtins.str sku_name: (String) The sku name of this product sku.
         """
         pulumi.set(__self__, "images", images)
         pulumi.set(__self__, "package_versions", package_versions)
@@ -96,7 +96,7 @@ class GetProductProductSkusResult(dict):
     @pulumi.getter
     def images(self) -> Sequence['outputs.GetProductProductSkusImageResult']:
         """
-        The list of custom ECS images, Each element contains the following attributes:
+        The list of custom ECS images,
         """
         return pulumi.get(self, "images")
 
@@ -104,7 +104,7 @@ class GetProductProductSkusResult(dict):
     @pulumi.getter(name="packageVersions")
     def package_versions(self) -> Sequence['outputs.GetProductProductSkusPackageVersionResult']:
         """
-        The list of package version details of this product sku, Each element contains the following attributes:
+        The list of package version details of this product sku,
         """
         return pulumi.get(self, "package_versions")
 
@@ -112,7 +112,7 @@ class GetProductProductSkusResult(dict):
     @pulumi.getter(name="skuCode")
     def sku_code(self) -> _builtins.str:
         """
-        The sku code of this product sku.
+        (String) The sku code of this product sku.
         """
         return pulumi.get(self, "sku_code")
 
@@ -120,7 +120,7 @@ class GetProductProductSkusResult(dict):
     @pulumi.getter(name="skuName")
     def sku_name(self) -> _builtins.str:
         """
-        The sku name of this product sku.
+        (String) The sku name of this product sku.
         """
         return pulumi.get(self, "sku_name")
 
@@ -132,9 +132,9 @@ class GetProductProductSkusImageResult(dict):
                  image_name: _builtins.str,
                  region_id: _builtins.str):
         """
-        :param _builtins.str image_id: The Ecs image id.
-        :param _builtins.str image_name: The Ecs image display name.
-        :param _builtins.str region_id: The Ecs image region.
+        :param _builtins.str image_id: (String) The Ecs image id.
+        :param _builtins.str image_name: (String) The Ecs image display name.
+        :param _builtins.str region_id: (String) The Ecs image region.
         """
         pulumi.set(__self__, "image_id", image_id)
         pulumi.set(__self__, "image_name", image_name)
@@ -144,7 +144,7 @@ class GetProductProductSkusImageResult(dict):
     @pulumi.getter(name="imageId")
     def image_id(self) -> _builtins.str:
         """
-        The Ecs image id.
+        (String) The Ecs image id.
         """
         return pulumi.get(self, "image_id")
 
@@ -152,7 +152,7 @@ class GetProductProductSkusImageResult(dict):
     @pulumi.getter(name="imageName")
     def image_name(self) -> _builtins.str:
         """
-        The Ecs image display name.
+        (String) The Ecs image display name.
         """
         return pulumi.get(self, "image_name")
 
@@ -160,7 +160,7 @@ class GetProductProductSkusImageResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The Ecs image region.
+        (String) The Ecs image region.
         """
         return pulumi.get(self, "region_id")
 
@@ -171,8 +171,8 @@ class GetProductProductSkusPackageVersionResult(dict):
                  package_name: _builtins.str,
                  package_version: _builtins.str):
         """
-        :param _builtins.str package_name: The package name of this product sku package.
-        :param _builtins.str package_version: The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+        :param _builtins.str package_name: (String) The package name of this product sku package.
+        :param _builtins.str package_version: (String) The package version of this product sku package. Currently, the API products can return `package_version`, but others can not for ensure.
         """
         pulumi.set(__self__, "package_name", package_name)
         pulumi.set(__self__, "package_version", package_version)
@@ -181,7 +181,7 @@ class GetProductProductSkusPackageVersionResult(dict):
     @pulumi.getter(name="packageName")
     def package_name(self) -> _builtins.str:
         """
-        The package name of this product sku package.
+        (String) The package name of this product sku package.
         """
         return pulumi.get(self, "package_name")
 
@@ -189,7 +189,7 @@ class GetProductProductSkusPackageVersionResult(dict):
     @pulumi.getter(name="packageVersion")
     def package_version(self) -> _builtins.str:
         """
-        The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+        (String) The package version of this product sku package. Currently, the API products can return `package_version`, but others can not for ensure.
         """
         return pulumi.get(self, "package_version")
 
@@ -214,20 +214,20 @@ class GetProductsProductResult(dict):
                  warranty_date: _builtins.str):
         """
         :param _builtins.int category_id: The Category ID of products.
-        :param _builtins.str code: The code of the product.
-        :param _builtins.str delivery_date: The delivery date of the product.
-        :param _builtins.str delivery_way: The delivery way of the product.
-        :param _builtins.str image_url: The image URL of the product.
-        :param _builtins.str name: The name of the product.
-        :param _builtins.str operation_system: The operation system of the product.
-        :param _builtins.str score: The rating information of the product.
-        :param _builtins.str short_description: The short description of the product.
+        :param _builtins.str code: (String) The code of the product.
+        :param _builtins.str delivery_date: (String) The delivery date of the product.
+        :param _builtins.str delivery_way: (String) The delivery way of the product.
+        :param _builtins.str image_url: (String) The image URL of the product.
+        :param _builtins.str name: (String) The name of the product.
+        :param _builtins.str operation_system: (String) The operation system of the product.
+        :param _builtins.str score: (String) The rating information of the product.
+        :param _builtins.str short_description: (String) The short description of the product.
         :param _builtins.str suggested_price: The suggested price of the product.
         :param _builtins.int supplier_id: The supplier id of the product.
-        :param _builtins.str supplier_name: The supplier name of the product.
-        :param _builtins.str tags: The tags of the product.
-        :param _builtins.str target_url: The detail page URL of the product.
-        :param _builtins.str warranty_date: The warranty date of the product.
+        :param _builtins.str supplier_name: (String) The supplier name of the product.
+        :param _builtins.str tags: (String) The tags of the product.
+        :param _builtins.str target_url: (String) The detail page URL of the product.
+        :param _builtins.str warranty_date: (String) The warranty date of the product.
         """
         pulumi.set(__self__, "category_id", category_id)
         pulumi.set(__self__, "code", code)
@@ -257,7 +257,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.str:
         """
-        The code of the product.
+        (String) The code of the product.
         """
         return pulumi.get(self, "code")
 
@@ -265,7 +265,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="deliveryDate")
     def delivery_date(self) -> _builtins.str:
         """
-        The delivery date of the product.
+        (String) The delivery date of the product.
         """
         return pulumi.get(self, "delivery_date")
 
@@ -273,7 +273,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="deliveryWay")
     def delivery_way(self) -> _builtins.str:
         """
-        The delivery way of the product.
+        (String) The delivery way of the product.
         """
         return pulumi.get(self, "delivery_way")
 
@@ -281,7 +281,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="imageUrl")
     def image_url(self) -> _builtins.str:
         """
-        The image URL of the product.
+        (String) The image URL of the product.
         """
         return pulumi.get(self, "image_url")
 
@@ -289,7 +289,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the product.
+        (String) The name of the product.
         """
         return pulumi.get(self, "name")
 
@@ -297,7 +297,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="operationSystem")
     def operation_system(self) -> _builtins.str:
         """
-        The operation system of the product.
+        (String) The operation system of the product.
         """
         return pulumi.get(self, "operation_system")
 
@@ -305,7 +305,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter
     def score(self) -> _builtins.str:
         """
-        The rating information of the product.
+        (String) The rating information of the product.
         """
         return pulumi.get(self, "score")
 
@@ -313,7 +313,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="shortDescription")
     def short_description(self) -> _builtins.str:
         """
-        The short description of the product.
+        (String) The short description of the product.
         """
         return pulumi.get(self, "short_description")
 
@@ -337,7 +337,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="supplierName")
     def supplier_name(self) -> _builtins.str:
         """
-        The supplier name of the product.
+        (String) The supplier name of the product.
         """
         return pulumi.get(self, "supplier_name")
 
@@ -345,7 +345,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter
     def tags(self) -> _builtins.str:
         """
-        The tags of the product.
+        (String) The tags of the product.
         """
         return pulumi.get(self, "tags")
 
@@ -353,7 +353,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="targetUrl")
     def target_url(self) -> _builtins.str:
         """
-        The detail page URL of the product.
+        (String) The detail page URL of the product.
         """
         return pulumi.get(self, "target_url")
 
@@ -361,7 +361,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="warrantyDate")
     def warranty_date(self) -> _builtins.str:
         """
-        The warranty date of the product.
+        (String) The warranty date of the product.
         """
         return pulumi.get(self, "warranty_date")
 

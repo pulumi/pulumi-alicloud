@@ -28,25 +28,24 @@ class MessageContactArgs:
         The set of arguments for constructing a MessageContact resource.
 
         :param pulumi.Input[_builtins.str] email_address: The email address of the contact.
-               After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+               After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         :param pulumi.Input[_builtins.str] message_contact_name: The name of the contact.
                The name must be unique in your resource directory.
                The name must be 2 to 12 characters in length and can contain only letters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] message_types: The types of messages received by the contact.
         :param pulumi.Input[_builtins.str] title: The job title of the contact.Valid values:
-               - FinanceDirector
-               - TechnicalDirector
-               - MaintenanceDirector
-               - CEO
-               - ProjectDirector
-               - Other
+               - `TechnicalDirector`
+               - `MaintenanceDirector`
+               - `CEO`
+               - `ProjectDirector`
+               - `Other`
         :param pulumi.Input[_builtins.str] phone_number: The mobile phone number of the contact.
                
                Specify the mobile phone number in the `-` format.
                
                > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
                
-               After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+               After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         """
         pulumi.set(__self__, "email_address", email_address)
         pulumi.set(__self__, "message_contact_name", message_contact_name)
@@ -60,7 +59,7 @@ class MessageContactArgs:
     def email_address(self) -> pulumi.Input[_builtins.str]:
         """
         The email address of the contact.
-        After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+        After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         """
         return pulumi.get(self, "email_address")
 
@@ -99,12 +98,11 @@ class MessageContactArgs:
     def title(self) -> pulumi.Input[_builtins.str]:
         """
         The job title of the contact.Valid values:
-        - FinanceDirector
-        - TechnicalDirector
-        - MaintenanceDirector
-        - CEO
-        - ProjectDirector
-        - Other
+        - `TechnicalDirector`
+        - `MaintenanceDirector`
+        - `CEO`
+        - `ProjectDirector`
+        - `Other`
         """
         return pulumi.get(self, "title")
 
@@ -122,7 +120,7 @@ class MessageContactArgs:
 
         > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 
-        After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         """
         return pulumi.get(self, "phone_number")
 
@@ -144,9 +142,9 @@ class _MessageContactState:
         """
         Input properties used for looking up and filtering MessageContact resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the contact was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the contact was created.
         :param pulumi.Input[_builtins.str] email_address: The email address of the contact.
-               After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+               After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         :param pulumi.Input[_builtins.str] message_contact_name: The name of the contact.
                The name must be unique in your resource directory.
                The name must be 2 to 12 characters in length and can contain only letters.
@@ -157,15 +155,14 @@ class _MessageContactState:
                
                > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
                
-               After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
-        :param pulumi.Input[_builtins.str] status: The status of the contact.
+               After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the contact.
         :param pulumi.Input[_builtins.str] title: The job title of the contact.Valid values:
-               - FinanceDirector
-               - TechnicalDirector
-               - MaintenanceDirector
-               - CEO
-               - ProjectDirector
-               - Other
+               - `TechnicalDirector`
+               - `MaintenanceDirector`
+               - `CEO`
+               - `ProjectDirector`
+               - `Other`
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -186,7 +183,7 @@ class _MessageContactState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the contact was created.
+        (String) The time when the contact was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -199,7 +196,7 @@ class _MessageContactState:
     def email_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The email address of the contact.
-        After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+        After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         """
         return pulumi.get(self, "email_address")
 
@@ -243,7 +240,7 @@ class _MessageContactState:
 
         > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 
-        After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         """
         return pulumi.get(self, "phone_number")
 
@@ -255,7 +252,7 @@ class _MessageContactState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the contact.
+        (String) The status of the contact.
         """
         return pulumi.get(self, "status")
 
@@ -268,12 +265,11 @@ class _MessageContactState:
     def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The job title of the contact.Valid values:
-        - FinanceDirector
-        - TechnicalDirector
-        - MaintenanceDirector
-        - CEO
-        - ProjectDirector
-        - Other
+        - `TechnicalDirector`
+        - `MaintenanceDirector`
+        - `CEO`
+        - `ProjectDirector`
+        - `Other`
         """
         return pulumi.get(self, "title")
 
@@ -337,7 +333,7 @@ class MessageContact(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] email_address: The email address of the contact.
-               After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+               After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         :param pulumi.Input[_builtins.str] message_contact_name: The name of the contact.
                The name must be unique in your resource directory.
                The name must be 2 to 12 characters in length and can contain only letters.
@@ -348,14 +344,13 @@ class MessageContact(pulumi.CustomResource):
                
                > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
                
-               After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+               After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         :param pulumi.Input[_builtins.str] title: The job title of the contact.Valid values:
-               - FinanceDirector
-               - TechnicalDirector
-               - MaintenanceDirector
-               - CEO
-               - ProjectDirector
-               - Other
+               - `TechnicalDirector`
+               - `MaintenanceDirector`
+               - `CEO`
+               - `ProjectDirector`
+               - `Other`
         """
         ...
     @overload
@@ -471,9 +466,9 @@ class MessageContact(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the contact was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the contact was created.
         :param pulumi.Input[_builtins.str] email_address: The email address of the contact.
-               After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+               After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         :param pulumi.Input[_builtins.str] message_contact_name: The name of the contact.
                The name must be unique in your resource directory.
                The name must be 2 to 12 characters in length and can contain only letters.
@@ -484,15 +479,14 @@ class MessageContact(pulumi.CustomResource):
                
                > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
                
-               After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
-        :param pulumi.Input[_builtins.str] status: The status of the contact.
+               After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the contact.
         :param pulumi.Input[_builtins.str] title: The job title of the contact.Valid values:
-               - FinanceDirector
-               - TechnicalDirector
-               - MaintenanceDirector
-               - CEO
-               - ProjectDirector
-               - Other
+               - `TechnicalDirector`
+               - `MaintenanceDirector`
+               - `CEO`
+               - `ProjectDirector`
+               - `Other`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -531,7 +525,7 @@ class MessageContact(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the contact was created.
+        (String) The time when the contact was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -540,7 +534,7 @@ class MessageContact(pulumi.CustomResource):
     def email_address(self) -> pulumi.Output[_builtins.str]:
         """
         The email address of the contact.
-        After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+        After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
         """
         return pulumi.get(self, "email_address")
 
@@ -572,7 +566,7 @@ class MessageContact(pulumi.CustomResource):
 
         > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 
-        After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+        After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
         """
         return pulumi.get(self, "phone_number")
 
@@ -580,7 +574,7 @@ class MessageContact(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the contact.
+        (String) The status of the contact.
         """
         return pulumi.get(self, "status")
 
@@ -589,12 +583,11 @@ class MessageContact(pulumi.CustomResource):
     def title(self) -> pulumi.Output[_builtins.str]:
         """
         The job title of the contact.Valid values:
-        - FinanceDirector
-        - TechnicalDirector
-        - MaintenanceDirector
-        - CEO
-        - ProjectDirector
-        - Other
+        - `TechnicalDirector`
+        - `MaintenanceDirector`
+        - `CEO`
+        - `ProjectDirector`
+        - `Other`
         """
         return pulumi.get(self, "title")
 

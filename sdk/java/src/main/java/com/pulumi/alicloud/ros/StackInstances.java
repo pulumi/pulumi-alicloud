@@ -28,7 +28,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.279.0.
  * 
- * &gt; **Note:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
+ * &gt; **NOTE:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
  * 
  * ## Example Usage
  * 
@@ -64,7 +64,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-example");
+ *         final var name = config.get("name").orElse("tf-example-si");
  *         final var this = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
  * 
  *         final var default = RosFunctions.getRegions(GetRegionsArgs.builder()
@@ -120,10 +120,6 @@ import javax.annotation.Nullable;
  * 6. **ForceNew Parameters**: Most parameters (`stackGroupName`, `regionIds`, `accountIds`, `disableRollback`, `deploymentOptions`) require resource recreation if modified. `parameterOverrides`, `operationPreferences`, `timeoutInMinutes`, `operationDescription`, and `deploymentTargets` support in-place updates.
  * 
  * 7. **Empty Results**: If your deployment targets result in no stack instances being created (e.g., targeting an empty folder), the `stackInstances` attribute will be an empty list. This is expected behavior and does not indicate an error.
- * 
- * ## Import
- * 
- * ROS Stack Instances cannot be imported.
  * 
  */
 @ResourceType(type="alicloud:ros/stackInstances:StackInstances")
@@ -245,14 +241,14 @@ public class StackInstances extends com.pulumi.resources.CustomResource {
         return this.regionIds;
     }
     /**
-     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     @Export(name="stackGroupName", refs={String.class}, tree="[0]")
     private Output<String> stackGroupName;
 
     /**
-     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+     * @return The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
      * 
      */
     public Output<String> stackGroupName() {
@@ -273,14 +269,14 @@ public class StackInstances extends com.pulumi.resources.CustomResource {
         return this.stackInstances;
     }
     /**
-     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      * 
      */
     @Export(name="timeoutInMinutes", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> timeoutInMinutes;
 
     /**
-     * @return The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+     * @return The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
      * 
      */
     public Output<Optional<Integer>> timeoutInMinutes() {

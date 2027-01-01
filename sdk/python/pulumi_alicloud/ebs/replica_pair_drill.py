@@ -50,8 +50,8 @@ class _ReplicaPairDrillState:
         Input properties used for looking up and filtering ReplicaPairDrill resources.
 
         :param pulumi.Input[_builtins.str] pair_id: Copy the ID of the pair. You can call DescribeDiskReplicaPairs to query the list of asynchronous replication pairs to obtain the replication pair ID.
-        :param pulumi.Input[_builtins.str] replica_pair_drill_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] status: Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        :param pulumi.Input[_builtins.str] replica_pair_drill_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         if pair_id is not None:
             pulumi.set(__self__, "pair_id", pair_id)
@@ -76,7 +76,7 @@ class _ReplicaPairDrillState:
     @pulumi.getter(name="replicaPairDrillId")
     def replica_pair_drill_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "replica_pair_drill_id")
 
@@ -88,7 +88,7 @@ class _ReplicaPairDrillState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         return pulumi.get(self, "status")
 
@@ -232,8 +232,8 @@ class ReplicaPairDrill(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] pair_id: Copy the ID of the pair. You can call DescribeDiskReplicaPairs to query the list of asynchronous replication pairs to obtain the replication pair ID.
-        :param pulumi.Input[_builtins.str] replica_pair_drill_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] status: Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        :param pulumi.Input[_builtins.str] replica_pair_drill_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -268,7 +268,7 @@ class ReplicaPairDrill(pulumi.CustomResource):
     @pulumi.getter(name="replicaPairDrillId")
     def replica_pair_drill_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "replica_pair_drill_id")
 
@@ -276,7 +276,7 @@ class ReplicaPairDrill(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         return pulumi.get(self, "status")
 

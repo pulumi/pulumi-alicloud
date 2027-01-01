@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetProductsProductResult
     {
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
-        /// The name of the resource
+        /// (String) The name of the resource
         /// </summary>
         public readonly string ProductName;
 

@@ -11,6 +11,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -23,6 +24,8 @@ import javax.annotation.Nullable;
  * &gt; **NOTE:** Available since v1.22.0.
  * 
  * &gt; **NOTE:** Terraform will auto build api app while it uses `alicloud.apigateway.App` to build api app.
+ * 
+ * &gt; **NOTE:** Reading `appKey`, `appSecret` and `appCode` requires the `apigateway:DescribeAppSecurity` permission. Accounts that only grant the app CRUD actions will fail on `pulumi preview` or `pulumi up` for existing apps after upgrading.
  * 
  * ## Example Usage
  * 
@@ -74,14 +77,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:apigateway/app:App")
 public class App extends com.pulumi.resources.CustomResource {
     /**
-     * The description of the app. Defaults to null.
+     * (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+     * 
+     */
+    @Export(name="appCode", refs={String.class}, tree="[0]")
+    private Output<String> appCode;
+
+    /**
+     * @return (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+     * 
+     */
+    public Output<String> appCode() {
+        return this.appCode;
+    }
+    /**
+     * (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+     * 
+     */
+    @Export(name="appKey", refs={String.class}, tree="[0]")
+    private Output<String> appKey;
+
+    /**
+     * @return (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+     * 
+     */
+    public Output<String> appKey() {
+        return this.appKey;
+    }
+    /**
+     * (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+     * 
+     */
+    @Export(name="appSecret", refs={String.class}, tree="[0]")
+    private Output<String> appSecret;
+
+    /**
+     * @return (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+     * 
+     */
+    public Output<String> appSecret() {
+        return this.appSecret;
+    }
+    /**
+     * The description of the app. Defaults to `null`.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the app. Defaults to null.
+     * @return The description of the app. Defaults to `null`.
      * 
      */
     public Output<Optional<String>> description() {
@@ -155,6 +200,10 @@ public class App extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "appCode",
+                "appSecret"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

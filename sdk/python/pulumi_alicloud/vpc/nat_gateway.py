@@ -47,36 +47,46 @@ class NatGatewayArgs:
 
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input['NatGatewayAccessModeArgs'] access_mode: The access mode for reverse access to the VPC NAT gateway. See `access_mode` below.
-        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway.
+               
+               > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+               
                - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
                - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. Default value: `false`.
                - true: Enable deletion protection.
                - false: Disable deletion protection.
-        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck this request. Default value: `false`.
         :param pulumi.Input[_builtins.str] eip_bind_mode: The EIP binding mode of the NAT gateway. Default value: `MULTI_BINDED`. Valid values:
                - `MULTI_BINDED`: Multi EIP network card visible mode.
                - `NAT`: EIP normal mode, compatible with IPv4 gateway.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully delete the NAT gateway.
         :param pulumi.Input[_builtins.bool] icmp_reply_enabled: Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
                
                > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
                
                > **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+               
+               > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.121.0. New field `nat_gateway_name` instead.
-        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
-        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+               
+               > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] network_type: Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+               
+               > **NOTE:** International station only supports `Subscription`.
         :param pulumi.Input[_builtins.bool] private_link_enabled: Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of NAT gateway.
-        :param pulumi.Input[_builtins.str] vswitch_id: The id of VSwitch. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if access_mode is not None:
@@ -154,7 +164,10 @@ class NatGatewayArgs:
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        The disaster recovery mode of the NAT gateway.
+
+        > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+
         - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
         - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         """
@@ -182,7 +195,7 @@ class NatGatewayArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -245,7 +258,7 @@ class NatGatewayArgs:
     @_utilities.deprecated("""Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
 
         > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 
@@ -261,7 +274,9 @@ class NatGatewayArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+
+        > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -286,7 +301,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="natGatewayName")
     def nat_gateway_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+        Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
         """
         return pulumi.get(self, "nat_gateway_name")
 
@@ -298,7 +313,9 @@ class NatGatewayArgs:
     @pulumi.getter(name="natType")
     def nat_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+
+        > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "nat_type")
 
@@ -322,7 +339,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+        The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -334,8 +351,11 @@ class NatGatewayArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+
+        > **NOTE:** International station only supports `Subscription`.
         """
         return pulumi.get(self, "period")
 
@@ -359,7 +379,7 @@ class NatGatewayArgs:
     @pulumi.getter
     def specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         """
         return pulumi.get(self, "specification")
 
@@ -383,7 +403,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of VSwitch. The parameter is immutable after resource creation.
+        The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -423,40 +443,50 @@ class _NatGatewayState:
         Input properties used for looking up and filtering NatGateway resources.
 
         :param pulumi.Input['NatGatewayAccessModeArgs'] access_mode: The access mode for reverse access to the VPC NAT gateway. See `access_mode` below.
-        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway.
+               
+               > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+               
                - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
                - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. Default value: `false`.
                - true: Enable deletion protection.
                - false: Disable deletion protection.
-        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck this request. Default value: `false`.
         :param pulumi.Input[_builtins.str] eip_bind_mode: The EIP binding mode of the NAT gateway. Default value: `MULTI_BINDED`. Valid values:
                - `MULTI_BINDED`: Multi EIP network card visible mode.
                - `NAT`: EIP normal mode, compatible with IPv4 gateway.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully delete the NAT gateway.
-        :param pulumi.Input[_builtins.str] forward_table_ids: The nat gateway will auto create a forward item.
+        :param pulumi.Input[_builtins.str] forward_table_ids: (String) The nat gateway will auto create a forward item.
         :param pulumi.Input[_builtins.bool] icmp_reply_enabled: Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
                
                > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
                
                > **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+               
+               > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.121.0. New field `nat_gateway_name` instead.
-        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
-        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+               
+               > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] network_type: Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+               
+               > **NOTE:** International station only supports `Subscription`.
         :param pulumi.Input[_builtins.bool] private_link_enabled: Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] snat_table_ids: The nat gateway will auto create a snat item.
-        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
-        :param pulumi.Input[_builtins.str] status: (Available since v1.121.0) The status of NAT gateway.
+        :param pulumi.Input[_builtins.str] snat_table_ids: (String) The nat gateway will auto create a snat item.
+        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.121.0) The status of NAT gateway.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of NAT gateway.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
-        :param pulumi.Input[_builtins.str] vswitch_id: The id of VSwitch. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         if access_mode is not None:
             pulumi.set(__self__, "access_mode", access_mode)
@@ -529,7 +559,10 @@ class _NatGatewayState:
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        The disaster recovery mode of the NAT gateway.
+
+        > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+
         - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
         - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         """
@@ -557,7 +590,7 @@ class _NatGatewayState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -607,7 +640,7 @@ class _NatGatewayState:
     @pulumi.getter(name="forwardTableIds")
     def forward_table_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The nat gateway will auto create a forward item.
+        (String) The nat gateway will auto create a forward item.
         """
         return pulumi.get(self, "forward_table_ids")
 
@@ -632,7 +665,7 @@ class _NatGatewayState:
     @_utilities.deprecated("""Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
 
         > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 
@@ -648,7 +681,9 @@ class _NatGatewayState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+
+        > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -673,7 +708,7 @@ class _NatGatewayState:
     @pulumi.getter(name="natGatewayName")
     def nat_gateway_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+        Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
         """
         return pulumi.get(self, "nat_gateway_name")
 
@@ -685,7 +720,9 @@ class _NatGatewayState:
     @pulumi.getter(name="natType")
     def nat_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+
+        > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "nat_type")
 
@@ -709,7 +746,7 @@ class _NatGatewayState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+        The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -721,8 +758,11 @@ class _NatGatewayState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+
+        > **NOTE:** International station only supports `Subscription`.
         """
         return pulumi.get(self, "period")
 
@@ -746,7 +786,7 @@ class _NatGatewayState:
     @pulumi.getter(name="snatTableIds")
     def snat_table_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The nat gateway will auto create a snat item.
+        (String) The nat gateway will auto create a snat item.
         """
         return pulumi.get(self, "snat_table_ids")
 
@@ -758,7 +798,7 @@ class _NatGatewayState:
     @pulumi.getter
     def specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         """
         return pulumi.get(self, "specification")
 
@@ -770,7 +810,7 @@ class _NatGatewayState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.121.0) The status of NAT gateway.
+        (String, Available since v1.121.0) The status of NAT gateway.
         """
         return pulumi.get(self, "status")
 
@@ -806,7 +846,7 @@ class _NatGatewayState:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of VSwitch. The parameter is immutable after resource creation.
+        The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -848,7 +888,7 @@ class NatGateway(pulumi.CustomResource):
 
         > **NOTE:** Resource bandwidth packages will not be supported since 00:00 on November 4, 2017, and public IP can be replaced be elastic IPs.
         If a Nat Gateway has already bought some bandwidth packages, it can not bind elastic IP and you have to submit the [work order](https://selfservice.console.aliyun.com/ticket/createIndex) to solve.
-        If you want to add public IP, you can use resource 'alicloud_eip_association' to bind several elastic IPs for one Nat Gateway.
+        If you want to add public IP, you can use resource `ecs.EipAssociation` to bind several elastic IPs for one Nat Gateway.
 
         > **NOTE:** When you create an enhanced NAT gateway for the first time, the system automatically creates the service-linked role AliyunServiceRoleForNatgw. Then, the system attaches the permission policy AliyunServiceRolePolicyForNatgw to the role. This allows the NAT gateway to access other resources on Alibaba Cloud. For more information, see Service-linked roles.
 
@@ -856,11 +896,13 @@ class NatGateway(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.37.0.
 
+        > **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic usage
 
-        - create enhanced nat gateway
+        * create enhanced nat gateway
 
         ```python
         import pulumi
@@ -887,7 +929,7 @@ class NatGateway(pulumi.CustomResource):
             nat_type="Enhanced")
         ```
 
-        - transform nat from Normal to Enhanced
+        * transform nat from Normal to Enhanced
         > **NOTE:** You must set `nat_type` to `Enhanced` and set `vswitch_id`.
 
         ```python
@@ -928,37 +970,47 @@ class NatGateway(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['NatGatewayAccessModeArgs', 'NatGatewayAccessModeArgsDict', 'outputs.NatGatewayAccessMode']] access_mode: The access mode for reverse access to the VPC NAT gateway. See `access_mode` below.
-        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway.
+               
+               > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+               
                - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
                - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. Default value: `false`.
                - true: Enable deletion protection.
                - false: Disable deletion protection.
-        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck this request. Default value: `false`.
         :param pulumi.Input[_builtins.str] eip_bind_mode: The EIP binding mode of the NAT gateway. Default value: `MULTI_BINDED`. Valid values:
                - `MULTI_BINDED`: Multi EIP network card visible mode.
                - `NAT`: EIP normal mode, compatible with IPv4 gateway.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully delete the NAT gateway.
         :param pulumi.Input[_builtins.bool] icmp_reply_enabled: Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
                
                > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
                
                > **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+               
+               > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.121.0. New field `nat_gateway_name` instead.
-        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
-        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+               
+               > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] network_type: Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+               
+               > **NOTE:** International station only supports `Subscription`.
         :param pulumi.Input[_builtins.bool] private_link_enabled: Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of NAT gateway.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
-        :param pulumi.Input[_builtins.str] vswitch_id: The id of VSwitch. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         ...
     @overload
@@ -971,7 +1023,7 @@ class NatGateway(pulumi.CustomResource):
 
         > **NOTE:** Resource bandwidth packages will not be supported since 00:00 on November 4, 2017, and public IP can be replaced be elastic IPs.
         If a Nat Gateway has already bought some bandwidth packages, it can not bind elastic IP and you have to submit the [work order](https://selfservice.console.aliyun.com/ticket/createIndex) to solve.
-        If you want to add public IP, you can use resource 'alicloud_eip_association' to bind several elastic IPs for one Nat Gateway.
+        If you want to add public IP, you can use resource `ecs.EipAssociation` to bind several elastic IPs for one Nat Gateway.
 
         > **NOTE:** When you create an enhanced NAT gateway for the first time, the system automatically creates the service-linked role AliyunServiceRoleForNatgw. Then, the system attaches the permission policy AliyunServiceRolePolicyForNatgw to the role. This allows the NAT gateway to access other resources on Alibaba Cloud. For more information, see Service-linked roles.
 
@@ -979,11 +1031,13 @@ class NatGateway(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.37.0.
 
+        > **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic usage
 
-        - create enhanced nat gateway
+        * create enhanced nat gateway
 
         ```python
         import pulumi
@@ -1010,7 +1064,7 @@ class NatGateway(pulumi.CustomResource):
             nat_type="Enhanced")
         ```
 
-        - transform nat from Normal to Enhanced
+        * transform nat from Normal to Enhanced
         > **NOTE:** You must set `nat_type` to `Enhanced` and set `vswitch_id`.
 
         ```python
@@ -1161,40 +1215,50 @@ class NatGateway(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['NatGatewayAccessModeArgs', 'NatGatewayAccessModeArgsDict', 'outputs.NatGatewayAccessMode']] access_mode: The access mode for reverse access to the VPC NAT gateway. See `access_mode` below.
-        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        :param pulumi.Input[_builtins.str] availability_mode: The disaster recovery mode of the NAT gateway.
+               
+               > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+               
                - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
                - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. Default value: `false`.
                - true: Enable deletion protection.
                - false: Disable deletion protection.
-        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        :param pulumi.Input[_builtins.str] description: Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck this request. Default value: `false`.
         :param pulumi.Input[_builtins.str] eip_bind_mode: The EIP binding mode of the NAT gateway. Default value: `MULTI_BINDED`. Valid values:
                - `MULTI_BINDED`: Multi EIP network card visible mode.
                - `NAT`: EIP normal mode, compatible with IPv4 gateway.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to forcefully delete the NAT gateway.
-        :param pulumi.Input[_builtins.str] forward_table_ids: The nat gateway will auto create a forward item.
+        :param pulumi.Input[_builtins.str] forward_table_ids: (String) The nat gateway will auto create a forward item.
         :param pulumi.Input[_builtins.bool] icmp_reply_enabled: Specifies whether to enable ICMP retrieval. Default value: `true`. Valid values:
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
                
                > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
                
                > **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
-        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        :param pulumi.Input[_builtins.str] internet_charge_type: The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+               
+               > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.121.0. New field `nat_gateway_name` instead.
-        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
-        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] nat_gateway_name: Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
+        :param pulumi.Input[_builtins.str] nat_type: The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+               
+               > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] network_type: Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`. `internet`: Internet NAT Gateway. `intranet`: VPC NAT Gateway. The parameter is immutable after resource creation.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+               
+               > **NOTE:** International station only supports `Subscription`.
         :param pulumi.Input[_builtins.bool] private_link_enabled: Specifies whether to enable PrivateLink. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] snat_table_ids: The nat gateway will auto create a snat item.
-        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
-        :param pulumi.Input[_builtins.str] status: (Available since v1.121.0) The status of NAT gateway.
+        :param pulumi.Input[_builtins.str] snat_table_ids: (String) The nat gateway will auto create a snat item.
+        :param pulumi.Input[_builtins.str] specification: The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.121.0) The status of NAT gateway.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of NAT gateway.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
-        :param pulumi.Input[_builtins.str] vswitch_id: The id of VSwitch. The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1292,7 +1356,10 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The disaster recovery mode of the NAT gateway. **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+        The disaster recovery mode of the NAT gateway.
+
+        > **NOTE:** `availability_mode` requires `nat_type` to be set to `Enhanced`. Valid values:
+
         - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
         - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         """
@@ -1312,7 +1379,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `null`.
         """
         return pulumi.get(self, "description")
 
@@ -1346,7 +1413,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="forwardTableIds")
     def forward_table_ids(self) -> pulumi.Output[_builtins.str]:
         """
-        The nat gateway will auto create a forward item.
+        (String) The nat gateway will auto create a forward item.
         """
         return pulumi.get(self, "forward_table_ids")
 
@@ -1363,7 +1430,7 @@ class NatGateway(pulumi.CustomResource):
     @_utilities.deprecated("""Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.""")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead.
+        Field `instance_charge_type` has been deprecated from provider version 1.121.0. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
 
         > **NOTE:** From version 1.194.0, `eip_bind_mode` can be modified. If the `eip_bind_mode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `eip_bind_mode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
 
@@ -1375,7 +1442,9 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
+        The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+
+        > **NOTE:** From version 1.137.0, `internet_charge_type` cannot be set to `PayBySpec`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -1392,7 +1461,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="natGatewayName")
     def nat_gateway_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+        Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `null`.
         """
         return pulumi.get(self, "nat_gateway_name")
 
@@ -1400,7 +1469,9 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="natType")
     def nat_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+
+        > **NOTE:** From version 1.137.0, `nat_type` cannot be set to `Normal`. The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "nat_type")
 
@@ -1416,7 +1487,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+        The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `instance_charge_type`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1424,8 +1495,11 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        The duration that you will buy the resource, in month. It is valid when `payment_type` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+
+        > **NOTE:** International station only supports `Subscription`.
         """
         return pulumi.get(self, "period")
 
@@ -1441,7 +1515,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="snatTableIds")
     def snat_table_ids(self) -> pulumi.Output[_builtins.str]:
         """
-        The nat gateway will auto create a snat item.
+        (String) The nat gateway will auto create a snat item.
         """
         return pulumi.get(self, "snat_table_ids")
 
@@ -1449,7 +1523,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter
     def specification(self) -> pulumi.Output[_builtins.str]:
         """
-        The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `internet_charge_type` is `PayBySpec` and `network_type` is `internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         """
         return pulumi.get(self, "specification")
 
@@ -1457,7 +1531,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.121.0) The status of NAT gateway.
+        (String, Available since v1.121.0) The status of NAT gateway.
         """
         return pulumi.get(self, "status")
 
@@ -1481,7 +1555,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The id of VSwitch. The parameter is immutable after resource creation.
+        The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "vswitch_id")
 

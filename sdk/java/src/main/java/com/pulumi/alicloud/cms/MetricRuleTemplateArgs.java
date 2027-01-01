@@ -35,9 +35,24 @@ public final class MetricRuleTemplateArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     * 
+     */
+    @Import(name="appendMode")
+    private @Nullable Output<String> appendMode;
+
+    /**
+     * @return The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     * 
+     */
+    public Optional<Output<String>> appendMode() {
+        return Optional.ofNullable(this.appendMode);
+    }
+
+    /**
      * The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      * 
      */
     @Import(name="applyMode")
@@ -46,7 +61,7 @@ public final class MetricRuleTemplateArgs extends com.pulumi.resources.ResourceA
     /**
      * @return The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      * 
      */
     public Optional<Output<String>> applyMode() {
@@ -177,6 +192,7 @@ public final class MetricRuleTemplateArgs extends com.pulumi.resources.ResourceA
 
     private MetricRuleTemplateArgs(MetricRuleTemplateArgs $) {
         this.alertTemplates = $.alertTemplates;
+        this.appendMode = $.appendMode;
         this.applyMode = $.applyMode;
         this.description = $.description;
         this.enableEndTime = $.enableEndTime;
@@ -238,9 +254,30 @@ public final class MetricRuleTemplateArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
+         * @param appendMode The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appendMode(@Nullable Output<String> appendMode) {
+            $.appendMode = appendMode;
+            return this;
+        }
+
+        /**
+         * @param appendMode The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder appendMode(String appendMode) {
+            return appendMode(Output.of(appendMode));
+        }
+
+        /**
          * @param applyMode The mode in which the alert template is applied. Valid values:
          * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-         * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+         * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
          * 
          * @return builder
          * 
@@ -253,7 +290,7 @@ public final class MetricRuleTemplateArgs extends com.pulumi.resources.ResourceA
         /**
          * @param applyMode The mode in which the alert template is applied. Valid values:
          * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-         * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+         * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
          * 
          * @return builder
          * 

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0+.
  *
  * ## Example Usage
  *
@@ -44,7 +44,7 @@ export interface GetResourceDirectoriesArgs {
  */
 export interface GetResourceDirectoriesResult {
     /**
-     * A list of resource directories. Each element contains the following attributes:
+     * A list of resource directories.
      */
     readonly directories: outputs.resourcemanager.GetResourceDirectoriesDirectory[];
     /**
@@ -56,7 +56,7 @@ export interface GetResourceDirectoriesResult {
 /**
  * This data source provides the Resource Manager Resource Directories of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0+.
  *
  * ## Example Usage
  *

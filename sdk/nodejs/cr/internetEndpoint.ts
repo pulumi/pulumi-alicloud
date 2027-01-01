@@ -103,7 +103,7 @@ export class InternetEndpoint extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The status of the Internet endpoint.
+     * (String) The status of the Internet endpoint.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -150,7 +150,7 @@ export interface InternetEndpointState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Internet endpoint.
+     * (String) The status of the Internet endpoint.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -16,10 +16,786 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'GetOpenApiAccountBillItemResult',
+    'GetOpenApiInstanceBillItemResult',
     'GetOpenApiPricingModulesModuleResult',
     'GetOpenApiPricingModulesModuleValueResult',
     'GetOpenApiProductsProductResult',
+    'GetOpenApiReportDefinitionsReportDefinitionResult',
 ]
+
+@pulumi.output_type
+class GetOpenApiAccountBillItemResult(dict):
+    def __init__(__self__, *,
+                 adjust_amount: _builtins.float,
+                 bill_account_id: _builtins.str,
+                 bill_account_name: _builtins.str,
+                 billing_date: _builtins.str,
+                 biz_type: _builtins.str,
+                 cash_amount: _builtins.float,
+                 cost_unit: _builtins.str,
+                 currency: _builtins.str,
+                 deducted_by_cash_coupons: _builtins.float,
+                 deducted_by_coupons: _builtins.float,
+                 deducted_by_prepaid_card: _builtins.float,
+                 invoice_discount: _builtins.float,
+                 outstanding_amount: _builtins.float,
+                 owner_id: _builtins.str,
+                 owner_name: _builtins.str,
+                 payment_amount: _builtins.float,
+                 pip_code: _builtins.str,
+                 pretax_amount: _builtins.float,
+                 pretax_gross_amount: _builtins.float,
+                 product_code: _builtins.str,
+                 product_name: _builtins.str,
+                 subscription_type: _builtins.str):
+        """
+        :param _builtins.float adjust_amount: (Float) The amount adjusted by the service for the record, in the currency of the account.
+        :param _builtins.str bill_account_id: (String) The ID of the billing account the record was settled with.
+        :param _builtins.str bill_account_name: (String) The name of the billing account the record was settled with.
+        :param _builtins.str billing_date: The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billing_cycle`.
+        :param _builtins.str biz_type: (String) The business type of the record.
+        :param _builtins.float cash_amount: (Float) The cash amount of the record.
+        :param _builtins.str cost_unit: (String) The cost unit the record belongs to.
+        :param _builtins.str currency: (String) The currency of the amounts of the record.
+        :param _builtins.float deducted_by_cash_coupons: (Float) The amount settled by cash coupons.
+        :param _builtins.float deducted_by_coupons: (Float) The amount settled by coupons.
+        :param _builtins.float deducted_by_prepaid_card: (Float) The amount settled by prepaid cards.
+        :param _builtins.float invoice_discount: (Float) The discount applied to the record.
+        :param _builtins.float outstanding_amount: (Float) The amount still to be settled.
+        :param _builtins.str owner_id: (String) The UID of the resource owner account.
+        :param _builtins.str owner_name: (String) The name of the resource owner account.
+        :param _builtins.float payment_amount: (Float) The amount paid for the record.
+        :param _builtins.str pip_code: (String) The product code of the expense center, which differs from the `product_code` of some products.
+        :param _builtins.float pretax_amount: (Float) The payable amount of the record, before the settlement channels are applied.
+        :param _builtins.float pretax_gross_amount: (Float) The original amount of the record.
+        :param _builtins.str product_code: The product code to limit the query to, such as `ecs`. Requires `is_group_by_product = true`: the service returns the product code of a record only in a product-grouped query, so the data source can verify the returned records against the code only then, and the configuration is rejected otherwise. Every returned record is checked against the code and only the matching ones are exported, because the service has been observed to answer a filtered query with the bill of every product. A code no product can match is answered with an empty bill. When omitted the bill of every product is returned.
+        :param _builtins.str product_name: (String) The product name of the record. Present only when `is_group_by_product` is `true`.
+        :param _builtins.str subscription_type: (String) The subscription type of the record: `Subscription` for prepaid, `PayAsYouGo` for postpaid. Present only when `is_group_by_product` is `true`.
+        """
+        pulumi.set(__self__, "adjust_amount", adjust_amount)
+        pulumi.set(__self__, "bill_account_id", bill_account_id)
+        pulumi.set(__self__, "bill_account_name", bill_account_name)
+        pulumi.set(__self__, "billing_date", billing_date)
+        pulumi.set(__self__, "biz_type", biz_type)
+        pulumi.set(__self__, "cash_amount", cash_amount)
+        pulumi.set(__self__, "cost_unit", cost_unit)
+        pulumi.set(__self__, "currency", currency)
+        pulumi.set(__self__, "deducted_by_cash_coupons", deducted_by_cash_coupons)
+        pulumi.set(__self__, "deducted_by_coupons", deducted_by_coupons)
+        pulumi.set(__self__, "deducted_by_prepaid_card", deducted_by_prepaid_card)
+        pulumi.set(__self__, "invoice_discount", invoice_discount)
+        pulumi.set(__self__, "outstanding_amount", outstanding_amount)
+        pulumi.set(__self__, "owner_id", owner_id)
+        pulumi.set(__self__, "owner_name", owner_name)
+        pulumi.set(__self__, "payment_amount", payment_amount)
+        pulumi.set(__self__, "pip_code", pip_code)
+        pulumi.set(__self__, "pretax_amount", pretax_amount)
+        pulumi.set(__self__, "pretax_gross_amount", pretax_gross_amount)
+        pulumi.set(__self__, "product_code", product_code)
+        pulumi.set(__self__, "product_name", product_name)
+        pulumi.set(__self__, "subscription_type", subscription_type)
+
+    @_builtins.property
+    @pulumi.getter(name="adjustAmount")
+    def adjust_amount(self) -> _builtins.float:
+        """
+        (Float) The amount adjusted by the service for the record, in the currency of the account.
+        """
+        return pulumi.get(self, "adjust_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="billAccountId")
+    def bill_account_id(self) -> _builtins.str:
+        """
+        (String) The ID of the billing account the record was settled with.
+        """
+        return pulumi.get(self, "bill_account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="billAccountName")
+    def bill_account_name(self) -> _builtins.str:
+        """
+        (String) The name of the billing account the record was settled with.
+        """
+        return pulumi.get(self, "bill_account_name")
+
+    @_builtins.property
+    @pulumi.getter(name="billingDate")
+    def billing_date(self) -> _builtins.str:
+        """
+        The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billing_cycle`.
+        """
+        return pulumi.get(self, "billing_date")
+
+    @_builtins.property
+    @pulumi.getter(name="bizType")
+    def biz_type(self) -> _builtins.str:
+        """
+        (String) The business type of the record.
+        """
+        return pulumi.get(self, "biz_type")
+
+    @_builtins.property
+    @pulumi.getter(name="cashAmount")
+    def cash_amount(self) -> _builtins.float:
+        """
+        (Float) The cash amount of the record.
+        """
+        return pulumi.get(self, "cash_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="costUnit")
+    def cost_unit(self) -> _builtins.str:
+        """
+        (String) The cost unit the record belongs to.
+        """
+        return pulumi.get(self, "cost_unit")
+
+    @_builtins.property
+    @pulumi.getter
+    def currency(self) -> _builtins.str:
+        """
+        (String) The currency of the amounts of the record.
+        """
+        return pulumi.get(self, "currency")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByCashCoupons")
+    def deducted_by_cash_coupons(self) -> _builtins.float:
+        """
+        (Float) The amount settled by cash coupons.
+        """
+        return pulumi.get(self, "deducted_by_cash_coupons")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByCoupons")
+    def deducted_by_coupons(self) -> _builtins.float:
+        """
+        (Float) The amount settled by coupons.
+        """
+        return pulumi.get(self, "deducted_by_coupons")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByPrepaidCard")
+    def deducted_by_prepaid_card(self) -> _builtins.float:
+        """
+        (Float) The amount settled by prepaid cards.
+        """
+        return pulumi.get(self, "deducted_by_prepaid_card")
+
+    @_builtins.property
+    @pulumi.getter(name="invoiceDiscount")
+    def invoice_discount(self) -> _builtins.float:
+        """
+        (Float) The discount applied to the record.
+        """
+        return pulumi.get(self, "invoice_discount")
+
+    @_builtins.property
+    @pulumi.getter(name="outstandingAmount")
+    def outstanding_amount(self) -> _builtins.float:
+        """
+        (Float) The amount still to be settled.
+        """
+        return pulumi.get(self, "outstanding_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="ownerId")
+    def owner_id(self) -> _builtins.str:
+        """
+        (String) The UID of the resource owner account.
+        """
+        return pulumi.get(self, "owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ownerName")
+    def owner_name(self) -> _builtins.str:
+        """
+        (String) The name of the resource owner account.
+        """
+        return pulumi.get(self, "owner_name")
+
+    @_builtins.property
+    @pulumi.getter(name="paymentAmount")
+    def payment_amount(self) -> _builtins.float:
+        """
+        (Float) The amount paid for the record.
+        """
+        return pulumi.get(self, "payment_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="pipCode")
+    def pip_code(self) -> _builtins.str:
+        """
+        (String) The product code of the expense center, which differs from the `product_code` of some products.
+        """
+        return pulumi.get(self, "pip_code")
+
+    @_builtins.property
+    @pulumi.getter(name="pretaxAmount")
+    def pretax_amount(self) -> _builtins.float:
+        """
+        (Float) The payable amount of the record, before the settlement channels are applied.
+        """
+        return pulumi.get(self, "pretax_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="pretaxGrossAmount")
+    def pretax_gross_amount(self) -> _builtins.float:
+        """
+        (Float) The original amount of the record.
+        """
+        return pulumi.get(self, "pretax_gross_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="productCode")
+    def product_code(self) -> _builtins.str:
+        """
+        The product code to limit the query to, such as `ecs`. Requires `is_group_by_product = true`: the service returns the product code of a record only in a product-grouped query, so the data source can verify the returned records against the code only then, and the configuration is rejected otherwise. Every returned record is checked against the code and only the matching ones are exported, because the service has been observed to answer a filtered query with the bill of every product. A code no product can match is answered with an empty bill. When omitted the bill of every product is returned.
+        """
+        return pulumi.get(self, "product_code")
+
+    @_builtins.property
+    @pulumi.getter(name="productName")
+    def product_name(self) -> _builtins.str:
+        """
+        (String) The product name of the record. Present only when `is_group_by_product` is `true`.
+        """
+        return pulumi.get(self, "product_name")
+
+    @_builtins.property
+    @pulumi.getter(name="subscriptionType")
+    def subscription_type(self) -> _builtins.str:
+        """
+        (String) The subscription type of the record: `Subscription` for prepaid, `PayAsYouGo` for postpaid. Present only when `is_group_by_product` is `true`.
+        """
+        return pulumi.get(self, "subscription_type")
+
+
+@pulumi.output_type
+class GetOpenApiInstanceBillItemResult(dict):
+    def __init__(__self__, *,
+                 adjust_amount: _builtins.float,
+                 after_discount_amount: _builtins.float,
+                 bill_account_id: _builtins.str,
+                 bill_account_name: _builtins.str,
+                 billing_date: _builtins.str,
+                 billing_item: _builtins.str,
+                 billing_item_code: _builtins.str,
+                 billing_type: _builtins.str,
+                 biz_type: _builtins.str,
+                 cash_amount: _builtins.float,
+                 commodity_code: _builtins.str,
+                 cost_unit: _builtins.str,
+                 currency: _builtins.str,
+                 deducted_by_cash_coupons: _builtins.float,
+                 deducted_by_coupons: _builtins.float,
+                 deducted_by_prepaid_card: _builtins.float,
+                 deducted_by_resource_package: _builtins.str,
+                 instance_config: _builtins.str,
+                 instance_id: _builtins.str,
+                 instance_spec: _builtins.str,
+                 internet_ip: _builtins.str,
+                 intranet_ip: _builtins.str,
+                 invoice_discount: _builtins.float,
+                 item: _builtins.str,
+                 item_name: _builtins.str,
+                 list_price: _builtins.str,
+                 list_price_unit: _builtins.str,
+                 nick_name: _builtins.str,
+                 outstanding_amount: _builtins.float,
+                 owner_id: _builtins.str,
+                 payment_amount: _builtins.float,
+                 pip_code: _builtins.str,
+                 pretax_amount: _builtins.float,
+                 pretax_gross_amount: _builtins.float,
+                 product_code: _builtins.str,
+                 product_detail: _builtins.str,
+                 product_name: _builtins.str,
+                 product_type: _builtins.str,
+                 region: _builtins.str,
+                 resource_group: _builtins.str,
+                 service_period: _builtins.str,
+                 service_period_unit: _builtins.str,
+                 subscription_type: _builtins.str,
+                 tag: _builtins.str,
+                 usage: _builtins.str,
+                 usage_unit: _builtins.str,
+                 zone: _builtins.str):
+        """
+        :param _builtins.float adjust_amount: (Float) The amount adjusted by the service for the record, in the currency of the account.
+        :param _builtins.float after_discount_amount: (Float) The amount of the record after the discount was applied.
+        :param _builtins.str bill_account_id: (String) The ID of the billing account the record was settled with.
+        :param _builtins.str bill_account_name: (String) The name of the billing account the record was settled with.
+        :param _builtins.str billing_date: The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billing_cycle`.
+        :param _builtins.str billing_item: (String) The billing item of the record, such as `bandwidth` or `computingCapacity`. Present only when `is_billing_item` is `true`.
+        :param _builtins.str billing_item_code: (String) The code of the billing item.
+        :param _builtins.str billing_type: (String) The billing type of the record.
+        :param _builtins.str biz_type: (String) The business type of the record.
+        :param _builtins.float cash_amount: (Float) The cash amount of the record.
+        :param _builtins.str commodity_code: (String) The commodity code of the record.
+        :param _builtins.str cost_unit: (String) The cost unit the record belongs to.
+        :param _builtins.str currency: (String) The currency of the amounts of the record.
+        :param _builtins.float deducted_by_cash_coupons: (Float) The amount settled by cash coupons.
+        :param _builtins.float deducted_by_coupons: (Float) The amount settled by coupons.
+        :param _builtins.float deducted_by_prepaid_card: (Float) The amount settled by prepaid cards.
+        :param _builtins.str deducted_by_resource_package: (String) The resource packages that settled the usage of the record. Present only when `is_billing_item` is `true`.
+        :param _builtins.str instance_config: (String) The configuration of the instance, as the service recorded it at billing time.
+        :param _builtins.str instance_id: The ID of the instance to limit the query to.
+        :param _builtins.str instance_spec: (String) The specification of the instance.
+        :param _builtins.str internet_ip: (String) The public IP address of the instance.
+        :param _builtins.str intranet_ip: (String) The internal IP address of the instance.
+        :param _builtins.float invoice_discount: (Float) The discount applied to the record.
+        :param _builtins.str item: (String) The billing item name of the record.
+        :param _builtins.str item_name: (String) The display name of the billing item.
+        :param _builtins.str list_price: (String) The list price of the billing item. Present only when `is_billing_item` is `true`.
+        :param _builtins.str list_price_unit: (String) The unit of the list price. Present only when `is_billing_item` is `true`.
+        :param _builtins.str nick_name: (String) The display name of the instance.
+        :param _builtins.float outstanding_amount: (Float) The amount still to be settled.
+        :param _builtins.str owner_id: (String) The UID of the resource owner account.
+        :param _builtins.float payment_amount: (Float) The amount paid for the record.
+        :param _builtins.str pip_code: The product code of the expense center to limit the query to. It matches the product codes the expense center reports, which differ from the `product_code` values of some products.
+        :param _builtins.float pretax_amount: (Float) The payable amount of the record, before the settlement channels are applied.
+        :param _builtins.float pretax_gross_amount: (Float) The original amount of the record.
+        :param _builtins.str product_code: The product code to limit the query to, such as `ecs`. When omitted the bill of every product is returned. A `product_code` that no product can match makes the query return an empty bill: `items` is empty and `total_count` is `0`.
+        :param _builtins.str product_detail: (String) The product detail of the record.
+        :param _builtins.str product_name: (String) The product name of the record.
+        :param _builtins.str product_type: The product type to limit the query to, such as `rds`.
+        :param _builtins.str region: (String) The region the usage was attributed to.
+        :param _builtins.str resource_group: (String) The resource group the instance belongs to.
+        :param _builtins.str service_period: (String) The service period of the usage.
+        :param _builtins.str service_period_unit: (String) The unit of the service period.
+        :param _builtins.str subscription_type: The subscription type to limit the query to. Valid values: `Subscription` for prepaid, `PayAsYouGo` for postpaid.
+        :param _builtins.str tag: (String) The tags of the instance.
+        :param _builtins.str usage: (String) The usage of the billing item. Present only when `is_billing_item` is `true`.
+        :param _builtins.str usage_unit: (String) The unit of the usage. Present only when `is_billing_item` is `true`.
+        :param _builtins.str zone: (String) The zone the usage was attributed to.
+        """
+        pulumi.set(__self__, "adjust_amount", adjust_amount)
+        pulumi.set(__self__, "after_discount_amount", after_discount_amount)
+        pulumi.set(__self__, "bill_account_id", bill_account_id)
+        pulumi.set(__self__, "bill_account_name", bill_account_name)
+        pulumi.set(__self__, "billing_date", billing_date)
+        pulumi.set(__self__, "billing_item", billing_item)
+        pulumi.set(__self__, "billing_item_code", billing_item_code)
+        pulumi.set(__self__, "billing_type", billing_type)
+        pulumi.set(__self__, "biz_type", biz_type)
+        pulumi.set(__self__, "cash_amount", cash_amount)
+        pulumi.set(__self__, "commodity_code", commodity_code)
+        pulumi.set(__self__, "cost_unit", cost_unit)
+        pulumi.set(__self__, "currency", currency)
+        pulumi.set(__self__, "deducted_by_cash_coupons", deducted_by_cash_coupons)
+        pulumi.set(__self__, "deducted_by_coupons", deducted_by_coupons)
+        pulumi.set(__self__, "deducted_by_prepaid_card", deducted_by_prepaid_card)
+        pulumi.set(__self__, "deducted_by_resource_package", deducted_by_resource_package)
+        pulumi.set(__self__, "instance_config", instance_config)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_spec", instance_spec)
+        pulumi.set(__self__, "internet_ip", internet_ip)
+        pulumi.set(__self__, "intranet_ip", intranet_ip)
+        pulumi.set(__self__, "invoice_discount", invoice_discount)
+        pulumi.set(__self__, "item", item)
+        pulumi.set(__self__, "item_name", item_name)
+        pulumi.set(__self__, "list_price", list_price)
+        pulumi.set(__self__, "list_price_unit", list_price_unit)
+        pulumi.set(__self__, "nick_name", nick_name)
+        pulumi.set(__self__, "outstanding_amount", outstanding_amount)
+        pulumi.set(__self__, "owner_id", owner_id)
+        pulumi.set(__self__, "payment_amount", payment_amount)
+        pulumi.set(__self__, "pip_code", pip_code)
+        pulumi.set(__self__, "pretax_amount", pretax_amount)
+        pulumi.set(__self__, "pretax_gross_amount", pretax_gross_amount)
+        pulumi.set(__self__, "product_code", product_code)
+        pulumi.set(__self__, "product_detail", product_detail)
+        pulumi.set(__self__, "product_name", product_name)
+        pulumi.set(__self__, "product_type", product_type)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "resource_group", resource_group)
+        pulumi.set(__self__, "service_period", service_period)
+        pulumi.set(__self__, "service_period_unit", service_period_unit)
+        pulumi.set(__self__, "subscription_type", subscription_type)
+        pulumi.set(__self__, "tag", tag)
+        pulumi.set(__self__, "usage", usage)
+        pulumi.set(__self__, "usage_unit", usage_unit)
+        pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter(name="adjustAmount")
+    def adjust_amount(self) -> _builtins.float:
+        """
+        (Float) The amount adjusted by the service for the record, in the currency of the account.
+        """
+        return pulumi.get(self, "adjust_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="afterDiscountAmount")
+    def after_discount_amount(self) -> _builtins.float:
+        """
+        (Float) The amount of the record after the discount was applied.
+        """
+        return pulumi.get(self, "after_discount_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="billAccountId")
+    def bill_account_id(self) -> _builtins.str:
+        """
+        (String) The ID of the billing account the record was settled with.
+        """
+        return pulumi.get(self, "bill_account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="billAccountName")
+    def bill_account_name(self) -> _builtins.str:
+        """
+        (String) The name of the billing account the record was settled with.
+        """
+        return pulumi.get(self, "bill_account_name")
+
+    @_builtins.property
+    @pulumi.getter(name="billingDate")
+    def billing_date(self) -> _builtins.str:
+        """
+        The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billing_cycle`.
+        """
+        return pulumi.get(self, "billing_date")
+
+    @_builtins.property
+    @pulumi.getter(name="billingItem")
+    def billing_item(self) -> _builtins.str:
+        """
+        (String) The billing item of the record, such as `bandwidth` or `computingCapacity`. Present only when `is_billing_item` is `true`.
+        """
+        return pulumi.get(self, "billing_item")
+
+    @_builtins.property
+    @pulumi.getter(name="billingItemCode")
+    def billing_item_code(self) -> _builtins.str:
+        """
+        (String) The code of the billing item.
+        """
+        return pulumi.get(self, "billing_item_code")
+
+    @_builtins.property
+    @pulumi.getter(name="billingType")
+    def billing_type(self) -> _builtins.str:
+        """
+        (String) The billing type of the record.
+        """
+        return pulumi.get(self, "billing_type")
+
+    @_builtins.property
+    @pulumi.getter(name="bizType")
+    def biz_type(self) -> _builtins.str:
+        """
+        (String) The business type of the record.
+        """
+        return pulumi.get(self, "biz_type")
+
+    @_builtins.property
+    @pulumi.getter(name="cashAmount")
+    def cash_amount(self) -> _builtins.float:
+        """
+        (Float) The cash amount of the record.
+        """
+        return pulumi.get(self, "cash_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="commodityCode")
+    def commodity_code(self) -> _builtins.str:
+        """
+        (String) The commodity code of the record.
+        """
+        return pulumi.get(self, "commodity_code")
+
+    @_builtins.property
+    @pulumi.getter(name="costUnit")
+    def cost_unit(self) -> _builtins.str:
+        """
+        (String) The cost unit the record belongs to.
+        """
+        return pulumi.get(self, "cost_unit")
+
+    @_builtins.property
+    @pulumi.getter
+    def currency(self) -> _builtins.str:
+        """
+        (String) The currency of the amounts of the record.
+        """
+        return pulumi.get(self, "currency")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByCashCoupons")
+    def deducted_by_cash_coupons(self) -> _builtins.float:
+        """
+        (Float) The amount settled by cash coupons.
+        """
+        return pulumi.get(self, "deducted_by_cash_coupons")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByCoupons")
+    def deducted_by_coupons(self) -> _builtins.float:
+        """
+        (Float) The amount settled by coupons.
+        """
+        return pulumi.get(self, "deducted_by_coupons")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByPrepaidCard")
+    def deducted_by_prepaid_card(self) -> _builtins.float:
+        """
+        (Float) The amount settled by prepaid cards.
+        """
+        return pulumi.get(self, "deducted_by_prepaid_card")
+
+    @_builtins.property
+    @pulumi.getter(name="deductedByResourcePackage")
+    def deducted_by_resource_package(self) -> _builtins.str:
+        """
+        (String) The resource packages that settled the usage of the record. Present only when `is_billing_item` is `true`.
+        """
+        return pulumi.get(self, "deducted_by_resource_package")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceConfig")
+    def instance_config(self) -> _builtins.str:
+        """
+        (String) The configuration of the instance, as the service recorded it at billing time.
+        """
+        return pulumi.get(self, "instance_config")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the instance to limit the query to.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSpec")
+    def instance_spec(self) -> _builtins.str:
+        """
+        (String) The specification of the instance.
+        """
+        return pulumi.get(self, "instance_spec")
+
+    @_builtins.property
+    @pulumi.getter(name="internetIp")
+    def internet_ip(self) -> _builtins.str:
+        """
+        (String) The public IP address of the instance.
+        """
+        return pulumi.get(self, "internet_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="intranetIp")
+    def intranet_ip(self) -> _builtins.str:
+        """
+        (String) The internal IP address of the instance.
+        """
+        return pulumi.get(self, "intranet_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="invoiceDiscount")
+    def invoice_discount(self) -> _builtins.float:
+        """
+        (Float) The discount applied to the record.
+        """
+        return pulumi.get(self, "invoice_discount")
+
+    @_builtins.property
+    @pulumi.getter
+    def item(self) -> _builtins.str:
+        """
+        (String) The billing item name of the record.
+        """
+        return pulumi.get(self, "item")
+
+    @_builtins.property
+    @pulumi.getter(name="itemName")
+    def item_name(self) -> _builtins.str:
+        """
+        (String) The display name of the billing item.
+        """
+        return pulumi.get(self, "item_name")
+
+    @_builtins.property
+    @pulumi.getter(name="listPrice")
+    def list_price(self) -> _builtins.str:
+        """
+        (String) The list price of the billing item. Present only when `is_billing_item` is `true`.
+        """
+        return pulumi.get(self, "list_price")
+
+    @_builtins.property
+    @pulumi.getter(name="listPriceUnit")
+    def list_price_unit(self) -> _builtins.str:
+        """
+        (String) The unit of the list price. Present only when `is_billing_item` is `true`.
+        """
+        return pulumi.get(self, "list_price_unit")
+
+    @_builtins.property
+    @pulumi.getter(name="nickName")
+    def nick_name(self) -> _builtins.str:
+        """
+        (String) The display name of the instance.
+        """
+        return pulumi.get(self, "nick_name")
+
+    @_builtins.property
+    @pulumi.getter(name="outstandingAmount")
+    def outstanding_amount(self) -> _builtins.float:
+        """
+        (Float) The amount still to be settled.
+        """
+        return pulumi.get(self, "outstanding_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="ownerId")
+    def owner_id(self) -> _builtins.str:
+        """
+        (String) The UID of the resource owner account.
+        """
+        return pulumi.get(self, "owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="paymentAmount")
+    def payment_amount(self) -> _builtins.float:
+        """
+        (Float) The amount paid for the record.
+        """
+        return pulumi.get(self, "payment_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="pipCode")
+    def pip_code(self) -> _builtins.str:
+        """
+        The product code of the expense center to limit the query to. It matches the product codes the expense center reports, which differ from the `product_code` values of some products.
+        """
+        return pulumi.get(self, "pip_code")
+
+    @_builtins.property
+    @pulumi.getter(name="pretaxAmount")
+    def pretax_amount(self) -> _builtins.float:
+        """
+        (Float) The payable amount of the record, before the settlement channels are applied.
+        """
+        return pulumi.get(self, "pretax_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="pretaxGrossAmount")
+    def pretax_gross_amount(self) -> _builtins.float:
+        """
+        (Float) The original amount of the record.
+        """
+        return pulumi.get(self, "pretax_gross_amount")
+
+    @_builtins.property
+    @pulumi.getter(name="productCode")
+    def product_code(self) -> _builtins.str:
+        """
+        The product code to limit the query to, such as `ecs`. When omitted the bill of every product is returned. A `product_code` that no product can match makes the query return an empty bill: `items` is empty and `total_count` is `0`.
+        """
+        return pulumi.get(self, "product_code")
+
+    @_builtins.property
+    @pulumi.getter(name="productDetail")
+    def product_detail(self) -> _builtins.str:
+        """
+        (String) The product detail of the record.
+        """
+        return pulumi.get(self, "product_detail")
+
+    @_builtins.property
+    @pulumi.getter(name="productName")
+    def product_name(self) -> _builtins.str:
+        """
+        (String) The product name of the record.
+        """
+        return pulumi.get(self, "product_name")
+
+    @_builtins.property
+    @pulumi.getter(name="productType")
+    def product_type(self) -> _builtins.str:
+        """
+        The product type to limit the query to, such as `rds`.
+        """
+        return pulumi.get(self, "product_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        (String) The region the usage was attributed to.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroup")
+    def resource_group(self) -> _builtins.str:
+        """
+        (String) The resource group the instance belongs to.
+        """
+        return pulumi.get(self, "resource_group")
+
+    @_builtins.property
+    @pulumi.getter(name="servicePeriod")
+    def service_period(self) -> _builtins.str:
+        """
+        (String) The service period of the usage.
+        """
+        return pulumi.get(self, "service_period")
+
+    @_builtins.property
+    @pulumi.getter(name="servicePeriodUnit")
+    def service_period_unit(self) -> _builtins.str:
+        """
+        (String) The unit of the service period.
+        """
+        return pulumi.get(self, "service_period_unit")
+
+    @_builtins.property
+    @pulumi.getter(name="subscriptionType")
+    def subscription_type(self) -> _builtins.str:
+        """
+        The subscription type to limit the query to. Valid values: `Subscription` for prepaid, `PayAsYouGo` for postpaid.
+        """
+        return pulumi.get(self, "subscription_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        """
+        (String) The tags of the instance.
+        """
+        return pulumi.get(self, "tag")
+
+    @_builtins.property
+    @pulumi.getter
+    def usage(self) -> _builtins.str:
+        """
+        (String) The usage of the billing item. Present only when `is_billing_item` is `true`.
+        """
+        return pulumi.get(self, "usage")
+
+    @_builtins.property
+    @pulumi.getter(name="usageUnit")
+    def usage_unit(self) -> _builtins.str:
+        """
+        (String) The unit of the usage. Present only when `is_billing_item` is `true`.
+        """
+        return pulumi.get(self, "usage_unit")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> _builtins.str:
+        """
+        (String) The zone the usage was attributed to.
+        """
+        return pulumi.get(self, "zone")
+
 
 @pulumi.output_type
 class GetOpenApiPricingModulesModuleResult(dict):
@@ -33,15 +809,15 @@ class GetOpenApiPricingModulesModuleResult(dict):
                  unit: _builtins.str,
                  values: Sequence['outputs.GetOpenApiPricingModulesModuleValueResult']):
         """
-        :param _builtins.str code: Property Code.
-        :param _builtins.str id: A list of Price Module IDs.
-        :param _builtins.str pricing_module_name: Attribute name.
+        :param _builtins.str code: (String) Property Code.
+        :param _builtins.str id: (String) The ID of the pricing module. The value is formulated as `<product_code>:<product_type>:<subscription_type>:<code>`.
+        :param _builtins.str pricing_module_name: (String) Attribute name.
         :param _builtins.str product_code: The product code.
         :param _builtins.str product_type: The product type.
-        :param _builtins.str subscription_type: Subscription type. Value:
-               * Subscription: Prepaid.
-               * PayAsYouGo: postpaid.
-        :param _builtins.str unit: Attribute unit.
+        :param _builtins.str subscription_type: Subscription type. Supported values:
+               - `Subscription`: Prepaid.
+               - `PayAsYouGo`: Postpaid.
+        :param _builtins.str unit: (String) Attribute unit.
         :param Sequence['GetOpenApiPricingModulesModuleValueArgs'] values: Property.
         """
         pulumi.set(__self__, "code", code)
@@ -57,7 +833,7 @@ class GetOpenApiPricingModulesModuleResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.str:
         """
-        Property Code.
+        (String) Property Code.
         """
         return pulumi.get(self, "code")
 
@@ -65,7 +841,7 @@ class GetOpenApiPricingModulesModuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        A list of Price Module IDs.
+        (String) The ID of the pricing module. The value is formulated as `<product_code>:<product_type>:<subscription_type>:<code>`.
         """
         return pulumi.get(self, "id")
 
@@ -73,7 +849,7 @@ class GetOpenApiPricingModulesModuleResult(dict):
     @pulumi.getter(name="pricingModuleName")
     def pricing_module_name(self) -> _builtins.str:
         """
-        Attribute name.
+        (String) Attribute name.
         """
         return pulumi.get(self, "pricing_module_name")
 
@@ -97,9 +873,9 @@ class GetOpenApiPricingModulesModuleResult(dict):
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> _builtins.str:
         """
-        Subscription type. Value:
-        * Subscription: Prepaid.
-        * PayAsYouGo: postpaid.
+        Subscription type. Supported values:
+        - `Subscription`: Prepaid.
+        - `PayAsYouGo`: Postpaid.
         """
         return pulumi.get(self, "subscription_type")
 
@@ -107,7 +883,7 @@ class GetOpenApiPricingModulesModuleResult(dict):
     @pulumi.getter
     def unit(self) -> _builtins.str:
         """
-        Attribute unit.
+        (String) Attribute unit.
         """
         return pulumi.get(self, "unit")
 
@@ -128,12 +904,12 @@ class GetOpenApiPricingModulesModuleValueResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The module Code corresponds to the attribute value.
-        :param _builtins.str remark: Module value description information.
-        :param _builtins.str type: The attribute value type corresponding to the module Code. Value:
+        :param _builtins.str name: (String) The module Code corresponds to the attribute value.
+        :param _builtins.str remark: (String) Module value description information.
+        :param _builtins.str type: (String) The attribute value type corresponding to the module Code. Value:
                * single_float: single value type.
                * range_float: range value type.
-        :param _builtins.str value: The module Code corresponds to the attribute value.
+        :param _builtins.str value: (String) The module Code corresponds to the attribute value.
                > format 1024-1024000 when Type = range_float: 1024 means from 1024 to 1024000, step size 1024.
         """
         pulumi.set(__self__, "name", name)
@@ -145,7 +921,7 @@ class GetOpenApiPricingModulesModuleValueResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The module Code corresponds to the attribute value.
+        (String) The module Code corresponds to the attribute value.
         """
         return pulumi.get(self, "name")
 
@@ -153,7 +929,7 @@ class GetOpenApiPricingModulesModuleValueResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        Module value description information.
+        (String) Module value description information.
         """
         return pulumi.get(self, "remark")
 
@@ -161,7 +937,7 @@ class GetOpenApiPricingModulesModuleValueResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The attribute value type corresponding to the module Code. Value:
+        (String) The attribute value type corresponding to the module Code. Value:
         * single_float: single value type.
         * range_float: range value type.
         """
@@ -171,7 +947,7 @@ class GetOpenApiPricingModulesModuleValueResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The module Code corresponds to the attribute value.
+        (String) The module Code corresponds to the attribute value.
         > format 1024-1024000 when Type = range_float: 1024 means from 1024 to 1024000, step size 1024.
         """
         return pulumi.get(self, "value")
@@ -186,11 +962,11 @@ class GetOpenApiProductsProductResult(dict):
                  product_type: _builtins.str,
                  subscription_type: _builtins.str):
         """
-        :param _builtins.str id: The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
-        :param _builtins.str product_code: Product code.
-        :param _builtins.str product_name: Product name.
-        :param _builtins.str product_type: Type of product.
-        :param _builtins.str subscription_type: Subscription type. Value:
+        :param _builtins.str id: (String) The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
+        :param _builtins.str product_code: (String) Product code.
+        :param _builtins.str product_name: (String) Product name.
+        :param _builtins.str product_type: (String) Type of product.
+        :param _builtins.str subscription_type: (String) Subscription type. Value:
                * Subscription: Prepaid.
                * PayAsYouGo: postpaid.
         """
@@ -204,7 +980,7 @@ class GetOpenApiProductsProductResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
+        (String) The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
         """
         return pulumi.get(self, "id")
 
@@ -212,7 +988,7 @@ class GetOpenApiProductsProductResult(dict):
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        Product code.
+        (String) Product code.
         """
         return pulumi.get(self, "product_code")
 
@@ -220,7 +996,7 @@ class GetOpenApiProductsProductResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        Product name.
+        (String) Product name.
         """
         return pulumi.get(self, "product_name")
 
@@ -228,7 +1004,7 @@ class GetOpenApiProductsProductResult(dict):
     @pulumi.getter(name="productType")
     def product_type(self) -> _builtins.str:
         """
-        Type of product.
+        (String) Type of product.
         """
         return pulumi.get(self, "product_type")
 
@@ -236,10 +1012,127 @@ class GetOpenApiProductsProductResult(dict):
     @pulumi.getter(name="subscriptionType")
     def subscription_type(self) -> _builtins.str:
         """
-        Subscription type. Value:
+        (String) Subscription type. Value:
         * Subscription: Prepaid.
         * PayAsYouGo: postpaid.
         """
         return pulumi.get(self, "subscription_type")
+
+
+@pulumi.output_type
+class GetOpenApiReportDefinitionsReportDefinitionResult(dict):
+    def __init__(__self__, *,
+                 begin_billing_cycle: _builtins.str,
+                 id: _builtins.str,
+                 oss_bucket_name: _builtins.str,
+                 oss_bucket_owner_account_id: _builtins.int,
+                 oss_bucket_path: _builtins.str,
+                 report_source_name: _builtins.str,
+                 report_source_type: _builtins.str,
+                 report_task_id: _builtins.int,
+                 report_type: _builtins.str,
+                 subscribe_create_time: _builtins.str):
+        """
+        :param _builtins.str begin_billing_cycle: (String) The first billing cycle pushed by the subscription, in `yyyy-MM` format.
+        :param _builtins.str id: (String) The ID of the subscription. It equals `report_task_id`.
+        :param _builtins.str oss_bucket_name: (String) The name of the OSS bucket that receives the bill files.
+        :param _builtins.int oss_bucket_owner_account_id: (Int) The UID of the OSS bucket owner.
+        :param _builtins.str oss_bucket_path: (String) The directory in the OSS bucket that receives the bill files.
+        :param _builtins.str report_source_name: (String) The display name of the delivery channel.
+        :param _builtins.str report_source_type: (String) The delivery channel of the subscription.
+        :param _builtins.int report_task_id: (Int) The ID of the bill subscription task.
+        :param _builtins.str report_type: (String) The report type of the subscription, as returned by the list operation. The API reference still documents legacy report type names for this member, but the service returns the type the subscription was created with.
+        :param _builtins.str subscribe_create_time: (String) The time the subscription was created, in `YYYY-MM-DD HH:mm:ss` format.
+        """
+        pulumi.set(__self__, "begin_billing_cycle", begin_billing_cycle)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "oss_bucket_name", oss_bucket_name)
+        pulumi.set(__self__, "oss_bucket_owner_account_id", oss_bucket_owner_account_id)
+        pulumi.set(__self__, "oss_bucket_path", oss_bucket_path)
+        pulumi.set(__self__, "report_source_name", report_source_name)
+        pulumi.set(__self__, "report_source_type", report_source_type)
+        pulumi.set(__self__, "report_task_id", report_task_id)
+        pulumi.set(__self__, "report_type", report_type)
+        pulumi.set(__self__, "subscribe_create_time", subscribe_create_time)
+
+    @_builtins.property
+    @pulumi.getter(name="beginBillingCycle")
+    def begin_billing_cycle(self) -> _builtins.str:
+        """
+        (String) The first billing cycle pushed by the subscription, in `yyyy-MM` format.
+        """
+        return pulumi.get(self, "begin_billing_cycle")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the subscription. It equals `report_task_id`.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ossBucketName")
+    def oss_bucket_name(self) -> _builtins.str:
+        """
+        (String) The name of the OSS bucket that receives the bill files.
+        """
+        return pulumi.get(self, "oss_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="ossBucketOwnerAccountId")
+    def oss_bucket_owner_account_id(self) -> _builtins.int:
+        """
+        (Int) The UID of the OSS bucket owner.
+        """
+        return pulumi.get(self, "oss_bucket_owner_account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ossBucketPath")
+    def oss_bucket_path(self) -> _builtins.str:
+        """
+        (String) The directory in the OSS bucket that receives the bill files.
+        """
+        return pulumi.get(self, "oss_bucket_path")
+
+    @_builtins.property
+    @pulumi.getter(name="reportSourceName")
+    def report_source_name(self) -> _builtins.str:
+        """
+        (String) The display name of the delivery channel.
+        """
+        return pulumi.get(self, "report_source_name")
+
+    @_builtins.property
+    @pulumi.getter(name="reportSourceType")
+    def report_source_type(self) -> _builtins.str:
+        """
+        (String) The delivery channel of the subscription.
+        """
+        return pulumi.get(self, "report_source_type")
+
+    @_builtins.property
+    @pulumi.getter(name="reportTaskId")
+    def report_task_id(self) -> _builtins.int:
+        """
+        (Int) The ID of the bill subscription task.
+        """
+        return pulumi.get(self, "report_task_id")
+
+    @_builtins.property
+    @pulumi.getter(name="reportType")
+    def report_type(self) -> _builtins.str:
+        """
+        (String) The report type of the subscription, as returned by the list operation. The API reference still documents legacy report type names for this member, but the service returns the type the subscription was created with.
+        """
+        return pulumi.get(self, "report_type")
+
+    @_builtins.property
+    @pulumi.getter(name="subscribeCreateTime")
+    def subscribe_create_time(self) -> _builtins.str:
+        """
+        (String) The time the subscription was created, in `YYYY-MM-DD HH:mm:ss` format.
+        """
+        return pulumi.get(self, "subscribe_create_time")
 
 

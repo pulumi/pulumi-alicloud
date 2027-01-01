@@ -92,23 +92,23 @@ import (
 type VswitchCidrReservation struct {
 	pulumi.CustomResourceState
 
-	// Reserved network segment CIdrBlock.
+	// Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
 	CidrReservationCidr pulumi.StringOutput `pulumi:"cidrReservationCidr"`
 	// The description of the reserved CIDR block.
 	CidrReservationDescription pulumi.StringPtrOutput `pulumi:"cidrReservationDescription"`
 	// Reserved segment mask.
 	CidrReservationMask pulumi.StringPtrOutput `pulumi:"cidrReservationMask"`
-	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
 	CidrReservationType pulumi.StringOutput `pulumi:"cidrReservationType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
 	IpVersion pulumi.StringOutput `pulumi:"ipVersion"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The id of the vpc instance to which the reserved CIDR block belongs.
+	// (String) The id of the vpc instance to which the reserved CIDR block belongs.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
-	// The resource attribute field of the resource ID.
+	// (String) The resource attribute field of the resource ID.
 	VswitchCidrReservationId pulumi.StringOutput `pulumi:"vswitchCidrReservationId"`
 	// The name of the resource.
 	VswitchCidrReservationName pulumi.StringPtrOutput `pulumi:"vswitchCidrReservationName"`
@@ -149,23 +149,23 @@ func GetVswitchCidrReservation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VswitchCidrReservation resources.
 type vswitchCidrReservationState struct {
-	// Reserved network segment CIdrBlock.
+	// Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
 	CidrReservationCidr *string `pulumi:"cidrReservationCidr"`
 	// The description of the reserved CIDR block.
 	CidrReservationDescription *string `pulumi:"cidrReservationDescription"`
 	// Reserved segment mask.
 	CidrReservationMask *string `pulumi:"cidrReservationMask"`
-	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
 	CidrReservationType *string `pulumi:"cidrReservationType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
 	IpVersion *string `pulumi:"ipVersion"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// The id of the vpc instance to which the reserved CIDR block belongs.
+	// (String) The id of the vpc instance to which the reserved CIDR block belongs.
 	VpcId *string `pulumi:"vpcId"`
-	// The resource attribute field of the resource ID.
+	// (String) The resource attribute field of the resource ID.
 	VswitchCidrReservationId *string `pulumi:"vswitchCidrReservationId"`
 	// The name of the resource.
 	VswitchCidrReservationName *string `pulumi:"vswitchCidrReservationName"`
@@ -174,23 +174,23 @@ type vswitchCidrReservationState struct {
 }
 
 type VswitchCidrReservationState struct {
-	// Reserved network segment CIdrBlock.
+	// Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
 	CidrReservationCidr pulumi.StringPtrInput
 	// The description of the reserved CIDR block.
 	CidrReservationDescription pulumi.StringPtrInput
 	// Reserved segment mask.
 	CidrReservationMask pulumi.StringPtrInput
-	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
 	CidrReservationType pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
 	IpVersion pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
-	// The id of the vpc instance to which the reserved CIDR block belongs.
+	// (String) The id of the vpc instance to which the reserved CIDR block belongs.
 	VpcId pulumi.StringPtrInput
-	// The resource attribute field of the resource ID.
+	// (String) The resource attribute field of the resource ID.
 	VswitchCidrReservationId pulumi.StringPtrInput
 	// The name of the resource.
 	VswitchCidrReservationName pulumi.StringPtrInput
@@ -209,13 +209,13 @@ func VswitchCidrReservationExists(ctx *pulumi.Context,
 }
 
 type vswitchCidrReservationArgs struct {
-	// Reserved network segment CIdrBlock.
+	// Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
 	CidrReservationCidr *string `pulumi:"cidrReservationCidr"`
 	// The description of the reserved CIDR block.
 	CidrReservationDescription *string `pulumi:"cidrReservationDescription"`
 	// Reserved segment mask.
 	CidrReservationMask *string `pulumi:"cidrReservationMask"`
-	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
 	CidrReservationType *string `pulumi:"cidrReservationType"`
 	// Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
 	IpVersion *string `pulumi:"ipVersion"`
@@ -227,13 +227,13 @@ type vswitchCidrReservationArgs struct {
 
 // The set of arguments for constructing a VswitchCidrReservation resource.
 type VswitchCidrReservationArgs struct {
-	// Reserved network segment CIdrBlock.
+	// Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
 	CidrReservationCidr pulumi.StringPtrInput
 	// The description of the reserved CIDR block.
 	CidrReservationDescription pulumi.StringPtrInput
 	// Reserved segment mask.
 	CidrReservationMask pulumi.StringPtrInput
-	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+	// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
 	CidrReservationType pulumi.StringPtrInput
 	// Reserved ip version of network segment, valid values: `IPv4`, `IPv6`, default IPv4.
 	IpVersion pulumi.StringPtrInput
@@ -330,7 +330,7 @@ func (o VswitchCidrReservationOutput) ToVswitchCidrReservationOutputWithContext(
 	return o
 }
 
-// Reserved network segment CIdrBlock.
+// Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
 func (o VswitchCidrReservationOutput) CidrReservationCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.CidrReservationCidr }).(pulumi.StringOutput)
 }
@@ -345,12 +345,12 @@ func (o VswitchCidrReservationOutput) CidrReservationMask() pulumi.StringPtrOutp
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringPtrOutput { return v.CidrReservationMask }).(pulumi.StringPtrOutput)
 }
 
-// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+// Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
 func (o VswitchCidrReservationOutput) CidrReservationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.CidrReservationType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o VswitchCidrReservationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -360,17 +360,17 @@ func (o VswitchCidrReservationOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.IpVersion }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o VswitchCidrReservationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The id of the vpc instance to which the reserved CIDR block belongs.
+// (String) The id of the vpc instance to which the reserved CIDR block belongs.
 func (o VswitchCidrReservationOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The resource attribute field of the resource ID.
+// (String) The resource attribute field of the resource ID.
 func (o VswitchCidrReservationOutput) VswitchCidrReservationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VswitchCidrReservation) pulumi.StringOutput { return v.VswitchCidrReservationId }).(pulumi.StringOutput)
 }

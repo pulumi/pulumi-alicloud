@@ -16,12 +16,12 @@ public final class GetNetworkAclsAclResource {
      */
     private String resourceId;
     /**
-     * @return The type of the associated resource.
+     * @return The type of the associated resource. Valid values `VSwitch`. `resourceType` and `resourceId` need to be specified at the same time to take effect.
      * 
      */
     private String resourceType;
     /**
-     * @return The state of the associated resource.
+     * @return The state of the network ACL. Valid values: `Available` and `Modifying`.
      * 
      */
     private String status;
@@ -35,14 +35,14 @@ public final class GetNetworkAclsAclResource {
         return this.resourceId;
     }
     /**
-     * @return The type of the associated resource.
+     * @return The type of the associated resource. Valid values `VSwitch`. `resourceType` and `resourceId` need to be specified at the same time to take effect.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return The state of the associated resource.
+     * @return The state of the network ACL. Valid values: `Available` and `Modifying`.
      * 
      */
     public String status() {

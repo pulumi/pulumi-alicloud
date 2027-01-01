@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class ResourceGroupRegionStatus
     {
         /// <summary>
-        /// The status of the region.
+        /// (String) The ID of the region.
         /// </summary>
         public readonly string? RegionId;
         /// <summary>
-        /// The status of the resource group.
+        /// (String) The status of the resource group.
         /// </summary>
         public readonly string? Status;
 

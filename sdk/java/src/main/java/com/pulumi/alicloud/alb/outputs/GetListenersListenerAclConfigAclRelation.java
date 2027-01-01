@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetListenersListenerAclConfigAclRelation {
     /**
-     * @return Snooping Binding of the Access Policy Group ID List.
+     * @return (String) Snooping Binding of the Access Policy Group ID List.
      * 
      */
     private String aclId;
     /**
-     * @return The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+     * @return The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      * 
      */
     private String status;
 
     private GetListenersListenerAclConfigAclRelation() {}
     /**
-     * @return Snooping Binding of the Access Policy Group ID List.
+     * @return (String) Snooping Binding of the Access Policy Group ID List.
      * 
      */
     public String aclId() {
         return this.aclId;
     }
     /**
-     * @return The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+     * @return The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
      * 
      */
     public String status() {

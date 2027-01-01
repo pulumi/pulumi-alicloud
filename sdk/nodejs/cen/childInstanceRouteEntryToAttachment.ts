@@ -144,11 +144,11 @@ export class ChildInstanceRouteEntryToAttachment extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * ServiceType
+     * (String) ServiceType
      */
     declare public /*out*/ readonly serviceType: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -224,11 +224,11 @@ export interface ChildInstanceRouteEntryToAttachmentState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * ServiceType
+     * (String) ServiceType
      */
     serviceType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**

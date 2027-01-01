@@ -40,7 +40,7 @@ class DbInstanceArgs:
         The set of arguments for constructing a DbInstance resource.
 
         :param pulumi.Input[_builtins.int] cache_size: The cache size in DBInstance on creating default cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         :param pulumi.Input[_builtins.str] db_instance_description: The DBInstance description.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC for DBInstance.
@@ -49,13 +49,13 @@ class DbInstanceArgs:
         :param pulumi.Input[_builtins.str] admin_pass: The password for DBInstance using admin account.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstanceDesiredSecurityIpListArgs']]] desired_security_ip_lists: The modified IP address whitelists. See `desired_security_ip_lists` below.
         :param pulumi.Input[_builtins.bool] enable_public_network: If DBInstance need to open public network, set it to `true`.
-        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
-        :param pulumi.Input[_builtins.str] period: It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
-        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
+        :param pulumi.Input[_builtins.str] period: It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
+        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         """
         pulumi.set(__self__, "cache_size", cache_size)
         pulumi.set(__self__, "db_instance_class", db_instance_class)
@@ -100,7 +100,7 @@ class DbInstanceArgs:
     @pulumi.getter(name="dbInstanceClass")
     def db_instance_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         """
         return pulumi.get(self, "db_instance_class")
 
@@ -208,7 +208,7 @@ class DbInstanceArgs:
     @pulumi.getter(name="engineMinorVersion")
     def engine_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
         """
         return pulumi.get(self, "engine_minor_version")
 
@@ -220,7 +220,7 @@ class DbInstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
+        It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
         """
         return pulumi.get(self, "period")
 
@@ -232,7 +232,7 @@ class DbInstanceArgs:
     @pulumi.getter(name="periodTime")
     def period_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         """
         return pulumi.get(self, "period_time")
 
@@ -259,7 +259,7 @@ class DbInstanceArgs:
     @_utilities.deprecated("""Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.""")
     def upgraded_engine_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         """
         return pulumi.get(self, "upgraded_engine_minor_version")
 
@@ -310,37 +310,37 @@ class _DbInstanceState:
 
         :param pulumi.Input[_builtins.str] admin_pass: The password for DBInstance using admin account.
         :param pulumi.Input[_builtins.int] cache_size: The cache size in DBInstance on creating default cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.int] cache_size_postpaid: The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cache_size_prepaid: The sum of cache size for every `Subscription` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cluster_count_postpaid: The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cluster_count_prepaid: The sum of cluster counts for `Subscription` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cpu_postpaid: The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cpu_prepaid: The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
-        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.int] cache_size_postpaid: (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cache_size_prepaid: (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cluster_count_postpaid: (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cluster_count_prepaid: (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cpu_postpaid: (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cpu_prepaid: (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         :param pulumi.Input[_builtins.str] db_instance_description: The DBInstance description.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstanceDesiredSecurityIpListArgs']]] desired_security_ip_lists: The modified IP address whitelists. See `desired_security_ip_lists` below.
         :param pulumi.Input[_builtins.bool] enable_public_network: If DBInstance need to open public network, set it to `true`.
-        :param pulumi.Input[_builtins.str] engine: The engine of DBInstance. Always `selectdb`.
-        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
-        :param pulumi.Input[_builtins.str] gmt_created: The time when DBInstance is created.
-        :param pulumi.Input[_builtins.str] gmt_expired: The time when DBInstance will be expired. Available on `Subscription` DBInstance.
-        :param pulumi.Input[_builtins.str] gmt_modified: The time when DBInstance is modified.
+        :param pulumi.Input[_builtins.str] engine: (String) The engine of DBInstance. Always `selectdb`.
+        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
+        :param pulumi.Input[_builtins.str] gmt_created: (String) The time when DBInstance is created.
+        :param pulumi.Input[_builtins.str] gmt_expired: (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) The time when DBInstance is modified.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstanceInstanceNetInfoArgs']]] instance_net_infos: The net infos for instances.
-        :param pulumi.Input[_builtins.str] lock_mode: The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
-        :param pulumi.Input[_builtins.str] lock_reason: The reason why the instance is locked.
-        :param pulumi.Input[_builtins.int] memory_postpaid: The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] memory_prepaid: The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.str] lock_mode: (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        :param pulumi.Input[_builtins.str] lock_reason: (String) The reason why the instance is locked.
+        :param pulumi.Input[_builtins.int] memory_postpaid: (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] memory_prepaid: (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] period: It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
-        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the instance.
+        :param pulumi.Input[_builtins.str] period: It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
+        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the instance.
         :param pulumi.Input[Sequence[pulumi.Input['DbInstanceSecurityIpListArgs']]] security_ip_lists: The details about each IP address whitelist returned.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
-        :param pulumi.Input[_builtins.str] sub_domain: The sub domain of DBInstance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        :param pulumi.Input[_builtins.str] sub_domain: (String) The sub domain of DBInstance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC for DBInstance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of vswitch for DBInstance.
         :param pulumi.Input[_builtins.str] zone_id: The ID of zone for DBInstance.
@@ -445,7 +445,7 @@ class _DbInstanceState:
     @pulumi.getter(name="cacheSizePostpaid")
     def cache_size_postpaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cache_size_postpaid")
 
@@ -457,7 +457,7 @@ class _DbInstanceState:
     @pulumi.getter(name="cacheSizePrepaid")
     def cache_size_prepaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of cache size for every `Subscription` clusters in DBInstance.
+        (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cache_size_prepaid")
 
@@ -469,7 +469,7 @@ class _DbInstanceState:
     @pulumi.getter(name="clusterCountPostpaid")
     def cluster_count_postpaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cluster_count_postpaid")
 
@@ -481,7 +481,7 @@ class _DbInstanceState:
     @pulumi.getter(name="clusterCountPrepaid")
     def cluster_count_prepaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of cluster counts for `Subscription` clusters in DBInstance.
+        (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cluster_count_prepaid")
 
@@ -493,7 +493,7 @@ class _DbInstanceState:
     @pulumi.getter(name="cpuPostpaid")
     def cpu_postpaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cpu_postpaid")
 
@@ -505,7 +505,7 @@ class _DbInstanceState:
     @pulumi.getter(name="cpuPrepaid")
     def cpu_prepaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cpu_prepaid")
 
@@ -517,7 +517,7 @@ class _DbInstanceState:
     @pulumi.getter(name="dbInstanceClass")
     def db_instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         """
         return pulumi.get(self, "db_instance_class")
 
@@ -565,7 +565,7 @@ class _DbInstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The engine of DBInstance. Always `selectdb`.
+        (String) The engine of DBInstance. Always `selectdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -577,7 +577,7 @@ class _DbInstanceState:
     @pulumi.getter(name="engineMinorVersion")
     def engine_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
         """
         return pulumi.get(self, "engine_minor_version")
 
@@ -589,7 +589,7 @@ class _DbInstanceState:
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when DBInstance is created.
+        (String) The time when DBInstance is created.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -601,7 +601,7 @@ class _DbInstanceState:
     @pulumi.getter(name="gmtExpired")
     def gmt_expired(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
         """
         return pulumi.get(self, "gmt_expired")
 
@@ -613,7 +613,7 @@ class _DbInstanceState:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when DBInstance is modified.
+        (String) The time when DBInstance is modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -637,7 +637,7 @@ class _DbInstanceState:
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -649,7 +649,7 @@ class _DbInstanceState:
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason why the instance is locked.
+        (String) The reason why the instance is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -661,7 +661,7 @@ class _DbInstanceState:
     @pulumi.getter(name="memoryPostpaid")
     def memory_postpaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "memory_postpaid")
 
@@ -673,7 +673,7 @@ class _DbInstanceState:
     @pulumi.getter(name="memoryPrepaid")
     def memory_prepaid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "memory_prepaid")
 
@@ -697,7 +697,7 @@ class _DbInstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
+        It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
         """
         return pulumi.get(self, "period")
 
@@ -709,7 +709,7 @@ class _DbInstanceState:
     @pulumi.getter(name="periodTime")
     def period_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         """
         return pulumi.get(self, "period_time")
 
@@ -721,7 +721,7 @@ class _DbInstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -745,7 +745,7 @@ class _DbInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
         """
         return pulumi.get(self, "status")
 
@@ -757,7 +757,7 @@ class _DbInstanceState:
     @pulumi.getter(name="subDomain")
     def sub_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sub domain of DBInstance.
+        (String) The sub domain of DBInstance.
         """
         return pulumi.get(self, "sub_domain")
 
@@ -784,7 +784,7 @@ class _DbInstanceState:
     @_utilities.deprecated("""Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.""")
     def upgraded_engine_minor_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         """
         return pulumi.get(self, "upgraded_engine_minor_version")
 
@@ -900,18 +900,18 @@ class DbInstance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] admin_pass: The password for DBInstance using admin account.
         :param pulumi.Input[_builtins.int] cache_size: The cache size in DBInstance on creating default cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         :param pulumi.Input[_builtins.str] db_instance_description: The DBInstance description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceDesiredSecurityIpListArgs', 'DbInstanceDesiredSecurityIpListArgsDict', 'outputs.DbInstanceDesiredSecurityIpList']]]] desired_security_ip_lists: The modified IP address whitelists. See `desired_security_ip_lists` below.
         :param pulumi.Input[_builtins.bool] enable_public_network: If DBInstance need to open public network, set it to `true`.
-        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] period: It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
-        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.str] period: It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
+        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC for DBInstance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of vswitch for DBInstance.
         :param pulumi.Input[_builtins.str] zone_id: The ID of zone for DBInstance.
@@ -1109,37 +1109,37 @@ class DbInstance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] admin_pass: The password for DBInstance using admin account.
         :param pulumi.Input[_builtins.int] cache_size: The cache size in DBInstance on creating default cluster. The number should be divided by 100.
-        :param pulumi.Input[_builtins.int] cache_size_postpaid: The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cache_size_prepaid: The sum of cache size for every `Subscription` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cluster_count_postpaid: The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cluster_count_prepaid: The sum of cluster counts for `Subscription` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cpu_postpaid: The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] cpu_prepaid: The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
-        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        :param pulumi.Input[_builtins.int] cache_size_postpaid: (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cache_size_prepaid: (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cluster_count_postpaid: (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cluster_count_prepaid: (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cpu_postpaid: (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] cpu_prepaid: (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.str] db_instance_class: The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         :param pulumi.Input[_builtins.str] db_instance_description: The DBInstance description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceDesiredSecurityIpListArgs', 'DbInstanceDesiredSecurityIpListArgsDict', 'outputs.DbInstanceDesiredSecurityIpList']]]] desired_security_ip_lists: The modified IP address whitelists. See `desired_security_ip_lists` below.
         :param pulumi.Input[_builtins.bool] enable_public_network: If DBInstance need to open public network, set it to `true`.
-        :param pulumi.Input[_builtins.str] engine: The engine of DBInstance. Always `selectdb`.
-        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
-        :param pulumi.Input[_builtins.str] gmt_created: The time when DBInstance is created.
-        :param pulumi.Input[_builtins.str] gmt_expired: The time when DBInstance will be expired. Available on `Subscription` DBInstance.
-        :param pulumi.Input[_builtins.str] gmt_modified: The time when DBInstance is modified.
+        :param pulumi.Input[_builtins.str] engine: (String) The engine of DBInstance. Always `selectdb`.
+        :param pulumi.Input[_builtins.str] engine_minor_version: The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
+        :param pulumi.Input[_builtins.str] gmt_created: (String) The time when DBInstance is created.
+        :param pulumi.Input[_builtins.str] gmt_expired: (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) The time when DBInstance is modified.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceInstanceNetInfoArgs', 'DbInstanceInstanceNetInfoArgsDict', 'outputs.DbInstanceInstanceNetInfo']]]] instance_net_infos: The net infos for instances.
-        :param pulumi.Input[_builtins.str] lock_mode: The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
-        :param pulumi.Input[_builtins.str] lock_reason: The reason why the instance is locked.
-        :param pulumi.Input[_builtins.int] memory_postpaid: The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
-        :param pulumi.Input[_builtins.int] memory_prepaid: The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        :param pulumi.Input[_builtins.str] lock_mode: (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        :param pulumi.Input[_builtins.str] lock_reason: (String) The reason why the instance is locked.
+        :param pulumi.Input[_builtins.int] memory_postpaid: (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        :param pulumi.Input[_builtins.int] memory_prepaid: (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
-        :param pulumi.Input[_builtins.str] period: It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
-        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the instance.
+        :param pulumi.Input[_builtins.str] period: It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
+        :param pulumi.Input[_builtins.int] period_time: The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the instance.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceSecurityIpListArgs', 'DbInstanceSecurityIpListArgsDict', 'outputs.DbInstanceSecurityIpList']]]] security_ip_lists: The details about each IP address whitelist returned.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
-        :param pulumi.Input[_builtins.str] sub_domain: The sub domain of DBInstance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        :param pulumi.Input[_builtins.str] sub_domain: (String) The sub domain of DBInstance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
-        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        :param pulumi.Input[_builtins.str] upgraded_engine_minor_version: Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC for DBInstance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of vswitch for DBInstance.
         :param pulumi.Input[_builtins.str] zone_id: The ID of zone for DBInstance.
@@ -1278,7 +1278,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="cacheSizePostpaid")
     def cache_size_postpaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cache_size_postpaid")
 
@@ -1286,7 +1286,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="cacheSizePrepaid")
     def cache_size_prepaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of cache size for every `Subscription` clusters in DBInstance.
+        (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cache_size_prepaid")
 
@@ -1294,7 +1294,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="clusterCountPostpaid")
     def cluster_count_postpaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cluster_count_postpaid")
 
@@ -1302,7 +1302,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="clusterCountPrepaid")
     def cluster_count_prepaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of cluster counts for `Subscription` clusters in DBInstance.
+        (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cluster_count_prepaid")
 
@@ -1310,7 +1310,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="cpuPostpaid")
     def cpu_postpaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "cpu_postpaid")
 
@@ -1318,7 +1318,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="cpuPrepaid")
     def cpu_prepaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "cpu_prepaid")
 
@@ -1326,7 +1326,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="dbInstanceClass")
     def db_instance_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The class for default cluster in DBInstance. db_cluster_class has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        The class for default cluster in DBInstance. `db_cluster_class` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         """
         return pulumi.get(self, "db_instance_class")
 
@@ -1358,7 +1358,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        The engine of DBInstance. Always `selectdb`.
+        (String) The engine of DBInstance. Always `selectdb`.
         """
         return pulumi.get(self, "engine")
 
@@ -1366,7 +1366,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="engineMinorVersion")
     def engine_minor_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgraded_engine_minor_version`.
         """
         return pulumi.get(self, "engine_minor_version")
 
@@ -1374,7 +1374,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when DBInstance is created.
+        (String) The time when DBInstance is created.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -1382,7 +1382,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="gmtExpired")
     def gmt_expired(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
         """
         return pulumi.get(self, "gmt_expired")
 
@@ -1390,7 +1390,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when DBInstance is modified.
+        (String) The time when DBInstance is modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -1406,7 +1406,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -1414,7 +1414,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> pulumi.Output[_builtins.str]:
         """
-        The reason why the instance is locked.
+        (String) The reason why the instance is locked.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -1422,7 +1422,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="memoryPostpaid")
     def memory_postpaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
         """
         return pulumi.get(self, "memory_postpaid")
 
@@ -1430,7 +1430,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="memoryPrepaid")
     def memory_prepaid(self) -> pulumi.Output[_builtins.int]:
         """
-        The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         """
         return pulumi.get(self, "memory_prepaid")
 
@@ -1446,7 +1446,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        It is valid when payment_type is `Subscription`. Valid values are `Year`, `Month`.
+        It is valid when `payment_type` is `Subscription`. Valid values are `Year`, `Month`.
         """
         return pulumi.get(self, "period")
 
@@ -1454,7 +1454,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="periodTime")
     def period_time(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy DBInstance. It is valid when payment_type is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DBInstance. It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         """
         return pulumi.get(self, "period_time")
 
@@ -1462,7 +1462,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the instance.
+        (String) The region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -1478,7 +1478,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
         """
         return pulumi.get(self, "status")
 
@@ -1486,7 +1486,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="subDomain")
     def sub_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The sub domain of DBInstance.
+        (String) The sub domain of DBInstance.
         """
         return pulumi.get(self, "sub_domain")
 
@@ -1505,7 +1505,7 @@ class DbInstance(pulumi.CustomResource):
     @_utilities.deprecated("""Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.""")
     def upgraded_engine_minor_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead.
+        Field `upgraded_engine_minor_version` has been deprecated from provider version 1.248.0. New field `engine_minor_version` instead. This parameter conflicts with `engine_minor_version`.
         """
         return pulumi.get(self, "upgraded_engine_minor_version")
 

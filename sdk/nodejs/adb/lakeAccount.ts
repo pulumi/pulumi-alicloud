@@ -153,7 +153,9 @@ export class LakeAccount extends pulumi.CustomResource {
      */
     declare public readonly accountPrivileges: pulumi.Output<outputs.adb.LakeAccountAccountPrivilege[]>;
     /**
-     * The type of the account.
+     * The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      */
     declare public readonly accountType: pulumi.Output<string | undefined>;
     /**
@@ -165,7 +167,7 @@ export class LakeAccount extends pulumi.CustomResource {
      */
     declare public readonly ramUserLists: pulumi.Output<string[]>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -238,7 +240,9 @@ export interface LakeAccountState {
      */
     accountPrivileges?: pulumi.Input<pulumi.Input<inputs.adb.LakeAccountAccountPrivilege>[] | undefined>;
     /**
-     * The type of the account.
+     * The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      */
     accountType?: pulumi.Input<string | undefined>;
     /**
@@ -250,7 +254,7 @@ export interface LakeAccountState {
      */
     ramUserLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -276,7 +280,9 @@ export interface LakeAccountArgs {
      */
     accountPrivileges?: pulumi.Input<pulumi.Input<inputs.adb.LakeAccountAccountPrivilege>[] | undefined>;
     /**
-     * The type of the account.
+     * The type of the account. Supported values:
+     * - `Normal`: Normal account.
+     * - `Super`: Super account.
      */
     accountType?: pulumi.Input<string | undefined>;
     /**

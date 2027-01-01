@@ -28,12 +28,14 @@ class SnatEntryArgs:
         """
         The set of arguments for constructing a SnatEntry resource.
 
-        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+               
+               > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         :param pulumi.Input[_builtins.str] snat_table_id: The ID of the SNAT table.
         :param pulumi.Input[_builtins.int] eip_affinity: Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
         :param pulumi.Input[_builtins.str] snat_entry_name: The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry.
-        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch.
+        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
+        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch. It conflicts with `source_cidr`.
         """
         pulumi.set(__self__, "snat_ip", snat_ip)
         pulumi.set(__self__, "snat_table_id", snat_table_id)
@@ -50,7 +52,9 @@ class SnatEntryArgs:
     @pulumi.getter(name="snatIp")
     def snat_ip(self) -> pulumi.Input[_builtins.str]:
         """
-        The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+
+        > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         """
         return pulumi.get(self, "snat_ip")
 
@@ -98,7 +102,7 @@ class SnatEntryArgs:
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source CIDR block specified in the SNAT entry.
+        The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -110,7 +114,7 @@ class SnatEntryArgs:
     @pulumi.getter(name="sourceVswitchId")
     def source_vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the vSwitch.
+        The ID of the vSwitch. It conflicts with `source_cidr`.
         """
         return pulumi.get(self, "source_vswitch_id")
 
@@ -134,13 +138,15 @@ class _SnatEntryState:
         Input properties used for looking up and filtering SnatEntry resources.
 
         :param pulumi.Input[_builtins.int] eip_affinity: Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
-        :param pulumi.Input[_builtins.str] snat_entry_id: The id of the snat entry on the server.
+        :param pulumi.Input[_builtins.str] snat_entry_id: (String) The id of the snat entry on the server.
         :param pulumi.Input[_builtins.str] snat_entry_name: The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+               
+               > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         :param pulumi.Input[_builtins.str] snat_table_id: The ID of the SNAT table.
-        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry.
-        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.119.1) The ID of the SNAT entry.
+        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
+        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch. It conflicts with `source_cidr`.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.119.1) The ID of the SNAT entry.
         """
         if eip_affinity is not None:
             pulumi.set(__self__, "eip_affinity", eip_affinity)
@@ -175,7 +181,7 @@ class _SnatEntryState:
     @pulumi.getter(name="snatEntryId")
     def snat_entry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the snat entry on the server.
+        (String) The id of the snat entry on the server.
         """
         return pulumi.get(self, "snat_entry_id")
 
@@ -199,7 +205,9 @@ class _SnatEntryState:
     @pulumi.getter(name="snatIp")
     def snat_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+
+        > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         """
         return pulumi.get(self, "snat_ip")
 
@@ -223,7 +231,7 @@ class _SnatEntryState:
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source CIDR block specified in the SNAT entry.
+        The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -235,7 +243,7 @@ class _SnatEntryState:
     @pulumi.getter(name="sourceVswitchId")
     def source_vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the vSwitch.
+        The ID of the vSwitch. It conflicts with `source_cidr`.
         """
         return pulumi.get(self, "source_vswitch_id")
 
@@ -247,7 +255,7 @@ class _SnatEntryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.119.1) The ID of the SNAT entry.
+        (String, Available since v1.119.1) The ID of the SNAT entry.
         """
         return pulumi.get(self, "status")
 
@@ -323,7 +331,7 @@ class SnatEntry(pulumi.CustomResource):
         $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_table_id>:<snat_entry_id>
         ```
 
-        **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
+        > **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
 
         ```sh
         $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_entry_id>
@@ -334,10 +342,12 @@ class SnatEntry(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] eip_affinity: Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
         :param pulumi.Input[_builtins.str] snat_entry_name: The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+               
+               > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         :param pulumi.Input[_builtins.str] snat_table_id: The ID of the SNAT table.
-        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry.
-        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch.
+        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
+        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch. It conflicts with `source_cidr`.
         """
         ...
     @overload
@@ -399,7 +409,7 @@ class SnatEntry(pulumi.CustomResource):
         $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_table_id>:<snat_entry_id>
         ```
 
-        **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
+        > **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
 
         ```sh
         $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_entry_id>
@@ -474,13 +484,15 @@ class SnatEntry(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] eip_affinity: Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
-        :param pulumi.Input[_builtins.str] snat_entry_id: The id of the snat entry on the server.
+        :param pulumi.Input[_builtins.str] snat_entry_id: (String) The id of the snat entry on the server.
         :param pulumi.Input[_builtins.str] snat_entry_name: The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        :param pulumi.Input[_builtins.str] snat_ip: The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+               
+               > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         :param pulumi.Input[_builtins.str] snat_table_id: The ID of the SNAT table.
-        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry.
-        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch.
-        :param pulumi.Input[_builtins.str] status: (Available since v1.119.1) The ID of the SNAT entry.
+        :param pulumi.Input[_builtins.str] source_cidr: The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
+        :param pulumi.Input[_builtins.str] source_vswitch_id: The ID of the vSwitch. It conflicts with `source_cidr`.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.119.1) The ID of the SNAT entry.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -530,7 +542,7 @@ class SnatEntry(pulumi.CustomResource):
     @pulumi.getter(name="snatEntryId")
     def snat_entry_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the snat entry on the server.
+        (String) The id of the snat entry on the server.
         """
         return pulumi.get(self, "snat_entry_id")
 
@@ -546,7 +558,9 @@ class SnatEntry(pulumi.CustomResource):
     @pulumi.getter(name="snatIp")
     def snat_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snat_ip` can be modified.
+        The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+
+        > **NOTE:** From version 1.241.0, `snat_ip` can be modified.
         """
         return pulumi.get(self, "snat_ip")
 
@@ -562,7 +576,7 @@ class SnatEntry(pulumi.CustomResource):
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Output[_builtins.str]:
         """
-        The source CIDR block specified in the SNAT entry.
+        The source CIDR block specified in the SNAT entry. It conflicts with `source_vswitch_id`.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -570,7 +584,7 @@ class SnatEntry(pulumi.CustomResource):
     @pulumi.getter(name="sourceVswitchId")
     def source_vswitch_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the vSwitch.
+        The ID of the vSwitch. It conflicts with `source_cidr`.
         """
         return pulumi.get(self, "source_vswitch_id")
 
@@ -578,7 +592,7 @@ class SnatEntry(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.119.1) The ID of the SNAT entry.
+        (String, Available since v1.119.1) The ID of the SNAT entry.
         """
         return pulumi.get(self, "status")
 

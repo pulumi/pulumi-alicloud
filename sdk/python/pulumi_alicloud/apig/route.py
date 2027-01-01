@@ -22,6 +22,7 @@ __all__ = ['RouteArgs', 'Route']
 class RouteArgs:
     def __init__(__self__, *,
                  backend: pulumi.Input[Optional['RouteBackendArgs']] = None,
+                 deploy: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment_info: pulumi.Input[Optional['RouteEnvironmentInfoArgs']] = None,
@@ -32,6 +33,15 @@ class RouteArgs:
         The set of arguments for constructing a Route resource.
 
         :param pulumi.Input['RouteBackendArgs'] backend: Backend service. See `backend` below.
+        :param pulumi.Input[_builtins.bool] deploy: Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+               
+               > **NOTE:** Available since v2.5.0.
+               
+               > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+               
+               > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+               
+               > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
         :param pulumi.Input[_builtins.str] description: The description of the route.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_ids: The list of domain name identifiers associated with this APIG route for inbound traffic routing.
                
@@ -45,6 +55,8 @@ class RouteArgs:
         """
         if backend is not None:
             pulumi.set(__self__, "backend", backend)
+        if deploy is not None:
+            pulumi.set(__self__, "deploy", deploy)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if domain_ids is not None:
@@ -69,6 +81,26 @@ class RouteArgs:
     @backend.setter
     def backend(self, value: pulumi.Input[Optional['RouteBackendArgs']]):
         pulumi.set(self, "backend", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def deploy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+
+        > **NOTE:** Available since v2.5.0.
+
+        > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+
+        > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+
+        > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+        """
+        return pulumi.get(self, "deploy")
+
+    @deploy.setter
+    def deploy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "deploy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -153,6 +185,7 @@ class _RouteState:
                  backend: pulumi.Input[Optional['RouteBackendArgs']] = None,
                  builtin: pulumi.Input[Optional[_builtins.str]] = None,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 deploy: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment_info: pulumi.Input[Optional['RouteEnvironmentInfoArgs']] = None,
@@ -167,22 +200,31 @@ class _RouteState:
         Input properties used for looking up and filtering Route resources.
 
         :param pulumi.Input['RouteBackendArgs'] backend: Backend service. See `backend` below.
-        :param pulumi.Input[_builtins.str] builtin: Indicates whether the route is a built-in route.
-        :param pulumi.Input[_builtins.str] create_time: The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] builtin: (String) Indicates whether the route is a built-in route.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.bool] deploy: Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+               
+               > **NOTE:** Available since v2.5.0.
+               
+               > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+               
+               > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+               
+               > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
         :param pulumi.Input[_builtins.str] description: The description of the route.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_ids: The list of domain name identifiers associated with this APIG route for inbound traffic routing.
                
                > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
         :param pulumi.Input['RouteEnvironmentInfoArgs'] environment_info: The environment information of the route. See `environment_info` below.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] gateway_status: The publishing status of the route on each gateway.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] gateway_status: (Map) The publishing status of the route on each gateway.
         :param pulumi.Input[_builtins.str] http_api_id: The ID of the HTTP API to which the route belongs.
         :param pulumi.Input['RouteMatchArgs'] match: The route match rule. See `match` below.
-        :param pulumi.Input[_builtins.str] route_id: The unique identifier of the APIG HTTP API route generated by the service backend.
+        :param pulumi.Input[_builtins.str] route_id: (String) The unique identifier of the APIG HTTP API route generated by the service backend.
         :param pulumi.Input[_builtins.str] route_name: The name of the route.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] status: The deployment status of the route.
-        :param pulumi.Input[_builtins.str] update_time: The update time in Greenwich Mean Time (GMT).
+        :param pulumi.Input[_builtins.str] status: (String) The deployment status of the route.
+        :param pulumi.Input[_builtins.str] update_time: (String) The update time in Greenwich Mean Time (GMT).
         """
         if backend is not None:
             pulumi.set(__self__, "backend", backend)
@@ -190,6 +232,8 @@ class _RouteState:
             pulumi.set(__self__, "builtin", builtin)
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
+        if deploy is not None:
+            pulumi.set(__self__, "deploy", deploy)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if domain_ids is not None:
@@ -227,7 +271,7 @@ class _RouteState:
     @pulumi.getter
     def builtin(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether the route is a built-in route.
+        (String) Indicates whether the route is a built-in route.
         """
         return pulumi.get(self, "builtin")
 
@@ -239,13 +283,33 @@ class _RouteState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
     def create_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "create_time", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def deploy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+
+        > **NOTE:** Available since v2.5.0.
+
+        > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+
+        > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+
+        > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+        """
+        return pulumi.get(self, "deploy")
+
+    @deploy.setter
+    def deploy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "deploy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -289,7 +353,7 @@ class _RouteState:
     @pulumi.getter(name="gatewayStatus")
     def gateway_status(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The publishing status of the route on each gateway.
+        (Map) The publishing status of the route on each gateway.
         """
         return pulumi.get(self, "gateway_status")
 
@@ -325,7 +389,7 @@ class _RouteState:
     @pulumi.getter(name="routeId")
     def route_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the APIG HTTP API route generated by the service backend.
+        (String) The unique identifier of the APIG HTTP API route generated by the service backend.
         """
         return pulumi.get(self, "route_id")
 
@@ -351,7 +415,7 @@ class _RouteState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The deployment status of the route.
+        (String) The deployment status of the route.
         """
         return pulumi.get(self, "status")
 
@@ -363,7 +427,7 @@ class _RouteState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The update time in Greenwich Mean Time (GMT).
+        (String) The update time in Greenwich Mean Time (GMT).
         """
         return pulumi.get(self, "update_time")
 
@@ -379,6 +443,7 @@ class Route(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  backend: pulumi.Input[Optional[Union['RouteBackendArgs', 'RouteBackendArgsDict', 'outputs.RouteBackend']]] = None,
+                 deploy: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment_info: pulumi.Input[Optional[Union['RouteEnvironmentInfoArgs', 'RouteEnvironmentInfoArgsDict', 'outputs.RouteEnvironmentInfo']]] = None,
@@ -405,39 +470,75 @@ class Route(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
+        default = alicloud.vpc.Network("default",
+            cidr_block="172.16.0.0/12",
+            vpc_name=name)
+        default_switch = alicloud.vpc.Switch("default",
+            vpc_id=default.id,
+            zone_id="cn-hangzhou-k",
+            cidr_block="172.16.1.0/24")
+        route_gateway_arr = alicloud.apig.Gateway("route_gateway_arr",
+            network_access_config={
+                "type": "Internet",
+            },
+            zone_config={
+                "select_option": "Auto",
+            },
+            vpc={
+                "vpc_id": default.id,
+            },
+            vswitch={
+                "vswitch_id": default_switch.id,
+            },
+            gateway_type="API",
+            payment_type="PayAsYouGo",
+            gateway_name=f"{name}gw",
+            spec="apigw.small.x1",
+            log_config={
+                "sls": {
+                    "enable": True,
+                },
+            })
+        route_svc_arr1 = alicloud.apig.Service("route_svc_arr_1",
+            service_name=f"{name}svc1",
+            source_type="DNS",
+            gateway_id=route_gateway_arr.id,
+            addresses=["httpbin.org:80"])
+        route_svc_arr2 = alicloud.apig.Service("route_svc_arr_2",
+            service_name=f"{name}svc2",
+            source_type="DNS",
+            gateway_id=route_gateway_arr.id,
+            addresses=["httpbin.org:80"])
         route_httpapi_arr = alicloud.apig.HttpApi("route_httpapi_arr",
             http_api_name="cspec-route-arr-httpapi",
             protocols=["HTTP"],
             type="Rest",
             description="array example httpapi",
             base_path="/cspec-route-arr")
-        default = alicloud.apig.Route("default",
-            domain_infos=[
-                {},
-                {},
-            ],
+        default_route = alicloud.apig.Route("default",
             backend={
                 "services": [
                     {
-                        "version": "v1.0",
                         "port": 8080,
                         "protocol": "HTTP",
                         "weight": 70,
-                        "service_id": "svc-a",
+                        "service_id": route_svc_arr1.id,
                     },
                     {
-                        "version": "v1.0",
                         "port": 8081,
                         "protocol": "HTTP",
                         "weight": 30,
-                        "service_id": "svc-b",
+                        "service_id": route_svc_arr2.id,
                     },
                 ],
-                "scene": "SingleService",
+                "scene": "MultiServiceByRatio",
             },
             description="array route description",
             route_name="cspec-arr-route",
             http_api_id=route_httpapi_arr.id,
+            environment_info={
+                "environment_id": route_gateway_arr.environments[0].environment_id,
+            },
             match={
                 "path": {
                     "type": "Prefix",
@@ -490,6 +591,15 @@ class Route(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['RouteBackendArgs', 'RouteBackendArgsDict', 'outputs.RouteBackend']] backend: Backend service. See `backend` below.
+        :param pulumi.Input[_builtins.bool] deploy: Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+               
+               > **NOTE:** Available since v2.5.0.
+               
+               > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+               
+               > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+               
+               > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
         :param pulumi.Input[_builtins.str] description: The description of the route.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_ids: The list of domain name identifiers associated with this APIG route for inbound traffic routing.
                
@@ -526,39 +636,75 @@ class Route(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
+        default = alicloud.vpc.Network("default",
+            cidr_block="172.16.0.0/12",
+            vpc_name=name)
+        default_switch = alicloud.vpc.Switch("default",
+            vpc_id=default.id,
+            zone_id="cn-hangzhou-k",
+            cidr_block="172.16.1.0/24")
+        route_gateway_arr = alicloud.apig.Gateway("route_gateway_arr",
+            network_access_config={
+                "type": "Internet",
+            },
+            zone_config={
+                "select_option": "Auto",
+            },
+            vpc={
+                "vpc_id": default.id,
+            },
+            vswitch={
+                "vswitch_id": default_switch.id,
+            },
+            gateway_type="API",
+            payment_type="PayAsYouGo",
+            gateway_name=f"{name}gw",
+            spec="apigw.small.x1",
+            log_config={
+                "sls": {
+                    "enable": True,
+                },
+            })
+        route_svc_arr1 = alicloud.apig.Service("route_svc_arr_1",
+            service_name=f"{name}svc1",
+            source_type="DNS",
+            gateway_id=route_gateway_arr.id,
+            addresses=["httpbin.org:80"])
+        route_svc_arr2 = alicloud.apig.Service("route_svc_arr_2",
+            service_name=f"{name}svc2",
+            source_type="DNS",
+            gateway_id=route_gateway_arr.id,
+            addresses=["httpbin.org:80"])
         route_httpapi_arr = alicloud.apig.HttpApi("route_httpapi_arr",
             http_api_name="cspec-route-arr-httpapi",
             protocols=["HTTP"],
             type="Rest",
             description="array example httpapi",
             base_path="/cspec-route-arr")
-        default = alicloud.apig.Route("default",
-            domain_infos=[
-                {},
-                {},
-            ],
+        default_route = alicloud.apig.Route("default",
             backend={
                 "services": [
                     {
-                        "version": "v1.0",
                         "port": 8080,
                         "protocol": "HTTP",
                         "weight": 70,
-                        "service_id": "svc-a",
+                        "service_id": route_svc_arr1.id,
                     },
                     {
-                        "version": "v1.0",
                         "port": 8081,
                         "protocol": "HTTP",
                         "weight": 30,
-                        "service_id": "svc-b",
+                        "service_id": route_svc_arr2.id,
                     },
                 ],
-                "scene": "SingleService",
+                "scene": "MultiServiceByRatio",
             },
             description="array route description",
             route_name="cspec-arr-route",
             http_api_id=route_httpapi_arr.id,
+            environment_info={
+                "environment_id": route_gateway_arr.environments[0].environment_id,
+            },
             match={
                 "path": {
                     "type": "Prefix",
@@ -624,6 +770,7 @@ class Route(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  backend: pulumi.Input[Optional[Union['RouteBackendArgs', 'RouteBackendArgsDict', 'outputs.RouteBackend']]] = None,
+                 deploy: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment_info: pulumi.Input[Optional[Union['RouteEnvironmentInfoArgs', 'RouteEnvironmentInfoArgsDict', 'outputs.RouteEnvironmentInfo']]] = None,
@@ -640,6 +787,7 @@ class Route(pulumi.CustomResource):
             __props__ = RouteArgs.__new__(RouteArgs)
 
             __props__.__dict__["backend"] = backend
+            __props__.__dict__["deploy"] = deploy
             __props__.__dict__["description"] = description
             __props__.__dict__["domain_ids"] = domain_ids
             __props__.__dict__["environment_info"] = environment_info
@@ -665,6 +813,7 @@ class Route(pulumi.CustomResource):
             backend: pulumi.Input[Optional[Union['RouteBackendArgs', 'RouteBackendArgsDict', 'outputs.RouteBackend']]] = None,
             builtin: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            deploy: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             environment_info: pulumi.Input[Optional[Union['RouteEnvironmentInfoArgs', 'RouteEnvironmentInfoArgsDict', 'outputs.RouteEnvironmentInfo']]] = None,
@@ -683,22 +832,31 @@ class Route(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['RouteBackendArgs', 'RouteBackendArgsDict', 'outputs.RouteBackend']] backend: Backend service. See `backend` below.
-        :param pulumi.Input[_builtins.str] builtin: Indicates whether the route is a built-in route.
-        :param pulumi.Input[_builtins.str] create_time: The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] builtin: (String) Indicates whether the route is a built-in route.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.bool] deploy: Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+               
+               > **NOTE:** Available since v2.5.0.
+               
+               > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+               
+               > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+               
+               > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
         :param pulumi.Input[_builtins.str] description: The description of the route.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_ids: The list of domain name identifiers associated with this APIG route for inbound traffic routing.
                
                > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
         :param pulumi.Input[Union['RouteEnvironmentInfoArgs', 'RouteEnvironmentInfoArgsDict', 'outputs.RouteEnvironmentInfo']] environment_info: The environment information of the route. See `environment_info` below.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] gateway_status: The publishing status of the route on each gateway.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] gateway_status: (Map) The publishing status of the route on each gateway.
         :param pulumi.Input[_builtins.str] http_api_id: The ID of the HTTP API to which the route belongs.
         :param pulumi.Input[Union['RouteMatchArgs', 'RouteMatchArgsDict', 'outputs.RouteMatch']] match: The route match rule. See `match` below.
-        :param pulumi.Input[_builtins.str] route_id: The unique identifier of the APIG HTTP API route generated by the service backend.
+        :param pulumi.Input[_builtins.str] route_id: (String) The unique identifier of the APIG HTTP API route generated by the service backend.
         :param pulumi.Input[_builtins.str] route_name: The name of the route.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] status: The deployment status of the route.
-        :param pulumi.Input[_builtins.str] update_time: The update time in Greenwich Mean Time (GMT).
+        :param pulumi.Input[_builtins.str] status: (String) The deployment status of the route.
+        :param pulumi.Input[_builtins.str] update_time: (String) The update time in Greenwich Mean Time (GMT).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -707,6 +865,7 @@ class Route(pulumi.CustomResource):
         __props__.__dict__["backend"] = backend
         __props__.__dict__["builtin"] = builtin
         __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["deploy"] = deploy
         __props__.__dict__["description"] = description
         __props__.__dict__["domain_ids"] = domain_ids
         __props__.__dict__["environment_info"] = environment_info
@@ -725,6 +884,7 @@ class Route(pulumi.CustomResource):
             backend: pulumi.Input[Optional[Union['RouteBackendArgs', 'RouteBackendArgsDict', 'outputs.RouteBackend']]] = None,
             builtin: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            deploy: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             domain_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             environment_info: pulumi.Input[Optional[Union['RouteEnvironmentInfoArgs', 'RouteEnvironmentInfoArgsDict', 'outputs.RouteEnvironmentInfo']]] = None,
@@ -739,6 +899,7 @@ class Route(pulumi.CustomResource):
         __props__["backend"] = backend
         __props__["builtin"] = builtin
         __props__["createTime"] = create_time
+        __props__["deploy"] = deploy
         __props__["description"] = description
         __props__["domainIds"] = domain_ids
         __props__["environmentInfo"] = environment_info
@@ -763,7 +924,7 @@ class Route(pulumi.CustomResource):
     @pulumi.getter
     def builtin(self) -> pulumi.Output[_builtins.str]:
         """
-        Indicates whether the route is a built-in route.
+        (String) Indicates whether the route is a built-in route.
         """
         return pulumi.get(self, "builtin")
 
@@ -771,9 +932,25 @@ class Route(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+        (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def deploy(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+
+        > **NOTE:** Available since v2.5.0.
+
+        > **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route's environment). If `domain_ids` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domain_ids` disables this automatic binding: publishing always uses exactly the configured domains, so `domain_ids = []` clears the route's domains and a route left without any publishable domain will not reach the `Deployed` state.
+
+        > **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+
+        > **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+        """
+        return pulumi.get(self, "deploy")
 
     @_builtins.property
     @pulumi.getter
@@ -805,7 +982,7 @@ class Route(pulumi.CustomResource):
     @pulumi.getter(name="gatewayStatus")
     def gateway_status(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        The publishing status of the route on each gateway.
+        (Map) The publishing status of the route on each gateway.
         """
         return pulumi.get(self, "gateway_status")
 
@@ -829,7 +1006,7 @@ class Route(pulumi.CustomResource):
     @pulumi.getter(name="routeId")
     def route_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the APIG HTTP API route generated by the service backend.
+        (String) The unique identifier of the APIG HTTP API route generated by the service backend.
         """
         return pulumi.get(self, "route_id")
 
@@ -847,7 +1024,7 @@ class Route(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The deployment status of the route.
+        (String) The deployment status of the route.
         """
         return pulumi.get(self, "status")
 
@@ -855,7 +1032,7 @@ class Route(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The update time in Greenwich Mean Time (GMT).
+        (String) The update time in Greenwich Mean Time (GMT).
         """
         return pulumi.get(self, "update_time")
 

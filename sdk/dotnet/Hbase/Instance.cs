@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.Hbase
     /// <summary>
     /// Provides a HBase instance resource supports replica set instances only. The HBase provides stable, reliable, and automatic scalable database services.
     /// It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
-    /// You can see detail product introduction [here](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
+    /// You can see detail product introduction in [ApsaraDB for HBase documentation](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
     /// 
     /// &gt; **NOTE:** Available since v1.67.0.
     /// 
@@ -92,19 +92,19 @@ namespace Pulumi.AliCloud.Hbase
         public Output<string?> Account { get; private set; } = null!;
 
         /// <summary>
-        /// Valid values are `True`, `False`, system default to `False`, valid when PayType = PrePaid.
+        /// Valid values are `True`, `False`, system default to `False`, valid when `PayType` = PrePaid.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// 0 or [800, 100000000], step:10-GB increments. 0 means IsColdStorage = false. [800, 100000000] means IsColdStorage = true.
+        /// 0 or [800, 100000000], step:10-GB increments. 0 means `IsColdStorage` = false. [800, 100000000] means `IsColdStorage` = true. Default Value: `0`.
         /// </summary>
         [Output("coldStorageSize")]
         public Output<int?> ColdStorageSize { get; private set; } = null!;
 
         /// <summary>
-        /// User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        /// User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `CoreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
         /// - Custom storage space, value range: [20, 64000].
         /// - Cluster [400, 64000], step:40-GB increments.
         /// - Single [20-500GB], step:1-GB increments.
@@ -113,13 +113,13 @@ namespace Pulumi.AliCloud.Hbase
         public Output<int?> CoreDiskSize { get; private set; } = null!;
 
         /// <summary>
-        /// Valid values are `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`，``, LocalDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+        /// Valid values are `CloudEfficiency`, `CloudEssdPl0`, `CloudEssdPl1`, `CloudSsd`, `LocalHddPro`, `LocalSsdPro`. The size of a `LocalDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
         /// </summary>
         [Output("coreDiskType")]
         public Output<string?> CoreDiskType { get; private set; } = null!;
 
         /// <summary>
-        /// Default=2, [1-200]. If CoreInstanceQuantity &gt; 1, this is cluster's instance. If CoreInstanceQuantity = 1, this is a single instance.
+        /// Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `CoreInstanceQuantity` &gt; 1, this is cluster's instance. If `CoreInstanceQuantity` = 1, this is a single instance.
         /// </summary>
         [Output("coreInstanceQuantity")]
         public Output<int?> CoreInstanceQuantity { get; private set; } = null!;
@@ -131,19 +131,19 @@ namespace Pulumi.AliCloud.Hbase
         public Output<string> CoreInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+        /// The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `True`.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool?> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when PayType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        /// 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `PayType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
         /// </summary>
         [Output("duration")]
         public Output<int> Duration { get; private set; } = null!;
 
         /// <summary>
-        /// Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `Hbaseue` and `Bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        /// Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `Hbaseue` and `Bds`. Single hbase instance need to set engine=hbase, `CoreInstanceQuantity`=1. Default Value: `Hbase`.
         /// </summary>
         [Output("engine")]
         public Output<string?> Engine { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.Hbase
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        /// The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `False`.
         /// </summary>
         [Output("immediateDeleteFlag")]
         public Output<bool?> ImmediateDeleteFlag { get; private set; } = null!;
@@ -165,6 +165,14 @@ namespace Pulumi.AliCloud.Hbase
         /// </summary>
         [Output("ipWhite")]
         public Output<string> IpWhite { get; private set; } = null!;
+
+        /// <summary>
+        /// The ip whitelist. See `IpWhitelist` below.
+        /// 
+        /// &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, CoreInstanceQuantity and so on) will be supported in the furture.
+        /// </summary>
+        [Output("ipWhitelists")]
+        public Output<ImmutableArray<Outputs.InstanceIpWhitelist>> IpWhitelists { get; private set; } = null!;
 
         /// <summary>
         /// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
@@ -179,7 +187,7 @@ namespace Pulumi.AliCloud.Hbase
         public Output<string> MaintainStartTime { get; private set; } = null!;
 
         /// <summary>
-        /// Count nodes of the master node.
+        /// (Int) Count nodes of the master node.
         /// </summary>
         [Output("masterInstanceQuantity")]
         public Output<int> MasterInstanceQuantity { get; private set; } = null!;
@@ -215,9 +223,7 @@ namespace Pulumi.AliCloud.Hbase
         public Output<ImmutableArray<string>> SecurityGroups { get; private set; } = null!;
 
         /// <summary>
-        /// The slb service addresses of the cluster. See `SlbConnAddrs` below.
-        /// 
-        /// &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, CoreInstanceQuantity and so on) will be supported in the furture.
+        /// (Available in 1.105.0+) The slb service addresses of the cluster. See `SlbConnAddrs` below.
         /// </summary>
         [Output("slbConnAddrs")]
         public Output<ImmutableArray<Outputs.InstanceSlbConnAddr>> SlbConnAddrs { get; private set; } = null!;
@@ -229,31 +235,31 @@ namespace Pulumi.AliCloud.Hbase
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The Web UI proxy addresses of the cluster. See `UiProxyConnAddrs` below.
+        /// (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `UiProxyConnAddrs` below.
         /// </summary>
         [Output("uiProxyConnAddrs")]
         public Output<ImmutableArray<Outputs.InstanceUiProxyConnAddr>> UiProxyConnAddrs { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the VPC.
+        /// The id of the VPC. If not specified, the VPC ID of the vswitch is used.
         /// </summary>
         [Output("vpcId")]
-        public Output<string?> VpcId { get; private set; } = null!;
+        public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// If VswitchId is not empty, that mean NetType = vpc and has a same region. If VswitchId is empty, net_type=classic. Intl site not support classic network.
+        /// If `VswitchId` is not empty, that mean `NetType` = vpc and has a same region. If `VswitchId` is empty, `NetType`=classic. Intl site not support classic network.
         /// </summary>
         [Output("vswitchId")]
         public Output<string?> VswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// The zookeeper addresses of the cluster. See `ZkConnAddrs` below.
+        /// (Available in 1.105.0+) The zookeeper addresses of the cluster. See `ZkConnAddrs` below.
         /// </summary>
         [Output("zkConnAddrs")]
         public Output<ImmutableArray<Outputs.InstanceZkConnAddr>> ZkConnAddrs { get; private set; } = null!;
 
         /// <summary>
-        /// The Zone to launch the HBase instance. If VswitchId is not empty, this ZoneId can be "" or consistent.
+        /// The Zone to launch the HBase instance. If `VswitchId` is not empty, this `ZoneId` can be "" or consistent.
         /// </summary>
         [Output("zoneId")]
         public Output<string> ZoneId { get; private set; } = null!;
@@ -315,19 +321,19 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string>? Account { get; set; }
 
         /// <summary>
-        /// Valid values are `True`, `False`, system default to `False`, valid when PayType = PrePaid.
+        /// Valid values are `True`, `False`, system default to `False`, valid when `PayType` = PrePaid.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// 0 or [800, 100000000], step:10-GB increments. 0 means IsColdStorage = false. [800, 100000000] means IsColdStorage = true.
+        /// 0 or [800, 100000000], step:10-GB increments. 0 means `IsColdStorage` = false. [800, 100000000] means `IsColdStorage` = true. Default Value: `0`.
         /// </summary>
         [Input("coldStorageSize")]
         public Input<int>? ColdStorageSize { get; set; }
 
         /// <summary>
-        /// User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        /// User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `CoreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
         /// - Custom storage space, value range: [20, 64000].
         /// - Cluster [400, 64000], step:40-GB increments.
         /// - Single [20-500GB], step:1-GB increments.
@@ -336,13 +342,13 @@ namespace Pulumi.AliCloud.Hbase
         public Input<int>? CoreDiskSize { get; set; }
 
         /// <summary>
-        /// Valid values are `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`，``, LocalDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+        /// Valid values are `CloudEfficiency`, `CloudEssdPl0`, `CloudEssdPl1`, `CloudSsd`, `LocalHddPro`, `LocalSsdPro`. The size of a `LocalDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
         /// </summary>
         [Input("coreDiskType")]
         public Input<string>? CoreDiskType { get; set; }
 
         /// <summary>
-        /// Default=2, [1-200]. If CoreInstanceQuantity &gt; 1, this is cluster's instance. If CoreInstanceQuantity = 1, this is a single instance.
+        /// Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `CoreInstanceQuantity` &gt; 1, this is cluster's instance. If `CoreInstanceQuantity` = 1, this is a single instance.
         /// </summary>
         [Input("coreInstanceQuantity")]
         public Input<int>? CoreInstanceQuantity { get; set; }
@@ -354,19 +360,19 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string> CoreInstanceType { get; set; } = null!;
 
         /// <summary>
-        /// The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+        /// The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `True`.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when PayType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        /// 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `PayType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
         /// </summary>
         [Input("duration")]
         public Input<int>? Duration { get; set; }
 
         /// <summary>
-        /// Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `Hbaseue` and `Bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        /// Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `Hbaseue` and `Bds`. Single hbase instance need to set engine=hbase, `CoreInstanceQuantity`=1. Default Value: `Hbase`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -378,7 +384,7 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string> EngineVersion { get; set; } = null!;
 
         /// <summary>
-        /// The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        /// The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `False`.
         /// </summary>
         [Input("immediateDeleteFlag")]
         public Input<bool>? ImmediateDeleteFlag { get; set; }
@@ -388,6 +394,20 @@ namespace Pulumi.AliCloud.Hbase
         /// </summary>
         [Input("ipWhite")]
         public Input<string>? IpWhite { get; set; }
+
+        [Input("ipWhitelists")]
+        private InputList<Inputs.InstanceIpWhitelistArgs>? _ipWhitelists;
+
+        /// <summary>
+        /// The ip whitelist. See `IpWhitelist` below.
+        /// 
+        /// &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, CoreInstanceQuantity and so on) will be supported in the furture.
+        /// </summary>
+        public InputList<Inputs.InstanceIpWhitelistArgs> IpWhitelists
+        {
+            get => _ipWhitelists ?? (_ipWhitelists = new InputList<Inputs.InstanceIpWhitelistArgs>());
+            set => _ipWhitelists = value;
+        }
 
         /// <summary>
         /// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
@@ -460,19 +480,19 @@ namespace Pulumi.AliCloud.Hbase
         }
 
         /// <summary>
-        /// The id of the VPC.
+        /// The id of the VPC. If not specified, the VPC ID of the vswitch is used.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// If VswitchId is not empty, that mean NetType = vpc and has a same region. If VswitchId is empty, net_type=classic. Intl site not support classic network.
+        /// If `VswitchId` is not empty, that mean `NetType` = vpc and has a same region. If `VswitchId` is empty, `NetType`=classic. Intl site not support classic network.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
 
         /// <summary>
-        /// The Zone to launch the HBase instance. If VswitchId is not empty, this ZoneId can be "" or consistent.
+        /// The Zone to launch the HBase instance. If `VswitchId` is not empty, this `ZoneId` can be "" or consistent.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }
@@ -492,19 +512,19 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string>? Account { get; set; }
 
         /// <summary>
-        /// Valid values are `True`, `False`, system default to `False`, valid when PayType = PrePaid.
+        /// Valid values are `True`, `False`, system default to `False`, valid when `PayType` = PrePaid.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// 0 or [800, 100000000], step:10-GB increments. 0 means IsColdStorage = false. [800, 100000000] means IsColdStorage = true.
+        /// 0 or [800, 100000000], step:10-GB increments. 0 means `IsColdStorage` = false. [800, 100000000] means `IsColdStorage` = true. Default Value: `0`.
         /// </summary>
         [Input("coldStorageSize")]
         public Input<int>? ColdStorageSize { get; set; }
 
         /// <summary>
-        /// User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        /// User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `CoreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
         /// - Custom storage space, value range: [20, 64000].
         /// - Cluster [400, 64000], step:40-GB increments.
         /// - Single [20-500GB], step:1-GB increments.
@@ -513,13 +533,13 @@ namespace Pulumi.AliCloud.Hbase
         public Input<int>? CoreDiskSize { get; set; }
 
         /// <summary>
-        /// Valid values are `CloudSsd`, `CloudEssdPl1`, `CloudEfficiency`, `LocalHddPro`, `LocalSsdPro`，``, LocalDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+        /// Valid values are `CloudEfficiency`, `CloudEssdPl0`, `CloudEssdPl1`, `CloudSsd`, `LocalHddPro`, `LocalSsdPro`. The size of a `LocalDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
         /// </summary>
         [Input("coreDiskType")]
         public Input<string>? CoreDiskType { get; set; }
 
         /// <summary>
-        /// Default=2, [1-200]. If CoreInstanceQuantity &gt; 1, this is cluster's instance. If CoreInstanceQuantity = 1, this is a single instance.
+        /// Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `CoreInstanceQuantity` &gt; 1, this is cluster's instance. If `CoreInstanceQuantity` = 1, this is a single instance.
         /// </summary>
         [Input("coreInstanceQuantity")]
         public Input<int>? CoreInstanceQuantity { get; set; }
@@ -531,19 +551,19 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string>? CoreInstanceType { get; set; }
 
         /// <summary>
-        /// The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+        /// The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `True`.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when PayType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        /// 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `PayType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
         /// </summary>
         [Input("duration")]
         public Input<int>? Duration { get; set; }
 
         /// <summary>
-        /// Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `Hbaseue` and `Bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        /// Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `Hbaseue` and `Bds`. Single hbase instance need to set engine=hbase, `CoreInstanceQuantity`=1. Default Value: `Hbase`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -555,7 +575,7 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        /// The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `False`.
         /// </summary>
         [Input("immediateDeleteFlag")]
         public Input<bool>? ImmediateDeleteFlag { get; set; }
@@ -565,6 +585,20 @@ namespace Pulumi.AliCloud.Hbase
         /// </summary>
         [Input("ipWhite")]
         public Input<string>? IpWhite { get; set; }
+
+        [Input("ipWhitelists")]
+        private InputList<Inputs.InstanceIpWhitelistGetArgs>? _ipWhitelists;
+
+        /// <summary>
+        /// The ip whitelist. See `IpWhitelist` below.
+        /// 
+        /// &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, CoreInstanceQuantity and so on) will be supported in the furture.
+        /// </summary>
+        public InputList<Inputs.InstanceIpWhitelistGetArgs> IpWhitelists
+        {
+            get => _ipWhitelists ?? (_ipWhitelists = new InputList<Inputs.InstanceIpWhitelistGetArgs>());
+            set => _ipWhitelists = value;
+        }
 
         /// <summary>
         /// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
@@ -579,7 +613,7 @@ namespace Pulumi.AliCloud.Hbase
         public Input<string>? MaintainStartTime { get; set; }
 
         /// <summary>
-        /// Count nodes of the master node.
+        /// (Int) Count nodes of the master node.
         /// </summary>
         [Input("masterInstanceQuantity")]
         public Input<int>? MasterInstanceQuantity { get; set; }
@@ -634,9 +668,7 @@ namespace Pulumi.AliCloud.Hbase
         private InputList<Inputs.InstanceSlbConnAddrGetArgs>? _slbConnAddrs;
 
         /// <summary>
-        /// The slb service addresses of the cluster. See `SlbConnAddrs` below.
-        /// 
-        /// &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, CoreInstanceQuantity and so on) will be supported in the furture.
+        /// (Available in 1.105.0+) The slb service addresses of the cluster. See `SlbConnAddrs` below.
         /// </summary>
         public InputList<Inputs.InstanceSlbConnAddrGetArgs> SlbConnAddrs
         {
@@ -660,7 +692,7 @@ namespace Pulumi.AliCloud.Hbase
         private InputList<Inputs.InstanceUiProxyConnAddrGetArgs>? _uiProxyConnAddrs;
 
         /// <summary>
-        /// The Web UI proxy addresses of the cluster. See `UiProxyConnAddrs` below.
+        /// (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `UiProxyConnAddrs` below.
         /// </summary>
         public InputList<Inputs.InstanceUiProxyConnAddrGetArgs> UiProxyConnAddrs
         {
@@ -669,13 +701,13 @@ namespace Pulumi.AliCloud.Hbase
         }
 
         /// <summary>
-        /// The id of the VPC.
+        /// The id of the VPC. If not specified, the VPC ID of the vswitch is used.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// If VswitchId is not empty, that mean NetType = vpc and has a same region. If VswitchId is empty, net_type=classic. Intl site not support classic network.
+        /// If `VswitchId` is not empty, that mean `NetType` = vpc and has a same region. If `VswitchId` is empty, `NetType`=classic. Intl site not support classic network.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
@@ -684,7 +716,7 @@ namespace Pulumi.AliCloud.Hbase
         private InputList<Inputs.InstanceZkConnAddrGetArgs>? _zkConnAddrs;
 
         /// <summary>
-        /// The zookeeper addresses of the cluster. See `ZkConnAddrs` below.
+        /// (Available in 1.105.0+) The zookeeper addresses of the cluster. See `ZkConnAddrs` below.
         /// </summary>
         public InputList<Inputs.InstanceZkConnAddrGetArgs> ZkConnAddrs
         {
@@ -693,7 +725,7 @@ namespace Pulumi.AliCloud.Hbase
         }
 
         /// <summary>
-        /// The Zone to launch the HBase instance. If VswitchId is not empty, this ZoneId can be "" or consistent.
+        /// The Zone to launch the HBase instance. If `VswitchId` is not empty, this `ZoneId` can be "" or consistent.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

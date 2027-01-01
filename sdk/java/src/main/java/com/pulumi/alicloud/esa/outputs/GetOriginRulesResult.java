@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetOriginRulesResult {
     /**
-     * @return The ID of the Configuration.
+     * @return (String) The ID of the Configuration.
      * 
      */
     private @Nullable String configId;
     /**
-     * @return The type of the Configuration.
+     * @return (String) The type of the Configuration.
      * 
      */
     private @Nullable String configType;
@@ -33,38 +33,38 @@ public final class GetOriginRulesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Origin Rule names.
+     * @return (List) A list of Origin Rule names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     private @Nullable String ruleName;
     /**
-     * @return A list of Origin Rules. Each element contains the following attributes:
+     * @return A list of Origin Rules.
      * 
      */
     private List<GetOriginRulesRule> rules;
     private String siteId;
     /**
-     * @return The version of the site.
+     * @return (Int) The version of the site.
      * 
      */
     private @Nullable Integer siteVersion;
 
     private GetOriginRulesResult() {}
     /**
-     * @return The ID of the Configuration.
+     * @return (String) The ID of the Configuration.
      * 
      */
     public Optional<String> configId() {
         return Optional.ofNullable(this.configId);
     }
     /**
-     * @return The type of the Configuration.
+     * @return (String) The type of the Configuration.
      * 
      */
     public Optional<String> configType() {
@@ -84,7 +84,7 @@ public final class GetOriginRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Origin Rule names.
+     * @return (List) A list of Origin Rule names.
      * 
      */
     public List<String> names() {
@@ -94,14 +94,14 @@ public final class GetOriginRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     public Optional<String> ruleName() {
         return Optional.ofNullable(this.ruleName);
     }
     /**
-     * @return A list of Origin Rules. Each element contains the following attributes:
+     * @return A list of Origin Rules.
      * 
      */
     public List<GetOriginRulesRule> rules() {
@@ -111,7 +111,7 @@ public final class GetOriginRulesResult {
         return this.siteId;
     }
     /**
-     * @return The version of the site.
+     * @return (Int) The version of the site.
      * 
      */
     public Optional<Integer> siteVersion() {

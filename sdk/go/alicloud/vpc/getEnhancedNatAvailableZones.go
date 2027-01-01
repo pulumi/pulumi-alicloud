@@ -59,10 +59,10 @@ type GetEnhancedNatAvailableZonesArgs struct {
 type GetEnhancedNatAvailableZonesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of available zones IDs by the enhanced NAT gateway.
+	// (List) A list of available zones IDs by the enhanced NAT gateway.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of available zones. Each element contains the following attributes:
+	// A list of available zones.
 	Zones []GetEnhancedNatAvailableZonesZone `pulumi:"zones"`
 }
 
@@ -101,7 +101,7 @@ func (o GetEnhancedNatAvailableZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnhancedNatAvailableZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of available zones IDs by the enhanced NAT gateway.
+// (List) A list of available zones IDs by the enhanced NAT gateway.
 func (o GetEnhancedNatAvailableZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnhancedNatAvailableZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -110,7 +110,7 @@ func (o GetEnhancedNatAvailableZonesResultOutput) OutputFile() pulumi.StringPtrO
 	return o.ApplyT(func(v GetEnhancedNatAvailableZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of available zones. Each element contains the following attributes:
+// A list of available zones.
 func (o GetEnhancedNatAvailableZonesResultOutput) Zones() GetEnhancedNatAvailableZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetEnhancedNatAvailableZonesResult) []GetEnhancedNatAvailableZonesZone { return v.Zones }).(GetEnhancedNatAvailableZonesZoneArrayOutput)
 }

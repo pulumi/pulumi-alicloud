@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetIpamIpamScopesScope {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -27,7 +27,7 @@ public final class GetIpamIpamScopesScope {
      */
     private String ipamId;
     /**
-     * @return The description of the IPAM&#39;s scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * @return (String) The description of the IPAM&#39;s scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     private String ipamScopeDescription;
@@ -47,7 +47,7 @@ public final class GetIpamIpamScopesScope {
      */
     private String ipamScopeType;
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     private String regionId;
@@ -57,7 +57,7 @@ public final class GetIpamIpamScopesScope {
      */
     private String resourceGroupId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
@@ -69,14 +69,14 @@ public final class GetIpamIpamScopesScope {
 
     private GetIpamIpamScopesScope() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -90,7 +90,7 @@ public final class GetIpamIpamScopesScope {
         return this.ipamId;
     }
     /**
-     * @return The description of the IPAM&#39;s scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * @return (String) The description of the IPAM&#39;s scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public String ipamScopeDescription() {
@@ -118,7 +118,7 @@ public final class GetIpamIpamScopesScope {
         return this.ipamScopeType;
     }
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public String regionId() {
@@ -132,7 +132,7 @@ public final class GetIpamIpamScopesScope {
         return this.resourceGroupId;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

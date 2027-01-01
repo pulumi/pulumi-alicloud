@@ -149,14 +149,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cs/registryEnterpriseSyncRule:RegistryEnterpriseSyncRule")
 public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.240.0) The time when the synchronization rule was created.
+     * (String, Available since v1.240.0) The time when the synchronization rule was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.240.0) The time when the synchronization rule was created.
+     * @return (String, Available since v1.240.0) The time when the synchronization rule was created.
      * 
      */
     public Output<String> createTime() {
@@ -208,14 +208,14 @@ public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResou
         return this.namespaceName;
     }
     /**
-     * (Available since v1.240.0) The region ID of the source instance.
+     * (String, Available since v1.240.0) The region ID of the source instance.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.240.0) The region ID of the source instance.
+     * @return (String, Available since v1.240.0) The region ID of the source instance.
      * 
      */
     public Output<String> regionId() {
@@ -236,21 +236,21 @@ public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.repoName);
     }
     /**
-     * (Available since v1.240.0) The ID of the synchronization rule.
+     * (String, Available since v1.240.0) The ID of the synchronization rule.
      * 
      */
     @Export(name="repoSyncRuleId", refs={String.class}, tree="[0]")
     private Output<String> repoSyncRuleId;
 
     /**
-     * @return (Available since v1.240.0) The ID of the synchronization rule.
+     * @return (String, Available since v1.240.0) The ID of the synchronization rule.
      * 
      */
     public Output<String> repoSyncRuleId() {
         return this.repoSyncRuleId;
     }
     /**
-     * (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+     * (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
      * @deprecated Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
@@ -260,21 +260,21 @@ public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResou
     private Output<String> ruleId;
 
     /**
-     * @return (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+     * @return (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
      */
     public Output<String> ruleId() {
         return this.ruleId;
     }
     /**
-     * The synchronization direction.
+     * (String) The synchronization direction.
      * 
      */
     @Export(name="syncDirection", refs={String.class}, tree="[0]")
     private Output<String> syncDirection;
 
     /**
-     * @return The synchronization direction.
+     * @return (String) The synchronization direction.
      * 
      */
     public Output<String> syncDirection() {
@@ -298,6 +298,7 @@ public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResou
      * The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     * 
      * &gt; **NOTE:** From version 1.240.0, `syncScope` can be set.
      * 
      */
@@ -308,6 +309,7 @@ public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResou
      * @return The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     * 
      * &gt; **NOTE:** From version 1.240.0, `syncScope` can be set.
      * 
      */

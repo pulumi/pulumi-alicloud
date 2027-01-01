@@ -84,7 +84,7 @@ export class ConsumerGroup extends pulumi.CustomResource {
      */
     declare public readonly consumerId: pulumi.Output<string>;
     /**
-     * (Available since v1.268.0) The timestamp of when the group was created.
+     * (Int, Available since v1.268.0) The timestamp of when the group was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -98,7 +98,7 @@ export class ConsumerGroup extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * (Available since v1.268.0) The region ID.
+     * (String, Available since v1.268.0) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export interface ConsumerGroupState {
      */
     consumerId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.268.0) The timestamp of when the group was created.
+     * (Int, Available since v1.268.0) The timestamp of when the group was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -174,7 +174,7 @@ export interface ConsumerGroupState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.268.0) The region ID.
+     * (String, Available since v1.268.0) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

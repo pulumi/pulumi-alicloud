@@ -34,14 +34,14 @@ public final class EcsInstanceSetDataDiskArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+     * The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
      * 
      */
     @Import(name="diskCategory")
     private @Nullable Output<String> diskCategory;
 
     /**
-     * @return The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+     * @return The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
      * 
      */
     public Optional<Output<String>> diskCategory() {
@@ -215,7 +215,7 @@ public final class EcsInstanceSetDataDiskArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param diskCategory The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+         * @param diskCategory The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class EcsInstanceSetDataDiskArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param diskCategory The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+         * @param diskCategory The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
          * 
          * @return builder
          * 

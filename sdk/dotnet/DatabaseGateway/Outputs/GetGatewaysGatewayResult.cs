@@ -14,32 +14,35 @@ namespace Pulumi.AliCloud.DatabaseGateway.Outputs
     public sealed class GetGatewaysGatewayResult
     {
         /// <summary>
-        /// The creation time of Gateway.
+        /// (String) The creation time of Gateway.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of Gateway.
+        /// (String) The description of Gateway.
         /// </summary>
         public readonly string GatewayDesc;
+        /// <summary>
+        /// Gateway instance List.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayGatewayInstanceResult> GatewayInstances;
         /// <summary>
-        /// The name of the Gateway.
+        /// (String) The name of the Gateway.
         /// </summary>
         public readonly string GatewayName;
         /// <summary>
-        /// A host of information.
+        /// (String) A host of information.
         /// </summary>
         public readonly string Hosts;
         /// <summary>
-        /// The ID of Gateway.
+        /// (String) The ID of Gateway.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Modify time of Gateway.
+        /// (String) The Modify time of Gateway.
         /// </summary>
         public readonly string ModifiedTime;
         /// <summary>
-        /// The parent node Id of Gateway.
+        /// (String) The parent node Id of Gateway.
         /// </summary>
         public readonly string ParentId;
         /// <summary>
@@ -47,7 +50,7 @@ namespace Pulumi.AliCloud.DatabaseGateway.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The user's id.
+        /// (String) The user's id.
         /// </summary>
         public readonly string UserId;
 

@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDdosCooPortsPort {
     /**
-     * @return The source station port.
+     * @return (String) The source station port.
      * 
      */
     private String backendPort;
@@ -27,7 +27,7 @@ public final class GetDdosCooPortsPort {
      */
     private String frontendProtocol;
     /**
-     * @return The ID of the Port.
+     * @return (String) The ID of the Port.
      * 
      */
     private String id;
@@ -37,14 +37,14 @@ public final class GetDdosCooPortsPort {
      */
     private String instanceId;
     /**
-     * @return List of source IP addresses.
+     * @return (List) List of source IP addresses.
      * 
      */
     private List<String> realServers;
 
     private GetDdosCooPortsPort() {}
     /**
-     * @return The source station port.
+     * @return (String) The source station port.
      * 
      */
     public String backendPort() {
@@ -65,7 +65,7 @@ public final class GetDdosCooPortsPort {
         return this.frontendProtocol;
     }
     /**
-     * @return The ID of the Port.
+     * @return (String) The ID of the Port.
      * 
      */
     public String id() {
@@ -79,7 +79,7 @@ public final class GetDdosCooPortsPort {
         return this.instanceId;
     }
     /**
-     * @return List of source IP addresses.
+     * @return (List) List of source IP addresses.
      * 
      */
     public List<String> realServers() {

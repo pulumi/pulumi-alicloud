@@ -227,16 +227,16 @@ type GetUsersArgs struct {
 
 // A collection of values returned by getUsers.
 type GetUsersResult struct {
-	// The cluster ID.
+	// (String) The cluster ID.
 	ClusterId string `pulumi:"clusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of User names.
+	// (List) A list of User names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Users. Each element contains the following attributes:
+	// A list of Users.
 	Users []GetUsersUser `pulumi:"users"`
 }
 
@@ -276,7 +276,7 @@ func (o GetUsersResultOutput) ToGetUsersResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The cluster ID.
+// (String) The cluster ID.
 func (o GetUsersResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -294,7 +294,7 @@ func (o GetUsersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUsersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of User names.
+// (List) A list of User names.
 func (o GetUsersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUsersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -303,7 +303,7 @@ func (o GetUsersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUsersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Users. Each element contains the following attributes:
+// A list of Users.
 func (o GetUsersResultOutput) Users() GetUsersUserArrayOutput {
 	return o.ApplyT(func(v GetUsersResult) []GetUsersUser { return v.Users }).(GetUsersUserArrayOutput)
 }

@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetRolesRoleResult
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// (Available in v1.114.0+) The assume role policy document.
+        /// (String, Available in v1.114.0+) The assume role policy document.
         /// </summary>
         public readonly string AssumeRolePolicyDocument;
         /// <summary>
-        /// The description of the RAM role.
+        /// (String) The description of the RAM role.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the role.
+        /// (String) The ID of the role.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The maximum session duration of the RAM role.
+        /// (Int) The maximum session duration of the RAM role.
         /// </summary>
         public readonly int MaxSessionDuration;
         /// <summary>
-        /// The ID of the role.
+        /// (String) The ID of the role.
         /// </summary>
         public readonly string RoleId;
         /// <summary>
-        /// The name of the role.
+        /// (String) The name of the role.
         /// </summary>
         public readonly string RoleName;
         /// <summary>
-        /// The time when the RAM role was updated.
+        /// (String) The time when the RAM role was updated.
         /// </summary>
         public readonly string UpdateDate;
 

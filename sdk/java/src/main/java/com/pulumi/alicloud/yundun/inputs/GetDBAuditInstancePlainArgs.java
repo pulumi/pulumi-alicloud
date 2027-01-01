@@ -16,30 +16,124 @@ public final class GetDBAuditInstancePlainArgs extends com.pulumi.resources.Invo
 
     public static final GetDBAuditInstancePlainArgs Empty = new GetDBAuditInstancePlainArgs();
 
+    /**
+     * A regex string to filter results by the instance description.
+     * 
+     */
     @Import(name="descriptionRegex")
     private @Nullable String descriptionRegex;
 
+    /**
+     * @return A regex string to filter results by the instance description.
+     * 
+     */
     public Optional<String> descriptionRegex() {
         return Optional.ofNullable(this.descriptionRegex);
     }
 
+    /**
+     * Matched instance IDs to filter data source result.
+     * 
+     */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
+    /**
+     * @return Matched instance IDs to filter data source result.
+     * 
+     */
     public Optional<List<String>> ids() {
         return Optional.ofNullable(this.ids);
     }
 
+    /**
+     * File name to persist data source output.
+     * 
+     */
     @Import(name="outputFile")
     private @Nullable String outputFile;
 
+    /**
+     * @return File name to persist data source output.
+     * 
+     */
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * A map of tags assigned to the dbaudit instance. It must be in the format:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .tags(Map.of("tagKey1", "tagValue1"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     @Import(name="tags")
     private @Nullable Map<String,String> tags;
 
+    /**
+     * @return A map of tags assigned to the dbaudit instance. It must be in the format:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.yundun.YundunFunctions;
+     * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+     *             .tags(Map.of("tagKey1", "tagValue1"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public Optional<Map<String,String>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -71,25 +165,86 @@ public final class GetDBAuditInstancePlainArgs extends com.pulumi.resources.Invo
             $ = new GetDBAuditInstancePlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param descriptionRegex A regex string to filter results by the instance description.
+         * 
+         * @return builder
+         * 
+         */
         public Builder descriptionRegex(@Nullable String descriptionRegex) {
             $.descriptionRegex = descriptionRegex;
             return this;
         }
 
+        /**
+         * @param ids Matched instance IDs to filter data source result.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(@Nullable List<String> ids) {
             $.ids = ids;
             return this;
         }
 
+        /**
+         * @param ids Matched instance IDs to filter data source result.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ids(String... ids) {
             return ids(List.of(ids));
         }
 
+        /**
+         * @param outputFile File name to persist data source output.
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(@Nullable String outputFile) {
             $.outputFile = outputFile;
             return this;
         }
 
+        /**
+         * @param tags A map of tags assigned to the dbaudit instance. It must be in the format:
+         * 
+         * <pre>
+         * {@code
+         * package generated_program;
+         * 
+         * import com.pulumi.Context;
+         * import com.pulumi.Pulumi;
+         * import com.pulumi.core.Output;
+         * import com.pulumi.alicloud.yundun.YundunFunctions;
+         * import com.pulumi.alicloud.yundun.inputs.GetDBAuditInstanceArgs;
+         * import java.util.ArrayList;
+         * import java.util.Arrays;
+         * import java.util.Map;
+         * import java.io.File;
+         * import java.nio.file.Files;
+         * import java.nio.file.Paths;
+         * 
+         * public class App {
+         *     public static void main(String[] args) {
+         *         Pulumi.run(App::stack);
+         *     }
+         * 
+         *     public static void stack(Context ctx) {
+         *         final var instance = YundunFunctions.getDBAuditInstance(GetDBAuditInstanceArgs.builder()
+         *             .tags(Map.of("tagKey1", "tagValue1"))
+         *             .build());
+         * 
+         *     }
+         * }
+         * }
+         * </pre>
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Map<String,String> tags) {
             $.tags = tags;
             return this;

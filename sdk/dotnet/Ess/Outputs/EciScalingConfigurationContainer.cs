@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<string> LivenessProbeExecCommands;
         /// <summary>
-        /// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+        /// The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
         /// </summary>
         public readonly int? LivenessProbeFailureThreshold;
         /// <summary>
@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? LivenessProbeHttpGetPort;
         /// <summary>
-        /// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+        /// The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
         /// </summary>
         public readonly string? LivenessProbeHttpGetScheme;
         /// <summary>
@@ -71,11 +71,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? LivenessProbeInitialDelaySeconds;
         /// <summary>
-        /// The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        /// The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         /// </summary>
         public readonly int? LivenessProbePeriodSeconds;
         /// <summary>
-        /// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        /// The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         /// </summary>
         public readonly int? LivenessProbeSuccessThreshold;
         /// <summary>
@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? LivenessProbeTcpSocketPort;
         /// <summary>
-        /// The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        /// The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         /// </summary>
         public readonly int? LivenessProbeTimeoutSeconds;
         /// <summary>
@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<string> ReadinessProbeExecCommands;
         /// <summary>
-        /// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+        /// The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
         /// </summary>
         public readonly int? ReadinessProbeFailureThreshold;
         /// <summary>
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? ReadinessProbeHttpGetPort;
         /// <summary>
-        /// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+        /// The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
         /// </summary>
         public readonly string? ReadinessProbeHttpGetScheme;
         /// <summary>
@@ -123,11 +123,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? ReadinessProbeInitialDelaySeconds;
         /// <summary>
-        /// The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+        /// The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
         /// </summary>
         public readonly int? ReadinessProbePeriodSeconds;
         /// <summary>
-        /// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+        /// The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
         /// </summary>
         public readonly int? ReadinessProbeSuccessThreshold;
         /// <summary>
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly int? ReadinessProbeTcpSocketPort;
         /// <summary>
-        /// The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+        /// The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
         /// </summary>
         public readonly int? ReadinessProbeTimeoutSeconds;
         /// <summary>
@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly bool? Stdin;
         /// <summary>
-        /// Specifies whether to enable the Interaction feature. Valid values: true, false.
+        /// Specifies whether to enable the Interaction feature. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool? Tty;
         /// <summary>

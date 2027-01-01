@@ -19,12 +19,12 @@ public final class DirectorySamlIdentityProviderConfiguration {
      */
     private @Nullable String bindingType;
     /**
-     * @return Certificate ID list
+     * @return (List) Certificate ID list
      * 
      */
     private @Nullable List<String> certificateIds;
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     private @Nullable String createTime;
@@ -44,12 +44,12 @@ public final class DirectorySamlIdentityProviderConfiguration {
      */
     private @Nullable String loginUrl;
     /**
-     * @return SSOStatus
+     * @return SSOStatus. Valid values: `Disabled`, `Enabled`.
      * 
      */
     private @Nullable String ssoStatus;
     /**
-     * @return UpdateTime
+     * @return (String) UpdateTime
      * 
      */
     private @Nullable String updateTime;
@@ -68,14 +68,14 @@ public final class DirectorySamlIdentityProviderConfiguration {
         return Optional.ofNullable(this.bindingType);
     }
     /**
-     * @return Certificate ID list
+     * @return (List) Certificate ID list
      * 
      */
     public List<String> certificateIds() {
         return this.certificateIds == null ? List.of() : this.certificateIds;
     }
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Optional<String> createTime() {
@@ -103,14 +103,14 @@ public final class DirectorySamlIdentityProviderConfiguration {
         return Optional.ofNullable(this.loginUrl);
     }
     /**
-     * @return SSOStatus
+     * @return SSOStatus. Valid values: `Disabled`, `Enabled`.
      * 
      */
     public Optional<String> ssoStatus() {
         return Optional.ofNullable(this.ssoStatus);
     }
     /**
-     * @return UpdateTime
+     * @return (String) UpdateTime
      * 
      */
     public Optional<String> updateTime() {

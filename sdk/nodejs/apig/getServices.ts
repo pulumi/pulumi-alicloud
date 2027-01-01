@@ -38,7 +38,6 @@ import * as utilities from "../utilities";
  *     },
  *     vswitch: {
  *         vswitchId: defaultvswitch.id,
- *         name: defaultvswitch.vswitchName,
  *     },
  *     zoneConfig: {
  *         selectOption: "Auto",
@@ -119,7 +118,7 @@ export interface GetServicesArgs {
  */
 export interface GetServicesResult {
     /**
-     * The ID of the Cloud Native API Gateway.
+     * (String) The ID of the Cloud Native API Gateway.
      */
     readonly gatewayId?: string;
     /**
@@ -127,25 +126,25 @@ export interface GetServicesResult {
      */
     readonly id: string;
     /**
-     * A list of Service IDs.
+     * (List) A list of Service IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Services.
+     * (List) A list of name of Services.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * A list of Service Entries. Each element contains the following attributes:
+     * A list of Service Entries.
      */
     readonly services: outputs.apig.GetServicesService[];
     /**
-     * service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+     * (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
      */
     readonly sourceType?: string;
 }
@@ -181,7 +180,6 @@ export interface GetServicesResult {
  *     },
  *     vswitch: {
  *         vswitchId: defaultvswitch.id,
- *         name: defaultvswitch.vswitchName,
  *     },
  *     zoneConfig: {
  *         selectOption: "Auto",

@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the objects of an OSS bucket.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -43,6 +45,8 @@ namespace Pulumi.AliCloud.Oss
         /// <summary>
         /// This data source provides the objects of an OSS bucket.
         /// 
+        /// &gt; **NOTE:** Available since v1.17.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -71,6 +75,8 @@ namespace Pulumi.AliCloud.Oss
 
         /// <summary>
         /// This data source provides the objects of an OSS bucket.
+        /// 
+        /// &gt; **NOTE:** Available since v1.17.0.
         /// 
         /// ## Example Usage
         /// 
@@ -176,7 +182,7 @@ namespace Pulumi.AliCloud.Oss
         public readonly string? KeyPrefix;
         public readonly string? KeyRegex;
         /// <summary>
-        /// A list of bucket objects. Each element contains the following attributes:
+        /// A list of bucket objects.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketObjectsObjectResult> Objects;
         public readonly string? OutputFile;

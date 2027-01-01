@@ -27,7 +27,9 @@ class PrincipalPortfolioAssociationArgs:
 
         :param pulumi.Input[_builtins.str] portfolio_id: Product Portfolio ID
         :param pulumi.Input[_builtins.str] principal_id: RAM entity ID
-        :param pulumi.Input[_builtins.str] principal_type: RAM entity type
+        :param pulumi.Input[_builtins.str] principal_type: The RAM entity type. Supported values:
+               - `RamUser`: RAM user.
+               - `RamRole`: RAM role.
         """
         pulumi.set(__self__, "portfolio_id", portfolio_id)
         pulumi.set(__self__, "principal_id", principal_id)
@@ -61,7 +63,9 @@ class PrincipalPortfolioAssociationArgs:
     @pulumi.getter(name="principalType")
     def principal_type(self) -> pulumi.Input[_builtins.str]:
         """
-        RAM entity type
+        The RAM entity type. Supported values:
+        - `RamUser`: RAM user.
+        - `RamRole`: RAM role.
         """
         return pulumi.get(self, "principal_type")
 
@@ -81,7 +85,9 @@ class _PrincipalPortfolioAssociationState:
 
         :param pulumi.Input[_builtins.str] portfolio_id: Product Portfolio ID
         :param pulumi.Input[_builtins.str] principal_id: RAM entity ID
-        :param pulumi.Input[_builtins.str] principal_type: RAM entity type
+        :param pulumi.Input[_builtins.str] principal_type: The RAM entity type. Supported values:
+               - `RamUser`: RAM user.
+               - `RamRole`: RAM role.
         """
         if portfolio_id is not None:
             pulumi.set(__self__, "portfolio_id", portfolio_id)
@@ -118,7 +124,9 @@ class _PrincipalPortfolioAssociationState:
     @pulumi.getter(name="principalType")
     def principal_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RAM entity type
+        The RAM entity type. Supported values:
+        - `RamUser`: RAM user.
+        - `RamRole`: RAM role.
         """
         return pulumi.get(self, "principal_type")
 
@@ -203,7 +211,9 @@ class PrincipalPortfolioAssociation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] portfolio_id: Product Portfolio ID
         :param pulumi.Input[_builtins.str] principal_id: RAM entity ID
-        :param pulumi.Input[_builtins.str] principal_type: RAM entity type
+        :param pulumi.Input[_builtins.str] principal_type: The RAM entity type. Supported values:
+               - `RamUser`: RAM user.
+               - `RamRole`: RAM role.
         """
         ...
     @overload
@@ -331,7 +341,9 @@ class PrincipalPortfolioAssociation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] portfolio_id: Product Portfolio ID
         :param pulumi.Input[_builtins.str] principal_id: RAM entity ID
-        :param pulumi.Input[_builtins.str] principal_type: RAM entity type
+        :param pulumi.Input[_builtins.str] principal_type: The RAM entity type. Supported values:
+               - `RamUser`: RAM user.
+               - `RamRole`: RAM role.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -374,7 +386,9 @@ class PrincipalPortfolioAssociation(pulumi.CustomResource):
     @pulumi.getter(name="principalType")
     def principal_type(self) -> pulumi.Output[_builtins.str]:
         """
-        RAM entity type
+        The RAM entity type. Supported values:
+        - `RamUser`: RAM user.
+        - `RamRole`: RAM role.
         """
         return pulumi.get(self, "principal_type")
 

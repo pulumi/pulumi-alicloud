@@ -70,14 +70,14 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+     * The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
      * 
      */
     @Import(name="bypassRegularRules")
     private @Nullable Output<List<String>> bypassRegularRules;
 
     /**
-     * @return The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+     * @return The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
      * 
      */
     public Optional<Output<List<String>>> bypassRegularRules() {
@@ -85,7 +85,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+     * The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
      * - sqli: Indicates SQL injection.
      * - xss: Indicates cross-site scripting (XSS).
      * - cmdi: Indicates OS command injection.
@@ -115,7 +115,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<List<String>> bypassRegularTypes;
 
     /**
-     * @return The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+     * @return The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
      * - sqli: Indicates SQL injection.
      * - xss: Indicates cross-site scripting (XSS).
      * - cmdi: Indicates OS command injection.
@@ -325,14 +325,14 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The protocol type of the cached page address. Valid values: http, https.
+     * The protocol type of the cached page address. Valid values: `http`, `https`.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol type of the cached page address. Valid values: http, https.
+     * @return The protocol type of the cached page address. Valid values: `http`, `https`.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -603,7 +603,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bypassRegularRules The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+         * @param bypassRegularRules The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
          * 
          * @return builder
          * 
@@ -614,7 +614,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bypassRegularRules The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+         * @param bypassRegularRules The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
          * 
          * @return builder
          * 
@@ -624,7 +624,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bypassRegularRules The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+         * @param bypassRegularRules The list of regular rule IDs that are not detected. The value is in the [&#34;XX1&#34;, &#34;XX2&#34;,...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
          * 
          * @return builder
          * 
@@ -634,7 +634,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bypassRegularTypes The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+         * @param bypassRegularTypes The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
          * - sqli: Indicates SQL injection.
          * - xss: Indicates cross-site scripting (XSS).
          * - cmdi: Indicates OS command injection.
@@ -668,7 +668,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bypassRegularTypes The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+         * @param bypassRegularTypes The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
          * - sqli: Indicates SQL injection.
          * - xss: Indicates cross-site scripting (XSS).
          * - cmdi: Indicates OS command injection.
@@ -701,7 +701,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bypassRegularTypes The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+         * @param bypassRegularTypes The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
          * - sqli: Indicates SQL injection.
          * - xss: Indicates cross-site scripting (XSS).
          * - cmdi: Indicates OS command injection.
@@ -1011,7 +1011,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param protocol The protocol type of the cached page address. Valid values: http, https.
+         * @param protocol The protocol type of the cached page address. Valid values: `http`, `https`.
          * 
          * @return builder
          * 
@@ -1022,7 +1022,7 @@ public final class DefenseRuleConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param protocol The protocol type of the cached page address. Valid values: http, https.
+         * @param protocol The protocol type of the cached page address. Valid values: `http`, `https`.
          * 
          * @return builder
          * 

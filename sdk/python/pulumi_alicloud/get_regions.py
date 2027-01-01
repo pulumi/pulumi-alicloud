@@ -64,7 +64,7 @@ class GetRegionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of region IDs.
+        (List) A list of region IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -82,7 +82,7 @@ class GetRegionsResult:
     @pulumi.getter
     def regions(self) -> Sequence['outputs.GetRegionsRegionResult']:
         """
-        A list of regions. Each element contains the following attributes:
+        A list of regions.
         """
         return pulumi.get(self, "regions")
 
@@ -107,6 +107,8 @@ def get_regions(current: Optional[_builtins.bool] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRegionsResult:
     """
     This data source provides Alibaba Cloud regions.
+
+    > **NOTE:** Available since v0.1.0
 
     ## Example Usage
 
@@ -146,6 +148,8 @@ def get_regions_output(current: pulumi.Input[Optional[_builtins.bool]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegionsResult]:
     """
     This data source provides Alibaba Cloud regions.
+
+    > **NOTE:** Available since v0.1.0
 
     ## Example Usage
 

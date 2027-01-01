@@ -219,7 +219,7 @@ export class EndpointGroup extends pulumi.CustomResource {
      */
     declare public readonly endpointConfigurations: pulumi.Output<outputs.ga.EndpointGroupEndpointConfiguration[]>;
     /**
-     * (Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `endpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
+     * (List, Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `endpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
      */
     declare public /*out*/ readonly endpointGroupIpLists: pulumi.Output<string[]>;
     /**
@@ -228,16 +228,19 @@ export class EndpointGroup extends pulumi.CustomResource {
     declare public readonly endpointGroupRegion: pulumi.Output<string>;
     /**
      * The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+     *
      * > **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
      */
     declare public readonly endpointGroupType: pulumi.Output<string>;
     /**
      * The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+     *
      * > **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
      */
     declare public readonly endpointProtocolVersion: pulumi.Output<string>;
     /**
      * The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+     *
      * > **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
      */
     declare public readonly endpointRequestProtocol: pulumi.Output<string>;
@@ -262,6 +265,7 @@ export class EndpointGroup extends pulumi.CustomResource {
      * - `TCP` or `tcp`: TCP protocol.
      * - `HTTP` or `http`: HTTP protocol.
      * - `HTTPS` or `https`: HTTPS protocol.
+     *
      * > **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
      */
     declare public readonly healthCheckProtocol: pulumi.Output<string | undefined>;
@@ -275,11 +279,12 @@ export class EndpointGroup extends pulumi.CustomResource {
     declare public readonly name: pulumi.Output<string>;
     /**
      * Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-     * > **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+     *
+     * > **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
      */
     declare public readonly portOverrides: pulumi.Output<outputs.ga.EndpointGroupPortOverrides | undefined>;
     /**
-     * The status of the endpoint group.
+     * (String) The status of the endpoint group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -385,7 +390,7 @@ export interface EndpointGroupState {
      */
     endpointConfigurations?: pulumi.Input<pulumi.Input<inputs.ga.EndpointGroupEndpointConfiguration>[] | undefined>;
     /**
-     * (Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `endpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
+     * (List, Available since v1.213.0) The active endpoint IP addresses of the endpoint group. `endpointGroupIpList` will change with the growth of network traffic. You can run `pulumi up` to query the latest CIDR blocks and IP addresses.
      */
     endpointGroupIpLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -394,16 +399,19 @@ export interface EndpointGroupState {
     endpointGroupRegion?: pulumi.Input<string | undefined>;
     /**
      * The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+     *
      * > **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
      */
     endpointGroupType?: pulumi.Input<string | undefined>;
     /**
      * The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+     *
      * > **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
      */
     endpointProtocolVersion?: pulumi.Input<string | undefined>;
     /**
      * The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+     *
      * > **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
      */
     endpointRequestProtocol?: pulumi.Input<string | undefined>;
@@ -428,6 +436,7 @@ export interface EndpointGroupState {
      * - `TCP` or `tcp`: TCP protocol.
      * - `HTTP` or `http`: HTTP protocol.
      * - `HTTPS` or `https`: HTTPS protocol.
+     *
      * > **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
      */
     healthCheckProtocol?: pulumi.Input<string | undefined>;
@@ -441,11 +450,12 @@ export interface EndpointGroupState {
     name?: pulumi.Input<string | undefined>;
     /**
      * Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-     * > **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+     *
+     * > **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
      */
     portOverrides?: pulumi.Input<inputs.ga.EndpointGroupPortOverrides | undefined>;
     /**
-     * The status of the endpoint group.
+     * (String) The status of the endpoint group.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -484,16 +494,19 @@ export interface EndpointGroupArgs {
     endpointGroupRegion: pulumi.Input<string>;
     /**
      * The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+     *
      * > **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
      */
     endpointGroupType?: pulumi.Input<string | undefined>;
     /**
      * The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+     *
      * > **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
      */
     endpointProtocolVersion?: pulumi.Input<string | undefined>;
     /**
      * The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+     *
      * > **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
      */
     endpointRequestProtocol?: pulumi.Input<string | undefined>;
@@ -518,6 +531,7 @@ export interface EndpointGroupArgs {
      * - `TCP` or `tcp`: TCP protocol.
      * - `HTTP` or `http`: HTTP protocol.
      * - `HTTPS` or `https`: HTTPS protocol.
+     *
      * > **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
      */
     healthCheckProtocol?: pulumi.Input<string | undefined>;
@@ -531,7 +545,8 @@ export interface EndpointGroupArgs {
     name?: pulumi.Input<string | undefined>;
     /**
      * Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-     * > **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+     *
+     * > **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
      */
     portOverrides?: pulumi.Input<inputs.ga.EndpointGroupPortOverrides | undefined>;
     /**

@@ -93,8 +93,6 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The ID of the region where PrivateZone is deployed.
-        /// 
-        /// -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
         /// </summary>
         [Output("hostRegionId")]
         public Output<string> HostRegionId { get; private set; } = null!;
@@ -106,7 +104,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> HostVpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Private Zone.
+        /// (String) The status of the Private Zone.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -171,8 +169,6 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The ID of the region where PrivateZone is deployed.
-        /// 
-        /// -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
         /// </summary>
         [Input("hostRegionId", required: true)]
         public Input<string> HostRegionId { get; set; } = null!;
@@ -205,8 +201,6 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// The ID of the region where PrivateZone is deployed.
-        /// 
-        /// -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
         /// </summary>
         [Input("hostRegionId")]
         public Input<string>? HostRegionId { get; set; }
@@ -218,7 +212,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? HostVpcId { get; set; }
 
         /// <summary>
-        /// The status of the Private Zone.
+        /// (String) The status of the Private Zone.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

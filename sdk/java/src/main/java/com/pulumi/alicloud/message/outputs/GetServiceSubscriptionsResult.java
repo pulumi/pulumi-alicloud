@@ -23,7 +23,7 @@ public final class GetServiceSubscriptionsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Subscription names.
+     * @return (List) A list of Subscription names.
      * 
      */
     private List<String> names;
@@ -31,17 +31,17 @@ public final class GetServiceSubscriptionsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The name of the subscription.
+     * @return (String) The name of the subscription.
      * 
      */
     private @Nullable String subscriptionName;
     /**
-     * @return A list of Subscriptions. Each element contains the following attributes:
+     * @return A list of Subscriptions.
      * 
      */
     private List<GetServiceSubscriptionsSubscription> subscriptions;
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     private String topicName;
@@ -61,7 +61,7 @@ public final class GetServiceSubscriptionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Subscription names.
+     * @return (List) A list of Subscription names.
      * 
      */
     public List<String> names() {
@@ -77,21 +77,21 @@ public final class GetServiceSubscriptionsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The name of the subscription.
+     * @return (String) The name of the subscription.
      * 
      */
     public Optional<String> subscriptionName() {
         return Optional.ofNullable(this.subscriptionName);
     }
     /**
-     * @return A list of Subscriptions. Each element contains the following attributes:
+     * @return A list of Subscriptions.
      * 
      */
     public List<GetServiceSubscriptionsSubscription> subscriptions() {
         return this.subscriptions;
     }
     /**
-     * @return The name of the topic.
+     * @return (String) The name of the topic.
      * 
      */
     public String topicName() {

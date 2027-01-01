@@ -19,14 +19,18 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
     public static final ChainArgs Empty = new ChainArgs();
 
     /**
-     * The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The configuration of delivery chain. See `chainConfig` below.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     @Import(name="chainConfigs")
     private @Nullable Output<List<ChainChainConfigArgs>> chainConfigs;
 
     /**
-     * @return The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * @return The configuration of delivery chain. See `chainConfig` below.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     public Optional<Output<List<ChainChainConfigArgs>>> chainConfigs() {
@@ -79,14 +83,18 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition repository.
+     * 
+     * &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      * 
      */
     @Import(name="repoName")
     private @Nullable Output<String> repoName;
 
     /**
-     * @return The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+     * @return The name of CR Enterprise Edition repository.
+     * 
+     * &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
      * 
      */
     public Optional<Output<String>> repoName() {
@@ -94,14 +102,18 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * The name of CR Enterprise Edition namespace.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     @Import(name="repoNamespaceName")
     private @Nullable Output<String> repoNamespaceName;
 
     /**
-     * @return The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+     * @return The name of CR Enterprise Edition namespace.
+     * 
+     * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
      * 
      */
     public Optional<Output<String>> repoNamespaceName() {
@@ -138,7 +150,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chainConfigs The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+         * @param chainConfigs The configuration of delivery chain. See `chainConfig` below.
+         * 
+         * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 
@@ -149,7 +163,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chainConfigs The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+         * @param chainConfigs The configuration of delivery chain. See `chainConfig` below.
+         * 
+         * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 
@@ -159,7 +175,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chainConfigs The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+         * @param chainConfigs The configuration of delivery chain. See `chainConfig` below.
+         * 
+         * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 
@@ -232,7 +250,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoName The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+         * @param repoName The name of CR Enterprise Edition repository.
+         * 
+         * &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 
@@ -243,7 +263,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoName The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+         * @param repoName The name of CR Enterprise Edition repository.
+         * 
+         * &gt; **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 
@@ -253,7 +275,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoNamespaceName The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+         * @param repoNamespaceName The name of CR Enterprise Edition namespace.
+         * 
+         * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 
@@ -264,7 +288,9 @@ public final class ChainArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param repoNamespaceName The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+         * @param repoNamespaceName The name of CR Enterprise Edition namespace.
+         * 
+         * &gt; **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
          * 
          * @return builder
          * 

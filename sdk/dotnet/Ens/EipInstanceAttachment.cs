@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<bool?> Standby { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the EIP.
+        /// (String) The status of the EIP.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<bool>? Standby { get; set; }
 
         /// <summary>
-        /// The status of the EIP.
+        /// (String) The status of the EIP.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

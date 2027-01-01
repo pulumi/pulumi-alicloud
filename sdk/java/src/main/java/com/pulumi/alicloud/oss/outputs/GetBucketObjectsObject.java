@@ -11,174 +11,186 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketObjectsObject {
     /**
-     * @return Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+     * @return (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
      * 
      */
     private String acl;
     /**
-     * @return Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     private String cacheControl;
     /**
-     * @return Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     private String contentDisposition;
     /**
-     * @return Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     private String contentEncoding;
     /**
-     * @return Size of the object in bytes.
+     * @return (String) Size of the object in bytes.
      * 
      */
     private String contentLength;
     /**
-     * @return MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+     * @return (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
      * 
      */
     private String contentMd5;
     /**
-     * @return Standard MIME type describing the format of the object data, e.g. &#34;application/octet-stream&#34;.
+     * @return (String) Standard MIME type describing the format of the object data, e.g. &#34;application/octet-stream&#34;.
      * 
      */
     private String contentType;
     /**
-     * @return ETag generated for the object (MD5 sum of the object content).
+     * @return (String) ETag generated for the object (MD5 sum of the object content).
      * 
      */
     private String etag;
     /**
-     * @return Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     private String expires;
     /**
-     * @return Object key.
+     * @return (String) Object key.
      * 
      */
     private String key;
     /**
-     * @return Last modification time of the object.
+     * @return (String) Last modification time of the object.
      * 
      */
     private String lastModificationTime;
     /**
-     * @return Server-side encryption of the object in OSS. It can be empty or `AES256`.
+     * @return (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
      * 
      */
     private String serverSideEncryption;
     /**
-     * @return If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+     * @return (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
      * 
      */
     private String sseKmsKeyId;
     /**
-     * @return Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+     * @return (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
      * 
      */
     private String storageClass;
+    /**
+     * @return (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+     * 
+     */
+    private String xOssHashCrc64ecma;
 
     private GetBucketObjectsObject() {}
     /**
-     * @return Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+     * @return (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
      * 
      */
     public String acl() {
         return this.acl;
     }
     /**
-     * @return Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     public String cacheControl() {
         return this.cacheControl;
     }
     /**
-     * @return Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     public String contentDisposition() {
         return this.contentDisposition;
     }
     /**
-     * @return Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     public String contentEncoding() {
         return this.contentEncoding;
     }
     /**
-     * @return Size of the object in bytes.
+     * @return (String) Size of the object in bytes.
      * 
      */
     public String contentLength() {
         return this.contentLength;
     }
     /**
-     * @return MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+     * @return (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
      * 
      */
     public String contentMd5() {
         return this.contentMd5;
     }
     /**
-     * @return Standard MIME type describing the format of the object data, e.g. &#34;application/octet-stream&#34;.
+     * @return (String) Standard MIME type describing the format of the object data, e.g. &#34;application/octet-stream&#34;.
      * 
      */
     public String contentType() {
         return this.contentType;
     }
     /**
-     * @return ETag generated for the object (MD5 sum of the object content).
+     * @return (String) ETag generated for the object (MD5 sum of the object content).
      * 
      */
     public String etag() {
         return this.etag;
     }
     /**
-     * @return Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+     * @return (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
      * 
      */
     public String expires() {
         return this.expires;
     }
     /**
-     * @return Object key.
+     * @return (String) Object key.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Last modification time of the object.
+     * @return (String) Last modification time of the object.
      * 
      */
     public String lastModificationTime() {
         return this.lastModificationTime;
     }
     /**
-     * @return Server-side encryption of the object in OSS. It can be empty or `AES256`.
+     * @return (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
      * 
      */
     public String serverSideEncryption() {
         return this.serverSideEncryption;
     }
     /**
-     * @return If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+     * @return (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
      * 
      */
     public String sseKmsKeyId() {
         return this.sseKmsKeyId;
     }
     /**
-     * @return Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+     * @return (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
      * 
      */
     public String storageClass() {
         return this.storageClass;
+    }
+    /**
+     * @return (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+     * 
+     */
+    public String xOssHashCrc64ecma() {
+        return this.xOssHashCrc64ecma;
     }
 
     public static Builder builder() {
@@ -204,6 +216,7 @@ public final class GetBucketObjectsObject {
         private String serverSideEncryption;
         private String sseKmsKeyId;
         private String storageClass;
+        private String xOssHashCrc64ecma;
         public Builder() {}
         public Builder(GetBucketObjectsObject defaults) {
     	      Objects.requireNonNull(defaults);
@@ -221,6 +234,7 @@ public final class GetBucketObjectsObject {
     	      this.serverSideEncryption = defaults.serverSideEncryption;
     	      this.sseKmsKeyId = defaults.sseKmsKeyId;
     	      this.storageClass = defaults.storageClass;
+    	      this.xOssHashCrc64ecma = defaults.xOssHashCrc64ecma;
         }
 
         @CustomType.Setter
@@ -335,6 +349,14 @@ public final class GetBucketObjectsObject {
             this.storageClass = storageClass;
             return this;
         }
+        @CustomType.Setter
+        public Builder xOssHashCrc64ecma(String xOssHashCrc64ecma) {
+            if (xOssHashCrc64ecma == null) {
+              throw new MissingRequiredPropertyException("GetBucketObjectsObject", "xOssHashCrc64ecma");
+            }
+            this.xOssHashCrc64ecma = xOssHashCrc64ecma;
+            return this;
+        }
         public GetBucketObjectsObject build() {
             final var _resultValue = new GetBucketObjectsObject();
             _resultValue.acl = acl;
@@ -351,6 +373,7 @@ public final class GetBucketObjectsObject {
             _resultValue.serverSideEncryption = serverSideEncryption;
             _resultValue.sseKmsKeyId = sseKmsKeyId;
             _resultValue.storageClass = storageClass;
+            _resultValue.xOssHashCrc64ecma = xOssHashCrc64ecma;
             return _resultValue;
         }
     }

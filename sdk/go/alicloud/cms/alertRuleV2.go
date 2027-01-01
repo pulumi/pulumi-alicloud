@@ -19,6 +19,8 @@ import (
 //
 // > **NOTE:** Available since v1.285.0.
 //
+// > **NOTE:** The newly added fields under `conditionConfig`, `datasourceConfig`, `observeResourceConfig`, `queryConfig`, and `rca_config.enable_rca` are replacement fields. Adding or changing them after upgrading the provider plans a destroy and recreate of the alert rule. An unchanged existing configuration does not require a state migration. Review the plan and allow replacement before applying; see Upgrade compatibility.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -29,6 +31,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cms"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/log"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -37,11 +40,24 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "terraform-example"
+//			name := "tf-cms-alert-v2-r"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_, err := cms.NewAlertRuleV2(ctx, "default", &cms.AlertRuleV2Args{
+//			_default, err := log.NewProject(ctx, "default", &log.ProjectArgs{
+//				ProjectName: pulumi.Sprintf("%v-sls", name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultWorkspace, err := cms.NewWorkspace(ctx, "default", &cms.WorkspaceArgs{
+//				WorkspaceName: pulumi.String(name),
+//				SlsProject:    _default.ProjectName,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cms.NewAlertRuleV2(ctx, "default", &cms.AlertRuleV2Args{
 //				ContentTemplate: pulumi.String("umodel example alert on ${metric}"),
 //				ScheduleConfig: &cms.AlertRuleV2ScheduleConfigArgs{
 //					Type:         pulumi.String("FIXED"),
@@ -57,10 +73,12 @@ import (
 //					Enabled: pulumi.Bool(false),
 //				},
 //				QueryConfig: &cms.AlertRuleV2QueryConfigArgs{
-//					EntityType:   pulumi.String("instance"),
+//					EntityType:   pulumi.String("apm.service"),
 //					Type:         pulumi.String("UMODEL_METRICSET_QUERY"),
-//					EntityDomain: pulumi.String("ecs"),
-//					Metric:       pulumi.String("CPUUtilization"),
+//					EntityDomain: pulumi.String("apm"),
+//					Metric:       pulumi.String("request_count"),
+//					WindowSecs:   pulumi.Int(60),
+//					Aggregate:    pulumi.String("AVG"),
 //					LabelFilters: cms.AlertRuleV2QueryConfigLabelFilterArray{
 //						&cms.AlertRuleV2QueryConfigLabelFilterArgs{
 //							Operator: pulumi.String("="),
@@ -73,27 +91,25 @@ import (
 //							Name:     pulumi.String("env"),
 //						},
 //					},
-//					MetricSet: pulumi.String("acs_ecs_dashboard"),
+//					MetricSet: pulumi.String("apm.metric.apm.service"),
 //				},
-//				DisplayName: pulumi.String("regression-umodel-10"),
+//				DisplayName: pulumi.String(name),
 //				Enabled:     pulumi.Bool(true),
-//				NotifyConfig: &cms.AlertRuleV2NotifyConfigArgs{
-//					Type: pulumi.String("DIRECT_NOTIFY"),
-//					Channels: cms.AlertRuleV2NotifyConfigChannelArray{
-//						&cms.AlertRuleV2NotifyConfigChannelArgs{
-//							Type: pulumi.String("GROUP"),
-//							Identifiers: pulumi.StringArray{
-//								pulumi.String("regression-example"),
-//							},
-//						},
-//					},
-//				},
+//				Workspace:   defaultWorkspace.ID(),
 //				ConditionConfig: &cms.AlertRuleV2ConditionConfigArgs{
 //					Operator:     pulumi.String("GT"),
 //					Type:         pulumi.String("UMODEL_METRICSET_CONDITION"),
 //					Severity:     pulumi.String("CRITICAL"),
 //					DurationSecs: pulumi.Int(60),
 //					Threshold:    pulumi.Float64(90),
+//				},
+//				ObserveResourceConfig: &cms.AlertRuleV2ObserveResourceConfigArgs{
+//					RelationType: pulumi.String("ALL"),
+//					Resources:    pulumi.StringArray{},
+//				},
+//				RcaConfig: &cms.AlertRuleV2RcaConfigArgs{
+//					EnableRca:           pulumi.Bool(false),
+//					DigitalEmployeeName: pulumi.String("employee-a"),
 //				},
 //			})
 //			if err != nil {
@@ -107,6 +123,24 @@ import (
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
+// ## Upgrade compatibility
+//
+// The following newly added field groups use `ForceNew`. Changing an existing rule by adding or modifying any of these fields replaces that rule. Leaving a valid previous configuration unchanged produces no replacement solely because the provider was upgraded. Older configurations must first satisfy the documented conditional requirements, including `query_config.window_secs` and `aggregate` for UModel metric-set queries, `windowSecs`, `logSet`, and `expr` for UModel log-set queries, and the fields required by the selected condition type.
+//
+// | Configuration group | Replacement fields |
+// | --- | --- |
+// | `conditionConfig` | `noDataAlertSeverity`, `noDataAlertLevel`, `noDataDurationSecs`, `noDataAppendValue`, `matchOperator`, `matchField`, `matchValue`, `countOperator`, `countThreshold`, `alertCount`, `min`, `max`, `sensitivity`, `absDeviation`, `baselinePeriod`, `enableSeveritySuppression` |
+// | `condition_config.triggers` | `triggers`, `expressionType`, `queryName`, `operator`, `threshold`, `min`, `max`, `logicOperator`, `conditions`, `condition`, `countCondition`, `matchField`, `matchOperator`, `matchValue`, `countOperator`, `countThreshold`, `durationSecs`, `severity` |
+// | `condition_config.triggers.conditions` | `expressionType`, `queryName`, `operator`, `threshold`, `min`, `max`, `sensitivity`, `absDeviation`, `baselinePeriod` |
+// | `datasourceConfig` | `project`, `stores`, `stores.store`, `stores.store_type` |
+// | `observeResourceConfig` | the block itself, `entityDomain`, `entityType`, `resources`, `relationType`, `namespace`, `productCategory` |
+// | `queryConfig` | `logSet`, `windowSecs`, `offsetSecs`, `aggregate`, `groupType`, `groupFieldList` |
+// | `query_config.queries` | `queries`, `name`, `expr`, `metricSet`, `metric`, `labelFilters`, `label_filters.name`, `label_filters.operator`, `label_filters.value`, `timeUnit`, `start`, `end`, `window` |
+// | `query_config.joinings` | `joinings`, `type`, `conditions`, `conditions.lhs_field`, `conditions.rhs_field`, `conditions.operator` |
+// | `rcaConfig` | `enableRca` |
+//
+// Before applying an upgrade or configuration change, run `pulumi preview` and confirm that the rule's destroy/recreate action is acceptable. Apply the plan only when replacement is intended. Existing state remains in the current schema; no manual state edit is required.
+//
 // ## Import
 //
 // Cms Alert Rule V2 can be imported using the id, e.g.
@@ -119,7 +153,7 @@ type AlertRuleV2 struct {
 
 	// Action integration configuration. See `actionIntegrationConfig` below.
 	ActionIntegrationConfig AlertRuleV2ActionIntegrationConfigOutput `pulumi:"actionIntegrationConfig"`
-	// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+	// (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 	AlertRuleV2Id pulumi.StringOutput `pulumi:"alertRuleV2Id"`
 	// Annotations.
 	Annotations pulumi.StringMapOutput `pulumi:"annotations"`
@@ -127,13 +161,13 @@ type AlertRuleV2 struct {
 	ArmsIntegrationConfig AlertRuleV2ArmsIntegrationConfigOutput `pulumi:"armsIntegrationConfig"`
 	// Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfig AlertRuleV2ConditionConfigOutput `pulumi:"conditionConfig"`
-	// The alert content template.
+	// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
 	ContentTemplate pulumi.StringOutput `pulumi:"contentTemplate"`
-	// Creation time (read-only), in ISO 8601 format.
+	// (String) Creation time (read-only), in ISO 8601 format.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfig AlertRuleV2DatasourceConfigOutput `pulumi:"datasourceConfig"`
-	// Data source type (read-only, derived).
+	// (String) Data source type (read-only, derived).
 	DatasourceType pulumi.StringOutput `pulumi:"datasourceType"`
 	// The display name of the alert rule.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
@@ -143,25 +177,29 @@ type AlertRuleV2 struct {
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Unified notification configuration. See `notifyConfig` below.
 	NotifyConfig AlertRuleV2NotifyConfigOutput `pulumi:"notifyConfig"`
-	// Notification policy ID (read-only, derived).
+	// (String) Notification policy ID (read-only, derived).
 	NotifyStrategyId pulumi.StringOutput `pulumi:"notifyStrategyId"`
-	// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+	// Observable resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfig AlertRuleV2ObserveResourceConfigOutput `pulumi:"observeResourceConfig"`
+	// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 	ObserveResourceGlobalScope pulumi.BoolOutput `pulumi:"observeResourceGlobalScope"`
-	// Observable resource type (read-only, derived).
+	// (String) Observable resource type (read-only, derived).
 	ObserveResourceType pulumi.StringOutput `pulumi:"observeResourceType"`
-	// The partition key.
+	// (String) The partition key.
 	PartitionKey pulumi.StringOutput `pulumi:"partitionKey"`
 	// Unified query configuration. See `queryConfig` below.
 	QueryConfig AlertRuleV2QueryConfigOutput `pulumi:"queryConfig"`
+	// RCA configuration. See `rcaConfig` below.
+	RcaConfig AlertRuleV2RcaConfigOutput `pulumi:"rcaConfig"`
 	// Unified scheduling configuration. See `scheduleConfig` below.
 	ScheduleConfig AlertRuleV2ScheduleConfigOutput `pulumi:"scheduleConfig"`
-	// The severity levels covered by this rule, separated by commas (read-only derived).
+	// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 	SeverityLevels pulumi.StringOutput `pulumi:"severityLevels"`
-	// Alert status (read-only).
+	// (String) Alert status (read-only).
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The update time (read-only), in ISO 8601 format.
+	// (String) The update time (read-only), in ISO 8601 format.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// Workspace.
+	// Workspace. The example creates and references a CloudMonitor workspace.
 	Workspace pulumi.StringOutput `pulumi:"workspace"`
 }
 
@@ -197,7 +235,7 @@ func GetAlertRuleV2(ctx *pulumi.Context,
 type alertRuleV2State struct {
 	// Action integration configuration. See `actionIntegrationConfig` below.
 	ActionIntegrationConfig *AlertRuleV2ActionIntegrationConfig `pulumi:"actionIntegrationConfig"`
-	// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+	// (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 	AlertRuleV2Id *string `pulumi:"alertRuleV2Id"`
 	// Annotations.
 	Annotations map[string]string `pulumi:"annotations"`
@@ -205,13 +243,13 @@ type alertRuleV2State struct {
 	ArmsIntegrationConfig *AlertRuleV2ArmsIntegrationConfig `pulumi:"armsIntegrationConfig"`
 	// Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfig *AlertRuleV2ConditionConfig `pulumi:"conditionConfig"`
-	// The alert content template.
+	// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
 	ContentTemplate *string `pulumi:"contentTemplate"`
-	// Creation time (read-only), in ISO 8601 format.
+	// (String) Creation time (read-only), in ISO 8601 format.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfig *AlertRuleV2DatasourceConfig `pulumi:"datasourceConfig"`
-	// Data source type (read-only, derived).
+	// (String) Data source type (read-only, derived).
 	DatasourceType *string `pulumi:"datasourceType"`
 	// The display name of the alert rule.
 	DisplayName *string `pulumi:"displayName"`
@@ -221,32 +259,36 @@ type alertRuleV2State struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Unified notification configuration. See `notifyConfig` below.
 	NotifyConfig *AlertRuleV2NotifyConfig `pulumi:"notifyConfig"`
-	// Notification policy ID (read-only, derived).
+	// (String) Notification policy ID (read-only, derived).
 	NotifyStrategyId *string `pulumi:"notifyStrategyId"`
-	// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+	// Observable resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfig *AlertRuleV2ObserveResourceConfig `pulumi:"observeResourceConfig"`
+	// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 	ObserveResourceGlobalScope *bool `pulumi:"observeResourceGlobalScope"`
-	// Observable resource type (read-only, derived).
+	// (String) Observable resource type (read-only, derived).
 	ObserveResourceType *string `pulumi:"observeResourceType"`
-	// The partition key.
+	// (String) The partition key.
 	PartitionKey *string `pulumi:"partitionKey"`
 	// Unified query configuration. See `queryConfig` below.
 	QueryConfig *AlertRuleV2QueryConfig `pulumi:"queryConfig"`
+	// RCA configuration. See `rcaConfig` below.
+	RcaConfig *AlertRuleV2RcaConfig `pulumi:"rcaConfig"`
 	// Unified scheduling configuration. See `scheduleConfig` below.
 	ScheduleConfig *AlertRuleV2ScheduleConfig `pulumi:"scheduleConfig"`
-	// The severity levels covered by this rule, separated by commas (read-only derived).
+	// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 	SeverityLevels *string `pulumi:"severityLevels"`
-	// Alert status (read-only).
+	// (String) Alert status (read-only).
 	Status *string `pulumi:"status"`
-	// The update time (read-only), in ISO 8601 format.
+	// (String) The update time (read-only), in ISO 8601 format.
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// Workspace.
+	// Workspace. The example creates and references a CloudMonitor workspace.
 	Workspace *string `pulumi:"workspace"`
 }
 
 type AlertRuleV2State struct {
 	// Action integration configuration. See `actionIntegrationConfig` below.
 	ActionIntegrationConfig AlertRuleV2ActionIntegrationConfigPtrInput
-	// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+	// (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 	AlertRuleV2Id pulumi.StringPtrInput
 	// Annotations.
 	Annotations pulumi.StringMapInput
@@ -254,13 +296,13 @@ type AlertRuleV2State struct {
 	ArmsIntegrationConfig AlertRuleV2ArmsIntegrationConfigPtrInput
 	// Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfig AlertRuleV2ConditionConfigPtrInput
-	// The alert content template.
+	// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
 	ContentTemplate pulumi.StringPtrInput
-	// Creation time (read-only), in ISO 8601 format.
+	// (String) Creation time (read-only), in ISO 8601 format.
 	CreatedAt pulumi.StringPtrInput
 	// Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfig AlertRuleV2DatasourceConfigPtrInput
-	// Data source type (read-only, derived).
+	// (String) Data source type (read-only, derived).
 	DatasourceType pulumi.StringPtrInput
 	// The display name of the alert rule.
 	DisplayName pulumi.StringPtrInput
@@ -270,25 +312,29 @@ type AlertRuleV2State struct {
 	Labels pulumi.StringMapInput
 	// Unified notification configuration. See `notifyConfig` below.
 	NotifyConfig AlertRuleV2NotifyConfigPtrInput
-	// Notification policy ID (read-only, derived).
+	// (String) Notification policy ID (read-only, derived).
 	NotifyStrategyId pulumi.StringPtrInput
-	// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+	// Observable resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfig AlertRuleV2ObserveResourceConfigPtrInput
+	// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 	ObserveResourceGlobalScope pulumi.BoolPtrInput
-	// Observable resource type (read-only, derived).
+	// (String) Observable resource type (read-only, derived).
 	ObserveResourceType pulumi.StringPtrInput
-	// The partition key.
+	// (String) The partition key.
 	PartitionKey pulumi.StringPtrInput
 	// Unified query configuration. See `queryConfig` below.
 	QueryConfig AlertRuleV2QueryConfigPtrInput
+	// RCA configuration. See `rcaConfig` below.
+	RcaConfig AlertRuleV2RcaConfigPtrInput
 	// Unified scheduling configuration. See `scheduleConfig` below.
 	ScheduleConfig AlertRuleV2ScheduleConfigPtrInput
-	// The severity levels covered by this rule, separated by commas (read-only derived).
+	// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 	SeverityLevels pulumi.StringPtrInput
-	// Alert status (read-only).
+	// (String) Alert status (read-only).
 	Status pulumi.StringPtrInput
-	// The update time (read-only), in ISO 8601 format.
+	// (String) The update time (read-only), in ISO 8601 format.
 	UpdatedAt pulumi.StringPtrInput
-	// Workspace.
+	// Workspace. The example creates and references a CloudMonitor workspace.
 	Workspace pulumi.StringPtrInput
 }
 
@@ -311,7 +357,7 @@ type alertRuleV2Args struct {
 	ArmsIntegrationConfig *AlertRuleV2ArmsIntegrationConfig `pulumi:"armsIntegrationConfig"`
 	// Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfig *AlertRuleV2ConditionConfig `pulumi:"conditionConfig"`
-	// The alert content template.
+	// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
 	ContentTemplate *string `pulumi:"contentTemplate"`
 	// Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfig *AlertRuleV2DatasourceConfig `pulumi:"datasourceConfig"`
@@ -323,11 +369,15 @@ type alertRuleV2Args struct {
 	Labels map[string]string `pulumi:"labels"`
 	// Unified notification configuration. See `notifyConfig` below.
 	NotifyConfig *AlertRuleV2NotifyConfig `pulumi:"notifyConfig"`
+	// Observable resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfig *AlertRuleV2ObserveResourceConfig `pulumi:"observeResourceConfig"`
 	// Unified query configuration. See `queryConfig` below.
 	QueryConfig *AlertRuleV2QueryConfig `pulumi:"queryConfig"`
+	// RCA configuration. See `rcaConfig` below.
+	RcaConfig *AlertRuleV2RcaConfig `pulumi:"rcaConfig"`
 	// Unified scheduling configuration. See `scheduleConfig` below.
 	ScheduleConfig *AlertRuleV2ScheduleConfig `pulumi:"scheduleConfig"`
-	// Workspace.
+	// Workspace. The example creates and references a CloudMonitor workspace.
 	Workspace *string `pulumi:"workspace"`
 }
 
@@ -341,7 +391,7 @@ type AlertRuleV2Args struct {
 	ArmsIntegrationConfig AlertRuleV2ArmsIntegrationConfigPtrInput
 	// Unified alert condition configuration. See `conditionConfig` below.
 	ConditionConfig AlertRuleV2ConditionConfigPtrInput
-	// The alert content template.
+	// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
 	ContentTemplate pulumi.StringPtrInput
 	// Unified data source configuration. See `datasourceConfig` below.
 	DatasourceConfig AlertRuleV2DatasourceConfigPtrInput
@@ -353,11 +403,15 @@ type AlertRuleV2Args struct {
 	Labels pulumi.StringMapInput
 	// Unified notification configuration. See `notifyConfig` below.
 	NotifyConfig AlertRuleV2NotifyConfigPtrInput
+	// Observable resource configuration. See `observeResourceConfig` below.
+	ObserveResourceConfig AlertRuleV2ObserveResourceConfigPtrInput
 	// Unified query configuration. See `queryConfig` below.
 	QueryConfig AlertRuleV2QueryConfigPtrInput
+	// RCA configuration. See `rcaConfig` below.
+	RcaConfig AlertRuleV2RcaConfigPtrInput
 	// Unified scheduling configuration. See `scheduleConfig` below.
 	ScheduleConfig AlertRuleV2ScheduleConfigPtrInput
-	// Workspace.
+	// Workspace. The example creates and references a CloudMonitor workspace.
 	Workspace pulumi.StringPtrInput
 }
 
@@ -453,7 +507,7 @@ func (o AlertRuleV2Output) ActionIntegrationConfig() AlertRuleV2ActionIntegratio
 	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2ActionIntegrationConfigOutput { return v.ActionIntegrationConfig }).(AlertRuleV2ActionIntegrationConfigOutput)
 }
 
-// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+// (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
 func (o AlertRuleV2Output) AlertRuleV2Id() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.AlertRuleV2Id }).(pulumi.StringOutput)
 }
@@ -473,12 +527,12 @@ func (o AlertRuleV2Output) ConditionConfig() AlertRuleV2ConditionConfigOutput {
 	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2ConditionConfigOutput { return v.ConditionConfig }).(AlertRuleV2ConditionConfigOutput)
 }
 
-// The alert content template.
+// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
 func (o AlertRuleV2Output) ContentTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.ContentTemplate }).(pulumi.StringOutput)
 }
 
-// Creation time (read-only), in ISO 8601 format.
+// (String) Creation time (read-only), in ISO 8601 format.
 func (o AlertRuleV2Output) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
@@ -488,7 +542,7 @@ func (o AlertRuleV2Output) DatasourceConfig() AlertRuleV2DatasourceConfigOutput 
 	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2DatasourceConfigOutput { return v.DatasourceConfig }).(AlertRuleV2DatasourceConfigOutput)
 }
 
-// Data source type (read-only, derived).
+// (String) Data source type (read-only, derived).
 func (o AlertRuleV2Output) DatasourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.DatasourceType }).(pulumi.StringOutput)
 }
@@ -513,22 +567,27 @@ func (o AlertRuleV2Output) NotifyConfig() AlertRuleV2NotifyConfigOutput {
 	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2NotifyConfigOutput { return v.NotifyConfig }).(AlertRuleV2NotifyConfigOutput)
 }
 
-// Notification policy ID (read-only, derived).
+// (String) Notification policy ID (read-only, derived).
 func (o AlertRuleV2Output) NotifyStrategyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.NotifyStrategyId }).(pulumi.StringOutput)
 }
 
-// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+// Observable resource configuration. See `observeResourceConfig` below.
+func (o AlertRuleV2Output) ObserveResourceConfig() AlertRuleV2ObserveResourceConfigOutput {
+	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2ObserveResourceConfigOutput { return v.ObserveResourceConfig }).(AlertRuleV2ObserveResourceConfigOutput)
+}
+
+// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
 func (o AlertRuleV2Output) ObserveResourceGlobalScope() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.BoolOutput { return v.ObserveResourceGlobalScope }).(pulumi.BoolOutput)
 }
 
-// Observable resource type (read-only, derived).
+// (String) Observable resource type (read-only, derived).
 func (o AlertRuleV2Output) ObserveResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.ObserveResourceType }).(pulumi.StringOutput)
 }
 
-// The partition key.
+// (String) The partition key.
 func (o AlertRuleV2Output) PartitionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.PartitionKey }).(pulumi.StringOutput)
 }
@@ -538,27 +597,32 @@ func (o AlertRuleV2Output) QueryConfig() AlertRuleV2QueryConfigOutput {
 	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2QueryConfigOutput { return v.QueryConfig }).(AlertRuleV2QueryConfigOutput)
 }
 
+// RCA configuration. See `rcaConfig` below.
+func (o AlertRuleV2Output) RcaConfig() AlertRuleV2RcaConfigOutput {
+	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2RcaConfigOutput { return v.RcaConfig }).(AlertRuleV2RcaConfigOutput)
+}
+
 // Unified scheduling configuration. See `scheduleConfig` below.
 func (o AlertRuleV2Output) ScheduleConfig() AlertRuleV2ScheduleConfigOutput {
 	return o.ApplyT(func(v *AlertRuleV2) AlertRuleV2ScheduleConfigOutput { return v.ScheduleConfig }).(AlertRuleV2ScheduleConfigOutput)
 }
 
-// The severity levels covered by this rule, separated by commas (read-only derived).
+// (String) The severity levels covered by this rule, separated by commas (read-only derived).
 func (o AlertRuleV2Output) SeverityLevels() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.SeverityLevels }).(pulumi.StringOutput)
 }
 
-// Alert status (read-only).
+// (String) Alert status (read-only).
 func (o AlertRuleV2Output) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time (read-only), in ISO 8601 format.
+// (String) The update time (read-only), in ISO 8601 format.
 func (o AlertRuleV2Output) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Workspace.
+// Workspace. The example creates and references a CloudMonitor workspace.
 func (o AlertRuleV2Output) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertRuleV2) pulumi.StringOutput { return v.Workspace }).(pulumi.StringOutput)
 }

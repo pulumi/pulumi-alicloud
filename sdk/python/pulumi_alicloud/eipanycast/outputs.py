@@ -75,20 +75,20 @@ class GetAnycastEipAddressesAddressResult(dict):
                  service_location: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int ali_uid: Anycast EIP instance account ID.
+        :param _builtins.int ali_uid: (Int) Anycast EIP instance account ID.
         :param _builtins.str anycast_eip_address_name: Anycast EIP instance name.
         :param Sequence['GetAnycastEipAddressesAddressAnycastEipBindInfoListArgs'] anycast_eip_bind_info_lists: AnycastEip binding information.
-        :param _builtins.str anycast_id: Anycast EIP instance ID.
-        :param _builtins.int bandwidth: The peak bandwidth of the Anycast EIP instance, in Mbps.
-        :param _builtins.str bid: Anycast EIP instance account BID.
+        :param _builtins.str anycast_id: (String) Anycast EIP instance ID.
+        :param _builtins.int bandwidth: (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
+        :param _builtins.str bid: (String) Anycast EIP instance account BID.
         :param _builtins.str business_status: The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
-        :param _builtins.str description: Anycast EIP instance description.
-        :param _builtins.str id: The ID of the Anycast Eip Address.
-        :param _builtins.str internet_charge_type: The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+        :param _builtins.str description: (String) Anycast EIP instance description.
+        :param _builtins.str id: (String) The ID of the Anycast Eip Address.
+        :param _builtins.str internet_charge_type: The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         :param _builtins.str ip_address: Anycast EIP instance IP address.
-        :param _builtins.str payment_type: The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
-        :param _builtins.str service_location: Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
-        :param _builtins.str status: IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+        :param _builtins.str payment_type: The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
+        :param _builtins.str service_location: Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
+        :param _builtins.str status: IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
         """
         pulumi.set(__self__, "ali_uid", ali_uid)
         pulumi.set(__self__, "anycast_eip_address_name", anycast_eip_address_name)
@@ -109,7 +109,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter(name="aliUid")
     def ali_uid(self) -> _builtins.int:
         """
-        Anycast EIP instance account ID.
+        (Int) Anycast EIP instance account ID.
         """
         return pulumi.get(self, "ali_uid")
 
@@ -133,7 +133,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter(name="anycastId")
     def anycast_id(self) -> _builtins.str:
         """
-        Anycast EIP instance ID.
+        (String) Anycast EIP instance ID.
         """
         return pulumi.get(self, "anycast_id")
 
@@ -141,7 +141,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The peak bandwidth of the Anycast EIP instance, in Mbps.
+        (Int) The peak bandwidth of the Anycast EIP instance, in Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -149,7 +149,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter
     def bid(self) -> _builtins.str:
         """
-        Anycast EIP instance account BID.
+        (String) Anycast EIP instance account BID.
         """
         return pulumi.get(self, "bid")
 
@@ -165,7 +165,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Anycast EIP instance description.
+        (String) Anycast EIP instance description.
         """
         return pulumi.get(self, "description")
 
@@ -173,7 +173,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Anycast Eip Address.
+        (String) The ID of the Anycast Eip Address.
         """
         return pulumi.get(self, "id")
 
@@ -181,7 +181,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+        The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -197,7 +197,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+        The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -205,7 +205,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter(name="serviceLocation")
     def service_location(self) -> _builtins.str:
         """
-        Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+        Anycast EIP instance access area. `international`: Refers to areas outside of Mainland China.
         """
         return pulumi.get(self, "service_location")
 
@@ -213,7 +213,7 @@ class GetAnycastEipAddressesAddressResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+        IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
         """
         return pulumi.get(self, "status")
 
@@ -226,10 +226,10 @@ class GetAnycastEipAddressesAddressAnycastEipBindInfoListResult(dict):
                  bind_instance_type: _builtins.str,
                  bind_time: _builtins.str):
         """
-        :param _builtins.str bind_instance_id: The bound cloud resource instance ID.
-        :param _builtins.str bind_instance_region_id: The region ID of the bound cloud resource instance.
-        :param _builtins.str bind_instance_type: Bind the cloud resource instance type.
-        :param _builtins.str bind_time: Binding time.
+        :param _builtins.str bind_instance_id: (String) The bound cloud resource instance ID.
+        :param _builtins.str bind_instance_region_id: (String) The region ID of the bound cloud resource instance.
+        :param _builtins.str bind_instance_type: (String) Bind the cloud resource instance type.
+        :param _builtins.str bind_time: (String) Binding time.
         """
         pulumi.set(__self__, "bind_instance_id", bind_instance_id)
         pulumi.set(__self__, "bind_instance_region_id", bind_instance_region_id)
@@ -240,7 +240,7 @@ class GetAnycastEipAddressesAddressAnycastEipBindInfoListResult(dict):
     @pulumi.getter(name="bindInstanceId")
     def bind_instance_id(self) -> _builtins.str:
         """
-        The bound cloud resource instance ID.
+        (String) The bound cloud resource instance ID.
         """
         return pulumi.get(self, "bind_instance_id")
 
@@ -248,7 +248,7 @@ class GetAnycastEipAddressesAddressAnycastEipBindInfoListResult(dict):
     @pulumi.getter(name="bindInstanceRegionId")
     def bind_instance_region_id(self) -> _builtins.str:
         """
-        The region ID of the bound cloud resource instance.
+        (String) The region ID of the bound cloud resource instance.
         """
         return pulumi.get(self, "bind_instance_region_id")
 
@@ -256,7 +256,7 @@ class GetAnycastEipAddressesAddressAnycastEipBindInfoListResult(dict):
     @pulumi.getter(name="bindInstanceType")
     def bind_instance_type(self) -> _builtins.str:
         """
-        Bind the cloud resource instance type.
+        (String) Bind the cloud resource instance type.
         """
         return pulumi.get(self, "bind_instance_type")
 
@@ -264,7 +264,7 @@ class GetAnycastEipAddressesAddressAnycastEipBindInfoListResult(dict):
     @pulumi.getter(name="bindTime")
     def bind_time(self) -> _builtins.str:
         """
-        Binding time.
+        (String) Binding time.
         """
         return pulumi.get(self, "bind_time")
 

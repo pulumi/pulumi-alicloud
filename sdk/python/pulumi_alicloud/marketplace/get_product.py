@@ -63,7 +63,7 @@ class GetProductResult:
     @pulumi.getter
     def products(self) -> Sequence['outputs.GetProductProductResult']:
         """
-        A product. It contains the following attributes:
+        A product.
         """
         return pulumi.get(self, "products")
 
@@ -86,7 +86,7 @@ def get_product(available_region: Optional[_builtins.str] = None,
     """
     This data source provides the Market product item details of Alibaba Cloud.
 
-    > **NOTE:** Available in 1.69.0+
+    > **NOTE:** Available since v1.69.0+
 
     ## Example Usage
 
@@ -121,7 +121,7 @@ def get_product_output(available_region: pulumi.Input[Optional[_builtins.str]] =
     """
     This data source provides the Market product item details of Alibaba Cloud.
 
-    > **NOTE:** Available in 1.69.0+
+    > **NOTE:** Available since v1.69.0+
 
     ## Example Usage
 

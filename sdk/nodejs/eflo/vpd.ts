@@ -85,19 +85,21 @@ export class Vpd extends pulumi.CustomResource {
      */
     declare public readonly cidr: pulumi.Output<string>;
     /**
-     * The time when the activation code was created.
+     * (String) The time when the activation code was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The time when the O&M task was modified.
+     * (String) The time when the O&M task was modified.
      */
     declare public /*out*/ readonly gmtModified: pulumi.Output<string>;
     /**
-     * (Available since v1.263.0) The region ID.
+     * (String, Available since v1.263.0) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * The Resource group ID.
+     *
+     * > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -105,7 +107,7 @@ export class Vpd extends pulumi.CustomResource {
      */
     declare public readonly secondaryCidrBlocks: pulumi.Output<string[] | undefined>;
     /**
-     * The current state of the instance.
+     * (String) The current state of the instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -171,19 +173,21 @@ export interface VpdState {
      */
     cidr?: pulumi.Input<string | undefined>;
     /**
-     * The time when the activation code was created.
+     * (String) The time when the activation code was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The time when the O&M task was modified.
+     * (String) The time when the O&M task was modified.
      */
     gmtModified?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.263.0) The region ID.
+     * (String, Available since v1.263.0) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * The Resource group ID.
+     *
+     * > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -191,7 +195,7 @@ export interface VpdState {
      */
     secondaryCidrBlocks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The current state of the instance.
+     * (String) The current state of the instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +217,9 @@ export interface VpdArgs {
      */
     cidr: pulumi.Input<string>;
     /**
-     * The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * The Resource group ID.
+     *
+     * > **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**

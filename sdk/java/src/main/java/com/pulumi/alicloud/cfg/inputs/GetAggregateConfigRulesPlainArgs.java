@@ -109,14 +109,14 @@ public final class GetAggregateConfigRulesPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+     * The risk level. Supported values:
      * 
      */
     @Import(name="riskLevel")
     private @Nullable Integer riskLevel;
 
     /**
-     * @return The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+     * @return The risk level. Supported values:
      * 
      */
     public Optional<Integer> riskLevel() {
@@ -246,7 +246,7 @@ public final class GetAggregateConfigRulesPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param riskLevel The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+         * @param riskLevel The risk level. Supported values:
          * 
          * @return builder
          * 

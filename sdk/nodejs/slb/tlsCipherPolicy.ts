@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about SLB Tls Cipher Policy and how to use it, see [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0+.
  *
  * ## Example Usage
  *
@@ -83,7 +83,7 @@ export class TlsCipherPolicy extends pulumi.CustomResource {
      */
     declare public readonly ciphers: pulumi.Output<string[]>;
     /**
-     * TLS policy instance state.
+     * (String) TLS policy instance state.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export interface TlsCipherPolicyState {
      */
     ciphers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * TLS policy instance state.
+     * (String) TLS policy instance state.
      */
     status?: pulumi.Input<string | undefined>;
     /**

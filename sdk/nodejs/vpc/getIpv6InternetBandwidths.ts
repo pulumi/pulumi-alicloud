@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.143.0+.
+ * > **NOTE:** Available since v1.143.0+.
  *
  * ## Example Usage
  *
@@ -70,7 +70,7 @@ export interface GetIpv6InternetBandwidthsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
      */
     status?: string;
 }
@@ -79,21 +79,33 @@ export interface GetIpv6InternetBandwidthsArgs {
  * A collection of values returned by getIpv6InternetBandwidths.
  */
 export interface GetIpv6InternetBandwidthsResult {
+    /**
+     * A list of Vpc Ipv6 Internet Bandwidths.
+     */
     readonly bandwidths: outputs.vpc.GetIpv6InternetBandwidthsBandwidth[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The ID of the IPv6 address.
+     */
     readonly ipv6AddressId?: string;
+    /**
+     * (String) The ID of the Ipv6 Internet Bandwidth.
+     */
     readonly ipv6InternetBandwidthId?: string;
     readonly outputFile?: string;
+    /**
+     * (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.143.0+.
+ * > **NOTE:** Available since v1.143.0+.
  *
  * ## Example Usage
  *
@@ -154,7 +166,7 @@ export interface GetIpv6InternetBandwidthsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
      */
     status?: pulumi.Input<string | undefined>;
 }

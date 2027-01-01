@@ -20,14 +20,18 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     public static final ClusterArgs Empty = new ClusterArgs();
 
     /**
-     * The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * The whitelist.
+     * 
+     * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      * 
      */
     @Import(name="aclEntryLists")
     private @Nullable Output<List<String>> aclEntryLists;
 
     /**
-     * @return The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+     * @return The whitelist.
+     * 
+     * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
      * 
      */
     public Optional<Output<List<String>>> aclEntryLists() {
@@ -50,7 +54,10 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * The engine specification of MSE Cluster.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * 
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -75,7 +82,10 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> clusterSpecification;
 
     /**
-     * @return The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * @return The engine specification of MSE Cluster.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+     * 
      * - Professional Edition
      * - `MSE_SC_1_2_60_c`: 1C2G
      * - `MSE_SC_2_4_60_c`: 2C4G
@@ -101,14 +111,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of MSE Cluster.
+     * The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      * 
      */
     @Import(name="clusterType", required=true)
     private Output<String> clusterType;
 
     /**
-     * @return The type of MSE Cluster.
+     * @return The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
      * 
      */
     public Output<String> clusterType() {
@@ -131,14 +141,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s mseVersion is `mseDev`,please use `singleEni`.
+     * The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s `mseVersion` is `mseDev`,please use `singleEni`.
      * 
      */
     @Import(name="connectionType")
     private @Nullable Output<String> connectionType;
 
     /**
-     * @return The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s mseVersion is `mseDev`,please use `singleEni`.
+     * @return The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s `mseVersion` is `mseDev`,please use `singleEni`.
      * 
      */
     public Optional<Output<String>> connectionType() {
@@ -161,14 +171,18 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * The count of instance.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      * 
      */
     @Import(name="instanceCount", required=true)
     private Output<Integer> instanceCount;
 
     /**
-     * @return The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+     * @return The count of instance.
+     * 
+     * &gt; **NOTE:** From version 1.188.0, `instanceCount` can be modified.
      * 
      */
     public Output<Integer> instanceCount() {
@@ -176,14 +190,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      * 
      */
     @Import(name="mseVersion")
     private @Nullable Output<String> mseVersion;
 
     /**
-     * @return The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+     * @return The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
      * 
      */
     public Optional<Output<String>> mseVersion() {
@@ -206,14 +220,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+     * @return Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -399,7 +413,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aclEntryLists The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+         * @param aclEntryLists The whitelist.
+         * 
+         * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
          * 
          * @return builder
          * 
@@ -410,7 +426,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aclEntryLists The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+         * @param aclEntryLists The whitelist.
+         * 
+         * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
          * 
          * @return builder
          * 
@@ -420,7 +438,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aclEntryLists The whitelist. **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
+         * @param aclEntryLists The whitelist.
+         * 
+         * &gt; **NOTE:** This attribute is invalid when the value of `pubNetworkFlow` is `0` and the value of `netType` is `privatenet`.
          * 
          * @return builder
          * 
@@ -451,7 +471,10 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterSpecification The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+         * @param clusterSpecification The engine specification of MSE Cluster.
+         * 
+         * &gt; **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+         * 
          * - Professional Edition
          * - `MSE_SC_1_2_60_c`: 1C2G
          * - `MSE_SC_2_4_60_c`: 2C4G
@@ -480,7 +503,10 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterSpecification The engine specification of MSE Cluster. **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+         * @param clusterSpecification The engine specification of MSE Cluster.
+         * 
+         * &gt; **NOTE:** From version 1.188.0, `clusterSpecification` can be modified. If you were an international user, please use the specification version ending with `_200_c`.Valid values:
+         * 
          * - Professional Edition
          * - `MSE_SC_1_2_60_c`: 1C2G
          * - `MSE_SC_2_4_60_c`: 2C4G
@@ -508,7 +534,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType The type of MSE Cluster.
+         * @param clusterType The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
          * 
          * @return builder
          * 
@@ -519,7 +545,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterType The type of MSE Cluster.
+         * @param clusterType The type of MSE Cluster. Valid values: `Eureka`, `Nacos-Ans`, `ZooKeeper`.
          * 
          * @return builder
          * 
@@ -550,7 +576,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionType The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s mseVersion is `mseDev`,please use `singleEni`.
+         * @param connectionType The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s `mseVersion` is `mseDev`,please use `singleEni`.
          * 
          * @return builder
          * 
@@ -561,7 +587,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionType The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s mseVersion is `mseDev`,please use `singleEni`.
+         * @param connectionType The connection type. Valid values: `slb`,`singleEni`(Available since v1.232.0). If your region is one of `ap-southeast-6、us-west-1、eu-central-1、us-east-1、ap-southeast-1`,and your cluster&#39;s `mseVersion` is `mseDev`,please use `singleEni`.
          * 
          * @return builder
          * 
@@ -592,7 +618,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceCount The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+         * @param instanceCount The count of instance.
+         * 
+         * &gt; **NOTE:** From version 1.188.0, `instanceCount` can be modified.
          * 
          * @return builder
          * 
@@ -603,7 +631,9 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceCount The count of instance. **NOTE:** From version 1.188.0, `instanceCount` can be modified.
+         * @param instanceCount The count of instance.
+         * 
+         * &gt; **NOTE:** From version 1.188.0, `instanceCount` can be modified.
          * 
          * @return builder
          * 
@@ -613,7 +643,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mseVersion The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+         * @param mseVersion The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
          * 
          * @return builder
          * 
@@ -624,7 +654,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mseVersion The version of MSE. Valid values: `mseDev` or `msePro` or `mseServerless`(Available since v1.232.0).
+         * @param mseVersion The version of MSE. Valid values: `mseBasic`, `mseDev`, `msePro`, `mseServerless`(Available since v1.232.0).
          * 
          * @return builder
          * 
@@ -655,7 +685,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+         * @param paymentType Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 
@@ -666,7 +696,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo.
+         * @param paymentType Payment type: Subscription (prepaid), PayAsYouGo (postpaid). Default PayAsYouGo. Valid values: `PayAsYouGo`, `Subscription`.
          * 
          * @return builder
          * 

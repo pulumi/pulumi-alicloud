@@ -17,19 +17,19 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAlidnsDomainsResult {
     /**
-     * @return Indicates whether the domain is an Alibaba Cloud domain.
+     * @return (Bool) Indicates whether the domain is an Alibaba Cloud domain.
      * 
      */
     private @Nullable Boolean aliDomain;
     private @Nullable String domainNameRegex;
     /**
-     * @return A list of domains. Each element contains the following attributes:
+     * @return A list of domains.
      * 
      */
     private List<GetAlidnsDomainsDomain> domains;
     private @Nullable Boolean enableDetails;
     /**
-     * @return Id of group that contains the domain.
+     * @return (String) Id of group that contains the domain.
      * 
      */
     private @Nullable String groupId;
@@ -40,44 +40,44 @@ public final class GetAlidnsDomainsResult {
      */
     private String id;
     /**
-     * @return A list of domain IDs.
+     * @return (List) A list of domain IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Cloud analysis product ID of the domain.
+     * @return (String) Cloud analysis product ID of the domain.
      * 
      */
     private @Nullable String instanceId;
     private @Nullable String keyWord;
     private @Nullable String lang;
     /**
-     * @return A list of domain names.
+     * @return (List) A list of domain names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The Id of resource group which the dns belongs.
+     * @return (String) The Id of resource group which the dns belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     private @Nullable String searchMode;
     private @Nullable Boolean starmark;
     /**
-     * @return Tags of the domain.
+     * @return (Map) Tags of the domain.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return Cloud resolution version ID.
+     * @return (String) Cloud resolution version ID.
      * 
      */
     private @Nullable String versionCode;
 
     private GetAlidnsDomainsResult() {}
     /**
-     * @return Indicates whether the domain is an Alibaba Cloud domain.
+     * @return (Bool) Indicates whether the domain is an Alibaba Cloud domain.
      * 
      */
     public Optional<Boolean> aliDomain() {
@@ -87,7 +87,7 @@ public final class GetAlidnsDomainsResult {
         return Optional.ofNullable(this.domainNameRegex);
     }
     /**
-     * @return A list of domains. Each element contains the following attributes:
+     * @return A list of domains.
      * 
      */
     public List<GetAlidnsDomainsDomain> domains() {
@@ -97,7 +97,7 @@ public final class GetAlidnsDomainsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return Id of group that contains the domain.
+     * @return (String) Id of group that contains the domain.
      * 
      */
     public Optional<String> groupId() {
@@ -114,14 +114,14 @@ public final class GetAlidnsDomainsResult {
         return this.id;
     }
     /**
-     * @return A list of domain IDs.
+     * @return (List) A list of domain IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Cloud analysis product ID of the domain.
+     * @return (String) Cloud analysis product ID of the domain.
      * 
      */
     public Optional<String> instanceId() {
@@ -134,7 +134,7 @@ public final class GetAlidnsDomainsResult {
         return Optional.ofNullable(this.lang);
     }
     /**
-     * @return A list of domain names.
+     * @return (List) A list of domain names.
      * 
      */
     public List<String> names() {
@@ -144,7 +144,7 @@ public final class GetAlidnsDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The Id of resource group which the dns belongs.
+     * @return (String) The Id of resource group which the dns belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
@@ -157,14 +157,14 @@ public final class GetAlidnsDomainsResult {
         return Optional.ofNullable(this.starmark);
     }
     /**
-     * @return Tags of the domain.
+     * @return (Map) Tags of the domain.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return Cloud resolution version ID.
+     * @return (String) Cloud resolution version ID.
      * 
      */
     public Optional<String> versionCode() {

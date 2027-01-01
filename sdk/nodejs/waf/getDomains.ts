@@ -42,7 +42,7 @@ export function getDomains(args: GetDomainsArgs, opts?: pulumi.InvokeOptions): P
  */
 export interface GetDomainsArgs {
     /**
-     * Default to false and only output `id`, `domainName`. Set it to true can output more details.
+     * Default to `false` and only output `id`, `domainName`. Set it to true can output more details.
      */
     enableDetails?: boolean;
     /**
@@ -72,7 +72,7 @@ export interface GetDomainsArgs {
  */
 export interface GetDomainsResult {
     /**
-     * A list of Domains. Each element contains the following attributes:
+     * A list of Domains.
      */
     readonly domains: outputs.waf.GetDomainsDomain[];
     readonly enableDetails?: boolean;
@@ -81,18 +81,18 @@ export interface GetDomainsResult {
      */
     readonly id: string;
     /**
-     * A list of WAF domain self ID, value as `domainName`.
+     * (List) A list of WAF domain self ID, value as `domainName`.
      */
     readonly ids: string[];
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of WAF domain names.
+     * (List) A list of WAF domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group to which the queried domain belongs in Resource Management.
+     * (String) The ID of the resource group to which the queried domain belongs in Resource Management.
      */
     readonly resourceGroupId?: string;
 }
@@ -132,7 +132,7 @@ export function getDomainsOutput(args: GetDomainsOutputArgs, opts?: pulumi.Invok
  */
 export interface GetDomainsOutputArgs {
     /**
-     * Default to false and only output `id`, `domainName`. Set it to true can output more details.
+     * Default to `false` and only output `id`, `domainName`. Set it to true can output more details.
      */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**

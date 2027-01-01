@@ -61,11 +61,17 @@ class GetChartRepositoriesResult:
     @_builtins.property
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of matched Container Registry Enterprise Edition repositories.
+        """
         return pulumi.get(self, "ids")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Container Registry instance.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
@@ -76,6 +82,9 @@ class GetChartRepositoriesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of repository names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -86,6 +95,9 @@ class GetChartRepositoriesResult:
     @_builtins.property
     @pulumi.getter
     def repositories(self) -> Sequence['outputs.GetChartRepositoriesRepositoryResult']:
+        """
+        A list of Cr Chart Repositories.
+        """
         return pulumi.get(self, "repositories")
 
 
@@ -112,7 +124,7 @@ def get_chart_repositories(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.149.0+.
+    > **NOTE:** Available since v1.149.0+.
 
     ## Example Usage
 
@@ -131,7 +143,7 @@ def get_chart_repositories(ids: Optional[Sequence[_builtins.str]] = None,
     ```
 
 
-    :param Sequence[_builtins.str] ids: A list of matched Container Registry Enterprise Edition repositories.
+    :param Sequence[_builtins.str] ids: A list of Chart Repository IDs.
     :param _builtins.str instance_id: InstanceId.
     :param _builtins.str name_regex: A regex string to filter results by repository name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -160,7 +172,7 @@ def get_chart_repositories_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     """
     This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.149.0+.
+    > **NOTE:** Available since v1.149.0+.
 
     ## Example Usage
 
@@ -179,7 +191,7 @@ def get_chart_repositories_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     ```
 
 
-    :param Sequence[_builtins.str] ids: A list of matched Container Registry Enterprise Edition repositories.
+    :param Sequence[_builtins.str] ids: A list of Chart Repository IDs.
     :param _builtins.str instance_id: InstanceId.
     :param _builtins.str name_regex: A regex string to filter results by repository name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

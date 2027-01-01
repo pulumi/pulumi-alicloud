@@ -20,7 +20,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     public static final SslCertificatesServiceInstanceArgs Empty = new SslCertificatesServiceInstanceArgs();
 
     /**
-     * Specifies whether to enable managed renewal.
+     * Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      * 
@@ -31,7 +31,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     private @Nullable Output<String> autoReissue;
 
     /**
-     * @return Specifies whether to enable managed renewal.
+     * @return Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
      * enable: Enabled
      * disable: Disabled
      * 
@@ -144,7 +144,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     }
 
     /**
-     * The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      * 
@@ -153,7 +153,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     private @Nullable Output<String> generateCsrMethod;
 
     /**
-     * @return The method used to generate the Certificate Signing Request (CSR). Default value: online.
+     * @return The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
      * online: The system generates the CSR. In this case, the Csr parameter is ignored.
      * upload: You upload the CSR. In this case, the Csr parameter is required.
      * 
@@ -178,7 +178,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     }
 
     /**
-     * The certificate algorithm. Default value: RSA_2048.
+     * The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -190,7 +190,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     private @Nullable Output<String> keyAlgorithm;
 
     /**
-     * @return The certificate algorithm. Default value: RSA_2048.
+     * @return The certificate algorithm. Default value: `RSA_2048`.
      * - `RSA_2048`
      * - `RSA_3072`
      * - `RSA_4096`
@@ -246,7 +246,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      * 
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      * 
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      * 
@@ -262,7 +262,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
      * - PricingCycle=2: The unit of the subscription period is month.
      * - PricingCycle=3: The unit of the subscription period is day.
      * 
-     * Default value: PricingCycle=2
+     * Default value: `PricingCycle=2`
      * 
      * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
      * 
@@ -323,7 +323,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     }
 
     /**
-     * The verification method for the certificate application.
+     * The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      * 
@@ -332,7 +332,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
     private @Nullable Output<String> validationMethod;
 
     /**
-     * @return The verification method for the certificate application.
+     * @return The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
      * DNS: DNS verification, using TXT or CNAME records.
      * HTTP: File verification.
      * 
@@ -381,7 +381,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param autoReissue Specifies whether to enable managed renewal.
+         * @param autoReissue Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
          * enable: Enabled
          * disable: Disabled
          * 
@@ -396,7 +396,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param autoReissue Specifies whether to enable managed renewal.
+         * @param autoReissue Specifies whether to enable managed renewal. Valid values: `enable`, `disable`.
          * enable: Enabled
          * disable: Disabled
          * 
@@ -551,7 +551,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: online.
+         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
          * online: The system generates the CSR. In this case, the Csr parameter is ignored.
          * upload: You upload the CSR. In this case, the Csr parameter is required.
          * 
@@ -564,7 +564,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: online.
+         * @param generateCsrMethod The method used to generate the Certificate Signing Request (CSR). Default value: `online`. Valid values: `online`, `upload`.
          * online: The system generates the CSR. In this case, the Csr parameter is ignored.
          * upload: You upload the CSR. In this case, the Csr parameter is required.
          * 
@@ -597,7 +597,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param keyAlgorithm The certificate algorithm. Default value: RSA_2048.
+         * @param keyAlgorithm The certificate algorithm. Default value: `RSA_2048`.
          * - `RSA_2048`
          * - `RSA_3072`
          * - `RSA_4096`
@@ -613,7 +613,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param keyAlgorithm The certificate algorithm. Default value: RSA_2048.
+         * @param keyAlgorithm The certificate algorithm. Default value: `RSA_2048`.
          * - `RSA_2048`
          * - `RSA_3072`
          * - `RSA_4096`
@@ -695,7 +695,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
          * - PricingCycle=2: The unit of the subscription period is month.
          * - PricingCycle=3: The unit of the subscription period is day.
          * 
-         * Default value: PricingCycle=2
+         * Default value: `PricingCycle=2`
          * 
          * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
          * 
@@ -715,7 +715,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
          * - PricingCycle=2: The unit of the subscription period is month.
          * - PricingCycle=3: The unit of the subscription period is day.
          * 
-         * Default value: PricingCycle=2
+         * Default value: `PricingCycle=2`
          * 
          * This parameter applies only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
          * 
@@ -796,7 +796,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param validationMethod The verification method for the certificate application.
+         * @param validationMethod The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
          * DNS: DNS verification, using TXT or CNAME records.
          * HTTP: File verification.
          * 
@@ -809,7 +809,7 @@ public final class SslCertificatesServiceInstanceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param validationMethod The verification method for the certificate application.
+         * @param validationMethod The verification method for the certificate application. Valid values: `DNS`, `HTTP`.
          * DNS: DNS verification, using TXT or CNAME records.
          * HTTP: File verification.
          * 

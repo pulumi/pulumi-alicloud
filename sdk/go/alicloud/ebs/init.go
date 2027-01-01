@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "alicloud:ebs/dedicatedBlockStorageCluster:DedicatedBlockStorageCluster":
 		r = &DedicatedBlockStorageCluster{}
+	case "alicloud:ebs/diskPool:DiskPool":
+		r = &DiskPool{}
 	case "alicloud:ebs/diskReplicaGroup:DiskReplicaGroup":
 		r = &DiskReplicaGroup{}
 	case "alicloud:ebs/diskReplicaPair:DiskReplicaPair":
@@ -53,6 +55,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"ebs/dedicatedBlockStorageCluster",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"ebs/diskPool",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

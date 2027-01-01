@@ -101,6 +101,19 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string?> AccountPassword { get; private set; } = null!;
 
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `AccountPassword` and `KmsEncryptedPassword`.
+        /// </summary>
+        [Output("accountPasswordWo")]
+        public Output<string?> AccountPasswordWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
+        /// </summary>
+        [Output("accountPasswordWoVersion")]
+        public Output<int?> AccountPasswordWoVersion { get; private set; } = null!;
+
+        /// <summary>
         /// Auto renew for prepaid. Default value: `False`. Valid values: `True`, `False`.
         /// </summary>
         [Output("autoRenew")]
@@ -108,10 +121,19 @@ namespace Pulumi.AliCloud.MongoDB
 
         /// <summary>
         /// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+        /// 
         /// &gt; **NOTE:** If `AutoRenew` is set to `True`, `AutoRenewDuration` must be set.
         /// </summary>
         [Output("autoRenewDuration")]
         public Output<int> AutoRenewDuration { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+        /// 
+        /// &gt; **NOTE:** `BackupId` must be used together with `SrcDbInstanceId` and can't be set together with `RestoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `BackupId` forces a new instance, and an imported instance does not carry this argument because it isn't read back from the API.
+        /// </summary>
+        [Output("backupId")]
+        public Output<string?> BackupId { get; private set; } = null!;
 
         /// <summary>
         /// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
@@ -120,7 +142,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> BackupInterval { get; private set; } = null!;
 
         /// <summary>
-        /// MongoDB Instance backup period. It is required when `BackupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        /// MongoDB Instance backup period. It is required when `BackupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         [Output("backupPeriods")]
         public Output<ImmutableArray<string>> BackupPeriods { get; private set; } = null!;
@@ -188,19 +210,23 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<bool?> Encrypted { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the custom key.
+        /// The ID of the custom key. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`.
         /// </summary>
         [Output("encryptionKey")]
         public Output<string> EncryptionKey { get; private set; } = null!;
 
         /// <summary>
-        /// The encryption method. **NOTE:** `EncryptorName` is valid only when `TdeStatus` is set to `Enabled`.
+        /// The encryption method. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`.
+        /// 
+        /// &gt; **NOTE:** `EncryptorName` is valid only when `TdeStatus` is set to `Enabled`.
         /// </summary>
         [Output("encryptorName")]
         public Output<string> EncryptorName { get; private set; } = null!;
 
         /// <summary>
-        /// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `EngineVersion` can be modified.
+        /// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+        /// 
+        /// &gt; **NOTE:** From version 1.225.0, `EngineVersion` can be modified.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -218,19 +244,23 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<ImmutableArray<string>> GlobalSecurityGroupLists { get; private set; } = null!;
 
         /// <summary>
-        /// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `ZoneId` and `SecondaryZoneId` parameter values. From version 1.253.0, `HiddenZoneId` can be modified.
+        /// Configure the zone where the hidden node is located to deploy multiple zones.
+        /// 
+        /// &gt; **NOTE:** This parameter value cannot be the same as `ZoneId` and `SecondaryZoneId` parameter values. From version 1.253.0, `HiddenZoneId` can be modified.
         /// </summary>
         [Output("hiddenZoneId")]
         public Output<string?> HiddenZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+        /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+        /// 
+        /// &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
         /// </summary>
         [Output("instanceChargeType")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.271.0) A list of instance keys.
+        /// (List, Available since v1.271.0) A list of instance keys.
         /// </summary>
         [Output("keyIds")]
         public Output<ImmutableArray<string>> KeyIds { get; private set; } = null!;
@@ -248,13 +278,16 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<ImmutableDictionary<string, string>?> KmsEncryptionContext { get; private set; } = null!;
 
         /// <summary>
-        /// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `LogBackupRetentionPeriod` is valid only when `EnableBackupLog` is set to `1`.
+        /// The number of days for which log backups are retained. Valid values: `7` to `730`.
+        /// 
+        /// &gt; **NOTE:** `LogBackupRetentionPeriod` is valid only when `EnableBackupLog` is set to `1`.
         /// </summary>
         [Output("logBackupRetentionPeriod")]
         public Output<int> LogBackupRetentionPeriod { get; private set; } = null!;
 
         /// <summary>
         /// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+        /// 
         /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
         /// </summary>
         [Output("maintainEndTime")]
@@ -273,7 +306,8 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the instance. Valid values: `VPC`.
+        /// The network type of the instance. Valid values: `Classic`, `VPC`.
+        /// 
         /// &gt; **NOTE:** From 2022.2.21, `NetworkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         /// </summary>
         [Output("networkType")]
@@ -283,6 +317,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
         /// - `UPGRADE`: The specifications are upgraded.
         /// - `DOWNGRADE`: The specifications are downgraded.
+        /// 
         /// &gt; **NOTE:** `OrderType` is only applicable to instances when `InstanceChargeType` is `PrePaid`.
         /// </summary>
         [Output("orderType")]
@@ -295,7 +330,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<ImmutableArray<Outputs.InstanceParameter>> Parameters { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Output("period")]
         public Output<int> Period { get; private set; } = null!;
@@ -307,13 +342,13 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<int?> ProvisionedIops { get; private set; } = null!;
 
         /// <summary>
-        /// The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+        /// The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
         /// </summary>
         [Output("readonlyReplicas")]
         public Output<int> ReadonlyReplicas { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the mongo replica set.
+        /// (String) The name of the mongo replica set.
         /// </summary>
         [Output("replicaSetName")]
         public Output<string> ReplicaSetName { get; private set; } = null!;
@@ -338,13 +373,14 @@ namespace Pulumi.AliCloud.MongoDB
 
         /// <summary>
         /// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+        /// 
         /// &gt; **NOTE:** You must specify `SrcDbInstanceId` and `RestoreTime` only when you clone an instance based on a point in time.
         /// </summary>
         [Output("restoreTime")]
         public Output<string?> RestoreTime { get; private set; } = null!;
 
         /// <summary>
-        /// Instance data backup retention days. Available since v1.42.0.
+        /// (Int) Instance data backup retention days. Available since v1.42.0.
         /// </summary>
         [Output("retentionPeriod")]
         public Output<int> RetentionPeriod { get; private set; } = null!;
@@ -356,7 +392,9 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> RoleArn { get; private set; } = null!;
 
         /// <summary>
-        /// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `ZoneId` and `HiddenZoneId` parameter values. From version 1.253.0, `SecondaryZoneId` can be modified.
+        /// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+        /// 
+        /// &gt; **NOTE:** This parameter value cannot be the same as `ZoneId` and `HiddenZoneId` parameter values. From version 1.253.0, `SecondaryZoneId` can be modified.
         /// </summary>
         [Output("secondaryZoneId")]
         public Output<string?> SecondaryZoneId { get; private set; } = null!;
@@ -398,13 +436,14 @@ namespace Pulumi.AliCloud.MongoDB
         /// - `Open`: turn on SSL encryption.
         /// - `Close`: turn off SSL encryption.
         /// - `Update`: update SSL certificate.
+        /// 
         /// &gt; **NOTE:** Once `SslAction` is set, it isn't allowed to be removed from the Terraform code.
         /// </summary>
         [Output("sslAction")]
         public Output<string?> SslAction { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the SSL feature.
+        /// (String) Status of the SSL feature.
         /// </summary>
         [Output("sslStatus")]
         public Output<string> SslStatus { get; private set; } = null!;
@@ -416,7 +455,9 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> StorageEngine { get; private set; } = null!;
 
         /// <summary>
-        /// The storage type of the instance. Valid values: `CloudEssd1`, `CloudEssd2`, `CloudEssd3`, `CloudAuto`, `LocalSsd`. **NOTE:** From version 1.229.0, `StorageType` can be modified. However, `StorageType` can only be modified to `CloudAuto`.
+        /// The storage type of the instance. Valid values: `CloudEssd1`, `CloudEssd2`, `CloudEssd3`, `CloudAuto`, `LocalSsd`.
+        /// 
+        /// &gt; **NOTE:** From version 1.229.0, `StorageType` can be modified. However, `StorageType` can only be modified to `CloudAuto`.
         /// </summary>
         [Output("storageType")]
         public Output<string> StorageType { get; private set; } = null!;
@@ -428,13 +469,15 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The TDE(Transparent Data Encryption) status. Note: `TdeStatus` cannot be set to `Disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+        /// The TDE(Transparent Data Encryption) status. Note: `TdeStatus` cannot be set to `Disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Output("tdeStatus")]
         public Output<string> TdeStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC. &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
+        /// The ID of the VPC. -&gt;
+        /// 
+        /// &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -485,6 +528,7 @@ namespace Pulumi.AliCloud.MongoDB
                 AdditionalSecretOutputs =
                 {
                     "accountPassword",
+                    "accountPasswordWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -525,6 +569,29 @@ namespace Pulumi.AliCloud.MongoDB
             }
         }
 
+        [Input("accountPasswordWo")]
+        private Input<string>? _accountPasswordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `AccountPassword` and `KmsEncryptedPassword`.
+        /// </summary>
+        public Input<string>? AccountPasswordWo
+        {
+            get => _accountPasswordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _accountPasswordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
+        /// </summary>
+        [Input("accountPasswordWoVersion")]
+        public Input<int>? AccountPasswordWoVersion { get; set; }
+
         /// <summary>
         /// Auto renew for prepaid. Default value: `False`. Valid values: `True`, `False`.
         /// </summary>
@@ -533,10 +600,19 @@ namespace Pulumi.AliCloud.MongoDB
 
         /// <summary>
         /// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+        /// 
         /// &gt; **NOTE:** If `AutoRenew` is set to `True`, `AutoRenewDuration` must be set.
         /// </summary>
         [Input("autoRenewDuration")]
         public Input<int>? AutoRenewDuration { get; set; }
+
+        /// <summary>
+        /// The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+        /// 
+        /// &gt; **NOTE:** `BackupId` must be used together with `SrcDbInstanceId` and can't be set together with `RestoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `BackupId` forces a new instance, and an imported instance does not carry this argument because it isn't read back from the API.
+        /// </summary>
+        [Input("backupId")]
+        public Input<string>? BackupId { get; set; }
 
         /// <summary>
         /// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
@@ -548,7 +624,7 @@ namespace Pulumi.AliCloud.MongoDB
         private InputList<string>? _backupPeriods;
 
         /// <summary>
-        /// MongoDB Instance backup period. It is required when `BackupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        /// MongoDB Instance backup period. It is required when `BackupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         public InputList<string> BackupPeriods
         {
@@ -619,19 +695,23 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<bool>? Encrypted { get; set; }
 
         /// <summary>
-        /// The ID of the custom key.
+        /// The ID of the custom key. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`.
         /// </summary>
         [Input("encryptionKey")]
         public Input<string>? EncryptionKey { get; set; }
 
         /// <summary>
-        /// The encryption method. **NOTE:** `EncryptorName` is valid only when `TdeStatus` is set to `Enabled`.
+        /// The encryption method. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`.
+        /// 
+        /// &gt; **NOTE:** `EncryptorName` is valid only when `TdeStatus` is set to `Enabled`.
         /// </summary>
         [Input("encryptorName")]
         public Input<string>? EncryptorName { get; set; }
 
         /// <summary>
-        /// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `EngineVersion` can be modified.
+        /// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+        /// 
+        /// &gt; **NOTE:** From version 1.225.0, `EngineVersion` can be modified.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
@@ -655,13 +735,17 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `ZoneId` and `SecondaryZoneId` parameter values. From version 1.253.0, `HiddenZoneId` can be modified.
+        /// Configure the zone where the hidden node is located to deploy multiple zones.
+        /// 
+        /// &gt; **NOTE:** This parameter value cannot be the same as `ZoneId` and `SecondaryZoneId` parameter values. From version 1.253.0, `HiddenZoneId` can be modified.
         /// </summary>
         [Input("hiddenZoneId")]
         public Input<string>? HiddenZoneId { get; set; }
 
         /// <summary>
-        /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+        /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+        /// 
+        /// &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
@@ -685,13 +769,16 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `LogBackupRetentionPeriod` is valid only when `EnableBackupLog` is set to `1`.
+        /// The number of days for which log backups are retained. Valid values: `7` to `730`.
+        /// 
+        /// &gt; **NOTE:** `LogBackupRetentionPeriod` is valid only when `EnableBackupLog` is set to `1`.
         /// </summary>
         [Input("logBackupRetentionPeriod")]
         public Input<int>? LogBackupRetentionPeriod { get; set; }
 
         /// <summary>
         /// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+        /// 
         /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
         /// </summary>
         [Input("maintainEndTime")]
@@ -710,7 +797,8 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type of the instance. Valid values: `VPC`.
+        /// The network type of the instance. Valid values: `Classic`, `VPC`.
+        /// 
         /// &gt; **NOTE:** From 2022.2.21, `NetworkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         /// </summary>
         [Input("networkType")]
@@ -720,6 +808,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
         /// - `UPGRADE`: The specifications are upgraded.
         /// - `DOWNGRADE`: The specifications are downgraded.
+        /// 
         /// &gt; **NOTE:** `OrderType` is only applicable to instances when `InstanceChargeType` is `PrePaid`.
         /// </summary>
         [Input("orderType")]
@@ -738,7 +827,7 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -750,7 +839,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<int>? ProvisionedIops { get; set; }
 
         /// <summary>
-        /// The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+        /// The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
         /// </summary>
         [Input("readonlyReplicas")]
         public Input<int>? ReadonlyReplicas { get; set; }
@@ -769,6 +858,7 @@ namespace Pulumi.AliCloud.MongoDB
 
         /// <summary>
         /// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+        /// 
         /// &gt; **NOTE:** You must specify `SrcDbInstanceId` and `RestoreTime` only when you clone an instance based on a point in time.
         /// </summary>
         [Input("restoreTime")]
@@ -781,7 +871,9 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? RoleArn { get; set; }
 
         /// <summary>
-        /// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `ZoneId` and `HiddenZoneId` parameter values. From version 1.253.0, `SecondaryZoneId` can be modified.
+        /// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+        /// 
+        /// &gt; **NOTE:** This parameter value cannot be the same as `ZoneId` and `HiddenZoneId` parameter values. From version 1.253.0, `SecondaryZoneId` can be modified.
         /// </summary>
         [Input("secondaryZoneId")]
         public Input<string>? SecondaryZoneId { get; set; }
@@ -835,6 +927,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// - `Open`: turn on SSL encryption.
         /// - `Close`: turn off SSL encryption.
         /// - `Update`: update SSL certificate.
+        /// 
         /// &gt; **NOTE:** Once `SslAction` is set, it isn't allowed to be removed from the Terraform code.
         /// </summary>
         [Input("sslAction")]
@@ -847,7 +940,9 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? StorageEngine { get; set; }
 
         /// <summary>
-        /// The storage type of the instance. Valid values: `CloudEssd1`, `CloudEssd2`, `CloudEssd3`, `CloudAuto`, `LocalSsd`. **NOTE:** From version 1.229.0, `StorageType` can be modified. However, `StorageType` can only be modified to `CloudAuto`.
+        /// The storage type of the instance. Valid values: `CloudEssd1`, `CloudEssd2`, `CloudEssd3`, `CloudAuto`, `LocalSsd`.
+        /// 
+        /// &gt; **NOTE:** From version 1.229.0, `StorageType` can be modified. However, `StorageType` can only be modified to `CloudAuto`.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }
@@ -865,13 +960,15 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// The TDE(Transparent Data Encryption) status. Note: `TdeStatus` cannot be set to `Disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+        /// The TDE(Transparent Data Encryption) status. Note: `TdeStatus` cannot be set to `Disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("tdeStatus")]
         public Input<string>? TdeStatus { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
+        /// The ID of the VPC. -&gt;
+        /// 
+        /// &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -914,6 +1011,29 @@ namespace Pulumi.AliCloud.MongoDB
             }
         }
 
+        [Input("accountPasswordWo")]
+        private Input<string>? _accountPasswordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `AccountPassword` and `KmsEncryptedPassword`.
+        /// </summary>
+        public Input<string>? AccountPasswordWo
+        {
+            get => _accountPasswordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _accountPasswordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`.
+        /// </summary>
+        [Input("accountPasswordWoVersion")]
+        public Input<int>? AccountPasswordWoVersion { get; set; }
+
         /// <summary>
         /// Auto renew for prepaid. Default value: `False`. Valid values: `True`, `False`.
         /// </summary>
@@ -922,10 +1042,19 @@ namespace Pulumi.AliCloud.MongoDB
 
         /// <summary>
         /// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+        /// 
         /// &gt; **NOTE:** If `AutoRenew` is set to `True`, `AutoRenewDuration` must be set.
         /// </summary>
         [Input("autoRenewDuration")]
         public Input<int>? AutoRenewDuration { get; set; }
+
+        /// <summary>
+        /// The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+        /// 
+        /// &gt; **NOTE:** `BackupId` must be used together with `SrcDbInstanceId` and can't be set together with `RestoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `BackupId` forces a new instance, and an imported instance does not carry this argument because it isn't read back from the API.
+        /// </summary>
+        [Input("backupId")]
+        public Input<string>? BackupId { get; set; }
 
         /// <summary>
         /// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
@@ -937,7 +1066,7 @@ namespace Pulumi.AliCloud.MongoDB
         private InputList<string>? _backupPeriods;
 
         /// <summary>
-        /// MongoDB Instance backup period. It is required when `BackupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        /// MongoDB Instance backup period. It is required when `BackupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         public InputList<string> BackupPeriods
         {
@@ -1008,19 +1137,23 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<bool>? Encrypted { get; set; }
 
         /// <summary>
-        /// The ID of the custom key.
+        /// The ID of the custom key. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`.
         /// </summary>
         [Input("encryptionKey")]
         public Input<string>? EncryptionKey { get; set; }
 
         /// <summary>
-        /// The encryption method. **NOTE:** `EncryptorName` is valid only when `TdeStatus` is set to `Enabled`.
+        /// The encryption method. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`.
+        /// 
+        /// &gt; **NOTE:** `EncryptorName` is valid only when `TdeStatus` is set to `Enabled`.
         /// </summary>
         [Input("encryptorName")]
         public Input<string>? EncryptorName { get; set; }
 
         /// <summary>
-        /// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `EngineVersion` can be modified.
+        /// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+        /// 
+        /// &gt; **NOTE:** From version 1.225.0, `EngineVersion` can be modified.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -1044,13 +1177,17 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `ZoneId` and `SecondaryZoneId` parameter values. From version 1.253.0, `HiddenZoneId` can be modified.
+        /// Configure the zone where the hidden node is located to deploy multiple zones.
+        /// 
+        /// &gt; **NOTE:** This parameter value cannot be the same as `ZoneId` and `SecondaryZoneId` parameter values. From version 1.253.0, `HiddenZoneId` can be modified.
         /// </summary>
         [Input("hiddenZoneId")]
         public Input<string>? HiddenZoneId { get; set; }
 
         /// <summary>
-        /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+        /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+        /// 
+        /// &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
@@ -1059,7 +1196,7 @@ namespace Pulumi.AliCloud.MongoDB
         private InputList<string>? _keyIds;
 
         /// <summary>
-        /// (Available since v1.271.0) A list of instance keys.
+        /// (List, Available since v1.271.0) A list of instance keys.
         /// </summary>
         public InputList<string> KeyIds
         {
@@ -1086,13 +1223,16 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `LogBackupRetentionPeriod` is valid only when `EnableBackupLog` is set to `1`.
+        /// The number of days for which log backups are retained. Valid values: `7` to `730`.
+        /// 
+        /// &gt; **NOTE:** `LogBackupRetentionPeriod` is valid only when `EnableBackupLog` is set to `1`.
         /// </summary>
         [Input("logBackupRetentionPeriod")]
         public Input<int>? LogBackupRetentionPeriod { get; set; }
 
         /// <summary>
         /// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+        /// 
         /// &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
         /// </summary>
         [Input("maintainEndTime")]
@@ -1111,7 +1251,8 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The network type of the instance. Valid values: `VPC`.
+        /// The network type of the instance. Valid values: `Classic`, `VPC`.
+        /// 
         /// &gt; **NOTE:** From 2022.2.21, `NetworkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         /// </summary>
         [Input("networkType")]
@@ -1121,6 +1262,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
         /// - `UPGRADE`: The specifications are upgraded.
         /// - `DOWNGRADE`: The specifications are downgraded.
+        /// 
         /// &gt; **NOTE:** `OrderType` is only applicable to instances when `InstanceChargeType` is `PrePaid`.
         /// </summary>
         [Input("orderType")]
@@ -1139,7 +1281,7 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -1151,13 +1293,13 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<int>? ProvisionedIops { get; set; }
 
         /// <summary>
-        /// The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+        /// The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
         /// </summary>
         [Input("readonlyReplicas")]
         public Input<int>? ReadonlyReplicas { get; set; }
 
         /// <summary>
-        /// The name of the mongo replica set.
+        /// (String) The name of the mongo replica set.
         /// </summary>
         [Input("replicaSetName")]
         public Input<string>? ReplicaSetName { get; set; }
@@ -1188,13 +1330,14 @@ namespace Pulumi.AliCloud.MongoDB
 
         /// <summary>
         /// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+        /// 
         /// &gt; **NOTE:** You must specify `SrcDbInstanceId` and `RestoreTime` only when you clone an instance based on a point in time.
         /// </summary>
         [Input("restoreTime")]
         public Input<string>? RestoreTime { get; set; }
 
         /// <summary>
-        /// Instance data backup retention days. Available since v1.42.0.
+        /// (Int) Instance data backup retention days. Available since v1.42.0.
         /// </summary>
         [Input("retentionPeriod")]
         public Input<int>? RetentionPeriod { get; set; }
@@ -1206,7 +1349,9 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? RoleArn { get; set; }
 
         /// <summary>
-        /// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `ZoneId` and `HiddenZoneId` parameter values. From version 1.253.0, `SecondaryZoneId` can be modified.
+        /// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+        /// 
+        /// &gt; **NOTE:** This parameter value cannot be the same as `ZoneId` and `HiddenZoneId` parameter values. From version 1.253.0, `SecondaryZoneId` can be modified.
         /// </summary>
         [Input("secondaryZoneId")]
         public Input<string>? SecondaryZoneId { get; set; }
@@ -1260,13 +1405,14 @@ namespace Pulumi.AliCloud.MongoDB
         /// - `Open`: turn on SSL encryption.
         /// - `Close`: turn off SSL encryption.
         /// - `Update`: update SSL certificate.
+        /// 
         /// &gt; **NOTE:** Once `SslAction` is set, it isn't allowed to be removed from the Terraform code.
         /// </summary>
         [Input("sslAction")]
         public Input<string>? SslAction { get; set; }
 
         /// <summary>
-        /// Status of the SSL feature.
+        /// (String) Status of the SSL feature.
         /// </summary>
         [Input("sslStatus")]
         public Input<string>? SslStatus { get; set; }
@@ -1278,7 +1424,9 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? StorageEngine { get; set; }
 
         /// <summary>
-        /// The storage type of the instance. Valid values: `CloudEssd1`, `CloudEssd2`, `CloudEssd3`, `CloudAuto`, `LocalSsd`. **NOTE:** From version 1.229.0, `StorageType` can be modified. However, `StorageType` can only be modified to `CloudAuto`.
+        /// The storage type of the instance. Valid values: `CloudEssd1`, `CloudEssd2`, `CloudEssd3`, `CloudAuto`, `LocalSsd`.
+        /// 
+        /// &gt; **NOTE:** From version 1.229.0, `StorageType` can be modified. However, `StorageType` can only be modified to `CloudAuto`.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }
@@ -1296,13 +1444,15 @@ namespace Pulumi.AliCloud.MongoDB
         }
 
         /// <summary>
-        /// The TDE(Transparent Data Encryption) status. Note: `TdeStatus` cannot be set to `Disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+        /// The TDE(Transparent Data Encryption) status. Note: `TdeStatus` cannot be set to `Disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `Encrypted` and `CloudDiskEncryptionKey`. Valid values: `Enabled`, `Disabled`.
         /// </summary>
         [Input("tdeStatus")]
         public Input<string>? TdeStatus { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
+        /// The ID of the VPC. -&gt;
+        /// 
+        /// &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

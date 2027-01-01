@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class EdgeKubernetesWorkerNodeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of the node.
+        /// (String) ID of the node.
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.CS.Inputs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The private IP address of node.
+        /// (String) The private IP address of node.
         /// </summary>
         [Input("privateIp")]
         public Input<string>? PrivateIp { get; set; }

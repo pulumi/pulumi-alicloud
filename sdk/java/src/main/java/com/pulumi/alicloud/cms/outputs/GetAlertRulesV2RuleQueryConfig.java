@@ -6,11 +6,14 @@ package com.pulumi.alicloud.cms.outputs;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigEntityField;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigEntityFilter;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigFilterList;
+import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigJoining;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigLabelFilter;
 import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigMeasureList;
+import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleQueryConfigQuery;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -19,17 +22,22 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleQueryConfig {
     /**
-     * @return The dimension list (type=CLOUD_MONITORING_QUERY).
+     * @return (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+     * 
+     */
+    private String aggregate;
+    /**
+     * @return (List) The dimension list (type=CLOUD_MONITORING_QUERY).
      * 
      */
     private List<Map<String,String>> dimensions;
     /**
-     * @return Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+     * @return (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
      * 
      */
     private Boolean enableDataCompleteCheck;
     /**
-     * @return Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+     * @return (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
      * 
      */
     private String entityDomain;
@@ -44,12 +52,12 @@ public final class GetAlertRulesV2RuleQueryConfig {
      */
     private List<GetAlertRulesV2RuleQueryConfigEntityFilter> entityFilters;
     /**
-     * @return Entity type (type=UMODEL_METRICSET_QUERY).
+     * @return (String) Entity type (type=UMODEL_METRICSET_QUERY).
      * 
      */
     private String entityType;
     /**
-     * @return Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+     * @return (String, Available since 待发布) SLS or Prometheus multi-query expression.
      * 
      */
     private String expr;
@@ -59,83 +67,125 @@ public final class GetAlertRulesV2RuleQueryConfig {
      */
     private List<GetAlertRulesV2RuleQueryConfigFilterList> filterLists;
     /**
-     * @return Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+     * @return (List, Available since 待发布) Ordered SLS custom grouping field names returned when `groupType = &#34;custom&#34;`.
+     * 
+     */
+    private List<String> groupFieldLists;
+    /**
+     * @return (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
      * 
      */
     private String groupId;
     /**
-     * @return List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+     * @return (String, Available since 待发布) SLS query grouping type.
+     * 
+     */
+    private String groupType;
+    /**
+     * @return (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+     * 
+     */
+    private List<GetAlertRulesV2RuleQueryConfigJoining> joinings;
+    /**
+     * @return (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
      * 
      */
     private List<GetAlertRulesV2RuleQueryConfigLabelFilter> labelFilters;
     /**
-     * @return The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+     * @return (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
      * 
      */
     private String legacyRaw;
     /**
-     * @return Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+     * @return (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
      * 
      */
     private String legacyType;
+    /**
+     * @return (String, Available since 待发布) UModel log-set name.
+     * 
+     */
+    private String logSet;
     /**
      * @return APM measure configuration list (type=APM_MULTI_QUERY).
      * 
      */
     private List<GetAlertRulesV2RuleQueryConfigMeasureList> measureLists;
     /**
-     * @return Metric name (type=UMODEL_METRICSET_QUERY).
+     * @return (String, Available since 待发布) UModel metric name for a multi query.
      * 
      */
     private String metric;
     /**
-     * @return Metric set name (type=UMODEL_METRICSET_QUERY).
+     * @return (String, Available since 待发布) UModel metric-set name for a multi query.
      * 
      */
     private String metricSet;
     /**
-     * @return CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+     * @return (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
      * 
      */
     private String namespace;
     /**
-     * @return [Deprecated] Legacy PromQL field.
+     * @return (Int, Available since 待发布) UModel query window offset in seconds.
+     * 
+     */
+    private Integer offsetSecs;
+    /**
+     * @return (String) [Deprecated] Legacy PromQL field.
      * 
      */
     private String promQl;
     /**
-     * @return Resource association type (type=CLOUD_MONITORING_QUERY).
+     * @return (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+     * 
+     */
+    private List<GetAlertRulesV2RuleQueryConfigQuery> queries;
+    /**
+     * @return (String) Resource association type (type=CLOUD_MONITORING_QUERY).
      * 
      */
     private String relationType;
     /**
-     * @return Application Service ID List (type=APM_MULTI_QUERY).
+     * @return (List) Application Service ID List (type=APM_MULTI_QUERY).
      * 
      */
     private List<String> serviceIdLists;
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
+    /**
+     * @return (Int) Query Time Window (Seconds).
+     * 
+     */
+    private Integer windowSecs;
 
     private GetAlertRulesV2RuleQueryConfig() {}
     /**
-     * @return The dimension list (type=CLOUD_MONITORING_QUERY).
+     * @return (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+     * 
+     */
+    public String aggregate() {
+        return this.aggregate;
+    }
+    /**
+     * @return (List) The dimension list (type=CLOUD_MONITORING_QUERY).
      * 
      */
     public List<Map<String,String>> dimensions() {
         return this.dimensions;
     }
     /**
-     * @return Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+     * @return (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
      * 
      */
     public Boolean enableDataCompleteCheck() {
         return this.enableDataCompleteCheck;
     }
     /**
-     * @return Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+     * @return (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
      * 
      */
     public String entityDomain() {
@@ -156,14 +206,14 @@ public final class GetAlertRulesV2RuleQueryConfig {
         return this.entityFilters;
     }
     /**
-     * @return Entity type (type=UMODEL_METRICSET_QUERY).
+     * @return (String) Entity type (type=UMODEL_METRICSET_QUERY).
      * 
      */
     public String entityType() {
         return this.entityType;
     }
     /**
-     * @return Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+     * @return (String, Available since 待发布) SLS or Prometheus multi-query expression.
      * 
      */
     public String expr() {
@@ -177,32 +227,60 @@ public final class GetAlertRulesV2RuleQueryConfig {
         return this.filterLists;
     }
     /**
-     * @return Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+     * @return (List, Available since 待发布) Ordered SLS custom grouping field names returned when `groupType = &#34;custom&#34;`.
+     * 
+     */
+    public List<String> groupFieldLists() {
+        return this.groupFieldLists;
+    }
+    /**
+     * @return (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+     * @return (String, Available since 待发布) SLS query grouping type.
+     * 
+     */
+    public String groupType() {
+        return this.groupType;
+    }
+    /**
+     * @return (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+     * 
+     */
+    public List<GetAlertRulesV2RuleQueryConfigJoining> joinings() {
+        return this.joinings;
+    }
+    /**
+     * @return (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `labelFilters` below.
      * 
      */
     public List<GetAlertRulesV2RuleQueryConfigLabelFilter> labelFilters() {
         return this.labelFilters;
     }
     /**
-     * @return The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+     * @return (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
      * 
      */
     public String legacyRaw() {
         return this.legacyRaw;
     }
     /**
-     * @return Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+     * @return (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
      * 
      */
     public String legacyType() {
         return this.legacyType;
+    }
+    /**
+     * @return (String, Available since 待发布) UModel log-set name.
+     * 
+     */
+    public String logSet() {
+        return this.logSet;
     }
     /**
      * @return APM measure configuration list (type=APM_MULTI_QUERY).
@@ -212,53 +290,74 @@ public final class GetAlertRulesV2RuleQueryConfig {
         return this.measureLists;
     }
     /**
-     * @return Metric name (type=UMODEL_METRICSET_QUERY).
+     * @return (String, Available since 待发布) UModel metric name for a multi query.
      * 
      */
     public String metric() {
         return this.metric;
     }
     /**
-     * @return Metric set name (type=UMODEL_METRICSET_QUERY).
+     * @return (String, Available since 待发布) UModel metric-set name for a multi query.
      * 
      */
     public String metricSet() {
         return this.metricSet;
     }
     /**
-     * @return CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+     * @return (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return [Deprecated] Legacy PromQL field.
+     * @return (Int, Available since 待发布) UModel query window offset in seconds.
+     * 
+     */
+    public Integer offsetSecs() {
+        return this.offsetSecs;
+    }
+    /**
+     * @return (String) [Deprecated] Legacy PromQL field.
      * 
      */
     public String promQl() {
         return this.promQl;
     }
     /**
-     * @return Resource association type (type=CLOUD_MONITORING_QUERY).
+     * @return (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+     * 
+     */
+    public List<GetAlertRulesV2RuleQueryConfigQuery> queries() {
+        return this.queries;
+    }
+    /**
+     * @return (String) Resource association type (type=CLOUD_MONITORING_QUERY).
      * 
      */
     public String relationType() {
         return this.relationType;
     }
     /**
-     * @return Application Service ID List (type=APM_MULTI_QUERY).
+     * @return (List) Application Service ID List (type=APM_MULTI_QUERY).
      * 
      */
     public List<String> serviceIdLists() {
         return this.serviceIdLists;
     }
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {
         return this.type;
+    }
+    /**
+     * @return (Int) Query Time Window (Seconds).
+     * 
+     */
+    public Integer windowSecs() {
+        return this.windowSecs;
     }
 
     public static Builder builder() {
@@ -270,6 +369,7 @@ public final class GetAlertRulesV2RuleQueryConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String aggregate;
         private List<Map<String,String>> dimensions;
         private Boolean enableDataCompleteCheck;
         private String entityDomain;
@@ -278,21 +378,29 @@ public final class GetAlertRulesV2RuleQueryConfig {
         private String entityType;
         private String expr;
         private List<GetAlertRulesV2RuleQueryConfigFilterList> filterLists;
+        private List<String> groupFieldLists;
         private String groupId;
+        private String groupType;
+        private List<GetAlertRulesV2RuleQueryConfigJoining> joinings;
         private List<GetAlertRulesV2RuleQueryConfigLabelFilter> labelFilters;
         private String legacyRaw;
         private String legacyType;
+        private String logSet;
         private List<GetAlertRulesV2RuleQueryConfigMeasureList> measureLists;
         private String metric;
         private String metricSet;
         private String namespace;
+        private Integer offsetSecs;
         private String promQl;
+        private List<GetAlertRulesV2RuleQueryConfigQuery> queries;
         private String relationType;
         private List<String> serviceIdLists;
         private String type;
+        private Integer windowSecs;
         public Builder() {}
         public Builder(GetAlertRulesV2RuleQueryConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.aggregate = defaults.aggregate;
     	      this.dimensions = defaults.dimensions;
     	      this.enableDataCompleteCheck = defaults.enableDataCompleteCheck;
     	      this.entityDomain = defaults.entityDomain;
@@ -301,20 +409,35 @@ public final class GetAlertRulesV2RuleQueryConfig {
     	      this.entityType = defaults.entityType;
     	      this.expr = defaults.expr;
     	      this.filterLists = defaults.filterLists;
+    	      this.groupFieldLists = defaults.groupFieldLists;
     	      this.groupId = defaults.groupId;
+    	      this.groupType = defaults.groupType;
+    	      this.joinings = defaults.joinings;
     	      this.labelFilters = defaults.labelFilters;
     	      this.legacyRaw = defaults.legacyRaw;
     	      this.legacyType = defaults.legacyType;
+    	      this.logSet = defaults.logSet;
     	      this.measureLists = defaults.measureLists;
     	      this.metric = defaults.metric;
     	      this.metricSet = defaults.metricSet;
     	      this.namespace = defaults.namespace;
+    	      this.offsetSecs = defaults.offsetSecs;
     	      this.promQl = defaults.promQl;
+    	      this.queries = defaults.queries;
     	      this.relationType = defaults.relationType;
     	      this.serviceIdLists = defaults.serviceIdLists;
     	      this.type = defaults.type;
+    	      this.windowSecs = defaults.windowSecs;
         }
 
+        @CustomType.Setter
+        public Builder aggregate(String aggregate) {
+            if (aggregate == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "aggregate");
+            }
+            this.aggregate = aggregate;
+            return this;
+        }
         @CustomType.Setter
         public Builder dimensions(List<Map<String,String>> dimensions) {
             if (dimensions == null) {
@@ -389,12 +512,42 @@ public final class GetAlertRulesV2RuleQueryConfig {
             return filterLists(List.of(filterLists));
         }
         @CustomType.Setter
+        public Builder groupFieldLists(List<String> groupFieldLists) {
+            if (groupFieldLists == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "groupFieldLists");
+            }
+            this.groupFieldLists = groupFieldLists;
+            return this;
+        }
+        public Builder groupFieldLists(String... groupFieldLists) {
+            return groupFieldLists(List.of(groupFieldLists));
+        }
+        @CustomType.Setter
         public Builder groupId(String groupId) {
             if (groupId == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "groupId");
             }
             this.groupId = groupId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder groupType(String groupType) {
+            if (groupType == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "groupType");
+            }
+            this.groupType = groupType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder joinings(List<GetAlertRulesV2RuleQueryConfigJoining> joinings) {
+            if (joinings == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "joinings");
+            }
+            this.joinings = joinings;
+            return this;
+        }
+        public Builder joinings(GetAlertRulesV2RuleQueryConfigJoining... joinings) {
+            return joinings(List.of(joinings));
         }
         @CustomType.Setter
         public Builder labelFilters(List<GetAlertRulesV2RuleQueryConfigLabelFilter> labelFilters) {
@@ -421,6 +574,14 @@ public final class GetAlertRulesV2RuleQueryConfig {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "legacyType");
             }
             this.legacyType = legacyType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder logSet(String logSet) {
+            if (logSet == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "logSet");
+            }
+            this.logSet = logSet;
             return this;
         }
         @CustomType.Setter
@@ -459,12 +620,31 @@ public final class GetAlertRulesV2RuleQueryConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder offsetSecs(Integer offsetSecs) {
+            if (offsetSecs == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "offsetSecs");
+            }
+            this.offsetSecs = offsetSecs;
+            return this;
+        }
+        @CustomType.Setter
         public Builder promQl(String promQl) {
             if (promQl == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "promQl");
             }
             this.promQl = promQl;
             return this;
+        }
+        @CustomType.Setter
+        public Builder queries(List<GetAlertRulesV2RuleQueryConfigQuery> queries) {
+            if (queries == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "queries");
+            }
+            this.queries = queries;
+            return this;
+        }
+        public Builder queries(GetAlertRulesV2RuleQueryConfigQuery... queries) {
+            return queries(List.of(queries));
         }
         @CustomType.Setter
         public Builder relationType(String relationType) {
@@ -493,8 +673,17 @@ public final class GetAlertRulesV2RuleQueryConfig {
             this.type = type;
             return this;
         }
+        @CustomType.Setter
+        public Builder windowSecs(Integer windowSecs) {
+            if (windowSecs == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleQueryConfig", "windowSecs");
+            }
+            this.windowSecs = windowSecs;
+            return this;
+        }
         public GetAlertRulesV2RuleQueryConfig build() {
             final var _resultValue = new GetAlertRulesV2RuleQueryConfig();
+            _resultValue.aggregate = aggregate;
             _resultValue.dimensions = dimensions;
             _resultValue.enableDataCompleteCheck = enableDataCompleteCheck;
             _resultValue.entityDomain = entityDomain;
@@ -503,18 +692,25 @@ public final class GetAlertRulesV2RuleQueryConfig {
             _resultValue.entityType = entityType;
             _resultValue.expr = expr;
             _resultValue.filterLists = filterLists;
+            _resultValue.groupFieldLists = groupFieldLists;
             _resultValue.groupId = groupId;
+            _resultValue.groupType = groupType;
+            _resultValue.joinings = joinings;
             _resultValue.labelFilters = labelFilters;
             _resultValue.legacyRaw = legacyRaw;
             _resultValue.legacyType = legacyType;
+            _resultValue.logSet = logSet;
             _resultValue.measureLists = measureLists;
             _resultValue.metric = metric;
             _resultValue.metricSet = metricSet;
             _resultValue.namespace = namespace;
+            _resultValue.offsetSecs = offsetSecs;
             _resultValue.promQl = promQl;
+            _resultValue.queries = queries;
             _resultValue.relationType = relationType;
             _resultValue.serviceIdLists = serviceIdLists;
             _resultValue.type = type;
+            _resultValue.windowSecs = windowSecs;
             return _resultValue;
         }
     }

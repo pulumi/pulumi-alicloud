@@ -95,7 +95,7 @@ export class PluginClass extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The document of the plugin class, which describes the functions and usage of the plugin in detail.
+     * (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
      */
     declare public /*out*/ readonly document: pulumi.Output<string>;
     /**
@@ -115,7 +115,7 @@ export class PluginClass extends pulumi.CustomResource {
      */
     declare public readonly pluginClassName: pulumi.Output<string>;
     /**
-     * The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+     * (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
      * - `Success`: The plugin class is published successfully.
      * - `Failed`: The plugin class fails to be published.
      * - `Publishing`: The plugin class is being published.
@@ -126,7 +126,7 @@ export class PluginClass extends pulumi.CustomResource {
      */
     declare public readonly supportedMinGatewayVersion: pulumi.Output<string | undefined>;
     /**
-     * The type of the plugin class. Valid values:
+     * (String) The type of the plugin class. Valid values:
      * - `Auth`: The authentication and authorization plugin.
      * - `FlowControl`: The traffic control plugin.
      * - `FlowObservation`: The traffic observation plugin.
@@ -236,7 +236,7 @@ export interface PluginClassState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The document of the plugin class, which describes the functions and usage of the plugin in detail.
+     * (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
      */
     document?: pulumi.Input<string | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface PluginClassState {
      */
     pluginClassName?: pulumi.Input<string | undefined>;
     /**
-     * The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+     * (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
      * - `Success`: The plugin class is published successfully.
      * - `Failed`: The plugin class fails to be published.
      * - `Publishing`: The plugin class is being published.
@@ -267,7 +267,7 @@ export interface PluginClassState {
      */
     supportedMinGatewayVersion?: pulumi.Input<string | undefined>;
     /**
-     * The type of the plugin class. Valid values:
+     * (String) The type of the plugin class. Valid values:
      * - `Auth`: The authentication and authorization plugin.
      * - `FlowControl`: The traffic control plugin.
      * - `FlowObservation`: The traffic observation plugin.

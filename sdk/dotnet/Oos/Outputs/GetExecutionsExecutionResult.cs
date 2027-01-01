@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetExecutionsExecutionResult
     {
         /// <summary>
-        /// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+        /// The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
         /// </summary>
         public readonly string Category;
         /// <summary>
-        /// The counters of OOS Execution.
+        /// (String) The counters of OOS Execution.
         /// </summary>
         public readonly string Counters;
         /// <summary>
-        /// The time when the execution was created.
+        /// (String) The time when the execution was created.
         /// </summary>
         public readonly string CreateDate;
         /// <summary>
@@ -34,27 +34,27 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string ExecutedBy;
         /// <summary>
-        /// ID of the OOS Executions.
+        /// (String) ID of the OOS Executions.
         /// </summary>
         public readonly string ExecutionId;
         /// <summary>
-        /// ID of the OOS Executions.
+        /// (String) ID of the OOS Executions.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to include subtasks.
+        /// (Bool) Whether to include subtasks.
         /// </summary>
         public readonly bool IsParent;
         /// <summary>
-        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+        /// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
         /// </summary>
         public readonly string Mode;
         /// <summary>
-        /// The outputs of OOS Executions.
+        /// (String) The outputs of OOS Executions.
         /// </summary>
         public readonly string Outputs;
         /// <summary>
-        /// The parameters required by the template.
+        /// (String) The parameters required by the template.
         /// </summary>
         public readonly string Parameters;
         /// <summary>
@@ -66,19 +66,19 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string RamRole;
         /// <summary>
-        /// The time when the template was started.
+        /// (String) The time when the template was started.
         /// </summary>
         public readonly string StartDate;
         /// <summary>
-        /// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+        /// The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The message of status.
+        /// (String) The message of status.
         /// </summary>
         public readonly string StatusMessage;
         /// <summary>
-        /// The reason of status.
+        /// (String) The reason of status.
         /// </summary>
         public readonly string StatusReason;
         /// <summary>
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The id of execution template.
+        /// (String) The id of execution template.
         /// </summary>
         public readonly string TemplateId;
         /// <summary>
@@ -94,11 +94,11 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string TemplateName;
         /// <summary>
-        /// The version of execution template.
+        /// (String) The version of execution template.
         /// </summary>
         public readonly string TemplateVersion;
         /// <summary>
-        /// The time when the template was updated.
+        /// (String) The time when the template was updated.
         /// </summary>
         public readonly string UpdateDate;
 

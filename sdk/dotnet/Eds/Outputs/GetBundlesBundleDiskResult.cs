@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetBundlesBundleDiskResult
     {
         /// <summary>
-        /// The disk size attribute of the bundle.
+        /// (String) The disk size attribute of the bundle.
         /// </summary>
         public readonly string DiskSize;
         /// <summary>
-        /// The disk type attribute of the bundle.
+        /// (String) The disk type attribute of the bundle.
         /// </summary>
         public readonly string DiskType;
 

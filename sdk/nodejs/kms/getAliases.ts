@@ -40,7 +40,7 @@ export function getAliases(args?: GetAliasesArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetAliasesArgs {
     /**
-     * A list of KMS aliases IDs. The value is same as KMS alias_name.
+     * A list of KMS aliases IDs. The value is same as KMS `aliasName`.
      */
     ids?: string[];
     /**
@@ -58,7 +58,7 @@ export interface GetAliasesArgs {
  */
 export interface GetAliasesResult {
     /**
-     * A list of KMS User alias. Each element contains the following attributes:
+     * A list of KMS User alias.
      */
     readonly aliases: outputs.kms.GetAliasesAlias[];
     /**
@@ -66,12 +66,12 @@ export interface GetAliasesResult {
      */
     readonly id: string;
     /**
-     * A list of kms aliases IDs. The value is same as KMS alias_name.
+     * (List) A list of kms aliases IDs. The value is same as KMS `aliasName`.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of KMS alias name.
+     * (List) A list of KMS alias name.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -110,7 +110,7 @@ export function getAliasesOutput(args?: GetAliasesOutputArgs, opts?: pulumi.Invo
  */
 export interface GetAliasesOutputArgs {
     /**
-     * A list of KMS aliases IDs. The value is same as KMS alias_name.
+     * A list of KMS aliases IDs. The value is same as KMS `aliasName`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetStateConfigurationsConfigurationResult
     {
         /// <summary>
-        /// The configuration mode.
+        /// (String) The configuration mode.
         /// </summary>
         public readonly string ConfigureMode;
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description.
+        /// (String) The description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the State Configuration.
+        /// (String) The ID of the State Configuration.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The parameters.
+        /// (String) The parameters.
         /// </summary>
         public readonly string Parameters;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The schedule expression.
+        /// (String) The schedule expression.
         /// </summary>
         public readonly string ScheduleExpression;
         /// <summary>
-        /// The schedule type.
+        /// (String) The schedule type.
         /// </summary>
         public readonly string ScheduleType;
         /// <summary>
-        /// The ID of the final state configuration.
+        /// (String) The ID of the final state configuration.
         /// </summary>
         public readonly string StateConfigurationId;
         /// <summary>
@@ -54,23 +54,23 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The target resource.
+        /// (String) The target resource.
         /// </summary>
         public readonly string Targets;
         /// <summary>
-        /// The ID of the template.
+        /// (String) The ID of the template.
         /// </summary>
         public readonly string TemplateId;
         /// <summary>
-        /// The name of the template.
+        /// (String) The name of the template.
         /// </summary>
         public readonly string TemplateName;
         /// <summary>
-        /// The version of the template.
+        /// (String) The version of the template.
         /// </summary>
         public readonly string TemplateVersion;
         /// <summary>
-        /// The time when the configuration is updated.
+        /// (String) The time when the configuration is updated.
         /// </summary>
         public readonly string UpdateTime;
 

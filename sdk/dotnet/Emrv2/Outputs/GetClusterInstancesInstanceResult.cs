@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
     public sealed class GetClusterInstancesInstanceResult
     {
         /// <summary>
-        /// The emr cluster node group whether auto renew when payment type is 'Subscription'.
+        /// (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
         /// </summary>
         public readonly bool AutoRenew;
         /// <summary>
-        /// The emr cluster node group auto renew duration when payment type is 'Subscription'.
+        /// (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
         /// </summary>
         public readonly int AutoRenewDuration;
         /// <summary>
-        /// The emr cluster node group auto renew duration unit when payment type is 'Subscription'.
+        /// (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
         /// </summary>
         public readonly string AutoRenewDurationUnit;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The expire time of the resource.
+        /// (String) The expire time of the resource.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The emr cluster ecs instance ID.
+        /// (String) The emr cluster ecs instance ID.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The emr cluster ecs instance name.
+        /// (String) The emr cluster ecs instance name.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The emr cluster ecs instance state.
+        /// (String) The emr cluster ecs instance state.
         /// </summary>
         public readonly string InstanceState;
         /// <summary>
-        /// The emr cluster ecs instance type.
+        /// (String) The emr cluster ecs instance type.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The emr cluster node group ID.
+        /// (String) The emr cluster node group ID.
         /// </summary>
         public readonly string NodeGroupId;
         /// <summary>
-        /// The emr cluster node group type.
+        /// (String) The emr cluster node group type.
         /// </summary>
         public readonly string NodeGroupType;
         /// <summary>
-        /// The emr cluster ecs instance private ip.
+        /// (String) The emr cluster ecs instance private ip.
         /// </summary>
         public readonly string PrivateIp;
         /// <summary>
-        /// The emr cluster ecs instance public ip.
+        /// (String) The emr cluster ecs instance public ip.
         /// </summary>
         public readonly string PublicIp;
         /// <summary>
-        /// The emr cluster node group zone ID.
+        /// (String) The emr cluster node group zone ID.
         /// </summary>
         public readonly string ZoneId;
 

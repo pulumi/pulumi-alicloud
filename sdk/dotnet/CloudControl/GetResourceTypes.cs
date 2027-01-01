@@ -182,16 +182,16 @@ namespace Pulumi.AliCloud.CloudControl
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Resource Type IDs.
+        /// (List) A list of Resource Type IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// Product Code.
+        /// (String) Product Code.
         /// </summary>
         public readonly string Product;
         /// <summary>
-        /// A list of Resource Type Entries. Each element contains the following attributes:
+        /// A list of Resource Type Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResourceTypesTypeResult> Types;
 

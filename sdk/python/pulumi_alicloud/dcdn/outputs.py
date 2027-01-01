@@ -132,7 +132,7 @@ class DomainSource(dict):
         """
         :param _builtins.str content: The address of the source station.
         :param _builtins.int port: The port number. Valid values: `443` and `80`. Default to `80`.
-        :param _builtins.str priority: The priority of the origin if multiple origins are specified. Default to `20`.
+        :param _builtins.str priority: The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
         :param _builtins.str type: The type of the origin. Valid values:
         :param _builtins.str weight: The weight of the origin if multiple origins are specified. Default to `10`.
         """
@@ -167,7 +167,7 @@ class DomainSource(dict):
     @pulumi.getter
     def priority(self) -> Optional[_builtins.str]:
         """
-        The priority of the origin if multiple origins are specified. Default to `20`.
+        The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
         """
         return pulumi.get(self, "priority")
 
@@ -314,42 +314,42 @@ class ErEnvConf(dict):
                  production: Optional['outputs.ErEnvConfProduction'] = None,
                  staging: Optional['outputs.ErEnvConfStaging'] = None):
         """
-        :param 'ErEnvConfPresetCanaryAnhuiArgs' preset_canary_anhui: The configuration of a presetCanaryAnhui environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryBeijingArgs' preset_canary_beijing: The configuration of a presetCanaryBeijing environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryChongqingArgs' preset_canary_chongqing: The configuration of a presetCanaryChongqing environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryFujianArgs' preset_canary_fujian: The configuration of a presetCanaryFujian environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryGansuArgs' preset_canary_gansu: The configuration of a presetCanaryGansu environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryGuangdongArgs' preset_canary_guangdong: The configuration of a presetCanaryGuangdong environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryGuangxiArgs' preset_canary_guangxi: The configuration of a presetCanaryGuangxi environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryGuizhouArgs' preset_canary_guizhou: The configuration of a presetCanaryGuizhou environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHainanArgs' preset_canary_hainan: The configuration of a presetCanaryHainan environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHebeiArgs' preset_canary_hebei: The configuration of a presetCanaryHebei environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHeilongjiangArgs' preset_canary_heilongjiang: The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHenanArgs' preset_canary_henan: The configuration of a presetCanaryHenan environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHongKongArgs' preset_canary_hong_kong: The configuration of a presetCanaryHongKong environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHubeiArgs' preset_canary_hubei: The configuration of a presetCanaryHubei environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryHunanArgs' preset_canary_hunan: The configuration of a presetCanaryHunan environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryJiangsuArgs' preset_canary_jiangsu: The configuration of a presetCanaryJiangsu environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryJiangxiArgs' preset_canary_jiangxi: The configuration of a presetCanaryJiangxi environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryJilinArgs' preset_canary_jilin: The configuration of a presetCanaryJilin environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryLiaoningArgs' preset_canary_liaoning: The configuration of a presetCanaryLiaoning environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryMacauArgs' preset_canary_macau: The configuration of a presetCanaryMacau environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryNeimengguArgs' preset_canary_neimenggu: The configuration of a presetCanaryNeimenggu environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryNingxiaArgs' preset_canary_ningxia: The configuration of a presetCanaryNingxia environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryOverseasArgs' preset_canary_overseas: The configuration of a presetCanaryOverseas environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryQinghaiArgs' preset_canary_qinghai: The configuration of a presetCanaryQinghai environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryShaanxiArgs' preset_canary_shaanxi: The configuration of a presetCanaryShaanxi environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryShandongArgs' preset_canary_shandong: The configuration of a presetCanaryShandong environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryShanghaiArgs' preset_canary_shanghai: The configuration of a presetCanaryShanghai environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryShanxiArgs' preset_canary_shanxi: The configuration of a presetCanaryShanxi environment. See `staging` below.
-        :param 'ErEnvConfPresetCanarySichuanArgs' preset_canary_sichuan: The configuration of a presetCanarySichuan environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryTaiwanArgs' preset_canary_taiwan: The configuration of a presetCanaryTaiwan environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryTianjinArgs' preset_canary_tianjin: The configuration of a presetCanaryTianjin environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryXinjiangArgs' preset_canary_xinjiang: The configuration of a presetCanaryXinjiang environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryXizangArgs' preset_canary_xizang: The configuration of a presetCanaryXizang environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryYunnanArgs' preset_canary_yunnan: The configuration of a presetCanaryYunnan environment. See `staging` below.
-        :param 'ErEnvConfPresetCanaryZhejiangArgs' preset_canary_zhejiang: The configuration of a presetCanaryZhejiang environment. See `staging` below.
-        :param 'ErEnvConfProductionArgs' production: The configuration of a production environment. See `staging` below.
+        :param 'ErEnvConfPresetCanaryAnhuiArgs' preset_canary_anhui: The configuration of a presetCanaryAnhui environment. See `preset_canary_anhui` below.
+        :param 'ErEnvConfPresetCanaryBeijingArgs' preset_canary_beijing: The configuration of a presetCanaryBeijing environment. See `preset_canary_beijing` below.
+        :param 'ErEnvConfPresetCanaryChongqingArgs' preset_canary_chongqing: The configuration of a presetCanaryChongqing environment. See `preset_canary_chongqing` below.
+        :param 'ErEnvConfPresetCanaryFujianArgs' preset_canary_fujian: The configuration of a presetCanaryFujian environment. See `preset_canary_fujian` below.
+        :param 'ErEnvConfPresetCanaryGansuArgs' preset_canary_gansu: The configuration of a presetCanaryGansu environment. See `preset_canary_gansu` below.
+        :param 'ErEnvConfPresetCanaryGuangdongArgs' preset_canary_guangdong: The configuration of a presetCanaryGuangdong environment. See `preset_canary_guangdong` below.
+        :param 'ErEnvConfPresetCanaryGuangxiArgs' preset_canary_guangxi: The configuration of a presetCanaryGuangxi environment. See `preset_canary_guangxi` below.
+        :param 'ErEnvConfPresetCanaryGuizhouArgs' preset_canary_guizhou: The configuration of a presetCanaryGuizhou environment. See `preset_canary_guizhou` below.
+        :param 'ErEnvConfPresetCanaryHainanArgs' preset_canary_hainan: The configuration of a presetCanaryHainan environment. See `preset_canary_hainan` below.
+        :param 'ErEnvConfPresetCanaryHebeiArgs' preset_canary_hebei: The configuration of a presetCanaryHebei environment. See `preset_canary_hebei` below.
+        :param 'ErEnvConfPresetCanaryHeilongjiangArgs' preset_canary_heilongjiang: The configuration of a presetCanaryHeilongjiang environment. See `preset_canary_heilongjiang` below.
+        :param 'ErEnvConfPresetCanaryHenanArgs' preset_canary_henan: The configuration of a presetCanaryHenan environment. See `preset_canary_henan` below.
+        :param 'ErEnvConfPresetCanaryHongKongArgs' preset_canary_hong_kong: The configuration of a presetCanaryHongKong environment. See `preset_canary_hong_kong` below.
+        :param 'ErEnvConfPresetCanaryHubeiArgs' preset_canary_hubei: The configuration of a presetCanaryHubei environment. See `preset_canary_hubei` below.
+        :param 'ErEnvConfPresetCanaryHunanArgs' preset_canary_hunan: The configuration of a presetCanaryHunan environment. See `preset_canary_hunan` below.
+        :param 'ErEnvConfPresetCanaryJiangsuArgs' preset_canary_jiangsu: The configuration of a presetCanaryJiangsu environment. See `preset_canary_jiangsu` below.
+        :param 'ErEnvConfPresetCanaryJiangxiArgs' preset_canary_jiangxi: The configuration of a presetCanaryJiangxi environment. See `preset_canary_jiangxi` below.
+        :param 'ErEnvConfPresetCanaryJilinArgs' preset_canary_jilin: The configuration of a presetCanaryJilin environment. See `preset_canary_jilin` below.
+        :param 'ErEnvConfPresetCanaryLiaoningArgs' preset_canary_liaoning: The configuration of a presetCanaryLiaoning environment. See `preset_canary_liaoning` below.
+        :param 'ErEnvConfPresetCanaryMacauArgs' preset_canary_macau: The configuration of a presetCanaryMacau environment. See `preset_canary_macau` below.
+        :param 'ErEnvConfPresetCanaryNeimengguArgs' preset_canary_neimenggu: The configuration of a presetCanaryNeimenggu environment. See `preset_canary_neimenggu` below.
+        :param 'ErEnvConfPresetCanaryNingxiaArgs' preset_canary_ningxia: The configuration of a presetCanaryNingxia environment. See `preset_canary_ningxia` below.
+        :param 'ErEnvConfPresetCanaryOverseasArgs' preset_canary_overseas: The configuration of a presetCanaryOverseas environment. See `preset_canary_overseas` below.
+        :param 'ErEnvConfPresetCanaryQinghaiArgs' preset_canary_qinghai: The configuration of a presetCanaryQinghai environment. See `preset_canary_qinghai` below.
+        :param 'ErEnvConfPresetCanaryShaanxiArgs' preset_canary_shaanxi: The configuration of a presetCanaryShaanxi environment. See `preset_canary_shaanxi` below.
+        :param 'ErEnvConfPresetCanaryShandongArgs' preset_canary_shandong: The configuration of a presetCanaryShandong environment. See `preset_canary_shandong` below.
+        :param 'ErEnvConfPresetCanaryShanghaiArgs' preset_canary_shanghai: The configuration of a presetCanaryShanghai environment. See `preset_canary_shanghai` below.
+        :param 'ErEnvConfPresetCanaryShanxiArgs' preset_canary_shanxi: The configuration of a presetCanaryShanxi environment. See `preset_canary_shanxi` below.
+        :param 'ErEnvConfPresetCanarySichuanArgs' preset_canary_sichuan: The configuration of a presetCanarySichuan environment. See `preset_canary_sichuan` below.
+        :param 'ErEnvConfPresetCanaryTaiwanArgs' preset_canary_taiwan: The configuration of a presetCanaryTaiwan environment. See `preset_canary_taiwan` below.
+        :param 'ErEnvConfPresetCanaryTianjinArgs' preset_canary_tianjin: The configuration of a presetCanaryTianjin environment. See `preset_canary_tianjin` below.
+        :param 'ErEnvConfPresetCanaryXinjiangArgs' preset_canary_xinjiang: The configuration of a presetCanaryXinjiang environment. See `preset_canary_xinjiang` below.
+        :param 'ErEnvConfPresetCanaryXizangArgs' preset_canary_xizang: The configuration of a presetCanaryXizang environment. See `preset_canary_xizang` below.
+        :param 'ErEnvConfPresetCanaryYunnanArgs' preset_canary_yunnan: The configuration of a presetCanaryYunnan environment. See `preset_canary_yunnan` below.
+        :param 'ErEnvConfPresetCanaryZhejiangArgs' preset_canary_zhejiang: The configuration of a presetCanaryZhejiang environment. See `preset_canary_zhejiang` below.
+        :param 'ErEnvConfProductionArgs' production: The configuration of a production environment. See `production` below.
         :param 'ErEnvConfStagingArgs' staging: The configuration of a staging environment. See `staging` below.
         """
         if preset_canary_anhui is not None:
@@ -431,7 +431,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryAnhui")
     def preset_canary_anhui(self) -> Optional['outputs.ErEnvConfPresetCanaryAnhui']:
         """
-        The configuration of a presetCanaryAnhui environment. See `staging` below.
+        The configuration of a presetCanaryAnhui environment. See `preset_canary_anhui` below.
         """
         return pulumi.get(self, "preset_canary_anhui")
 
@@ -439,7 +439,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryBeijing")
     def preset_canary_beijing(self) -> Optional['outputs.ErEnvConfPresetCanaryBeijing']:
         """
-        The configuration of a presetCanaryBeijing environment. See `staging` below.
+        The configuration of a presetCanaryBeijing environment. See `preset_canary_beijing` below.
         """
         return pulumi.get(self, "preset_canary_beijing")
 
@@ -447,7 +447,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryChongqing")
     def preset_canary_chongqing(self) -> Optional['outputs.ErEnvConfPresetCanaryChongqing']:
         """
-        The configuration of a presetCanaryChongqing environment. See `staging` below.
+        The configuration of a presetCanaryChongqing environment. See `preset_canary_chongqing` below.
         """
         return pulumi.get(self, "preset_canary_chongqing")
 
@@ -455,7 +455,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryFujian")
     def preset_canary_fujian(self) -> Optional['outputs.ErEnvConfPresetCanaryFujian']:
         """
-        The configuration of a presetCanaryFujian environment. See `staging` below.
+        The configuration of a presetCanaryFujian environment. See `preset_canary_fujian` below.
         """
         return pulumi.get(self, "preset_canary_fujian")
 
@@ -463,7 +463,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryGansu")
     def preset_canary_gansu(self) -> Optional['outputs.ErEnvConfPresetCanaryGansu']:
         """
-        The configuration of a presetCanaryGansu environment. See `staging` below.
+        The configuration of a presetCanaryGansu environment. See `preset_canary_gansu` below.
         """
         return pulumi.get(self, "preset_canary_gansu")
 
@@ -471,7 +471,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryGuangdong")
     def preset_canary_guangdong(self) -> Optional['outputs.ErEnvConfPresetCanaryGuangdong']:
         """
-        The configuration of a presetCanaryGuangdong environment. See `staging` below.
+        The configuration of a presetCanaryGuangdong environment. See `preset_canary_guangdong` below.
         """
         return pulumi.get(self, "preset_canary_guangdong")
 
@@ -479,7 +479,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryGuangxi")
     def preset_canary_guangxi(self) -> Optional['outputs.ErEnvConfPresetCanaryGuangxi']:
         """
-        The configuration of a presetCanaryGuangxi environment. See `staging` below.
+        The configuration of a presetCanaryGuangxi environment. See `preset_canary_guangxi` below.
         """
         return pulumi.get(self, "preset_canary_guangxi")
 
@@ -487,7 +487,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryGuizhou")
     def preset_canary_guizhou(self) -> Optional['outputs.ErEnvConfPresetCanaryGuizhou']:
         """
-        The configuration of a presetCanaryGuizhou environment. See `staging` below.
+        The configuration of a presetCanaryGuizhou environment. See `preset_canary_guizhou` below.
         """
         return pulumi.get(self, "preset_canary_guizhou")
 
@@ -495,7 +495,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHainan")
     def preset_canary_hainan(self) -> Optional['outputs.ErEnvConfPresetCanaryHainan']:
         """
-        The configuration of a presetCanaryHainan environment. See `staging` below.
+        The configuration of a presetCanaryHainan environment. See `preset_canary_hainan` below.
         """
         return pulumi.get(self, "preset_canary_hainan")
 
@@ -503,7 +503,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHebei")
     def preset_canary_hebei(self) -> Optional['outputs.ErEnvConfPresetCanaryHebei']:
         """
-        The configuration of a presetCanaryHebei environment. See `staging` below.
+        The configuration of a presetCanaryHebei environment. See `preset_canary_hebei` below.
         """
         return pulumi.get(self, "preset_canary_hebei")
 
@@ -511,7 +511,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHeilongjiang")
     def preset_canary_heilongjiang(self) -> Optional['outputs.ErEnvConfPresetCanaryHeilongjiang']:
         """
-        The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
+        The configuration of a presetCanaryHeilongjiang environment. See `preset_canary_heilongjiang` below.
         """
         return pulumi.get(self, "preset_canary_heilongjiang")
 
@@ -519,7 +519,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHenan")
     def preset_canary_henan(self) -> Optional['outputs.ErEnvConfPresetCanaryHenan']:
         """
-        The configuration of a presetCanaryHenan environment. See `staging` below.
+        The configuration of a presetCanaryHenan environment. See `preset_canary_henan` below.
         """
         return pulumi.get(self, "preset_canary_henan")
 
@@ -527,7 +527,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHongKong")
     def preset_canary_hong_kong(self) -> Optional['outputs.ErEnvConfPresetCanaryHongKong']:
         """
-        The configuration of a presetCanaryHongKong environment. See `staging` below.
+        The configuration of a presetCanaryHongKong environment. See `preset_canary_hong_kong` below.
         """
         return pulumi.get(self, "preset_canary_hong_kong")
 
@@ -535,7 +535,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHubei")
     def preset_canary_hubei(self) -> Optional['outputs.ErEnvConfPresetCanaryHubei']:
         """
-        The configuration of a presetCanaryHubei environment. See `staging` below.
+        The configuration of a presetCanaryHubei environment. See `preset_canary_hubei` below.
         """
         return pulumi.get(self, "preset_canary_hubei")
 
@@ -543,7 +543,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryHunan")
     def preset_canary_hunan(self) -> Optional['outputs.ErEnvConfPresetCanaryHunan']:
         """
-        The configuration of a presetCanaryHunan environment. See `staging` below.
+        The configuration of a presetCanaryHunan environment. See `preset_canary_hunan` below.
         """
         return pulumi.get(self, "preset_canary_hunan")
 
@@ -551,7 +551,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryJiangsu")
     def preset_canary_jiangsu(self) -> Optional['outputs.ErEnvConfPresetCanaryJiangsu']:
         """
-        The configuration of a presetCanaryJiangsu environment. See `staging` below.
+        The configuration of a presetCanaryJiangsu environment. See `preset_canary_jiangsu` below.
         """
         return pulumi.get(self, "preset_canary_jiangsu")
 
@@ -559,7 +559,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryJiangxi")
     def preset_canary_jiangxi(self) -> Optional['outputs.ErEnvConfPresetCanaryJiangxi']:
         """
-        The configuration of a presetCanaryJiangxi environment. See `staging` below.
+        The configuration of a presetCanaryJiangxi environment. See `preset_canary_jiangxi` below.
         """
         return pulumi.get(self, "preset_canary_jiangxi")
 
@@ -567,7 +567,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryJilin")
     def preset_canary_jilin(self) -> Optional['outputs.ErEnvConfPresetCanaryJilin']:
         """
-        The configuration of a presetCanaryJilin environment. See `staging` below.
+        The configuration of a presetCanaryJilin environment. See `preset_canary_jilin` below.
         """
         return pulumi.get(self, "preset_canary_jilin")
 
@@ -575,7 +575,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryLiaoning")
     def preset_canary_liaoning(self) -> Optional['outputs.ErEnvConfPresetCanaryLiaoning']:
         """
-        The configuration of a presetCanaryLiaoning environment. See `staging` below.
+        The configuration of a presetCanaryLiaoning environment. See `preset_canary_liaoning` below.
         """
         return pulumi.get(self, "preset_canary_liaoning")
 
@@ -583,7 +583,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryMacau")
     def preset_canary_macau(self) -> Optional['outputs.ErEnvConfPresetCanaryMacau']:
         """
-        The configuration of a presetCanaryMacau environment. See `staging` below.
+        The configuration of a presetCanaryMacau environment. See `preset_canary_macau` below.
         """
         return pulumi.get(self, "preset_canary_macau")
 
@@ -591,7 +591,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryNeimenggu")
     def preset_canary_neimenggu(self) -> Optional['outputs.ErEnvConfPresetCanaryNeimenggu']:
         """
-        The configuration of a presetCanaryNeimenggu environment. See `staging` below.
+        The configuration of a presetCanaryNeimenggu environment. See `preset_canary_neimenggu` below.
         """
         return pulumi.get(self, "preset_canary_neimenggu")
 
@@ -599,7 +599,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryNingxia")
     def preset_canary_ningxia(self) -> Optional['outputs.ErEnvConfPresetCanaryNingxia']:
         """
-        The configuration of a presetCanaryNingxia environment. See `staging` below.
+        The configuration of a presetCanaryNingxia environment. See `preset_canary_ningxia` below.
         """
         return pulumi.get(self, "preset_canary_ningxia")
 
@@ -607,7 +607,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryOverseas")
     def preset_canary_overseas(self) -> Optional['outputs.ErEnvConfPresetCanaryOverseas']:
         """
-        The configuration of a presetCanaryOverseas environment. See `staging` below.
+        The configuration of a presetCanaryOverseas environment. See `preset_canary_overseas` below.
         """
         return pulumi.get(self, "preset_canary_overseas")
 
@@ -615,7 +615,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryQinghai")
     def preset_canary_qinghai(self) -> Optional['outputs.ErEnvConfPresetCanaryQinghai']:
         """
-        The configuration of a presetCanaryQinghai environment. See `staging` below.
+        The configuration of a presetCanaryQinghai environment. See `preset_canary_qinghai` below.
         """
         return pulumi.get(self, "preset_canary_qinghai")
 
@@ -623,7 +623,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryShaanxi")
     def preset_canary_shaanxi(self) -> Optional['outputs.ErEnvConfPresetCanaryShaanxi']:
         """
-        The configuration of a presetCanaryShaanxi environment. See `staging` below.
+        The configuration of a presetCanaryShaanxi environment. See `preset_canary_shaanxi` below.
         """
         return pulumi.get(self, "preset_canary_shaanxi")
 
@@ -631,7 +631,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryShandong")
     def preset_canary_shandong(self) -> Optional['outputs.ErEnvConfPresetCanaryShandong']:
         """
-        The configuration of a presetCanaryShandong environment. See `staging` below.
+        The configuration of a presetCanaryShandong environment. See `preset_canary_shandong` below.
         """
         return pulumi.get(self, "preset_canary_shandong")
 
@@ -639,7 +639,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryShanghai")
     def preset_canary_shanghai(self) -> Optional['outputs.ErEnvConfPresetCanaryShanghai']:
         """
-        The configuration of a presetCanaryShanghai environment. See `staging` below.
+        The configuration of a presetCanaryShanghai environment. See `preset_canary_shanghai` below.
         """
         return pulumi.get(self, "preset_canary_shanghai")
 
@@ -647,7 +647,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryShanxi")
     def preset_canary_shanxi(self) -> Optional['outputs.ErEnvConfPresetCanaryShanxi']:
         """
-        The configuration of a presetCanaryShanxi environment. See `staging` below.
+        The configuration of a presetCanaryShanxi environment. See `preset_canary_shanxi` below.
         """
         return pulumi.get(self, "preset_canary_shanxi")
 
@@ -655,7 +655,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanarySichuan")
     def preset_canary_sichuan(self) -> Optional['outputs.ErEnvConfPresetCanarySichuan']:
         """
-        The configuration of a presetCanarySichuan environment. See `staging` below.
+        The configuration of a presetCanarySichuan environment. See `preset_canary_sichuan` below.
         """
         return pulumi.get(self, "preset_canary_sichuan")
 
@@ -663,7 +663,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryTaiwan")
     def preset_canary_taiwan(self) -> Optional['outputs.ErEnvConfPresetCanaryTaiwan']:
         """
-        The configuration of a presetCanaryTaiwan environment. See `staging` below.
+        The configuration of a presetCanaryTaiwan environment. See `preset_canary_taiwan` below.
         """
         return pulumi.get(self, "preset_canary_taiwan")
 
@@ -671,7 +671,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryTianjin")
     def preset_canary_tianjin(self) -> Optional['outputs.ErEnvConfPresetCanaryTianjin']:
         """
-        The configuration of a presetCanaryTianjin environment. See `staging` below.
+        The configuration of a presetCanaryTianjin environment. See `preset_canary_tianjin` below.
         """
         return pulumi.get(self, "preset_canary_tianjin")
 
@@ -679,7 +679,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryXinjiang")
     def preset_canary_xinjiang(self) -> Optional['outputs.ErEnvConfPresetCanaryXinjiang']:
         """
-        The configuration of a presetCanaryXinjiang environment. See `staging` below.
+        The configuration of a presetCanaryXinjiang environment. See `preset_canary_xinjiang` below.
         """
         return pulumi.get(self, "preset_canary_xinjiang")
 
@@ -687,7 +687,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryXizang")
     def preset_canary_xizang(self) -> Optional['outputs.ErEnvConfPresetCanaryXizang']:
         """
-        The configuration of a presetCanaryXizang environment. See `staging` below.
+        The configuration of a presetCanaryXizang environment. See `preset_canary_xizang` below.
         """
         return pulumi.get(self, "preset_canary_xizang")
 
@@ -695,7 +695,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryYunnan")
     def preset_canary_yunnan(self) -> Optional['outputs.ErEnvConfPresetCanaryYunnan']:
         """
-        The configuration of a presetCanaryYunnan environment. See `staging` below.
+        The configuration of a presetCanaryYunnan environment. See `preset_canary_yunnan` below.
         """
         return pulumi.get(self, "preset_canary_yunnan")
 
@@ -703,7 +703,7 @@ class ErEnvConf(dict):
     @pulumi.getter(name="presetCanaryZhejiang")
     def preset_canary_zhejiang(self) -> Optional['outputs.ErEnvConfPresetCanaryZhejiang']:
         """
-        The configuration of a presetCanaryZhejiang environment. See `staging` below.
+        The configuration of a presetCanaryZhejiang environment. See `preset_canary_zhejiang` below.
         """
         return pulumi.get(self, "preset_canary_zhejiang")
 
@@ -711,7 +711,7 @@ class ErEnvConf(dict):
     @pulumi.getter
     def production(self) -> Optional['outputs.ErEnvConfProduction']:
         """
-        The configuration of a production environment. See `staging` below.
+        The configuration of a production environment. See `production` below.
         """
         return pulumi.get(self, "production")
 
@@ -3104,7 +3104,7 @@ class IpaDomainSource(dict):
         :param _builtins.str content: The address of the origin server. You can specify an IP address or a domain name.
         :param _builtins.int port: The custom port number. Valid values: `0` to `65535`.
         :param _builtins.str priority: The priority of the origin server. Valid values: `20` and `30`. Default value: `20`. A value of 20 specifies that the origin is a primary origin. A value of 30 specifies that the origin is a secondary origin.
-        :param _builtins.str type: The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+        :param _builtins.str type: The type of the origin server. Valid values: `domain`, `ipaddr`.
         :param _builtins.int weight: The weight of the origin server. You must specify a value that is less than `100`. Default value: `10`.
         """
         pulumi.set(__self__, "content", content)
@@ -3141,7 +3141,7 @@ class IpaDomainSource(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+        The type of the origin server. Valid values: `domain`, `ipaddr`.
         """
         return pulumi.get(self, "type")
 
@@ -3256,9 +3256,9 @@ class WafRuleRateLimit(dict):
         :param _builtins.int interval: Statistical duration, 5-1800.
         :param 'WafRuleRateLimitStatusArgs' status: Response code statistics. See `status` below.
         :param _builtins.str sub_key: The subfield of the target field. If you set `target` to `Header`, `Query String Parameter`, or `Cookie Name`, you must configure `sub_key`.
-        :param _builtins.str target: The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
-        :param _builtins.int threshold: The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
-        :param _builtins.int ttl: The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        :param _builtins.str target: The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
+        :param _builtins.int threshold: The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
+        :param _builtins.int ttl: The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         """
         if interval is not None:
             pulumi.set(__self__, "interval", interval)
@@ -3301,7 +3301,7 @@ class WafRuleRateLimit(dict):
     @pulumi.getter
     def target(self) -> Optional[_builtins.str]:
         """
-        The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+        The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
         """
         return pulumi.get(self, "target")
 
@@ -3309,7 +3309,7 @@ class WafRuleRateLimit(dict):
     @pulumi.getter
     def threshold(self) -> Optional[_builtins.int]:
         """
-        The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+        The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
         """
         return pulumi.get(self, "threshold")
 
@@ -3317,7 +3317,7 @@ class WafRuleRateLimit(dict):
     @pulumi.getter
     def ttl(self) -> Optional[_builtins.int]:
         """
-        The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         """
         return pulumi.get(self, "ttl")
 
@@ -3330,8 +3330,8 @@ class WafRuleRateLimitStatus(dict):
                  ratio: Optional[_builtins.int] = None):
         """
         :param _builtins.str code: The HTTP status code returned.
-        :param _builtins.int count: The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
-        :param _builtins.int ratio: The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+        :param _builtins.int count: The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
+        :param _builtins.int ratio: The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -3352,7 +3352,7 @@ class WafRuleRateLimitStatus(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+        The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
         """
         return pulumi.get(self, "count")
 
@@ -3360,7 +3360,7 @@ class WafRuleRateLimitStatus(dict):
     @pulumi.getter
     def ratio(self) -> Optional[_builtins.int]:
         """
-        The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+        The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
         """
         return pulumi.get(self, "ratio")
 
@@ -3381,18 +3381,18 @@ class GetDomainsDomainResult(dict):
                  ssl_pub: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str cert_name: Indicates the name of the certificate.
-        :param _builtins.str cname: The canonical name (CNAME) of the accelerated domain.
-        :param _builtins.str description: The reason that causes the review failure.
-        :param _builtins.str domain_name: The name of the DCDN Domain.
-        :param _builtins.str gmt_modified: The time when the accelerated domain was last modified.
-        :param _builtins.str id: The ID of the DCDN Domain.
+        :param _builtins.str cert_name: (String) Indicates the name of the certificate.
+        :param _builtins.str cname: (String) The canonical name (CNAME) of the accelerated domain.
+        :param _builtins.str description: (String) The reason that causes the review failure.
+        :param _builtins.str domain_name: (String) The name of the DCDN Domain.
+        :param _builtins.str gmt_modified: (String) The time when the accelerated domain was last modified.
+        :param _builtins.str id: (String) The ID of the DCDN Domain.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str scope: The acceleration region.
+        :param _builtins.str scope: (String) The acceleration region.
         :param Sequence['GetDomainsDomainSourceArgs'] sources: The origin information.
-        :param _builtins.str ssl_protocol: Indicates whether the SSL certificate is enabled.
-        :param _builtins.str ssl_pub: Indicates the public key of the certificate.
-        :param _builtins.str status: The status of DCDN Domain.
+        :param _builtins.str ssl_protocol: (String) Indicates whether the SSL certificate is enabled.
+        :param _builtins.str ssl_pub: (String) Indicates the public key of the certificate.
+        :param _builtins.str status: The status of DCDN Domain. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         pulumi.set(__self__, "cert_name", cert_name)
         pulumi.set(__self__, "cname", cname)
@@ -3411,7 +3411,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="certName")
     def cert_name(self) -> _builtins.str:
         """
-        Indicates the name of the certificate.
+        (String) Indicates the name of the certificate.
         """
         return pulumi.get(self, "cert_name")
 
@@ -3419,7 +3419,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def cname(self) -> _builtins.str:
         """
-        The canonical name (CNAME) of the accelerated domain.
+        (String) The canonical name (CNAME) of the accelerated domain.
         """
         return pulumi.get(self, "cname")
 
@@ -3427,7 +3427,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The reason that causes the review failure.
+        (String) The reason that causes the review failure.
         """
         return pulumi.get(self, "description")
 
@@ -3435,7 +3435,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The name of the DCDN Domain.
+        (String) The name of the DCDN Domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -3443,7 +3443,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        The time when the accelerated domain was last modified.
+        (String) The time when the accelerated domain was last modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -3451,7 +3451,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the DCDN Domain.
+        (String) The ID of the DCDN Domain.
         """
         return pulumi.get(self, "id")
 
@@ -3467,7 +3467,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def scope(self) -> _builtins.str:
         """
-        The acceleration region.
+        (String) The acceleration region.
         """
         return pulumi.get(self, "scope")
 
@@ -3483,7 +3483,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> _builtins.str:
         """
-        Indicates whether the SSL certificate is enabled.
+        (String) Indicates whether the SSL certificate is enabled.
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -3491,7 +3491,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="sslPub")
     def ssl_pub(self) -> _builtins.str:
         """
-        Indicates the public key of the certificate.
+        (String) Indicates the public key of the certificate.
         """
         return pulumi.get(self, "ssl_pub")
 
@@ -3499,7 +3499,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of DCDN Domain.
+        The status of DCDN Domain. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         return pulumi.get(self, "status")
 
@@ -3514,12 +3514,12 @@ class GetDomainsDomainSourceResult(dict):
                  type: _builtins.str,
                  weight: _builtins.str):
         """
-        :param _builtins.str content: The origin address.
-        :param _builtins.str enabled: The status of the origin.
-        :param _builtins.int port: The port number.
-        :param _builtins.str priority: The priority of the origin if multiple origins are specified.
-        :param _builtins.str type: The type of the origin. Valid values:
-        :param _builtins.str weight: The weight of the origin if multiple origins are specified.
+        :param _builtins.str content: (String) The origin address.
+        :param _builtins.str enabled: (String) The status of the origin.
+        :param _builtins.int port: (Int) The port number.
+        :param _builtins.str priority: (String) The priority of the origin if multiple origins are specified.
+        :param _builtins.str type: (String) The type of the origin. Valid values:
+        :param _builtins.str weight: (String) The weight of the origin if multiple origins are specified.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "enabled", enabled)
@@ -3532,7 +3532,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The origin address.
+        (String) The origin address.
         """
         return pulumi.get(self, "content")
 
@@ -3540,7 +3540,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.str:
         """
-        The status of the origin.
+        (String) The status of the origin.
         """
         return pulumi.get(self, "enabled")
 
@@ -3548,7 +3548,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port number.
+        (Int) The port number.
         """
         return pulumi.get(self, "port")
 
@@ -3556,7 +3556,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.str:
         """
-        The priority of the origin if multiple origins are specified.
+        (String) The priority of the origin if multiple origins are specified.
         """
         return pulumi.get(self, "priority")
 
@@ -3564,7 +3564,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the origin. Valid values:
+        (String) The type of the origin. Valid values:
         """
         return pulumi.get(self, "type")
 
@@ -3572,7 +3572,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def weight(self) -> _builtins.str:
         """
-        The weight of the origin if multiple origins are specified.
+        (String) The weight of the origin if multiple origins are specified.
         """
         return pulumi.get(self, "weight")
 
@@ -3593,17 +3593,17 @@ class GetIpaDomainsDomainResult(dict):
                  ssl_pub: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str cert_name: CertName.
-        :param _builtins.str cname: The CNAME assigned to the domain name.
-        :param _builtins.str create_time: The time when the accelerated domain name was created.
-        :param _builtins.str description: The description.
+        :param _builtins.str cert_name: (String) CertName.
+        :param _builtins.str cname: (String) The CNAME assigned to the domain name.
+        :param _builtins.str create_time: (String) The time when the accelerated domain name was created.
+        :param _builtins.str description: (String) The description.
         :param _builtins.str domain_name: The name of the Domain.
-        :param _builtins.str id: The ID of the Ipa Domain.
-        :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str scope: The accelerated region.
+        :param _builtins.str id: (String) The ID of the Ipa Domain.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str scope: (String) The accelerated region.
         :param Sequence['GetIpaDomainsDomainSourceArgs'] sources: The information about the origin server.
-        :param _builtins.str ssl_protocol: Indicates whether the Security Socket Layer (SSL) certificate is enabled.
-        :param _builtins.str ssl_pub: Indicates the public key of the certificate if the HTTPS protocol is enabled.
+        :param _builtins.str ssl_protocol: (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+        :param _builtins.str ssl_pub: (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
         :param _builtins.str status: The status of the accelerated domain name. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         pulumi.set(__self__, "cert_name", cert_name)
@@ -3623,7 +3623,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter(name="certName")
     def cert_name(self) -> _builtins.str:
         """
-        CertName.
+        (String) CertName.
         """
         return pulumi.get(self, "cert_name")
 
@@ -3631,7 +3631,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter
     def cname(self) -> _builtins.str:
         """
-        The CNAME assigned to the domain name.
+        (String) The CNAME assigned to the domain name.
         """
         return pulumi.get(self, "cname")
 
@@ -3639,7 +3639,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the accelerated domain name was created.
+        (String) The time when the accelerated domain name was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -3647,7 +3647,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description.
+        (String) The description.
         """
         return pulumi.get(self, "description")
 
@@ -3663,7 +3663,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipa Domain.
+        (String) The ID of the Ipa Domain.
         """
         return pulumi.get(self, "id")
 
@@ -3671,7 +3671,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -3679,7 +3679,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter
     def scope(self) -> _builtins.str:
         """
-        The accelerated region.
+        (String) The accelerated region.
         """
         return pulumi.get(self, "scope")
 
@@ -3695,7 +3695,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> _builtins.str:
         """
-        Indicates whether the Security Socket Layer (SSL) certificate is enabled.
+        (String) Indicates whether the Security Socket Layer (SSL) certificate is enabled.
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -3703,7 +3703,7 @@ class GetIpaDomainsDomainResult(dict):
     @pulumi.getter(name="sslPub")
     def ssl_pub(self) -> _builtins.str:
         """
-        Indicates the public key of the certificate if the HTTPS protocol is enabled.
+        (String) Indicates the public key of the certificate if the HTTPS protocol is enabled.
         """
         return pulumi.get(self, "ssl_pub")
 
@@ -3725,11 +3725,11 @@ class GetIpaDomainsDomainSourceResult(dict):
                  type: _builtins.str,
                  weight: _builtins.int):
         """
-        :param _builtins.str content: The address of the origin server.
-        :param _builtins.int port: The custom port.
-        :param _builtins.str priority: The priority of the origin server if multiple origin servers are specified.
-        :param _builtins.str type: The type of the origin server.
-        :param _builtins.int weight: The weight of the origin server if multiple origin servers are specified.
+        :param _builtins.str content: (String) The address of the origin server.
+        :param _builtins.int port: (Int) The custom port.
+        :param _builtins.str priority: (String) The priority of the origin server if multiple origin servers are specified.
+        :param _builtins.str type: (String) The type of the origin server.
+        :param _builtins.int weight: (Int) The weight of the origin server if multiple origin servers are specified.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "port", port)
@@ -3741,7 +3741,7 @@ class GetIpaDomainsDomainSourceResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The address of the origin server.
+        (String) The address of the origin server.
         """
         return pulumi.get(self, "content")
 
@@ -3749,7 +3749,7 @@ class GetIpaDomainsDomainSourceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The custom port.
+        (Int) The custom port.
         """
         return pulumi.get(self, "port")
 
@@ -3757,7 +3757,7 @@ class GetIpaDomainsDomainSourceResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.str:
         """
-        The priority of the origin server if multiple origin servers are specified.
+        (String) The priority of the origin server if multiple origin servers are specified.
         """
         return pulumi.get(self, "priority")
 
@@ -3765,7 +3765,7 @@ class GetIpaDomainsDomainSourceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the origin server.
+        (String) The type of the origin server.
         """
         return pulumi.get(self, "type")
 
@@ -3773,7 +3773,7 @@ class GetIpaDomainsDomainSourceResult(dict):
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The weight of the origin server if multiple origin servers are specified.
+        (Int) The weight of the origin server if multiple origin servers are specified.
         """
         return pulumi.get(self, "weight")
 
@@ -3786,10 +3786,10 @@ class GetWafDomainsDomainResult(dict):
                  domain_name: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str client_ip_tag: The client ip tag.
+        :param _builtins.str client_ip_tag: (String) The client ip tag.
         :param Sequence['GetWafDomainsDomainDefenseSceneArgs'] defense_scenes: Protection policy type.
-        :param _builtins.str domain_name: The accelerated domain name.
-        :param _builtins.str id: The ID of the Waf Domain.
+        :param _builtins.str domain_name: (String) The accelerated domain name.
+        :param _builtins.str id: (String) The ID of the Waf Domain.
         """
         pulumi.set(__self__, "client_ip_tag", client_ip_tag)
         pulumi.set(__self__, "defense_scenes", defense_scenes)
@@ -3800,7 +3800,7 @@ class GetWafDomainsDomainResult(dict):
     @pulumi.getter(name="clientIpTag")
     def client_ip_tag(self) -> _builtins.str:
         """
-        The client ip tag.
+        (String) The client ip tag.
         """
         return pulumi.get(self, "client_ip_tag")
 
@@ -3816,7 +3816,7 @@ class GetWafDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The accelerated domain name.
+        (String) The accelerated domain name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -3824,7 +3824,7 @@ class GetWafDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Waf Domain.
+        (String) The ID of the Waf Domain.
         """
         return pulumi.get(self, "id")
 
@@ -3835,8 +3835,8 @@ class GetWafDomainsDomainDefenseSceneResult(dict):
                  defense_scene: _builtins.str,
                  policy_id: _builtins.str):
         """
-        :param _builtins.str defense_scene: The type of protection policy.
-        :param _builtins.str policy_id: The protection policy ID.
+        :param _builtins.str defense_scene: (String) The type of protection policy.
+        :param _builtins.str policy_id: (String) The protection policy ID.
         """
         pulumi.set(__self__, "defense_scene", defense_scene)
         pulumi.set(__self__, "policy_id", policy_id)
@@ -3845,7 +3845,7 @@ class GetWafDomainsDomainDefenseSceneResult(dict):
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> _builtins.str:
         """
-        The type of protection policy.
+        (String) The type of protection policy.
         """
         return pulumi.get(self, "defense_scene")
 
@@ -3853,7 +3853,7 @@ class GetWafDomainsDomainDefenseSceneResult(dict):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         """
-        The protection policy ID.
+        (String) The protection policy ID.
         """
         return pulumi.get(self, "policy_id")
 
@@ -3871,14 +3871,14 @@ class GetWafPoliciesPolicyResult(dict):
                  rule_count: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str dcdn_waf_policy_id: The first ID of the resource.
-        :param _builtins.str defense_scene: The type of protection policy.
-        :param _builtins.int domain_count: The number of domain names that use this protection policy.
-        :param _builtins.str gmt_modified: The time when the protection policy was modified.
-        :param _builtins.str id: The ID of the Waf Policy.
-        :param _builtins.str policy_name: The name of the protection policy.
-        :param _builtins.str policy_type: The type of the protection policy.
-        :param _builtins.str rule_count: The number of protection rules in this protection policy.
+        :param _builtins.str dcdn_waf_policy_id: (String) The first ID of the resource.
+        :param _builtins.str defense_scene: (String) The type of protection policy.
+        :param _builtins.int domain_count: (Int) The number of domain names that use this protection policy.
+        :param _builtins.str gmt_modified: (String) The time when the protection policy was modified.
+        :param _builtins.str id: (String) The ID of the Waf Policy.
+        :param _builtins.str policy_name: (String) The name of the protection policy.
+        :param _builtins.str policy_type: (String) The type of the protection policy.
+        :param _builtins.str rule_count: (String) The number of protection rules in this protection policy.
         :param _builtins.str status: The status of the resource. Valid values: `on`, `off`.
         """
         pulumi.set(__self__, "dcdn_waf_policy_id", dcdn_waf_policy_id)
@@ -3895,7 +3895,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="dcdnWafPolicyId")
     def dcdn_waf_policy_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "dcdn_waf_policy_id")
 
@@ -3903,7 +3903,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> _builtins.str:
         """
-        The type of protection policy.
+        (String) The type of protection policy.
         """
         return pulumi.get(self, "defense_scene")
 
@@ -3911,7 +3911,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="domainCount")
     def domain_count(self) -> _builtins.int:
         """
-        The number of domain names that use this protection policy.
+        (Int) The number of domain names that use this protection policy.
         """
         return pulumi.get(self, "domain_count")
 
@@ -3919,7 +3919,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        The time when the protection policy was modified.
+        (String) The time when the protection policy was modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -3927,7 +3927,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Waf Policy.
+        (String) The ID of the Waf Policy.
         """
         return pulumi.get(self, "id")
 
@@ -3935,7 +3935,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        The name of the protection policy.
+        (String) The name of the protection policy.
         """
         return pulumi.get(self, "policy_name")
 
@@ -3943,7 +3943,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> _builtins.str:
         """
-        The type of the protection policy.
+        (String) The type of the protection policy.
         """
         return pulumi.get(self, "policy_type")
 
@@ -3951,7 +3951,7 @@ class GetWafPoliciesPolicyResult(dict):
     @pulumi.getter(name="ruleCount")
     def rule_count(self) -> _builtins.str:
         """
-        The number of protection rules in this protection policy.
+        (String) The number of protection rules in this protection policy.
         """
         return pulumi.get(self, "rule_count")
 
@@ -3987,25 +3987,25 @@ class GetWafRulesWafRuleResult(dict):
                  waf_group_ids: _builtins.str,
                  waf_rule_id: _builtins.str):
         """
-        :param _builtins.str action: Specifies the action of the rule.
-        :param _builtins.str cc_status: Whether to turn on Frequency Control, on/off
-        :param _builtins.str cn_region_list: The blocked regions in the Chinese mainland, separated by commas (,).
+        :param _builtins.str action: (String) Specifies the action of the rule.
+        :param _builtins.str cc_status: (String) Whether to turn on Frequency Control, on/off
+        :param _builtins.str cn_region_list: (String) The blocked regions in the Chinese mainland, separated by commas (,).
         :param Sequence['GetWafRulesWafRuleConditionArgs'] conditions: The trigger condition of the rule.
-        :param _builtins.str defense_scene: The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
-        :param _builtins.str effect: The effective range of the frequency control blacklist.
-        :param _builtins.str gmt_modified: Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
-        :param _builtins.str id: The ID of the Waf Rule.
-        :param _builtins.str other_region_list: The effective range of the frequency control blacklist.
-        :param _builtins.str policy_id: The protection policy ID.
+        :param _builtins.str defense_scene: (String) The type of protection policy. The following scenarios are supported:-`waf_group`:Web basic protection-`custom_acl`: Custom protection policy-whitelist: whitelist
+        :param _builtins.str effect: (String) The effective range of the frequency control blacklist.
+        :param _builtins.str gmt_modified: (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        :param _builtins.str id: (String) The ID of the Waf Rule.
+        :param _builtins.str other_region_list: (String) The effective range of the frequency control blacklist.
+        :param _builtins.str policy_id: (String) The protection policy ID.
         :param Sequence['GetWafRulesWafRuleRateLimitArgs'] rate_limits: The rules of rate limiting.
-        :param Sequence[_builtins.str] regular_rules: The regular expression.
-        :param Sequence[_builtins.str] regular_types: The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
-        :param Sequence[_builtins.str] remote_addrs: Filter by IP address.
-        :param _builtins.str rule_name: The name of the protection rule.
-        :param Sequence[_builtins.str] scenes: List of protection scenarios
+        :param Sequence[_builtins.str] regular_rules: (List) The regular expression.
+        :param Sequence[_builtins.str] regular_types: (List) The type of the regular expression. If the value of the tags field contains `waf_group`, you can specify this field.
+        :param Sequence[_builtins.str] remote_addrs: (List) Filter by IP address.
+        :param _builtins.str rule_name: (String) The name of the protection rule.
+        :param Sequence[_builtins.str] scenes: (List) List of protection scenarios
         :param _builtins.str status: The information about the HTTP status code.
-        :param _builtins.str waf_group_ids: The id of the waf rule group.
-        :param _builtins.str waf_rule_id: The first ID of the resource
+        :param _builtins.str waf_group_ids: (String) The id of the waf rule group.
+        :param _builtins.str waf_rule_id: (String) The first ID of the resource
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "cc_status", cc_status)
@@ -4031,7 +4031,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter
     def action(self) -> _builtins.str:
         """
-        Specifies the action of the rule.
+        (String) Specifies the action of the rule.
         """
         return pulumi.get(self, "action")
 
@@ -4039,7 +4039,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="ccStatus")
     def cc_status(self) -> _builtins.str:
         """
-        Whether to turn on Frequency Control, on/off
+        (String) Whether to turn on Frequency Control, on/off
         """
         return pulumi.get(self, "cc_status")
 
@@ -4047,7 +4047,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="cnRegionList")
     def cn_region_list(self) -> _builtins.str:
         """
-        The blocked regions in the Chinese mainland, separated by commas (,).
+        (String) The blocked regions in the Chinese mainland, separated by commas (,).
         """
         return pulumi.get(self, "cn_region_list")
 
@@ -4063,7 +4063,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> _builtins.str:
         """
-        The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+        (String) The type of protection policy. The following scenarios are supported:-`waf_group`:Web basic protection-`custom_acl`: Custom protection policy-whitelist: whitelist
         """
         return pulumi.get(self, "defense_scene")
 
@@ -4071,7 +4071,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter
     def effect(self) -> _builtins.str:
         """
-        The effective range of the frequency control blacklist.
+        (String) The effective range of the frequency control blacklist.
         """
         return pulumi.get(self, "effect")
 
@@ -4079,7 +4079,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+        (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -4087,7 +4087,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Waf Rule.
+        (String) The ID of the Waf Rule.
         """
         return pulumi.get(self, "id")
 
@@ -4095,7 +4095,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="otherRegionList")
     def other_region_list(self) -> _builtins.str:
         """
-        The effective range of the frequency control blacklist.
+        (String) The effective range of the frequency control blacklist.
         """
         return pulumi.get(self, "other_region_list")
 
@@ -4103,7 +4103,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         """
-        The protection policy ID.
+        (String) The protection policy ID.
         """
         return pulumi.get(self, "policy_id")
 
@@ -4119,7 +4119,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="regularRules")
     def regular_rules(self) -> Sequence[_builtins.str]:
         """
-        The regular expression.
+        (List) The regular expression.
         """
         return pulumi.get(self, "regular_rules")
 
@@ -4127,7 +4127,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="regularTypes")
     def regular_types(self) -> Sequence[_builtins.str]:
         """
-        The type of the regular expression. If the value of the tags field contains waf_group, you can specify this field.
+        (List) The type of the regular expression. If the value of the tags field contains `waf_group`, you can specify this field.
         """
         return pulumi.get(self, "regular_types")
 
@@ -4135,7 +4135,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="remoteAddrs")
     def remote_addrs(self) -> Sequence[_builtins.str]:
         """
-        Filter by IP address.
+        (List) Filter by IP address.
         """
         return pulumi.get(self, "remote_addrs")
 
@@ -4143,7 +4143,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> _builtins.str:
         """
-        The name of the protection rule.
+        (String) The name of the protection rule.
         """
         return pulumi.get(self, "rule_name")
 
@@ -4151,7 +4151,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter
     def scenes(self) -> Sequence[_builtins.str]:
         """
-        List of protection scenarios
+        (List) List of protection scenarios
         """
         return pulumi.get(self, "scenes")
 
@@ -4167,7 +4167,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="wafGroupIds")
     def waf_group_ids(self) -> _builtins.str:
         """
-        The id of the waf rule group.
+        (String) The id of the waf rule group.
         """
         return pulumi.get(self, "waf_group_ids")
 
@@ -4175,7 +4175,7 @@ class GetWafRulesWafRuleResult(dict):
     @pulumi.getter(name="wafRuleId")
     def waf_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "waf_rule_id")
 
@@ -4188,10 +4188,10 @@ class GetWafRulesWafRuleConditionResult(dict):
                  sub_key: _builtins.str,
                  values: _builtins.str):
         """
-        :param _builtins.str key: The match field.
-        :param _builtins.str op_value: The logical symbol.
-        :param _builtins.str sub_key: The subfield of the target field.
-        :param _builtins.str values: The match content. Separate multiple values with commas (,).
+        :param _builtins.str key: (String) The match field.
+        :param _builtins.str op_value: (String) The logical symbol.
+        :param _builtins.str sub_key: (String) The subfield of the target field.
+        :param _builtins.str values: (String) The match content. Separate multiple values with commas (,).
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "op_value", op_value)
@@ -4202,7 +4202,7 @@ class GetWafRulesWafRuleConditionResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The match field.
+        (String) The match field.
         """
         return pulumi.get(self, "key")
 
@@ -4210,7 +4210,7 @@ class GetWafRulesWafRuleConditionResult(dict):
     @pulumi.getter(name="opValue")
     def op_value(self) -> _builtins.str:
         """
-        The logical symbol.
+        (String) The logical symbol.
         """
         return pulumi.get(self, "op_value")
 
@@ -4218,7 +4218,7 @@ class GetWafRulesWafRuleConditionResult(dict):
     @pulumi.getter(name="subKey")
     def sub_key(self) -> _builtins.str:
         """
-        The subfield of the target field.
+        (String) The subfield of the target field.
         """
         return pulumi.get(self, "sub_key")
 
@@ -4226,7 +4226,7 @@ class GetWafRulesWafRuleConditionResult(dict):
     @pulumi.getter
     def values(self) -> _builtins.str:
         """
-        The match content. Separate multiple values with commas (,).
+        (String) The match content. Separate multiple values with commas (,).
         """
         return pulumi.get(self, "values")
 
@@ -4241,12 +4241,12 @@ class GetWafRulesWafRuleRateLimitResult(dict):
                  threshold: _builtins.int,
                  ttl: _builtins.int):
         """
-        :param _builtins.int interval: The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+        :param _builtins.int interval: (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
         :param Sequence['GetWafRulesWafRuleRateLimitStatusArgs'] statuses: The information about the HTTP status code.
-        :param _builtins.str sub_key: The subfield of the target field.
-        :param _builtins.str target: The statistical field for frequency control.
-        :param _builtins.int threshold: The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
-        :param _builtins.int ttl: The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        :param _builtins.str sub_key: (String) The subfield of the target field.
+        :param _builtins.str target: (String) The statistical field for frequency control.
+        :param _builtins.int threshold: (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
+        :param _builtins.int ttl: (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         """
         pulumi.set(__self__, "interval", interval)
         pulumi.set(__self__, "statuses", statuses)
@@ -4259,7 +4259,7 @@ class GetWafRulesWafRuleRateLimitResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.int:
         """
-        The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+        (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
         """
         return pulumi.get(self, "interval")
 
@@ -4275,7 +4275,7 @@ class GetWafRulesWafRuleRateLimitResult(dict):
     @pulumi.getter(name="subKey")
     def sub_key(self) -> _builtins.str:
         """
-        The subfield of the target field.
+        (String) The subfield of the target field.
         """
         return pulumi.get(self, "sub_key")
 
@@ -4283,7 +4283,7 @@ class GetWafRulesWafRuleRateLimitResult(dict):
     @pulumi.getter
     def target(self) -> _builtins.str:
         """
-        The statistical field for frequency control.
+        (String) The statistical field for frequency control.
         """
         return pulumi.get(self, "target")
 
@@ -4291,7 +4291,7 @@ class GetWafRulesWafRuleRateLimitResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.int:
         """
-        The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+        (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
         """
         return pulumi.get(self, "threshold")
 
@@ -4299,7 +4299,7 @@ class GetWafRulesWafRuleRateLimitResult(dict):
     @pulumi.getter
     def ttl(self) -> _builtins.int:
         """
-        The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+        (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
         """
         return pulumi.get(self, "ttl")
 
@@ -4311,9 +4311,9 @@ class GetWafRulesWafRuleRateLimitStatusResult(dict):
                  count: _builtins.int,
                  ratio: _builtins.int):
         """
-        :param _builtins.str code: The HTTP status code returned.
-        :param _builtins.int count: The number of times that the HTTP status code that was returned.
-        :param _builtins.int ratio: The percentage of HTTP status codes.
+        :param _builtins.str code: (String) The HTTP status code returned.
+        :param _builtins.int count: (Int) The number of times that the HTTP status code that was returned.
+        :param _builtins.int ratio: (Int) The percentage of HTTP status codes.
         """
         pulumi.set(__self__, "code", code)
         pulumi.set(__self__, "count", count)
@@ -4323,7 +4323,7 @@ class GetWafRulesWafRuleRateLimitStatusResult(dict):
     @pulumi.getter
     def code(self) -> _builtins.str:
         """
-        The HTTP status code returned.
+        (String) The HTTP status code returned.
         """
         return pulumi.get(self, "code")
 
@@ -4331,7 +4331,7 @@ class GetWafRulesWafRuleRateLimitStatusResult(dict):
     @pulumi.getter
     def count(self) -> _builtins.int:
         """
-        The number of times that the HTTP status code that was returned.
+        (Int) The number of times that the HTTP status code that was returned.
         """
         return pulumi.get(self, "count")
 
@@ -4339,7 +4339,7 @@ class GetWafRulesWafRuleRateLimitStatusResult(dict):
     @pulumi.getter
     def ratio(self) -> _builtins.int:
         """
-        The percentage of HTTP status codes.
+        (Int) The percentage of HTTP status codes.
         """
         return pulumi.get(self, "ratio")
 

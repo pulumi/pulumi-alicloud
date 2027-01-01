@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetRegistryEnterpriseNamespacesNamespace {
     /**
-     * @return Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+     * @return (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
      * 
      */
     private Boolean autoCreate;
     /**
-     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * @return (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
      * 
      */
     private String defaultVisibility;
     /**
-     * @return ID of Container Registry Enterprise Edition namespace. It formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, it is a namespace uuid.
+     * @return (String) ID of Container Registry Enterprise Edition namespace. It formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, it is a namespace uuid.
      * 
      */
     private String id;
@@ -32,38 +32,38 @@ public final class GetRegistryEnterpriseNamespacesNamespace {
      */
     private String instanceId;
     /**
-     * @return Name of Container Registry Enterprise Edition namespace.
+     * @return (String) Name of Container Registry Enterprise Edition namespace.
      * 
      */
     private String name;
     /**
-     * @return Container Registry Enterprise Edition namespace id. It is a uuid.
+     * @return (String) Container Registry Enterprise Edition namespace id. It is a uuid.
      * 
      */
     private String namespaceId;
     /**
-     * @return Name of Container Registry Enterprise Edition namespace.
+     * @return (String) Name of Container Registry Enterprise Edition namespace.
      * 
      */
     private String namespaceName;
 
     private GetRegistryEnterpriseNamespacesNamespace() {}
     /**
-     * @return Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+     * @return (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
      * 
      */
     public Boolean autoCreate() {
         return this.autoCreate;
     }
     /**
-     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * @return (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
      * 
      */
     public String defaultVisibility() {
         return this.defaultVisibility;
     }
     /**
-     * @return ID of Container Registry Enterprise Edition namespace. It formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, it is a namespace uuid.
+     * @return (String) ID of Container Registry Enterprise Edition namespace. It formats as `&lt;instance_id&gt;:&lt;namespace_name&gt;`. Before 1.161.0, it is a namespace uuid.
      * 
      */
     public String id() {
@@ -77,21 +77,21 @@ public final class GetRegistryEnterpriseNamespacesNamespace {
         return this.instanceId;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition namespace.
+     * @return (String) Name of Container Registry Enterprise Edition namespace.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Container Registry Enterprise Edition namespace id. It is a uuid.
+     * @return (String) Container Registry Enterprise Edition namespace id. It is a uuid.
      * 
      */
     public String namespaceId() {
         return this.namespaceId;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition namespace.
+     * @return (String) Name of Container Registry Enterprise Edition namespace.
      * 
      */
     public String namespaceName() {

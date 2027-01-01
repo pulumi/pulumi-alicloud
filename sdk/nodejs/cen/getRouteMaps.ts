@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Route Maps available to the user.
  *
- * > **NOTE:** Available in v1.87.0+.
+ * > **NOTE:** Available since v1.87.0+.
  *
  * ## Example Usage
  *
@@ -17,15 +17,28 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const _this = alicloud.cen.getRouteMaps({
- *     cenId: "cen-ihdlgo87ai********",
- *     ids: ["cen-ihdlgo87ai:cenrmap-bnh97kb3mn********"],
+ * const config = new pulumi.Config();
+ * const childRegion = config.get("childRegion") || "cn-hangzhou";
+ * const example = new alicloud.cen.Instance("example", {cenInstanceName: "tf_example"});
+ * const exampleTransitRouter = new alicloud.cen.TransitRouter("example", {cenId: example.id});
+ * const exampleRouteMap = new alicloud.cen.RouteMap("example", {
+ *     cenId: example.id,
+ *     cenRegionId: exampleTransitRouter.regionId,
+ *     mapResult: "Permit",
+ *     priority: 3,
+ *     transmitDirection: "RegionIn",
+ *     description: "datasource_test",
+ *     destinationRegionIds: [childRegion],
+ * });
+ * const _this = alicloud.cen.getRouteMapsOutput({
+ *     cenId: example.id,
+ *     ids: [exampleRouteMap.id],
  *     descriptionRegex: "datasource_test",
- *     cenRegionId: "cn-hangzhou",
+ *     cenRegionId: childRegion,
  *     transmitDirection: "RegionIn",
  *     status: "Active",
  * });
- * export const firstCenRouteMapId = _this.then(_this => _this.maps?.[0]?.routeMapId);
+ * export const firstCenRouteMapId = _this.apply(_this => _this.maps?.[0]?.routeMapId);
  * ```
  */
 export function getRouteMaps(args: GetRouteMapsArgs, opts?: pulumi.InvokeOptions): Promise<GetRouteMapsResult> {
@@ -66,11 +79,11 @@ export interface GetRouteMapsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the route map, including `Creating`, `Active` and `Deleting`.
+     * The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      */
     status?: string;
     /**
-     * The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+     * The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
      */
     transmitDirection?: string;
 }
@@ -80,11 +93,11 @@ export interface GetRouteMapsArgs {
  */
 export interface GetRouteMapsResult {
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId: string;
     /**
-     * The ID of the region to which the CEN instance belongs.
+     * (String) The ID of the region to which the CEN instance belongs.
      */
     readonly cenRegionId?: string;
     readonly descriptionRegex?: string;
@@ -93,27 +106,27 @@ export interface GetRouteMapsResult {
      */
     readonly id: string;
     /**
-     * A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `routeMapId`.
+     * (List) A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `routeMapId`.
      */
     readonly ids: string[];
     /**
-     * A list of CEN instances. Each element contains the following attributes:
+     * A list of CEN instances.
      */
     readonly maps: outputs.cen.GetRouteMapsMap[];
     readonly outputFile?: string;
     /**
-     * The status of the route map.
+     * (String) The status of the route map.
      */
     readonly status?: string;
     /**
-     * The direction in which the route map is applied.
+     * (String) The direction in which the route map is applied.
      */
     readonly transmitDirection?: string;
 }
 /**
  * This data source provides CEN Route Maps available to the user.
  *
- * > **NOTE:** Available in v1.87.0+.
+ * > **NOTE:** Available since v1.87.0+.
  *
  * ## Example Usage
  *
@@ -121,15 +134,28 @@ export interface GetRouteMapsResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const _this = alicloud.cen.getRouteMaps({
- *     cenId: "cen-ihdlgo87ai********",
- *     ids: ["cen-ihdlgo87ai:cenrmap-bnh97kb3mn********"],
+ * const config = new pulumi.Config();
+ * const childRegion = config.get("childRegion") || "cn-hangzhou";
+ * const example = new alicloud.cen.Instance("example", {cenInstanceName: "tf_example"});
+ * const exampleTransitRouter = new alicloud.cen.TransitRouter("example", {cenId: example.id});
+ * const exampleRouteMap = new alicloud.cen.RouteMap("example", {
+ *     cenId: example.id,
+ *     cenRegionId: exampleTransitRouter.regionId,
+ *     mapResult: "Permit",
+ *     priority: 3,
+ *     transmitDirection: "RegionIn",
+ *     description: "datasource_test",
+ *     destinationRegionIds: [childRegion],
+ * });
+ * const _this = alicloud.cen.getRouteMapsOutput({
+ *     cenId: example.id,
+ *     ids: [exampleRouteMap.id],
  *     descriptionRegex: "datasource_test",
- *     cenRegionId: "cn-hangzhou",
+ *     cenRegionId: childRegion,
  *     transmitDirection: "RegionIn",
  *     status: "Active",
  * });
- * export const firstCenRouteMapId = _this.then(_this => _this.maps?.[0]?.routeMapId);
+ * export const firstCenRouteMapId = _this.apply(_this => _this.maps?.[0]?.routeMapId);
  * ```
  */
 export function getRouteMapsOutput(args: GetRouteMapsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetRouteMapsResult> {
@@ -170,11 +196,11 @@ export interface GetRouteMapsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the route map, including `Creating`, `Active` and `Deleting`.
+     * The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+     * The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
      */
     transmitDirection?: pulumi.Input<string | undefined>;
 }

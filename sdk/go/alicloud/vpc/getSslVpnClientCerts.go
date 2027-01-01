@@ -13,6 +13,8 @@ import (
 
 // The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
 //
+// > **NOTE:** Available since v1.39.0+.
+//
 // ## Example Usage
 //
 // ```go
@@ -67,17 +69,17 @@ type GetSslVpnClientCertsArgs struct {
 
 // A collection of values returned by getSslVpnClientCerts.
 type GetSslVpnClientCertsResult struct {
-	// A list of SSL-VPN client certificates. Each element contains the following attributes:
+	// A list of SSL-VPN client certificates.
 	Certs []GetSslVpnClientCertsCert `pulumi:"certs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of SSL-VPN client cert IDs.
+	// (List) A list of SSL-VPN client cert IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of SSL-VPN client cert names.
+	// (List) A list of SSL-VPN client cert names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ID of the SSL-VPN Server.
+	// (String) ID of the SSL-VPN Server.
 	SslVpnServerId *string `pulumi:"sslVpnServerId"`
 }
 
@@ -117,7 +119,7 @@ func (o GetSslVpnClientCertsResultOutput) ToGetSslVpnClientCertsResultOutputWith
 	return o
 }
 
-// A list of SSL-VPN client certificates. Each element contains the following attributes:
+// A list of SSL-VPN client certificates.
 func (o GetSslVpnClientCertsResultOutput) Certs() GetSslVpnClientCertsCertArrayOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) []GetSslVpnClientCertsCert { return v.Certs }).(GetSslVpnClientCertsCertArrayOutput)
 }
@@ -127,7 +129,7 @@ func (o GetSslVpnClientCertsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of SSL-VPN client cert IDs.
+// (List) A list of SSL-VPN client cert IDs.
 func (o GetSslVpnClientCertsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -136,7 +138,7 @@ func (o GetSslVpnClientCertsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of SSL-VPN client cert names.
+// (List) A list of SSL-VPN client cert names.
 func (o GetSslVpnClientCertsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -145,7 +147,7 @@ func (o GetSslVpnClientCertsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the SSL-VPN Server.
+// (String) ID of the SSL-VPN Server.
 func (o GetSslVpnClientCertsResultOutput) SslVpnServerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsResult) *string { return v.SslVpnServerId }).(pulumi.StringPtrOutput)
 }

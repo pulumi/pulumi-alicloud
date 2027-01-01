@@ -13,11 +13,29 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
     [OutputType]
     public sealed class GetStorageBundlesBundleResult
     {
+        /// <summary>
+        /// (String) Storage Bundle created time.
+        /// </summary>
         public readonly string CreateTime;
+        /// <summary>
+        /// (String) Storage Bundle description.
+        /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// (String) The ID of the Storage Bundle.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) Storage Bundle location.
+        /// </summary>
         public readonly string Location;
+        /// <summary>
+        /// (String) The ID of the Storage Bundle.
+        /// </summary>
         public readonly string StorageBundleId;
+        /// <summary>
+        /// (String) The name of the Storage Bundle.
+        /// </summary>
         public readonly string StorageBundleName;
 
         [OutputConstructor]

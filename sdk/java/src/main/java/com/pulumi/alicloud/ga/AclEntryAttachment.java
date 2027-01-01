@@ -109,28 +109,28 @@ public class AclEntryAttachment extends com.pulumi.resources.CustomResource {
         return this.entry;
     }
     /**
-     * The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     @Export(name="entryDescription", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> entryDescription;
 
     /**
-     * @return The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * @return The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     public Output<Optional<String>> entryDescription() {
         return Codegen.optional(this.entryDescription);
     }
     /**
-     * The status of the Acl Entry Attachment.
+     * (String) The status of the Acl Entry Attachment.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Acl Entry Attachment.
+     * @return (String) The status of the Acl Entry Attachment.
      * 
      */
     public Output<String> status() {

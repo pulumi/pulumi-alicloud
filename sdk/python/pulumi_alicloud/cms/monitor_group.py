@@ -27,7 +27,7 @@ class MonitorGroupArgs:
         """
         The set of arguments for constructing a MonitorGroup resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: The alert group to which alert notifications will be sent.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         :param pulumi.Input[_builtins.str] monitor_group_name: The name of the application group.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group.
@@ -48,7 +48,7 @@ class MonitorGroupArgs:
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The alert group to which alert notifications will be sent.
+        A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -116,7 +116,7 @@ class _MonitorGroupState:
         """
         Input properties used for looking up and filtering MonitorGroup resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: The alert group to which alert notifications will be sent.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         :param pulumi.Input[_builtins.str] monitor_group_name: The name of the application group.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group.
@@ -137,7 +137,7 @@ class _MonitorGroupState:
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The alert group to which alert notifications will be sent.
+        A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -220,12 +220,18 @@ class MonitorGroup(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_random as random
 
-        example = alicloud.cms.MonitorGroup("example", monitor_group_name="tf-example-accmonitorgroup")
-        default2 = alicloud.cms.MonitorGroup("default2",
-            contact_groups=["your_contact_groups"],
-            resource_group_id="your_resource_group_id",
-            resource_group_name="resource_group_name",
+        example = random.Id("example", byte_length=4)
+        example_monitor_group = alicloud.cms.MonitorGroup("example", monitor_group_name=f"tf-example-monitor-{example['hex']}")
+        example_resource_group = alicloud.resourcemanager.ResourceGroup("example",
+            resource_group_name=f"tf-example-cms-{example['hex']}",
+            display_name=f"CMS example {example['hex']}")
+        example_alarm_contact_group = alicloud.cms.AlarmContactGroup("example", alarm_contact_group_name=f"tf-example-cms-{example['hex']}")
+        resource_group = alicloud.cms.MonitorGroup("resource_group",
+            contact_groups=[example_alarm_contact_group.id],
+            resource_group_id=example_resource_group.id,
+            resource_group_name=example_resource_group.resource_group_name,
             tags={
                 "Created": "TF",
                 "For": "Acceptance-example",
@@ -245,7 +251,7 @@ class MonitorGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: The alert group to which alert notifications will be sent.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         :param pulumi.Input[_builtins.str] monitor_group_name: The name of the application group.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group.
@@ -271,12 +277,18 @@ class MonitorGroup(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
+        import pulumi_random as random
 
-        example = alicloud.cms.MonitorGroup("example", monitor_group_name="tf-example-accmonitorgroup")
-        default2 = alicloud.cms.MonitorGroup("default2",
-            contact_groups=["your_contact_groups"],
-            resource_group_id="your_resource_group_id",
-            resource_group_name="resource_group_name",
+        example = random.Id("example", byte_length=4)
+        example_monitor_group = alicloud.cms.MonitorGroup("example", monitor_group_name=f"tf-example-monitor-{example['hex']}")
+        example_resource_group = alicloud.resourcemanager.ResourceGroup("example",
+            resource_group_name=f"tf-example-cms-{example['hex']}",
+            display_name=f"CMS example {example['hex']}")
+        example_alarm_contact_group = alicloud.cms.AlarmContactGroup("example", alarm_contact_group_name=f"tf-example-cms-{example['hex']}")
+        resource_group = alicloud.cms.MonitorGroup("resource_group",
+            contact_groups=[example_alarm_contact_group.id],
+            resource_group_id=example_resource_group.id,
+            resource_group_name=example_resource_group.resource_group_name,
             tags={
                 "Created": "TF",
                 "For": "Acceptance-example",
@@ -350,7 +362,7 @@ class MonitorGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: The alert group to which alert notifications will be sent.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_groups: A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         :param pulumi.Input[_builtins.str] monitor_group_name: The name of the application group.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group.
@@ -387,7 +399,7 @@ class MonitorGroup(pulumi.CustomResource):
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The alert group to which alert notifications will be sent.
+        A list of alarm contact group names. Required when `resource_group_id` is set. Use a list even for one group, for example `contact_groups = [alicloud_cms_alarm_contact_group.default.id]`. On `cms.GroupMetricRule`, the argument with the same name takes a string.
         """
         return pulumi.get(self, "contact_groups")
 

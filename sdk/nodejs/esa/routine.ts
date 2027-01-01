@@ -88,7 +88,7 @@ export class Routine extends pulumi.CustomResource {
      */
     declare public readonly codeDescription: pulumi.Output<string | undefined>;
     /**
-     * The time when the routine was created.
+     * (String) The time when the routine was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -100,7 +100,11 @@ export class Routine extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The most recent committed code version of the routine.
+     * Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     */
+    declare public readonly hasAssets: pulumi.Output<boolean>;
+    /**
+     * (String) The most recent committed code version of the routine.
      */
     declare public /*out*/ readonly latestCodeVersion: pulumi.Output<string>;
     /**
@@ -126,6 +130,7 @@ export class Routine extends pulumi.CustomResource {
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["deployEnv"] = state?.deployEnv;
             resourceInputs["description"] = state?.description;
+            resourceInputs["hasAssets"] = state?.hasAssets;
             resourceInputs["latestCodeVersion"] = state?.latestCodeVersion;
             resourceInputs["name"] = state?.name;
         } else {
@@ -134,6 +139,7 @@ export class Routine extends pulumi.CustomResource {
             resourceInputs["codeDescription"] = args?.codeDescription;
             resourceInputs["deployEnv"] = args?.deployEnv;
             resourceInputs["description"] = args?.description;
+            resourceInputs["hasAssets"] = args?.hasAssets;
             resourceInputs["name"] = args?.name;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["latestCodeVersion"] = undefined /*out*/;
@@ -156,7 +162,7 @@ export interface RoutineState {
      */
     codeDescription?: pulumi.Input<string | undefined>;
     /**
-     * The time when the routine was created.
+     * (String) The time when the routine was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -168,7 +174,11 @@ export interface RoutineState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The most recent committed code version of the routine.
+     * Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     */
+    hasAssets?: pulumi.Input<boolean | undefined>;
+    /**
+     * (String) The most recent committed code version of the routine.
      */
     latestCodeVersion?: pulumi.Input<string | undefined>;
     /**
@@ -197,6 +207,10 @@ export interface RoutineArgs {
      * The description of the routine.
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether the routine contains Assets files. If not set, the value returned by the service is used. Changing this property forces a new resource to be created.
+     */
+    hasAssets?: pulumi.Input<boolean | undefined>;
     /**
      * Routine Name, which must be unique in the same account.
      */

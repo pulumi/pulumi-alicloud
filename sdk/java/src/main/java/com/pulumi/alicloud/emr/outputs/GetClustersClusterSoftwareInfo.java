@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterSoftwareInfo {
     /**
-     * @return Cluster type:
+     * @return (String) Cluster type.
      * 
      */
     private String clusterType;
     /**
-     * @return E-MapReduce version number.
+     * @return (String) E-MapReduce version number.
      * 
      */
     private String emrVer;
@@ -30,14 +30,14 @@ public final class GetClustersClusterSoftwareInfo {
 
     private GetClustersClusterSoftwareInfo() {}
     /**
-     * @return Cluster type:
+     * @return (String) Cluster type.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return E-MapReduce version number.
+     * @return (String) E-MapReduce version number.
      * 
      */
     public String emrVer() {

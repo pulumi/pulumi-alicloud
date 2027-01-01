@@ -92,16 +92,25 @@ class GetBaseInstancesResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
+        """
+        (String) OceanBase cluster ID.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> Optional[_builtins.str]:
+        """
+        (String) OceanBase cluster name.
+        """
         return pulumi.get(self, "instance_name")
 
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetBaseInstancesInstanceResult']:
+        """
+        A list of Ocean Base Instances.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -112,6 +121,9 @@ class GetBaseInstancesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Instance names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -132,6 +144,9 @@ class GetBaseInstancesResult:
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the enterprise resource group to which the instance resides.
+        """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
@@ -142,6 +157,9 @@ class GetBaseInstancesResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource.
+        """
         return pulumi.get(self, "status")
 
 
@@ -182,7 +200,7 @@ def get_base_instances(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.203.0+.
+    > **NOTE:** Available since v1.203.0+.
 
     ## Example Usage
 
@@ -199,6 +217,7 @@ def get_base_instances(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
     :param _builtins.str instance_id: OceanBase cluster ID.
     :param _builtins.str instance_name: OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
@@ -206,7 +225,7 @@ def get_base_instances(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the enterprise resource group to which the instance resides.
     :param _builtins.str search_key: The filter keyword for the query list.
-    :param _builtins.str status: The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+    :param _builtins.str status: The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -253,7 +272,7 @@ def get_base_instances_output(enable_details: pulumi.Input[Optional[_builtins.bo
     """
     This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.203.0+.
+    > **NOTE:** Available since v1.203.0+.
 
     ## Example Usage
 
@@ -270,6 +289,7 @@ def get_base_instances_output(enable_details: pulumi.Input[Optional[_builtins.bo
     ```
 
 
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
     :param _builtins.str instance_id: OceanBase cluster ID.
     :param _builtins.str instance_name: OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
@@ -277,7 +297,7 @@ def get_base_instances_output(enable_details: pulumi.Input[Optional[_builtins.bo
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The ID of the enterprise resource group to which the instance resides.
     :param _builtins.str search_key: The filter keyword for the query list.
-    :param _builtins.str status: The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+    :param _builtins.str status: The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

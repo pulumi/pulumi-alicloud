@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
     public sealed class GetPluginsPluginResult
     {
         /// <summary>
-        /// The CreateTime of the resource.
+        /// (String) The CreateTime of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the plug-in, which cannot exceed 200 characters.
+        /// (String) The description of the plug-in, which cannot exceed 200 characters.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Plugin.
+        /// (String) The ID of the Plugin.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ModifiedTime of the resource.
+        /// (String) The ModifiedTime of the resource.
         /// </summary>
         public readonly string ModifiedTime;
         /// <summary>
-        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        /// (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
         /// </summary>
         public readonly string PluginData;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string PluginId;
         /// <summary>
-        /// The name of the plug-in that you want to create.
+        /// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
         /// </summary>
         public readonly string PluginName;
         /// <summary>
-        /// The type of the plug-in.
+        /// The type of the plug-in. Valid values: `backendSignature`, `Caching`, `Cors`, `ipControl`, `jwtAuth`, `trafficControl`.
         /// </summary>
         public readonly string PluginType;
         /// <summary>
-        /// The tag of the resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
 

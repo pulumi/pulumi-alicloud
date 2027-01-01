@@ -56,7 +56,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Instance IDs.
+        (List) A list of Instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -69,7 +69,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of Instance Entries. Each element contains the following attributes:
+        A list of Instance Entries.
         """
         return pulumi.get(self, "instances")
 

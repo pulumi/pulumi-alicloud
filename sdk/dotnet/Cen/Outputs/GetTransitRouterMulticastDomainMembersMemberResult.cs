@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterMulticastDomainMembersMemberResult
     {
         /// <summary>
-        /// The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+        /// (String) The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
         /// </summary>
         public readonly string GroupIpAddress;
         /// <summary>
-        /// The `Key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;network_interface_id&gt;`.
+        /// (String) The `Key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;network_interface_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string NetworkInterfaceId;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
         /// <summary>
-        /// The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
+        /// (String) The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
         /// </summary>
         public readonly string VpcId;
 

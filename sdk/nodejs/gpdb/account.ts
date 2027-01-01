@@ -126,7 +126,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly accountPasswordWo: pulumi.Output<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      */
     declare public readonly accountPasswordWoVersion: pulumi.Output<number | undefined>;
     /**
@@ -149,7 +149,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -222,7 +222,7 @@ export interface AccountState {
      */
     accountPasswordWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      */
     accountPasswordWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -245,7 +245,7 @@ export interface AccountState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -272,7 +272,7 @@ export interface AccountArgs {
      */
     accountPasswordWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
      */
     accountPasswordWoVersion?: pulumi.Input<number | undefined>;
     /**

@@ -83,20 +83,20 @@ export interface GetStoresResult {
     readonly ids: string[];
     readonly kvcsIds?: string;
     /**
-     * The name of the instance.
+     * (String) The name of the instance.
      */
     readonly name?: string;
     readonly outputFile?: string;
     /**
-     * The status of the instance. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * (String) The status of the instance.
      */
     readonly status?: string;
     /**
-     * A list of Kv Cache Store entries. Each element contains the following attributes:
+     * A list of Kv Cache Store entries.
      */
     readonly stores: outputs.kvcachestorekvcache.GetStoresStore[];
     /**
-     * The zone ID of the instance.
+     * (String) The zone ID of the instance.
      */
     readonly zoneId?: string;
 }

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectsProjectIpWhiteList {
     /**
-     * @return Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.&gt; **NOTE:** If you only configure a classic network IP address whitelist, access to the classic network is restricted and all access to the VPC is prohibited.
+     * @return (String) Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.-&gt;
      * 
      */
     private String ipList;
     /**
-     * @return Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.&gt; **NOTE:** If you only configure a VPC network IP address whitelist, access to the VPC network is restricted and access to the classic network is prohibited.
+     * @return (String) Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.-&gt;
      * 
      */
     private String vpcIpList;
 
     private GetProjectsProjectIpWhiteList() {}
     /**
-     * @return Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.&gt; **NOTE:** If you only configure a classic network IP address whitelist, access to the classic network is restricted and all access to the VPC is prohibited.
+     * @return (String) Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.-&gt;
      * 
      */
     public String ipList() {
         return this.ipList;
     }
     /**
-     * @return Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.&gt; **NOTE:** If you only configure a VPC network IP address whitelist, access to the VPC network is restricted and access to the classic network is prohibited.
+     * @return (String) Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.-&gt;
      * 
      */
     public String vpcIpList() {

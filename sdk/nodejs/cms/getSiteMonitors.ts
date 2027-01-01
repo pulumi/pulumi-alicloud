@@ -85,7 +85,15 @@ export interface GetSiteMonitorsArgs {
      */
     taskId?: string;
     /**
-     * Task Type.
+     * The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      */
     taskType?: string;
 }
@@ -99,20 +107,20 @@ export interface GetSiteMonitorsResult {
      */
     readonly id: string;
     /**
-     * A list of Site Monitor IDs.
+     * (List) A list of Site Monitor IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Site Monitor Entries. Each element contains the following attributes:
+     * A list of Site Monitor Entries.
      */
     readonly monitors: outputs.cms.GetSiteMonitorsMonitor[];
     readonly outputFile?: string;
     /**
-     * Task Id.
+     * (String) Task Id.
      */
     readonly taskId?: string;
     /**
-     * Task Type.
+     * (String) Task Type.
      */
     readonly taskType?: string;
 }
@@ -195,7 +203,15 @@ export interface GetSiteMonitorsOutputArgs {
      */
     taskId?: pulumi.Input<string | undefined>;
     /**
-     * Task Type.
+     * The site monitoring task probe type. Supported values:
+     * - `HTTP`: HTTP probe.
+     * - `PING`: PING probe.
+     * - `TCP`: TCP probe.
+     * - `UDP`: UDP probe.
+     * - `DNS`: DNS probe.
+     * - `SMTP`: SMTP probe.
+     * - `POP3`: POP3 probe.
+     * - `FTP`: FTP probe.
      */
     taskType?: pulumi.Input<string | undefined>;
 }

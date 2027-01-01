@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> AddressType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.  Available, Pending and Deleting.
+        /// (String) The status of the resource.  Available, Pending and Deleting.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? AddressType { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -277,7 +277,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.  Available, Pending and Deleting.
+        /// (String) The status of the resource.  Available, Pending and Deleting.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

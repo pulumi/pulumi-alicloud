@@ -14,57 +14,57 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     private String httpInternalEndpoint;
     /**
-     * @return The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     private String httpInternetEndpoint;
     /**
-     * @return The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     private String httpInternetSecureEndpoint;
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+     * @return (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
      * 
      */
     private Boolean independentNaming;
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return Name of the instance.
+     * @return (String) Name of the instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * @return (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      * 
      */
     private Integer instanceStatus;
     /**
-     * @return The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * @return (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      * 
      */
     private Integer instanceType;
     /**
-     * @return The automatic release time of an Enterprise Platinum Edition instance.
+     * @return (String) The automatic release time of an Enterprise Platinum Edition instance.
      * 
      */
     private String releaseTime;
     /**
-     * @return This attribute is a concise description of instance.
+     * @return (String) This attribute is a concise description of instance.
      * 
      */
     private String remark;
@@ -79,84 +79,84 @@ public final class GetInstancesInstance {
      */
     private Map<String,String> tags;
     /**
-     * @return The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     private String tcpEndpoint;
 
     private GetInstancesInstance() {}
     /**
-     * @return The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The internal HTTP endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     public String httpInternalEndpoint() {
         return this.httpInternalEndpoint;
     }
     /**
-     * @return The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The public HTTP endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     public String httpInternetEndpoint() {
         return this.httpInternetEndpoint;
     }
     /**
-     * @return The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The public HTTPS endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     public String httpInternetSecureEndpoint() {
         return this.httpInternetSecureEndpoint;
     }
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
+     * @return (Bool) Indicates whether any namespace is configured for the Message Queue for Apache RocketMQ instance.
      * 
      */
     public Boolean independentNaming() {
         return this.independentNaming;
     }
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Name of the instance.
+     * @return (String) Name of the instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * @return (Int) The status of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      * 
      */
     public Integer instanceStatus() {
         return this.instanceStatus;
     }
     /**
-     * @return The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
+     * @return (Int) The type of the instance. Read [Fields in InstanceVO](https://www.alibabacloud.com/help/doc-detail/106351.html) for further details.
      * 
      */
     public Integer instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The automatic release time of an Enterprise Platinum Edition instance.
+     * @return (String) The automatic release time of an Enterprise Platinum Edition instance.
      * 
      */
     public String releaseTime() {
         return this.releaseTime;
     }
     /**
-     * @return This attribute is a concise description of instance.
+     * @return (String) This attribute is a concise description of instance.
      * 
      */
     public String remark() {
@@ -177,7 +177,7 @@ public final class GetInstancesInstance {
         return this.tags;
     }
     /**
-     * @return The TCP endpoint for the Message Queue for Apache RocketMQ instance.
+     * @return (String) The TCP endpoint for the Message Queue for Apache RocketMQ instance.
      * 
      */
     public String tcpEndpoint() {

@@ -16,14 +16,14 @@ public final class WorkspaceState extends com.pulumi.resources.ResourceArgs {
     public static final WorkspaceState Empty = new WorkspaceState();
 
     /**
-     * The creation time of the workspace.
+     * (String) The creation time of the workspace.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the workspace.
+     * @return (String) The creation time of the workspace.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -61,14 +61,14 @@ public final class WorkspaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region of the workspace.
+     * (String) The region of the workspace.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region of the workspace.
+     * @return (String) The region of the workspace.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -135,7 +135,7 @@ public final class WorkspaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the workspace.
+         * @param createTime (String) The creation time of the workspace.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class WorkspaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the workspace.
+         * @param createTime (String) The creation time of the workspace.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class WorkspaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region of the workspace.
+         * @param regionId (String) The region of the workspace.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class WorkspaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region of the workspace.
+         * @param regionId (String) The region of the workspace.
          * 
          * @return builder
          * 

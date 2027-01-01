@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConnectionsResult {
     /**
-     * @return A list of VPN connections. Each element contains the following attributes:
+     * @return A list of VPN connections.
      * 
      */
     private List<GetConnectionsConnection> connections;
     /**
-     * @return The ID of the customer gateway in Tunnel.
+     * @return (String) The ID of the customer gateway in Tunnel.
      * 
      */
     private @Nullable String customerGatewayId;
@@ -30,33 +30,33 @@ public final class GetConnectionsResult {
      */
     private String id;
     /**
-     * @return (Optional) IDs of the VPN connections.
+     * @return (List) IDs of the VPN connections.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return (Optional) names of the VPN connections.
+     * @return (List) Names of the VPN connections.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return ID of the VPN gateway.
+     * @return (String) ID of the VPN gateway.
      * 
      */
     private @Nullable String vpnGatewayId;
 
     private GetConnectionsResult() {}
     /**
-     * @return A list of VPN connections. Each element contains the following attributes:
+     * @return A list of VPN connections.
      * 
      */
     public List<GetConnectionsConnection> connections() {
         return this.connections;
     }
     /**
-     * @return The ID of the customer gateway in Tunnel.
+     * @return (String) The ID of the customer gateway in Tunnel.
      * 
      */
     public Optional<String> customerGatewayId() {
@@ -70,7 +70,7 @@ public final class GetConnectionsResult {
         return this.id;
     }
     /**
-     * @return (Optional) IDs of the VPN connections.
+     * @return (List) IDs of the VPN connections.
      * 
      */
     public List<String> ids() {
@@ -80,7 +80,7 @@ public final class GetConnectionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Optional) names of the VPN connections.
+     * @return (List) Names of the VPN connections.
      * 
      */
     public List<String> names() {
@@ -90,7 +90,7 @@ public final class GetConnectionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the VPN gateway.
+     * @return (String) ID of the VPN gateway.
      * 
      */
     public Optional<String> vpnGatewayId() {

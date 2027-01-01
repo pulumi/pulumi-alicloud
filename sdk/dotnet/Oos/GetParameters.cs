@@ -362,30 +362,30 @@ namespace Pulumi.AliCloud.Oos
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Parameter names.
+        /// (List) A list of Parameter names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the common parameter.
+        /// (String) The name of the common parameter.
         /// </summary>
         public readonly string? ParameterName;
         /// <summary>
-        /// A list of Oos Parameters. Each element contains the following attributes:
+        /// A list of Oos Parameters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetParametersParameterResult> Parameters;
         /// <summary>
-        /// The ID of the Resource Group.
+        /// (String) The ID of the Resource Group.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SortField;
         public readonly string? SortOrder;
         /// <summary>
-        /// The tags added to the common parameter.
+        /// (Map) The tags added to the common parameter.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The data type of the common parameter.
+        /// (String) The data type of the common parameter.
         /// </summary>
         public readonly string? Type;
 

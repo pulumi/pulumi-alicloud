@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> BasePath { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the api gateway group. Defaults to null.
+        /// The description of the api gateway group. Defaults to `Null`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -81,25 +81,25 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the api gateway group. Defaults to null.
+        /// The name of the api gateway group. Defaults to `Null`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+        /// (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
         /// </summary>
         [Output("subDomain")]
         public Output<string> SubDomain { get; private set; } = null!;
 
         /// <summary>
-        /// user_log_config defines the config of user log of the group. See `UserLogConfig` below.
+        /// `UserLogConfig` defines the config of user log of the group. See `UserLogConfig` below.
         /// </summary>
         [Output("userLogConfig")]
         public Output<Outputs.GroupUserLogConfig?> UserLogConfig { get; private set; } = null!;
 
         /// <summary>
-        /// (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+        /// (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
         /// </summary>
         [Output("vpcDomain")]
         public Output<string> VpcDomain { get; private set; } = null!;
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? BasePath { get; set; }
 
         /// <summary>
-        /// The description of the api gateway group. Defaults to null.
+        /// The description of the api gateway group. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -175,13 +175,13 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The name of the api gateway group. Defaults to null.
+        /// The name of the api gateway group. Defaults to `Null`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// user_log_config defines the config of user log of the group. See `UserLogConfig` below.
+        /// `UserLogConfig` defines the config of user log of the group. See `UserLogConfig` below.
         /// </summary>
         [Input("userLogConfig")]
         public Input<Inputs.GroupUserLogConfigArgs>? UserLogConfig { get; set; }
@@ -207,7 +207,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? BasePath { get; set; }
 
         /// <summary>
-        /// The description of the api gateway group. Defaults to null.
+        /// The description of the api gateway group. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -219,25 +219,25 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The name of the api gateway group. Defaults to null.
+        /// The name of the api gateway group. Defaults to `Null`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+        /// (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
         /// </summary>
         [Input("subDomain")]
         public Input<string>? SubDomain { get; set; }
 
         /// <summary>
-        /// user_log_config defines the config of user log of the group. See `UserLogConfig` below.
+        /// `UserLogConfig` defines the config of user log of the group. See `UserLogConfig` below.
         /// </summary>
         [Input("userLogConfig")]
         public Input<Inputs.GroupUserLogConfigGetArgs>? UserLogConfig { get; set; }
 
         /// <summary>
-        /// (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+        /// (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
         /// </summary>
         [Input("vpcDomain")]
         public Input<string>? VpcDomain { get; set; }

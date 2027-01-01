@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<string> VersionCode { get; private set; } = null!;
 
         /// <summary>
-        /// Paid package version name.
+        /// (String) Paid package version name.
         /// </summary>
         [Output("versionName")]
         public Output<string> VersionName { get; private set; } = null!;
@@ -239,7 +239,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? VersionCode { get; set; }
 
         /// <summary>
-        /// Paid package version name.
+        /// (String) Paid package version name.
         /// </summary>
         [Input("versionName")]
         public Input<string>? VersionName { get; set; }

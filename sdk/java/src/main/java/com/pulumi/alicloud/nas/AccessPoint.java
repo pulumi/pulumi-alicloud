@@ -152,14 +152,14 @@ public class AccessPoint extends com.pulumi.resources.CustomResource {
         return this.accessGroup;
     }
     /**
-     * The ID of the access point.
+     * (String) The ID of the access point.
      * 
      */
     @Export(name="accessPointId", refs={String.class}, tree="[0]")
     private Output<String> accessPointId;
 
     /**
-     * @return The ID of the access point.
+     * @return (String) The ID of the access point.
      * 
      */
     public Output<String> accessPointId() {
@@ -180,14 +180,14 @@ public class AccessPoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.accessPointName);
     }
     /**
-     * The time when the access point was created.
+     * (String) The time when the access point was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the access point was created.
+     * @return (String) The time when the access point was created.
      * 
      */
     public Output<String> createTime() {
@@ -236,14 +236,14 @@ public class AccessPoint extends com.pulumi.resources.CustomResource {
         return this.posixUser;
     }
     /**
-     * (Available since v1.254.0) The region ID.
+     * (String, Available since v1.254.0) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.254.0) The region ID.
+     * @return (String, Available since v1.254.0) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -278,14 +278,14 @@ public class AccessPoint extends com.pulumi.resources.CustomResource {
         return this.rootPathPermission;
     }
     /**
-     * The status of the access point.
+     * (String) The status of the access point.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the access point.
+     * @return (String) The status of the access point.
      * 
      */
     public Output<String> status() {

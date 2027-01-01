@@ -13,12 +13,127 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type InstanceIpWhitelist struct {
+	// (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+	GroupName *string `pulumi:"groupName"`
+	// (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+	IpLists []string `pulumi:"ipLists"`
+	// (Optional, String) The IP version of the group Valid values:
+	IpVersion *string `pulumi:"ipVersion"`
+}
+
+// InstanceIpWhitelistInput is an input type that accepts InstanceIpWhitelistArgs and InstanceIpWhitelistOutput values.
+// You can construct a concrete instance of `InstanceIpWhitelistInput` via:
+//
+//	InstanceIpWhitelistArgs{...}
+type InstanceIpWhitelistInput interface {
+	pulumi.Input
+
+	ToInstanceIpWhitelistOutput() InstanceIpWhitelistOutput
+	ToInstanceIpWhitelistOutputWithContext(context.Context) InstanceIpWhitelistOutput
+}
+
+type InstanceIpWhitelistArgs struct {
+	// (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+	GroupName pulumi.StringPtrInput `pulumi:"groupName"`
+	// (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+	IpLists pulumi.StringArrayInput `pulumi:"ipLists"`
+	// (Optional, String) The IP version of the group Valid values:
+	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
+}
+
+func (InstanceIpWhitelistArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceIpWhitelist)(nil)).Elem()
+}
+
+func (i InstanceIpWhitelistArgs) ToInstanceIpWhitelistOutput() InstanceIpWhitelistOutput {
+	return i.ToInstanceIpWhitelistOutputWithContext(context.Background())
+}
+
+func (i InstanceIpWhitelistArgs) ToInstanceIpWhitelistOutputWithContext(ctx context.Context) InstanceIpWhitelistOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceIpWhitelistOutput)
+}
+
+// InstanceIpWhitelistArrayInput is an input type that accepts InstanceIpWhitelistArray and InstanceIpWhitelistArrayOutput values.
+// You can construct a concrete instance of `InstanceIpWhitelistArrayInput` via:
+//
+//	InstanceIpWhitelistArray{ InstanceIpWhitelistArgs{...} }
+type InstanceIpWhitelistArrayInput interface {
+	pulumi.Input
+
+	ToInstanceIpWhitelistArrayOutput() InstanceIpWhitelistArrayOutput
+	ToInstanceIpWhitelistArrayOutputWithContext(context.Context) InstanceIpWhitelistArrayOutput
+}
+
+type InstanceIpWhitelistArray []InstanceIpWhitelistInput
+
+func (InstanceIpWhitelistArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceIpWhitelist)(nil)).Elem()
+}
+
+func (i InstanceIpWhitelistArray) ToInstanceIpWhitelistArrayOutput() InstanceIpWhitelistArrayOutput {
+	return i.ToInstanceIpWhitelistArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceIpWhitelistArray) ToInstanceIpWhitelistArrayOutputWithContext(ctx context.Context) InstanceIpWhitelistArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceIpWhitelistArrayOutput)
+}
+
+type InstanceIpWhitelistOutput struct{ *pulumi.OutputState }
+
+func (InstanceIpWhitelistOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceIpWhitelist)(nil)).Elem()
+}
+
+func (o InstanceIpWhitelistOutput) ToInstanceIpWhitelistOutput() InstanceIpWhitelistOutput {
+	return o
+}
+
+func (o InstanceIpWhitelistOutput) ToInstanceIpWhitelistOutputWithContext(ctx context.Context) InstanceIpWhitelistOutput {
+	return o
+}
+
+// (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+func (o InstanceIpWhitelistOutput) GroupName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceIpWhitelist) *string { return v.GroupName }).(pulumi.StringPtrOutput)
+}
+
+// (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+func (o InstanceIpWhitelistOutput) IpLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceIpWhitelist) []string { return v.IpLists }).(pulumi.StringArrayOutput)
+}
+
+// (Optional, String) The IP version of the group Valid values:
+func (o InstanceIpWhitelistOutput) IpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceIpWhitelist) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
+}
+
+type InstanceIpWhitelistArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceIpWhitelistArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceIpWhitelist)(nil)).Elem()
+}
+
+func (o InstanceIpWhitelistArrayOutput) ToInstanceIpWhitelistArrayOutput() InstanceIpWhitelistArrayOutput {
+	return o
+}
+
+func (o InstanceIpWhitelistArrayOutput) ToInstanceIpWhitelistArrayOutputWithContext(ctx context.Context) InstanceIpWhitelistArrayOutput {
+	return o
+}
+
+func (o InstanceIpWhitelistArrayOutput) Index(i pulumi.IntInput) InstanceIpWhitelistOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceIpWhitelist {
+		return vs[0].([]InstanceIpWhitelist)[vs[1].(int)]
+	}).(InstanceIpWhitelistOutput)
+}
+
 type InstanceSlbConnAddr struct {
-	// The Phoenix address.
+	// (Computed, String) The Phoenix address.
 	ConnAddr *string `pulumi:"connAddr"`
-	// The number of the port over which Phoenix connects to the instance.
+	// (Computed, String) The number of the port over which Phoenix connects to the instance.
 	ConnAddrPort *string `pulumi:"connAddrPort"`
-	// The type of the network. Valid values:
+	// (Computed, String) The type of the network. Valid values:
 	NetType *string `pulumi:"netType"`
 }
 
@@ -34,11 +149,11 @@ type InstanceSlbConnAddrInput interface {
 }
 
 type InstanceSlbConnAddrArgs struct {
-	// The Phoenix address.
+	// (Computed, String) The Phoenix address.
 	ConnAddr pulumi.StringPtrInput `pulumi:"connAddr"`
-	// The number of the port over which Phoenix connects to the instance.
+	// (Computed, String) The number of the port over which Phoenix connects to the instance.
 	ConnAddrPort pulumi.StringPtrInput `pulumi:"connAddrPort"`
-	// The type of the network. Valid values:
+	// (Computed, String) The type of the network. Valid values:
 	NetType pulumi.StringPtrInput `pulumi:"netType"`
 }
 
@@ -93,17 +208,17 @@ func (o InstanceSlbConnAddrOutput) ToInstanceSlbConnAddrOutputWithContext(ctx co
 	return o
 }
 
-// The Phoenix address.
+// (Computed, String) The Phoenix address.
 func (o InstanceSlbConnAddrOutput) ConnAddr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSlbConnAddr) *string { return v.ConnAddr }).(pulumi.StringPtrOutput)
 }
 
-// The number of the port over which Phoenix connects to the instance.
+// (Computed, String) The number of the port over which Phoenix connects to the instance.
 func (o InstanceSlbConnAddrOutput) ConnAddrPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSlbConnAddr) *string { return v.ConnAddrPort }).(pulumi.StringPtrOutput)
 }
 
-// The type of the network. Valid values:
+// (Computed, String) The type of the network. Valid values:
 func (o InstanceSlbConnAddrOutput) NetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceSlbConnAddr) *string { return v.NetType }).(pulumi.StringPtrOutput)
 }
@@ -129,11 +244,11 @@ func (o InstanceSlbConnAddrArrayOutput) Index(i pulumi.IntInput) InstanceSlbConn
 }
 
 type InstanceUiProxyConnAddr struct {
-	// The Phoenix address.
+	// (Computed, String) The Phoenix address.
 	ConnAddr *string `pulumi:"connAddr"`
-	// The number of the port over which Phoenix connects to the instance.
+	// (Computed, String) The number of the port over which Phoenix connects to the instance.
 	ConnAddrPort *string `pulumi:"connAddrPort"`
-	// The type of the network. Valid values:
+	// (Computed, String) The type of the network. Valid values:
 	NetType *string `pulumi:"netType"`
 }
 
@@ -149,11 +264,11 @@ type InstanceUiProxyConnAddrInput interface {
 }
 
 type InstanceUiProxyConnAddrArgs struct {
-	// The Phoenix address.
+	// (Computed, String) The Phoenix address.
 	ConnAddr pulumi.StringPtrInput `pulumi:"connAddr"`
-	// The number of the port over which Phoenix connects to the instance.
+	// (Computed, String) The number of the port over which Phoenix connects to the instance.
 	ConnAddrPort pulumi.StringPtrInput `pulumi:"connAddrPort"`
-	// The type of the network. Valid values:
+	// (Computed, String) The type of the network. Valid values:
 	NetType pulumi.StringPtrInput `pulumi:"netType"`
 }
 
@@ -208,17 +323,17 @@ func (o InstanceUiProxyConnAddrOutput) ToInstanceUiProxyConnAddrOutputWithContex
 	return o
 }
 
-// The Phoenix address.
+// (Computed, String) The Phoenix address.
 func (o InstanceUiProxyConnAddrOutput) ConnAddr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceUiProxyConnAddr) *string { return v.ConnAddr }).(pulumi.StringPtrOutput)
 }
 
-// The number of the port over which Phoenix connects to the instance.
+// (Computed, String) The number of the port over which Phoenix connects to the instance.
 func (o InstanceUiProxyConnAddrOutput) ConnAddrPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceUiProxyConnAddr) *string { return v.ConnAddrPort }).(pulumi.StringPtrOutput)
 }
 
-// The type of the network. Valid values:
+// (Computed, String) The type of the network. Valid values:
 func (o InstanceUiProxyConnAddrOutput) NetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceUiProxyConnAddr) *string { return v.NetType }).(pulumi.StringPtrOutput)
 }
@@ -244,11 +359,11 @@ func (o InstanceUiProxyConnAddrArrayOutput) Index(i pulumi.IntInput) InstanceUiP
 }
 
 type InstanceZkConnAddr struct {
-	// The Phoenix address.
+	// (Computed, String) The Phoenix address.
 	ConnAddr *string `pulumi:"connAddr"`
-	// The number of the port over which Phoenix connects to the instance.
+	// (Computed, String) The number of the port over which Phoenix connects to the instance.
 	ConnAddrPort *string `pulumi:"connAddrPort"`
-	// The type of the network. Valid values:
+	// (Computed, String) The type of the network. Valid values:
 	NetType *string `pulumi:"netType"`
 }
 
@@ -264,11 +379,11 @@ type InstanceZkConnAddrInput interface {
 }
 
 type InstanceZkConnAddrArgs struct {
-	// The Phoenix address.
+	// (Computed, String) The Phoenix address.
 	ConnAddr pulumi.StringPtrInput `pulumi:"connAddr"`
-	// The number of the port over which Phoenix connects to the instance.
+	// (Computed, String) The number of the port over which Phoenix connects to the instance.
 	ConnAddrPort pulumi.StringPtrInput `pulumi:"connAddrPort"`
-	// The type of the network. Valid values:
+	// (Computed, String) The type of the network. Valid values:
 	NetType pulumi.StringPtrInput `pulumi:"netType"`
 }
 
@@ -323,17 +438,17 @@ func (o InstanceZkConnAddrOutput) ToInstanceZkConnAddrOutputWithContext(ctx cont
 	return o
 }
 
-// The Phoenix address.
+// (Computed, String) The Phoenix address.
 func (o InstanceZkConnAddrOutput) ConnAddr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZkConnAddr) *string { return v.ConnAddr }).(pulumi.StringPtrOutput)
 }
 
-// The number of the port over which Phoenix connects to the instance.
+// (Computed, String) The number of the port over which Phoenix connects to the instance.
 func (o InstanceZkConnAddrOutput) ConnAddrPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZkConnAddr) *string { return v.ConnAddrPort }).(pulumi.StringPtrOutput)
 }
 
-// The type of the network. Valid values:
+// (Computed, String) The type of the network. Valid values:
 func (o InstanceZkConnAddrOutput) NetType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZkConnAddr) *string { return v.NetType }).(pulumi.StringPtrOutput)
 }
@@ -359,23 +474,23 @@ func (o InstanceZkConnAddrArrayOutput) Index(i pulumi.IntInput) InstanceZkConnAd
 }
 
 type GetInstanceTypesCoreInstanceType struct {
-	// Name of the category, single or cluster.
+	// (String) Name of the category, single or cluster.
 	Category string `pulumi:"category"`
-	// Cpu size of the instance type.
+	// (Int) Cpu size of the instance type.
 	CpuSize int `pulumi:"cpuSize"`
-	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
 	Engine string `pulumi:"engine"`
 	// The hbase instance type of create hbase cluster instance.
 	InstanceType string `pulumi:"instanceType"`
-	// Max count of the core instance nodes.
+	// (Int) Max count of the core instance nodes.
 	MaxCoreCount int `pulumi:"maxCoreCount"`
-	// Mem size of the instance type.
+	// (Int) Mem size of the instance type.
 	MemSize int `pulumi:"memSize"`
-	// Name of the storage type.
+	// (String) Name of the storage type.
 	StorageType string `pulumi:"storageType"`
 	// The engine version, singlehbase/hbase=1.1/2.0, bds=1.0.
 	Version string `pulumi:"version"`
-	// Name of zone id.
+	// (String) Name of zone id.
 	Zone string `pulumi:"zone"`
 }
 
@@ -391,23 +506,23 @@ type GetInstanceTypesCoreInstanceTypeInput interface {
 }
 
 type GetInstanceTypesCoreInstanceTypeArgs struct {
-	// Name of the category, single or cluster.
+	// (String) Name of the category, single or cluster.
 	Category pulumi.StringInput `pulumi:"category"`
-	// Cpu size of the instance type.
+	// (Int) Cpu size of the instance type.
 	CpuSize pulumi.IntInput `pulumi:"cpuSize"`
-	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+	// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
 	Engine pulumi.StringInput `pulumi:"engine"`
 	// The hbase instance type of create hbase cluster instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Max count of the core instance nodes.
+	// (Int) Max count of the core instance nodes.
 	MaxCoreCount pulumi.IntInput `pulumi:"maxCoreCount"`
-	// Mem size of the instance type.
+	// (Int) Mem size of the instance type.
 	MemSize pulumi.IntInput `pulumi:"memSize"`
-	// Name of the storage type.
+	// (String) Name of the storage type.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
 	// The engine version, singlehbase/hbase=1.1/2.0, bds=1.0.
 	Version pulumi.StringInput `pulumi:"version"`
-	// Name of zone id.
+	// (String) Name of zone id.
 	Zone pulumi.StringInput `pulumi:"zone"`
 }
 
@@ -462,17 +577,17 @@ func (o GetInstanceTypesCoreInstanceTypeOutput) ToGetInstanceTypesCoreInstanceTy
 	return o
 }
 
-// Name of the category, single or cluster.
+// (String) Name of the category, single or cluster.
 func (o GetInstanceTypesCoreInstanceTypeOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// Cpu size of the instance type.
+// (Int) Cpu size of the instance type.
 func (o GetInstanceTypesCoreInstanceTypeOutput) CpuSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) int { return v.CpuSize }).(pulumi.IntOutput)
 }
 
-// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+// The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
 func (o GetInstanceTypesCoreInstanceTypeOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) string { return v.Engine }).(pulumi.StringOutput)
 }
@@ -482,17 +597,17 @@ func (o GetInstanceTypesCoreInstanceTypeOutput) InstanceType() pulumi.StringOutp
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Max count of the core instance nodes.
+// (Int) Max count of the core instance nodes.
 func (o GetInstanceTypesCoreInstanceTypeOutput) MaxCoreCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) int { return v.MaxCoreCount }).(pulumi.IntOutput)
 }
 
-// Mem size of the instance type.
+// (Int) Mem size of the instance type.
 func (o GetInstanceTypesCoreInstanceTypeOutput) MemSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) int { return v.MemSize }).(pulumi.IntOutput)
 }
 
-// Name of the storage type.
+// (String) Name of the storage type.
 func (o GetInstanceTypesCoreInstanceTypeOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) string { return v.StorageType }).(pulumi.StringOutput)
 }
@@ -502,7 +617,7 @@ func (o GetInstanceTypesCoreInstanceTypeOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) string { return v.Version }).(pulumi.StringOutput)
 }
 
-// Name of zone id.
+// (String) Name of zone id.
 func (o GetInstanceTypesCoreInstanceTypeOutput) Zone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesCoreInstanceType) string { return v.Zone }).(pulumi.StringOutput)
 }
@@ -528,11 +643,11 @@ func (o GetInstanceTypesCoreInstanceTypeArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstanceTypesMasterInstanceType struct {
-	// Cpu size of the instance type.
+	// (Int) Cpu size of the instance type.
 	CpuSize int `pulumi:"cpuSize"`
 	// The hbase instance type of create hbase cluster instance.
 	InstanceType string `pulumi:"instanceType"`
-	// Mem size of the instance type.
+	// (Int) Mem size of the instance type.
 	MemSize int `pulumi:"memSize"`
 }
 
@@ -548,11 +663,11 @@ type GetInstanceTypesMasterInstanceTypeInput interface {
 }
 
 type GetInstanceTypesMasterInstanceTypeArgs struct {
-	// Cpu size of the instance type.
+	// (Int) Cpu size of the instance type.
 	CpuSize pulumi.IntInput `pulumi:"cpuSize"`
 	// The hbase instance type of create hbase cluster instance.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Mem size of the instance type.
+	// (Int) Mem size of the instance type.
 	MemSize pulumi.IntInput `pulumi:"memSize"`
 }
 
@@ -607,7 +722,7 @@ func (o GetInstanceTypesMasterInstanceTypeOutput) ToGetInstanceTypesMasterInstan
 	return o
 }
 
-// Cpu size of the instance type.
+// (Int) Cpu size of the instance type.
 func (o GetInstanceTypesMasterInstanceTypeOutput) CpuSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesMasterInstanceType) int { return v.CpuSize }).(pulumi.IntOutput)
 }
@@ -617,7 +732,7 @@ func (o GetInstanceTypesMasterInstanceTypeOutput) InstanceType() pulumi.StringOu
 	return o.ApplyT(func(v GetInstanceTypesMasterInstanceType) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Mem size of the instance type.
+// (Int) Mem size of the instance type.
 func (o GetInstanceTypesMasterInstanceTypeOutput) MemSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesMasterInstanceType) int { return v.MemSize }).(pulumi.IntOutput)
 }
@@ -643,11 +758,11 @@ func (o GetInstanceTypesMasterInstanceTypeArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetInstanceTypesType struct {
-	// Cpu size of the instance type.
+	// (Int) Cpu size of the instance type.
 	CpuSize int `pulumi:"cpuSize"`
-	// Mem size of the instance type.
+	// (Int) Mem size of the instance type.
 	MemSize int `pulumi:"memSize"`
-	// Name of the instance type.
+	// (String) Name of the instance type.
 	Value string `pulumi:"value"`
 }
 
@@ -663,11 +778,11 @@ type GetInstanceTypesTypeInput interface {
 }
 
 type GetInstanceTypesTypeArgs struct {
-	// Cpu size of the instance type.
+	// (Int) Cpu size of the instance type.
 	CpuSize pulumi.IntInput `pulumi:"cpuSize"`
-	// Mem size of the instance type.
+	// (Int) Mem size of the instance type.
 	MemSize pulumi.IntInput `pulumi:"memSize"`
-	// Name of the instance type.
+	// (String) Name of the instance type.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -722,17 +837,17 @@ func (o GetInstanceTypesTypeOutput) ToGetInstanceTypesTypeOutputWithContext(ctx 
 	return o
 }
 
-// Cpu size of the instance type.
+// (Int) Cpu size of the instance type.
 func (o GetInstanceTypesTypeOutput) CpuSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesType) int { return v.CpuSize }).(pulumi.IntOutput)
 }
 
-// Mem size of the instance type.
+// (Int) Mem size of the instance type.
 func (o GetInstanceTypesTypeOutput) MemSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceTypesType) int { return v.MemSize }).(pulumi.IntOutput)
 }
 
-// Name of the instance type.
+// (String) Name of the instance type.
 func (o GetInstanceTypesTypeOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypesType) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -758,49 +873,49 @@ func (o GetInstanceTypesTypeArrayOutput) Index(i pulumi.IntInput) GetInstanceTyp
 }
 
 type GetInstancesInstance struct {
-	// The Backup Status of the instance.
+	// (String) The Backup Status of the instance.
 	BackupStatus string `pulumi:"backupStatus"`
-	// Core node disk size, unit:GB.
+	// (Int) Core node disk size, unit:GB.
 	CoreDiskSize int `pulumi:"coreDiskSize"`
-	// Cloud_ssd or cloud_efficiency
+	// (String) `cloudSsd` or `cloudEfficiency`
 	CoreDiskType string `pulumi:"coreDiskType"`
-	// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+	// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
 	CoreInstanceType string `pulumi:"coreInstanceType"`
-	// Same with "coreInstanceQuantity"
+	// (Int) Same with "`coreInstanceQuantity`"
 	CoreNodeCount int `pulumi:"coreNodeCount"`
-	// The created time of the instance.
+	// (String) The created time of the instance.
 	CreatedTime string `pulumi:"createdTime"`
-	// The switch of delete protection.
+	// (Bool) The switch of delete protection.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// The engine of the instance.
+	// (String) The engine of the instance.
 	Engine string `pulumi:"engine"`
-	// The engineVersion of the instance.
+	// (String) The `engineVersion` of the instance.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The expire time of the instance.
+	// (String) The expire time of the instance.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the HBase instance.
+	// (String) The ID of the HBase instance.
 	Id string `pulumi:"id"`
-	// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+	// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
 	MasterInstanceType string `pulumi:"masterInstanceType"`
-	// The node count of master
+	// (Int) The node count of master
 	MasterNodeCount int `pulumi:"masterNodeCount"`
-	// The name of the HBase instance.
+	// (String) The name of the HBase instance.
 	Name string `pulumi:"name"`
-	// Classic network or VPC.
+	// (String) Classic network or VPC.
 	NetworkType string `pulumi:"networkType"`
-	// Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+	// (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
 	PayType string `pulumi:"payType"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId string `pulumi:"regionId"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// VPC ID the instance belongs to.
+	// (String) VPC ID the instance belongs to.
 	VpcId string `pulumi:"vpcId"`
-	// VSwitch ID the instance belongs to.
+	// (String) VSwitch ID the instance belongs to.
 	VswitchId string `pulumi:"vswitchId"`
-	// Zone ID the instance belongs to.
+	// (String) Zone ID the instance belongs to.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -816,49 +931,49 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The Backup Status of the instance.
+	// (String) The Backup Status of the instance.
 	BackupStatus pulumi.StringInput `pulumi:"backupStatus"`
-	// Core node disk size, unit:GB.
+	// (Int) Core node disk size, unit:GB.
 	CoreDiskSize pulumi.IntInput `pulumi:"coreDiskSize"`
-	// Cloud_ssd or cloud_efficiency
+	// (String) `cloudSsd` or `cloudEfficiency`
 	CoreDiskType pulumi.StringInput `pulumi:"coreDiskType"`
-	// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+	// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
 	CoreInstanceType pulumi.StringInput `pulumi:"coreInstanceType"`
-	// Same with "coreInstanceQuantity"
+	// (Int) Same with "`coreInstanceQuantity`"
 	CoreNodeCount pulumi.IntInput `pulumi:"coreNodeCount"`
-	// The created time of the instance.
+	// (String) The created time of the instance.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// The switch of delete protection.
+	// (Bool) The switch of delete protection.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// The engine of the instance.
+	// (String) The engine of the instance.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The engineVersion of the instance.
+	// (String) The `engineVersion` of the instance.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The expire time of the instance.
+	// (String) The expire time of the instance.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the HBase instance.
+	// (String) The ID of the HBase instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+	// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
 	MasterInstanceType pulumi.StringInput `pulumi:"masterInstanceType"`
-	// The node count of master
+	// (Int) The node count of master
 	MasterNodeCount pulumi.IntInput `pulumi:"masterNodeCount"`
-	// The name of the HBase instance.
+	// (String) The name of the HBase instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Classic network or VPC.
+	// (String) Classic network or VPC.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+	// (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
 	PayType pulumi.StringInput `pulumi:"payType"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// VPC ID the instance belongs to.
+	// (String) VPC ID the instance belongs to.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// VSwitch ID the instance belongs to.
+	// (String) VSwitch ID the instance belongs to.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// Zone ID the instance belongs to.
+	// (String) Zone ID the instance belongs to.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -913,92 +1028,92 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The Backup Status of the instance.
+// (String) The Backup Status of the instance.
 func (o GetInstancesInstanceOutput) BackupStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.BackupStatus }).(pulumi.StringOutput)
 }
 
-// Core node disk size, unit:GB.
+// (Int) Core node disk size, unit:GB.
 func (o GetInstancesInstanceOutput) CoreDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.CoreDiskSize }).(pulumi.IntOutput)
 }
 
-// Cloud_ssd or cloud_efficiency
+// (String) `cloudSsd` or `cloudEfficiency`
 func (o GetInstancesInstanceOutput) CoreDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CoreDiskType }).(pulumi.StringOutput)
 }
 
-// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
 func (o GetInstancesInstanceOutput) CoreInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CoreInstanceType }).(pulumi.StringOutput)
 }
 
-// Same with "coreInstanceQuantity"
+// (Int) Same with "`coreInstanceQuantity`"
 func (o GetInstancesInstanceOutput) CoreNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.CoreNodeCount }).(pulumi.IntOutput)
 }
 
-// The created time of the instance.
+// (String) The created time of the instance.
 func (o GetInstancesInstanceOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// The switch of delete protection.
+// (Bool) The switch of delete protection.
 func (o GetInstancesInstanceOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The engine of the instance.
+// (String) The engine of the instance.
 func (o GetInstancesInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The engineVersion of the instance.
+// (String) The `engineVersion` of the instance.
 func (o GetInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The expire time of the instance.
+// (String) The expire time of the instance.
 func (o GetInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the HBase instance.
+// (String) The ID of the HBase instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
 func (o GetInstancesInstanceOutput) MasterInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MasterInstanceType }).(pulumi.StringOutput)
 }
 
-// The node count of master
+// (Int) The node count of master
 func (o GetInstancesInstanceOutput) MasterNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.MasterNodeCount }).(pulumi.IntOutput)
 }
 
-// The name of the HBase instance.
+// (String) The name of the HBase instance.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Classic network or VPC.
+// (String) Classic network or VPC.
 func (o GetInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+// (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
 func (o GetInstancesInstanceOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PayType }).(pulumi.StringOutput)
 }
 
-// Region ID the instance belongs to.
+// (String) Region ID the instance belongs to.
 func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Status of the instance.
+// (String) Status of the instance.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -1008,17 +1123,17 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// VPC ID the instance belongs to.
+// (String) VPC ID the instance belongs to.
 func (o GetInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// VSwitch ID the instance belongs to.
+// (String) VSwitch ID the instance belongs to.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// Zone ID the instance belongs to.
+// (String) Zone ID the instance belongs to.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1044,7 +1159,7 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
 }
 
@@ -1060,7 +1175,7 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -1115,7 +1230,7 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1141,6 +1256,8 @@ func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceIpWhitelistInput)(nil)).Elem(), InstanceIpWhitelistArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceIpWhitelistArrayInput)(nil)).Elem(), InstanceIpWhitelistArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceSlbConnAddrInput)(nil)).Elem(), InstanceSlbConnAddrArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceSlbConnAddrArrayInput)(nil)).Elem(), InstanceSlbConnAddrArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceUiProxyConnAddrInput)(nil)).Elem(), InstanceUiProxyConnAddrArgs{})
@@ -1157,6 +1274,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneInput)(nil)).Elem(), GetZonesZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneArrayInput)(nil)).Elem(), GetZonesZoneArray{})
+	pulumi.RegisterOutputType(InstanceIpWhitelistOutput{})
+	pulumi.RegisterOutputType(InstanceIpWhitelistArrayOutput{})
 	pulumi.RegisterOutputType(InstanceSlbConnAddrOutput{})
 	pulumi.RegisterOutputType(InstanceSlbConnAddrArrayOutput{})
 	pulumi.RegisterOutputType(InstanceUiProxyConnAddrOutput{})

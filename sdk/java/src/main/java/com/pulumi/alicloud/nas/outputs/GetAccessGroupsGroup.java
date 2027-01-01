@@ -27,17 +27,17 @@ public final class GetAccessGroupsGroup {
      */
     private String description;
     /**
-     * @return This ID of this AccessGroup. It is formatted to ``&lt;access_group_id&gt;:&lt;file_system_type&gt;``. Before version 1.95.0, the value is `accessGroupName`.
+     * @return (String) This ID of this AccessGroup. It is formatted as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`. Before version 1.95.0, the value is `accessGroupName`.
      * 
      */
     private String id;
     /**
-     * @return MountTargetCount block of the AccessGroup
+     * @return (Int) MountTargetCount block of the AccessGroup
      * 
      */
     private Integer mountTargetCount;
     /**
-     * @return RuleCount of the AccessGroup.
+     * @return (Int) RuleCount of the AccessGroup.
      * 
      */
     private Integer ruleCount;
@@ -70,21 +70,21 @@ public final class GetAccessGroupsGroup {
         return this.description;
     }
     /**
-     * @return This ID of this AccessGroup. It is formatted to ``&lt;access_group_id&gt;:&lt;file_system_type&gt;``. Before version 1.95.0, the value is `accessGroupName`.
+     * @return (String) This ID of this AccessGroup. It is formatted as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`. Before version 1.95.0, the value is `accessGroupName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return MountTargetCount block of the AccessGroup
+     * @return (Int) MountTargetCount block of the AccessGroup
      * 
      */
     public Integer mountTargetCount() {
         return this.mountTargetCount;
     }
     /**
-     * @return RuleCount of the AccessGroup.
+     * @return (Int) RuleCount of the AccessGroup.
      * 
      */
     public Integer ruleCount() {

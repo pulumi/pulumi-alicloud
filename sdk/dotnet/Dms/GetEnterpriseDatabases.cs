@@ -193,7 +193,7 @@ namespace Pulumi.AliCloud.Dms
     public sealed class GetEnterpriseDatabasesResult
     {
         /// <summary>
-        /// A list of Database Entries. Each element contains the following attributes:
+        /// A list of Database Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnterpriseDatabasesDatabaseResult> Databases;
         /// <summary>
@@ -201,11 +201,11 @@ namespace Pulumi.AliCloud.Dms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Database IDs.
+        /// (List) A list of Database IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The instance ID of the target database.
+        /// (String) The instance ID of the target database.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;

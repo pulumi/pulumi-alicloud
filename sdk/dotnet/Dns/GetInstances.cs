@@ -120,6 +120,9 @@ namespace Pulumi.AliCloud.Dns
 
     public sealed class GetInstancesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The type of the domain name.
+        /// </summary>
         [Input("domainType")]
         public string? DomainType { get; set; }
 
@@ -135,6 +138,9 @@ namespace Pulumi.AliCloud.Dns
             set => _ids = value;
         }
 
+        /// <summary>
+        /// The language of the user.
+        /// </summary>
         [Input("lang")]
         public string? Lang { get; set; }
 
@@ -144,6 +150,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The IP address of the user client.
+        /// </summary>
         [Input("userClientIp")]
         public string? UserClientIp { get; set; }
 
@@ -155,6 +164,9 @@ namespace Pulumi.AliCloud.Dns
 
     public sealed class GetInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The type of the domain name.
+        /// </summary>
         [Input("domainType")]
         public Input<string>? DomainType { get; set; }
 
@@ -170,6 +182,9 @@ namespace Pulumi.AliCloud.Dns
             set => _ids = value;
         }
 
+        /// <summary>
+        /// The language of the user.
+        /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
 
@@ -179,6 +194,9 @@ namespace Pulumi.AliCloud.Dns
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The IP address of the user client.
+        /// </summary>
         [Input("userClientIp")]
         public Input<string>? UserClientIp { get; set; }
 
@@ -198,11 +216,11 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance IDs.
+        /// (List) A list of instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of instances. Each element contains the following attributes:
+        /// A list of instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? Lang;

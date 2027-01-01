@@ -20,7 +20,7 @@ public final class GetDomainsResult {
     private @Nullable Boolean checkDomainShow;
     private @Nullable String domainSearchType;
     /**
-     * @return A list of domains. Each element contains the following attributes:
+     * @return A list of domains.
      * 
      */
     private List<GetDomainsDomain> domains;
@@ -31,25 +31,25 @@ public final class GetDomainsResult {
      */
     private String id;
     /**
-     * @return A list ids of DCDN Domain.
+     * @return (List) A list ids of DCDN Domain.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of DCDN Domain names.
+     * @return (List) A list of DCDN Domain names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     private @Nullable String securityToken;
     /**
-     * @return The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
+     * @return (String) The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
      * 
      */
     private @Nullable String status;
@@ -68,7 +68,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.domainSearchType);
     }
     /**
-     * @return A list of domains. Each element contains the following attributes:
+     * @return A list of domains.
      * 
      */
     public List<GetDomainsDomain> domains() {
@@ -85,7 +85,7 @@ public final class GetDomainsResult {
         return this.id;
     }
     /**
-     * @return A list ids of DCDN Domain.
+     * @return (List) A list ids of DCDN Domain.
      * 
      */
     public List<String> ids() {
@@ -95,7 +95,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of DCDN Domain names.
+     * @return (List) A list of DCDN Domain names.
      * 
      */
     public List<String> names() {
@@ -105,7 +105,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
@@ -115,7 +115,7 @@ public final class GetDomainsResult {
         return Optional.ofNullable(this.securityToken);
     }
     /**
-     * @return The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
+     * @return (String) The status of DCDN Domain. Valid values: `online`, `offline`, `checkFailed`, `checking`, `configureFailed`, `configuring`.
      * 
      */
     public Optional<String> status() {

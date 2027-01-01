@@ -19,9 +19,9 @@ import javax.annotation.Nullable;
 /**
  * Provides a Apsara Agile Live (IMP) App Template resource.
  * 
- * For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://help.aliyun.com/document_detail/270121.html).
+ * For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://www.alibabacloud.com/help/doc-detail/270121.html).
  * 
- * &gt; **NOTE:** Available in v1.137.0+.
+ * &gt; **NOTE:** Available since v1.137.0.
  * 
  * ## Example Usage
  * 
@@ -91,28 +91,28 @@ public class AppTemplate extends com.pulumi.resources.CustomResource {
         return this.appTemplateName;
     }
     /**
-     * List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+     * List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      * 
      */
     @Export(name="componentLists", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> componentLists;
 
     /**
-     * @return List of components. Its element valid values: [&#34;component.live&#34;,&#34;component.liveRecord&#34;,&#34;component.liveBeauty&#34;,&#34;component.rtc&#34;,&#34;component.rtcRecord&#34;,&#34;component.im&#34;,&#34;component.whiteboard&#34;,&#34;component.liveSecurity&#34;,&#34;component.chatSecurity&#34;].
+     * @return List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
      * 
      */
     public Output<List<String>> componentLists() {
         return this.componentLists;
     }
     /**
-     * Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * Configuration list. It have several default configs after the resource is created. See `configList` below.
      * 
      */
     @Export(name="configLists", refs={List.class,AppTemplateConfigList.class}, tree="[0,1]")
     private Output<List<AppTemplateConfigList>> configLists;
 
     /**
-     * @return Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+     * @return Configuration list. It have several default configs after the resource is created. See `configList` below.
      * 
      */
     public Output<List<AppTemplateConfigList>> configLists() {
@@ -120,8 +120,8 @@ public class AppTemplate extends com.pulumi.resources.CustomResource {
     }
     /**
      * Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      * 
      */
     @Export(name="integrationMode", refs={String.class}, tree="[0]")
@@ -129,36 +129,36 @@ public class AppTemplate extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Integration mode. Valid values:
-     * * paasSDK: Integrated SDK.
-     * * standardRoom: Model Room.
+     * * `paasSDK`: Integrated SDK.
+     * * `standardRoom`: Model Room.
      * 
      */
     public Output<Optional<String>> integrationMode() {
         return Codegen.optional(this.integrationMode);
     }
     /**
-     * Application Template scenario. Valid values: [&#34;business&#34;, &#34;classroom&#34;].
+     * Application Template scenario. Valid values: `business`, `classroom`.
      * 
      */
     @Export(name="scene", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> scene;
 
     /**
-     * @return Application Template scenario. Valid values: [&#34;business&#34;, &#34;classroom&#34;].
+     * @return Application Template scenario. Valid values: `business`, `classroom`.
      * 
      */
     public Output<Optional<String>> scene() {
         return Codegen.optional(this.scene);
     }
     /**
-     * Application template usage status.
+     * (String) Application template usage status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Application template usage status.
+     * @return (String) Application template usage status.
      * 
      */
     public Output<String> status() {

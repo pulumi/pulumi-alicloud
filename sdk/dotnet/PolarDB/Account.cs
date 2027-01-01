@@ -22,6 +22,8 @@ namespace Pulumi.AliCloud.PolarDB
     /// 
     /// &gt; **NOTE:** The DynamoDB type account does not support deletion. When destroying the Terraform resource, the DynamoDB account will be removed from state but not deleted from the cloud.
     /// 
+    /// &gt; **NOTE:** The password source (`AccountPassword`, `AccountPasswordWo` or `KmsEncryptedPassword`) and the write-only companion `AccountPasswordWoVersion` are not returned by the API and must be manually configured after import.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -84,6 +86,8 @@ namespace Pulumi.AliCloud.PolarDB
     /// ```sh
     /// $ pulumi import alicloud:polardb/account:Account example &lt;db_cluster_id&gt;:&lt;account_name&gt;
     /// ```
+    /// 
+    /// After importing, configure a password source (`AccountPassword`, `AccountPasswordWo` or `KmsEncryptedPassword`) manually; for write-only passwords also configure the matching `AccountPasswordWoVersion`.
     /// </summary>
     [AliCloudResourceType("alicloud:polardb/account:Account")]
     public partial class Account : global::Pulumi.CustomResource
@@ -113,7 +117,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> AccountName { get; private set; } = null!;
 
         /// <summary>
-        /// The account password. It conflicts with `KmsEncryptedPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. Must  meet the following requirements:
+        /// The account password. It conflicts with `KmsEncryptedPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
         /// - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
         /// - Be 8 to 32 characters in length.
         /// - Special characters include !@#$%^&amp;*()_+-=.
@@ -129,19 +133,19 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `AccountPasswordWoVersion`. It conflicts with `AccountPassword` and `KmsEncryptedPassword`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `AccountPasswordWoVersion`. It conflicts with `AccountPassword` and `KmsEncryptedPassword`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Output("accountPasswordWo")]
         public Output<string?> AccountPasswordWo { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Output("accountPasswordWoVersion")]
         public Output<int?> AccountPasswordWoVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+        /// The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         /// </summary>
         [Output("accountType")]
         public Output<string> AccountType { get; private set; } = null!;
@@ -153,13 +157,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> DbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+        /// (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
         /// </summary>
         [Output("dynamodbAuthPassword")]
         public Output<string> DynamodbAuthPassword { get; private set; } = null!;
 
         /// <summary>
-        /// An KMS encrypts password used to a db account. It conflicts with `AccountPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set.
+        /// An KMS encrypts password used to a db account. It conflicts with `AccountPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Output("kmsEncryptedPassword")]
         public Output<string?> KmsEncryptedPassword { get; private set; } = null!;
@@ -171,7 +175,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<ImmutableDictionary<string, string>?> KmsEncryptionContext { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.265.0) The status of the database account.
+        /// (String, Available since v1.265.0) The status of the database account.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -256,7 +260,7 @@ namespace Pulumi.AliCloud.PolarDB
         private Input<string>? _accountPassword;
 
         /// <summary>
-        /// The account password. It conflicts with `KmsEncryptedPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. Must  meet the following requirements:
+        /// The account password. It conflicts with `KmsEncryptedPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
         /// - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
         /// - Be 8 to 32 characters in length.
         /// - Special characters include !@#$%^&amp;*()_+-=.
@@ -282,7 +286,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `AccountPasswordWoVersion`. It conflicts with `AccountPassword` and `KmsEncryptedPassword`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `AccountPasswordWoVersion`. It conflicts with `AccountPassword` and `KmsEncryptedPassword`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         public Input<string>? AccountPasswordWo
         {
@@ -295,13 +299,13 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
 
         /// <summary>
-        /// The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+        /// The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
@@ -313,7 +317,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> DbClusterId { get; set; } = null!;
 
         /// <summary>
-        /// An KMS encrypts password used to a db account. It conflicts with `AccountPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set.
+        /// An KMS encrypts password used to a db account. It conflicts with `AccountPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("kmsEncryptedPassword")]
         public Input<string>? KmsEncryptedPassword { get; set; }
@@ -366,7 +370,7 @@ namespace Pulumi.AliCloud.PolarDB
         private Input<string>? _accountPassword;
 
         /// <summary>
-        /// The account password. It conflicts with `KmsEncryptedPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. Must  meet the following requirements:
+        /// The account password. It conflicts with `KmsEncryptedPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
         /// - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
         /// - Be 8 to 32 characters in length.
         /// - Special characters include !@#$%^&amp;*()_+-=.
@@ -392,7 +396,7 @@ namespace Pulumi.AliCloud.PolarDB
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `AccountPasswordWoVersion`. It conflicts with `AccountPassword` and `KmsEncryptedPassword`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set.
+        /// The write-only password of the account. It is only sent to the server when the resource is created or the `AccountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `AccountPasswordWoVersion`. It conflicts with `AccountPassword` and `KmsEncryptedPassword`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         public Input<string>? AccountPasswordWo
         {
@@ -405,13 +409,13 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes.
+        /// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `AccountPasswordWo` changes. This parameter must be specified together with `AccountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("accountPasswordWoVersion")]
         public Input<int>? AccountPasswordWoVersion { get; set; }
 
         /// <summary>
-        /// The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+        /// The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
@@ -426,7 +430,7 @@ namespace Pulumi.AliCloud.PolarDB
         private Input<string>? _dynamodbAuthPassword;
 
         /// <summary>
-        /// (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+        /// (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
         /// </summary>
         public Input<string>? DynamodbAuthPassword
         {
@@ -439,7 +443,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// An KMS encrypts password used to a db account. It conflicts with `AccountPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set.
+        /// An KMS encrypts password used to a db account. It conflicts with `AccountPassword` and `AccountPasswordWo`, and one of `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("kmsEncryptedPassword")]
         public Input<string>? KmsEncryptedPassword { get; set; }
@@ -457,7 +461,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// (Available since v1.265.0) The status of the database account.
+        /// (String, Available since v1.265.0) The status of the database account.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

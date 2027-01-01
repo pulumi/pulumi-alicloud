@@ -54,7 +54,7 @@ class GetGrantRuleToCensResult:
     @pulumi.getter
     def cens(self) -> Sequence['outputs.GetGrantRuleToCensCenResult']:
         """
-        A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+        A list of Express Connect Grant Rule To Cens.
         """
         return pulumi.get(self, "cens")
 
@@ -116,7 +116,7 @@ def get_grant_rule_to_cens(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.196.0+.
+    > **NOTE:** Available since v1.196.0+.
 
     ## Example Usage
 
@@ -162,7 +162,7 @@ def get_grant_rule_to_cens_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     """
     This data source provides the Express Connect Grant Rule To Cens of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.196.0+.
+    > **NOTE:** Available since v1.196.0+.
 
     ## Example Usage
 

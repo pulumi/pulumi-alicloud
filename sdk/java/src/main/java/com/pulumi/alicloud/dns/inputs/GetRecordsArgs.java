@@ -109,14 +109,14 @@ public final class GetRecordsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Record status. Valid items are `ENABLE` and `DISABLE`.
+     * Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Record status. Valid items are `ENABLE` and `DISABLE`.
+     * @return Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -124,14 +124,14 @@ public final class GetRecordsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+     * @return Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -322,7 +322,7 @@ public final class GetRecordsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Record status. Valid items are `ENABLE` and `DISABLE`.
+         * @param status Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class GetRecordsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Record status. Valid items are `ENABLE` and `DISABLE`.
+         * @param status Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class GetRecordsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param type Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+         * @param type Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class GetRecordsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param type Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+         * @param type Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
          * 
          * @return builder
          * 

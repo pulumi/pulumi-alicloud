@@ -85,12 +85,12 @@ class _ScimServerCredentialState:
         """
         Input properties used for looking up and filtering ScimServerCredential resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.245.0) The time when the SCIM credential was created.
-        :param pulumi.Input[_builtins.str] credential_id: The ID of the SCIM credential.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.245.0) The time when the SCIM credential was created.
+        :param pulumi.Input[_builtins.str] credential_id: (String) The ID of the SCIM credential.
         :param pulumi.Input[_builtins.str] credential_secret_file: The name of file that can save Credential ID and Credential Secret. Strongly suggest you to specified it when you creating credential, otherwise, you wouldn't get its secret ever.
-        :param pulumi.Input[_builtins.str] credential_type: (Available since v1.245.0) The type of the SCIM credential.
+        :param pulumi.Input[_builtins.str] credential_type: (String, Available since v1.245.0) The type of the SCIM credential.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] expire_time: (Available since v1.245.0) The time when the SCIM credential expires.
+        :param pulumi.Input[_builtins.str] expire_time: (String, Available since v1.245.0) The time when the SCIM credential expires.
         :param pulumi.Input[_builtins.str] status: The status of the SCIM Server Credential. Valid values: `Enabled`, `Disabled`.
         """
         if create_time is not None:
@@ -112,7 +112,7 @@ class _ScimServerCredentialState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.245.0) The time when the SCIM credential was created.
+        (String, Available since v1.245.0) The time when the SCIM credential was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -124,7 +124,7 @@ class _ScimServerCredentialState:
     @pulumi.getter(name="credentialId")
     def credential_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the SCIM credential.
+        (String) The ID of the SCIM credential.
         """
         return pulumi.get(self, "credential_id")
 
@@ -148,7 +148,7 @@ class _ScimServerCredentialState:
     @pulumi.getter(name="credentialType")
     def credential_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.245.0) The type of the SCIM credential.
+        (String, Available since v1.245.0) The type of the SCIM credential.
         """
         return pulumi.get(self, "credential_type")
 
@@ -172,7 +172,7 @@ class _ScimServerCredentialState:
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.245.0) The time when the SCIM credential expires.
+        (String, Available since v1.245.0) The time when the SCIM credential expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -351,12 +351,12 @@ class ScimServerCredential(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.245.0) The time when the SCIM credential was created.
-        :param pulumi.Input[_builtins.str] credential_id: The ID of the SCIM credential.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.245.0) The time when the SCIM credential was created.
+        :param pulumi.Input[_builtins.str] credential_id: (String) The ID of the SCIM credential.
         :param pulumi.Input[_builtins.str] credential_secret_file: The name of file that can save Credential ID and Credential Secret. Strongly suggest you to specified it when you creating credential, otherwise, you wouldn't get its secret ever.
-        :param pulumi.Input[_builtins.str] credential_type: (Available since v1.245.0) The type of the SCIM credential.
+        :param pulumi.Input[_builtins.str] credential_type: (String, Available since v1.245.0) The type of the SCIM credential.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] expire_time: (Available since v1.245.0) The time when the SCIM credential expires.
+        :param pulumi.Input[_builtins.str] expire_time: (String, Available since v1.245.0) The time when the SCIM credential expires.
         :param pulumi.Input[_builtins.str] status: The status of the SCIM Server Credential. Valid values: `Enabled`, `Disabled`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -396,7 +396,7 @@ class ScimServerCredential(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.245.0) The time when the SCIM credential was created.
+        (String, Available since v1.245.0) The time when the SCIM credential was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -404,7 +404,7 @@ class ScimServerCredential(pulumi.CustomResource):
     @pulumi.getter(name="credentialId")
     def credential_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the SCIM credential.
+        (String) The ID of the SCIM credential.
         """
         return pulumi.get(self, "credential_id")
 
@@ -420,7 +420,7 @@ class ScimServerCredential(pulumi.CustomResource):
     @pulumi.getter(name="credentialType")
     def credential_type(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.245.0) The type of the SCIM credential.
+        (String, Available since v1.245.0) The type of the SCIM credential.
         """
         return pulumi.get(self, "credential_type")
 
@@ -436,7 +436,7 @@ class ScimServerCredential(pulumi.CustomResource):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.245.0) The time when the SCIM credential expires.
+        (String, Available since v1.245.0) The time when the SCIM credential expires.
         """
         return pulumi.get(self, "expire_time")
 

@@ -97,7 +97,7 @@ export class BucketReferer extends pulumi.CustomResource {
      */
     declare public readonly allowEmptyReferer: pulumi.Output<boolean>;
     /**
-     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `true`, `false`.
      */
     declare public readonly allowTruncateQueryString: pulumi.Output<boolean>;
     /**
@@ -113,7 +113,7 @@ export class BucketReferer extends pulumi.CustomResource {
      */
     declare public readonly refererLists: pulumi.Output<string[] | undefined>;
     /**
-     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `true`, `false`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
      */
     declare public readonly truncatePath: pulumi.Output<boolean | undefined>;
 
@@ -165,7 +165,7 @@ export interface BucketRefererState {
      */
     allowEmptyReferer?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `true`, `false`.
      */
     allowTruncateQueryString?: pulumi.Input<boolean | undefined>;
     /**
@@ -181,7 +181,7 @@ export interface BucketRefererState {
      */
     refererLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `true`, `false`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
      */
     truncatePath?: pulumi.Input<boolean | undefined>;
 }
@@ -195,7 +195,7 @@ export interface BucketRefererArgs {
      */
     allowEmptyReferer: pulumi.Input<boolean>;
     /**
-     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+     * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `true`, `false`.
      */
     allowTruncateQueryString?: pulumi.Input<boolean | undefined>;
     /**
@@ -211,7 +211,7 @@ export interface BucketRefererArgs {
      */
     refererLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+     * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `true`, `false`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
      */
     truncatePath?: pulumi.Input<boolean | undefined>;
 }

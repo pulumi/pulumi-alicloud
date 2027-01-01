@@ -35,7 +35,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := brain.NewIndustrialPidOrganization(ctx, "example", &brain.IndustrialPidOrganizationArgs{
-//				PidOrganizationName: pulumi.String("tf-testAcc"),
+//				PidOrganizationName: pulumi.String("tf-example"),
 //			})
 //			if err != nil {
 //				return err

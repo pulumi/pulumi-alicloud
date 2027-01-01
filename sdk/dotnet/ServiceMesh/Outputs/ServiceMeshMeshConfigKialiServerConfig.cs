@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly string? WebRoot;
         /// <summary>
-        /// The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+        /// The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `Http`, `Https`.
         /// </summary>
         public readonly string? WebSchema;
 

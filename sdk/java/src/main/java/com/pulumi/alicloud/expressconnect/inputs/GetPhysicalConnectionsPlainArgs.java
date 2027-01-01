@@ -77,14 +77,14 @@ public final class GetPhysicalConnectionsPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+     * Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+     * @return Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
      * 
      */
     public Optional<String> status() {
@@ -174,7 +174,7 @@ public final class GetPhysicalConnectionsPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Canceled`, `Enabled`, `Terminated`.
+         * @param status Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
          * 
          * @return builder
          * 

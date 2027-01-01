@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Service available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.102.0+
+        /// &gt; **NOTE:** Available since v1.102.0+
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Service available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.102.0+
+        /// &gt; **NOTE:** Available since v1.102.0+
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN Route Service available to the user.
         /// 
-        /// &gt; **NOTE:** Available in v1.102.0+
+        /// &gt; **NOTE:** Available since v1.102.0+
         /// 
         /// ## Example Usage
         /// 
@@ -214,23 +214,23 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetRouteServicesResult
     {
         /// <summary>
-        /// The region of the network instances that access the cloud services.
+        /// (String) The region of the network instances that access the cloud services.
         /// </summary>
         public readonly string? AccessRegionId;
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The domain name or IP address of the cloud service.
+        /// (String) The domain name or IP address of the cloud service.
         /// </summary>
         public readonly string? Host;
         /// <summary>
-        /// The region of the cloud service.
+        /// (String) The region of the cloud service.
         /// </summary>
         public readonly string? HostRegionId;
         /// <summary>
-        /// The VPC associated with the cloud service.
+        /// (String) The VPC associated with the cloud service.
         /// </summary>
         public readonly string? HostVpcId;
         /// <summary>
@@ -238,16 +238,16 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN Route Service IDs.
+        /// (List) A list of CEN Route Service IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of CEN Route Services. Each element contains the following attributes:
+        /// A list of CEN Route Services.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteServicesServiceResult> Services;
         /// <summary>
-        /// The status of the cloud service.
+        /// (String) The status of the cloud service.
         /// </summary>
         public readonly string? Status;
 

@@ -25,7 +25,7 @@ class BucketTransferAccelerationInitArgs:
         The set of arguments for constructing a BucketTransferAcceleration resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         pulumi.set(__self__, "bucket", bucket)
         if enabled is not None:
@@ -47,7 +47,7 @@ class BucketTransferAccelerationInitArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -65,7 +65,7 @@ class _BucketTransferAccelerationState:
         Input properties used for looking up and filtering BucketTransferAcceleration resources.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -88,7 +88,7 @@ class _BucketTransferAccelerationState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -155,7 +155,7 @@ class BucketTransferAcceleration(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         ...
     @overload
@@ -259,7 +259,7 @@ class BucketTransferAcceleration(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the Bucket.
-        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -291,7 +291,7 @@ class BucketTransferAcceleration(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+        Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
         """
         return pulumi.get(self, "enabled")
 

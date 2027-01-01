@@ -220,7 +220,7 @@ type Alert struct {
 	AlertName pulumi.StringOutput `pulumi:"alertName"`
 	// Detailed configuration of alarm monitoring rules. See `configuration` below.
 	Configuration AlertConfigurationOutput `pulumi:"configuration"`
-	// Alarm rule creation time.
+	// (Int) Alarm rule creation time.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Compatible fields, set to empty strings.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -230,7 +230,7 @@ type Alert struct {
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
 	// Check the frequency-dependent configuration. See `schedule` below.
 	Schedule AlertScheduleOutput `pulumi:"schedule"`
-	// Resource attribute field representing alarm status.
+	// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -283,7 +283,7 @@ type alertState struct {
 	AlertName *string `pulumi:"alertName"`
 	// Detailed configuration of alarm monitoring rules. See `configuration` below.
 	Configuration *AlertConfiguration `pulumi:"configuration"`
-	// Alarm rule creation time.
+	// (Int) Alarm rule creation time.
 	CreateTime *int `pulumi:"createTime"`
 	// Compatible fields, set to empty strings.
 	Description *string `pulumi:"description"`
@@ -293,7 +293,7 @@ type alertState struct {
 	ProjectName *string `pulumi:"projectName"`
 	// Check the frequency-dependent configuration. See `schedule` below.
 	Schedule *AlertSchedule `pulumi:"schedule"`
-	// Resource attribute field representing alarm status.
+	// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
 	Status *string `pulumi:"status"`
 }
 
@@ -302,7 +302,7 @@ type AlertState struct {
 	AlertName pulumi.StringPtrInput
 	// Detailed configuration of alarm monitoring rules. See `configuration` below.
 	Configuration AlertConfigurationPtrInput
-	// Alarm rule creation time.
+	// (Int) Alarm rule creation time.
 	CreateTime pulumi.IntPtrInput
 	// Compatible fields, set to empty strings.
 	Description pulumi.StringPtrInput
@@ -312,7 +312,7 @@ type AlertState struct {
 	ProjectName pulumi.StringPtrInput
 	// Check the frequency-dependent configuration. See `schedule` below.
 	Schedule AlertSchedulePtrInput
-	// Resource attribute field representing alarm status.
+	// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
 	Status pulumi.StringPtrInput
 }
 
@@ -339,7 +339,7 @@ type alertArgs struct {
 	ProjectName string `pulumi:"projectName"`
 	// Check the frequency-dependent configuration. See `schedule` below.
 	Schedule AlertSchedule `pulumi:"schedule"`
-	// Resource attribute field representing alarm status.
+	// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
 	Status *string `pulumi:"status"`
 }
 
@@ -357,7 +357,7 @@ type AlertArgs struct {
 	ProjectName pulumi.StringInput
 	// Check the frequency-dependent configuration. See `schedule` below.
 	Schedule AlertScheduleInput
-	// Resource attribute field representing alarm status.
+	// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
 	Status pulumi.StringPtrInput
 }
 
@@ -458,7 +458,7 @@ func (o AlertOutput) Configuration() AlertConfigurationOutput {
 	return o.ApplyT(func(v *Alert) AlertConfigurationOutput { return v.Configuration }).(AlertConfigurationOutput)
 }
 
-// Alarm rule creation time.
+// (Int) Alarm rule creation time.
 func (o AlertOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alert) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -483,7 +483,7 @@ func (o AlertOutput) Schedule() AlertScheduleOutput {
 	return o.ApplyT(func(v *Alert) AlertScheduleOutput { return v.Schedule }).(AlertScheduleOutput)
 }
 
-// Resource attribute field representing alarm status.
+// Resource attribute field representing alarm status. Valid values: `ENABLED`, `DISABLED`.
 func (o AlertOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetPluginClassesClassResult
     {
         /// <summary>
-        /// The alias of the plugin class.
+        /// (String) The alias of the plugin class.
         /// </summary>
         public readonly string Alias;
         /// <summary>
-        /// The description of the plugin class, which introduces the main functions of the plugin.
+        /// (String) The description of the plugin class, which introduces the main functions of the plugin.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `EnableDetails` is set to `True`.
+        /// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail. It is available when `EnableDetails` is set to `True`.
         /// </summary>
         public readonly string Document;
         /// <summary>
-        /// The ID of the Plugin Class. It is the same as `PluginClassId`.
+        /// (String) The ID of the Plugin Class. It is the same as `PluginClassId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the plugin class.
+        /// (String) The ID of the plugin class.
         /// </summary>
         public readonly string PluginClassId;
         /// <summary>
-        /// The name of the plugin class.
+        /// (String) The name of the plugin class.
         /// </summary>
         public readonly string PluginClassName;
         /// <summary>
-        /// The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
+        /// (String) The publish status of the plugin class. Valid values: `Success` (published successfully), `Failed` (failed to be published), `Publishing` (being published). Only a plugin class in the `Success` status can be installed.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The version of the plugin class.
+        /// (String) The version of the plugin class.
         /// </summary>
         public readonly string Version;
         /// <summary>
-        /// The programming language of the wasm plugin. It is available when `EnableDetails` is set to `True`.
+        /// (String) The programming language of the wasm plugin. It is available when `EnableDetails` is set to `True`.
         /// </summary>
         public readonly string WasmLanguage;
 

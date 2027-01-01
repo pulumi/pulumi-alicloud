@@ -89,11 +89,11 @@ export class AccessRule extends pulumi.CustomResource {
      */
     declare public readonly accessGroupId: pulumi.Output<string>;
     /**
-     * The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+     * (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
      */
     declare public /*out*/ readonly accessRuleId: pulumi.Output<string>;
     /**
-     * Permission rule resource creation time.
+     * (String) Permission rule resource creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -109,7 +109,7 @@ export class AccessRule extends pulumi.CustomResource {
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
-     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      */
     declare public readonly rwAccessType: pulumi.Output<string>;
 
@@ -169,11 +169,11 @@ export interface AccessRuleState {
      */
     accessGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+     * (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
      */
     accessRuleId?: pulumi.Input<string | undefined>;
     /**
-     * Permission rule resource creation time.
+     * (String) Permission rule resource creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface AccessRuleState {
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      */
     rwAccessType?: pulumi.Input<string | undefined>;
 }
@@ -215,7 +215,7 @@ export interface AccessRuleArgs {
      */
     priority: pulumi.Input<number>;
     /**
-     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+     * The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
      */
     rwAccessType: pulumi.Input<string>;
 }

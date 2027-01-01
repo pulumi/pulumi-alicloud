@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Log.Inputs
     public sealed class StoreIndexFullTextArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the case sensitive. Default to false.
+        /// Whether the case sensitive. Default to `False`.
         /// </summary>
         [Input("caseSensitive")]
         public Input<bool>? CaseSensitive { get; set; }
 
         /// <summary>
-        /// Whether includes the chinese. Default to false.
+        /// Whether includes the chinese. Default to `False`.
         /// </summary>
         [Input("includeChinese")]
         public Input<bool>? IncludeChinese { get; set; }

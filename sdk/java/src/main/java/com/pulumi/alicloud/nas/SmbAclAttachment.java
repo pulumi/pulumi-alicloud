@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * Provides a Nas Smb Acl resource.
  * 
  * Alibaba Cloud SMB protocol file storage service supports user authentication based on AD domain system and permission access control at the file system level. Connecting and accessing the SMB file system as a domain user can implement the requirements for access control at the file and directory level in the SMB protocol file system. The current Alibaba Cloud SMB protocol file storage service does not support multi-user file and directory-level permission access control, and only provides file system-level authentication and access based on the whitelist mechanism that supports cloud accounts and source IP permission groups control.
- * &gt; **NOTE:** Available in 1.186.0+.
+ * &gt; **NOTE:** Available since v1.186.0.
  * 
  * ## Example Usage
  * 
@@ -81,14 +81,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nas/smbAclAttachment:SmbAclAttachment")
 public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The method that is used to authenticate network identities.
+     * (String) The method that is used to authenticate network identities.
      * 
      */
     @Export(name="authMethod", refs={String.class}, tree="[0]")
     private Output<String> authMethod;
 
     /**
-     * @return The method that is used to authenticate network identities.
+     * @return (String) The method that is used to authenticate network identities.
      * 
      */
     public Output<String> authMethod() {
@@ -96,8 +96,6 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether to allow anonymous access. Valid values:
-     * true: The file system allows anonymous access.
-     * false: The file system denies anonymous access. Default value: false.
      * 
      */
     @Export(name="enableAnonymousAccess", refs={Boolean.class}, tree="[0]")
@@ -105,26 +103,20 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to allow anonymous access. Valid values:
-     * true: The file system allows anonymous access.
-     * false: The file system denies anonymous access. Default value: false.
      * 
      */
     public Output<Optional<Boolean>> enableAnonymousAccess() {
         return Codegen.optional(this.enableAnonymousAccess);
     }
     /**
-     * Specifies whether to enable the ACL feature.
-     * true: enables the ACL feature.
-     * false: disables the ACL feature.
+     * (String) Specifies whether to enable the ACL feature. Valid values:
      * 
      */
     @Export(name="enabled", refs={String.class}, tree="[0]")
     private Output<String> enabled;
 
     /**
-     * @return Specifies whether to enable the ACL feature.
-     * true: enables the ACL feature.
-     * false: disables the ACL feature.
+     * @return (String) Specifies whether to enable the ACL feature. Valid values:
      * 
      */
     public Output<String> enabled() {
@@ -132,8 +124,6 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether to enable encryption in transit. Valid values:
-     * true: enables encryption in transit.
-     * false: disables encryption in transit. Default value: false.
      * 
      */
     @Export(name="encryptData", refs={Boolean.class}, tree="[0]")
@@ -141,8 +131,6 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to enable encryption in transit. Valid values:
-     * true: enables encryption in transit.
-     * false: disables encryption in transit. Default value: false.
      * 
      */
     public Output<Optional<Boolean>> encryptData() {
@@ -163,24 +151,24 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
         return this.fileSystemId;
     }
     /**
-     * The home directory of each user. Each user-specific home directory must meet the following requirements:&#92;
-     * Each segment starts with a forward slash (/) or a backslash (&#92;).
-     * Each segment does not contain the following special characters: &lt;&gt;&#34;:?*.
-     * Each segment is 0 to 255 characters in length.
-     * The total length is 0 to 32,767 characters.
-     * For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+     * The home directory of each user. Each user-specific home directory must meet the following requirements:
+     * - Each segment starts with a forward slash (`/`) or a backslash (`&#92;`).
+     * - Each segment does not contain the following special characters: `&lt;&gt;&#34;:?*.`
+     * - Each segment is 0 to 255 characters in length.
+     * - The total length is 0 to 32,767 characters.
+     * - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
      * 
      */
     @Export(name="homeDirPath", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> homeDirPath;
 
     /**
-     * @return The home directory of each user. Each user-specific home directory must meet the following requirements:&#92;
-     * Each segment starts with a forward slash (/) or a backslash (&#92;).
-     * Each segment does not contain the following special characters: &lt;&gt;&#34;:?*.
-     * Each segment is 0 to 255 characters in length.
-     * The total length is 0 to 32,767 characters.
-     * For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+     * @return The home directory of each user. Each user-specific home directory must meet the following requirements:
+     * - Each segment starts with a forward slash (`/`) or a backslash (`&#92;`).
+     * - Each segment does not contain the following special characters: `&lt;&gt;&#34;:?*.`
+     * - Each segment is 0 to 255 characters in length.
+     * - The total length is 0 to 32,767 characters.
+     * - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
      * 
      */
     public Output<Optional<String>> homeDirPath() {
@@ -201,14 +189,14 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
         return this.keytab;
     }
     /**
-     * RThe string that is generated after the system encodes the keytab file by using MD5.
+     * The string that is generated after the system encodes the keytab file by using MD5.
      * 
      */
     @Export(name="keytabMd5", refs={String.class}, tree="[0]")
     private Output<String> keytabMd5;
 
     /**
-     * @return RThe string that is generated after the system encodes the keytab file by using MD5.
+     * @return The string that is generated after the system encodes the keytab file by using MD5.
      * 
      */
     public Output<String> keytabMd5() {
@@ -216,8 +204,6 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether to deny access from non-encrypted clients. Valid values:
-     * true: The file system denies access from non-encrypted clients.
-     * false: The file system allows access from non-encrypted clients. Default value: false.
      * 
      */
     @Export(name="rejectUnencryptedAccess", refs={Boolean.class}, tree="[0]")
@@ -225,8 +211,6 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether to deny access from non-encrypted clients. Valid values:
-     * true: The file system denies access from non-encrypted clients.
-     * false: The file system allows access from non-encrypted clients. Default value: false.
      * 
      */
     public Output<Optional<Boolean>> rejectUnencryptedAccess() {
@@ -234,9 +218,9 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of a super admin. The ID must meet the following requirements:
-     * The ID starts with S and does not contain letters except S.
-     * The ID contains at least three hyphens (-) as delimiters.
-     * Example: S-1-5-22 and S-1-5-22-23.
+     * - The ID starts with `S` and does not contain letters except `S`.
+     * - The ID contains at least three hyphens (`-`) as delimiters.
+     * - Example: `S-1-5-22` and `S-1-5-22-23`.
      * 
      */
     @Export(name="superAdminSid", refs={String.class}, tree="[0]")
@@ -244,9 +228,9 @@ public class SmbAclAttachment extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of a super admin. The ID must meet the following requirements:
-     * The ID starts with S and does not contain letters except S.
-     * The ID contains at least three hyphens (-) as delimiters.
-     * Example: S-1-5-22 and S-1-5-22-23.
+     * - The ID starts with `S` and does not contain letters except `S`.
+     * - The ID contains at least three hyphens (`-`) as delimiters.
+     * - Example: `S-1-5-22` and `S-1-5-22-23`.
      * 
      */
     public Output<Optional<String>> superAdminSid() {

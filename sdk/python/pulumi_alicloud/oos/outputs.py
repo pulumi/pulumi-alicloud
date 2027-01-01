@@ -18,6 +18,7 @@ __all__ = [
     'GetApplicationGroupsGroupResult',
     'GetApplicationsApplicationResult',
     'GetExecutionsExecutionResult',
+    'GetInventoriesFilterResult',
     'GetParametersParameterResult',
     'GetPatchBaselinesBaselineResult',
     'GetSecretParametersParameterResult',
@@ -39,16 +40,16 @@ class GetApplicationGroupsGroupResult(dict):
                  import_tag_value: _builtins.str,
                  update_time: _builtins.str):
         """
-        :param _builtins.str application_group_name: The name of the Application group.
+        :param _builtins.str application_group_name: (String) The name of the Application group.
         :param _builtins.str application_name: The name of the Application.
-        :param _builtins.str cms_group_id: The ID of the cloud monitor group.
-        :param _builtins.str create_time: The Creation time of the resource.
+        :param _builtins.str cms_group_id: (String) The ID of the cloud monitor group.
+        :param _builtins.str create_time: (String) The Creation time of the resource.
         :param _builtins.str deploy_region_id: The region ID of the deployment.
-        :param _builtins.str description: Application group description information.
-        :param _builtins.str id: The ID of the Application Group. Its value is same as Queue Name.
-        :param _builtins.str import_tag_key: Label key.
-        :param _builtins.str import_tag_value: Label value.
-        :param _builtins.str update_time: The Update time of the resource.
+        :param _builtins.str description: (String) Application group description information.
+        :param _builtins.str id: (String) The ID of the Application Group. Its value is same as Queue Name.
+        :param _builtins.str import_tag_key: (String) Label key.
+        :param _builtins.str import_tag_value: (String) Label value.
+        :param _builtins.str update_time: (String) The Update time of the resource.
         """
         pulumi.set(__self__, "application_group_name", application_group_name)
         pulumi.set(__self__, "application_name", application_name)
@@ -65,7 +66,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter(name="applicationGroupName")
     def application_group_name(self) -> _builtins.str:
         """
-        The name of the Application group.
+        (String) The name of the Application group.
         """
         return pulumi.get(self, "application_group_name")
 
@@ -81,7 +82,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter(name="cmsGroupId")
     def cms_group_id(self) -> _builtins.str:
         """
-        The ID of the cloud monitor group.
+        (String) The ID of the cloud monitor group.
         """
         return pulumi.get(self, "cms_group_id")
 
@@ -89,7 +90,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Creation time of the resource.
+        (String) The Creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -105,7 +106,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Application group description information.
+        (String) Application group description information.
         """
         return pulumi.get(self, "description")
 
@@ -113,7 +114,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Application Group. Its value is same as Queue Name.
+        (String) The ID of the Application Group. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -121,7 +122,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter(name="importTagKey")
     def import_tag_key(self) -> _builtins.str:
         """
-        Label key.
+        (String) Label key.
         """
         return pulumi.get(self, "import_tag_key")
 
@@ -129,7 +130,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter(name="importTagValue")
     def import_tag_value(self) -> _builtins.str:
         """
-        Label value.
+        (String) Label value.
         """
         return pulumi.get(self, "import_tag_value")
 
@@ -137,7 +138,7 @@ class GetApplicationGroupsGroupResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The Update time of the resource.
+        (String) The Update time of the resource.
         """
         return pulumi.get(self, "update_time")
 
@@ -153,13 +154,13 @@ class GetApplicationsApplicationResult(dict):
                  tags: Mapping[str, _builtins.str],
                  update_time: _builtins.str):
         """
-        :param _builtins.str application_name: The name of the application.
-        :param _builtins.str create_time: The Created time of the application.
-        :param _builtins.str description: Application group description information.
-        :param _builtins.str id: The ID of the Application. The value is formate as <application_name>.
-        :param _builtins.str resource_group_id: The ID of the resource group.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str update_time: The Updated time of the application.
+        :param _builtins.str application_name: (String) The name of the application.
+        :param _builtins.str create_time: (String) The Created time of the application.
+        :param _builtins.str description: (String) Application group description information.
+        :param _builtins.str id: (String) The ID of the Application. The value is formate as `<application_name>`.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
+        :param _builtins.str update_time: (String) The Updated time of the application.
         """
         pulumi.set(__self__, "application_name", application_name)
         pulumi.set(__self__, "create_time", create_time)
@@ -173,7 +174,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="applicationName")
     def application_name(self) -> _builtins.str:
         """
-        The name of the application.
+        (String) The name of the application.
         """
         return pulumi.get(self, "application_name")
 
@@ -181,7 +182,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Created time of the application.
+        (String) The Created time of the application.
         """
         return pulumi.get(self, "create_time")
 
@@ -189,7 +190,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Application group description information.
+        (String) Application group description information.
         """
         return pulumi.get(self, "description")
 
@@ -197,7 +198,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Application. The value is formate as <application_name>.
+        (String) The ID of the Application. The value is formate as `<application_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -205,7 +206,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -213,7 +214,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -221,7 +222,7 @@ class GetApplicationsApplicationResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The Updated time of the application.
+        (String) The Updated time of the application.
         """
         return pulumi.get(self, "update_time")
 
@@ -252,28 +253,28 @@ class GetExecutionsExecutionResult(dict):
                  template_version: _builtins.str,
                  update_date: _builtins.str):
         """
-        :param _builtins.str category: The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
-        :param _builtins.str counters: The counters of OOS Execution.
-        :param _builtins.str create_date: The time when the execution was created.
+        :param _builtins.str category: The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
+        :param _builtins.str counters: (String) The counters of OOS Execution.
+        :param _builtins.str create_date: (String) The time when the execution was created.
         :param _builtins.str end_date: The time when the execution was ended.
         :param _builtins.str executed_by: The user who execute the template.
-        :param _builtins.str execution_id: ID of the OOS Executions.
-        :param _builtins.str id: ID of the OOS Executions.
-        :param _builtins.bool is_parent: Whether to include subtasks.
-        :param _builtins.str mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`.
-        :param _builtins.str outputs: The outputs of OOS Executions.
-        :param _builtins.str parameters: The parameters required by the template.
+        :param _builtins.str execution_id: (String) ID of the OOS Executions.
+        :param _builtins.str id: (String) ID of the OOS Executions.
+        :param _builtins.bool is_parent: (Bool) Whether to include subtasks.
+        :param _builtins.str mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
+        :param _builtins.str outputs: (String) The outputs of OOS Executions.
+        :param _builtins.str parameters: (String) The parameters required by the template.
         :param _builtins.str parent_execution_id: The id of parent OOS Execution.
         :param _builtins.str ram_role: The role that executes the current template.
-        :param _builtins.str start_date: The time when the template was started.
-        :param _builtins.str status: The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
-        :param _builtins.str status_message: The message of status.
-        :param _builtins.str status_reason: The reason of status.
+        :param _builtins.str start_date: (String) The time when the template was started.
+        :param _builtins.str status: The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+        :param _builtins.str status_message: (String) The message of status.
+        :param _builtins.str status_reason: (String) The reason of status.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str template_id: The id of execution template.
+        :param _builtins.str template_id: (String) The id of execution template.
         :param _builtins.str template_name: The name of execution template.
-        :param _builtins.str template_version: The version of execution template.
-        :param _builtins.str update_date: The time when the template was updated.
+        :param _builtins.str template_version: (String) The version of execution template.
+        :param _builtins.str update_date: (String) The time when the template was updated.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "counters", counters)
@@ -302,7 +303,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`.
+        The category of template. Valid: `AlarmTrigger`, `EventTrigger`, `Other` and `TimerTrigger`. Valid values: `AlarmTrigger`, `EventTrigger`, `Other`, `TimerTrigger`.
         """
         return pulumi.get(self, "category")
 
@@ -310,7 +311,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def counters(self) -> _builtins.str:
         """
-        The counters of OOS Execution.
+        (String) The counters of OOS Execution.
         """
         return pulumi.get(self, "counters")
 
@@ -318,7 +319,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="createDate")
     def create_date(self) -> _builtins.str:
         """
-        The time when the execution was created.
+        (String) The time when the execution was created.
         """
         return pulumi.get(self, "create_date")
 
@@ -342,7 +343,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="executionId")
     def execution_id(self) -> _builtins.str:
         """
-        ID of the OOS Executions.
+        (String) ID of the OOS Executions.
         """
         return pulumi.get(self, "execution_id")
 
@@ -350,7 +351,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the OOS Executions.
+        (String) ID of the OOS Executions.
         """
         return pulumi.get(self, "id")
 
@@ -358,7 +359,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="isParent")
     def is_parent(self) -> _builtins.bool:
         """
-        Whether to include subtasks.
+        (Bool) Whether to include subtasks.
         """
         return pulumi.get(self, "is_parent")
 
@@ -366,7 +367,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        The mode of OOS Execution. Valid: `Automatic`, `Debug`.
+        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default Value: `Automatic`. Valid values: `Automatic`, `Debug`.
         """
         return pulumi.get(self, "mode")
 
@@ -374,7 +375,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def outputs(self) -> _builtins.str:
         """
-        The outputs of OOS Executions.
+        (String) The outputs of OOS Executions.
         """
         return pulumi.get(self, "outputs")
 
@@ -382,7 +383,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def parameters(self) -> _builtins.str:
         """
-        The parameters required by the template.
+        (String) The parameters required by the template.
         """
         return pulumi.get(self, "parameters")
 
@@ -406,7 +407,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="startDate")
     def start_date(self) -> _builtins.str:
         """
-        The time when the template was started.
+        (String) The time when the template was started.
         """
         return pulumi.get(self, "start_date")
 
@@ -414,7 +415,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
+        The Status of OOS Execution. Valid: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`. Valid values: `Cancelled`, `Failed`, `Queued`, `Running`, `Started`, `Success`, `Waiting`.
         """
         return pulumi.get(self, "status")
 
@@ -422,7 +423,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> _builtins.str:
         """
-        The message of status.
+        (String) The message of status.
         """
         return pulumi.get(self, "status_message")
 
@@ -430,7 +431,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="statusReason")
     def status_reason(self) -> _builtins.str:
         """
-        The reason of status.
+        (String) The reason of status.
         """
         return pulumi.get(self, "status_reason")
 
@@ -446,7 +447,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="templateId")
     def template_id(self) -> _builtins.str:
         """
-        The id of execution template.
+        (String) The id of execution template.
         """
         return pulumi.get(self, "template_id")
 
@@ -462,7 +463,7 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="templateVersion")
     def template_version(self) -> _builtins.str:
         """
-        The version of execution template.
+        (String) The version of execution template.
         """
         return pulumi.get(self, "template_version")
 
@@ -470,9 +471,49 @@ class GetExecutionsExecutionResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        The time when the template was updated.
+        (String) The time when the template was updated.
         """
         return pulumi.get(self, "update_date")
+
+
+@pulumi.output_type
+class GetInventoriesFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 operator: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str name: The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+        :param _builtins.str operator: The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+        :param Sequence[_builtins.str] values: The list of component property query values.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        The list of component property query values.
+        """
+        return pulumi.get(self, "values")
 
 
 @pulumi.output_type
@@ -494,21 +535,21 @@ class GetParametersParameterResult(dict):
                  updated_date: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str constraints: The constraints of the common parameter. **Note:** `constraints` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str create_time: The time when the common parameter was created.
-        :param _builtins.str created_by: The user who created the common parameter.
-        :param _builtins.str description: The description of the common parameter.
-        :param _builtins.str id: The ID of the Parameter. Its value is same as `parameter_name`.
-        :param _builtins.str parameter_id: The ID of the common parameter.
+        :param _builtins.str constraints: (String) The constraints of the common parameter.
+        :param _builtins.str create_time: (String) The time when the common parameter was created.
+        :param _builtins.str created_by: (String) The user who created the common parameter.
+        :param _builtins.str description: (String) The description of the common parameter.
+        :param _builtins.str id: (String) The ID of the Parameter. Its value is same as `parameter_name`.
+        :param _builtins.str parameter_id: (String) The ID of the common parameter.
         :param _builtins.str parameter_name: The name of the common parameter. You can enter a keyword to query parameter names in fuzzy match mode.
-        :param _builtins.int parameter_version: The version number of the common parameter.
+        :param _builtins.int parameter_version: (Int) The version number of the common parameter.
         :param _builtins.str resource_group_id: The ID of the Resource Group.
-        :param _builtins.str share_type: The share type of the common parameter.
+        :param _builtins.str share_type: (String) The share type of the common parameter.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str type: The data type of the common parameter. Valid values: `String`, `StringList`.
-        :param _builtins.str updated_by: The user who updated the common parameter.
-        :param _builtins.str updated_date: The time when the common parameter was updated.
-        :param _builtins.str value: (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enable_details` is set to `true`.
+        :param _builtins.str updated_by: (String) The user who updated the common parameter.
+        :param _builtins.str updated_date: (String) The time when the common parameter was updated.
+        :param _builtins.str value: (String, Available since v1.231.0) The value of the common parameter.
         """
         pulumi.set(__self__, "constraints", constraints)
         pulumi.set(__self__, "create_time", create_time)
@@ -530,7 +571,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter
     def constraints(self) -> _builtins.str:
         """
-        The constraints of the common parameter. **Note:** `constraints` takes effect only if `enable_details` is set to `true`.
+        (String) The constraints of the common parameter.
         """
         return pulumi.get(self, "constraints")
 
@@ -538,7 +579,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the common parameter was created.
+        (String) The time when the common parameter was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -546,7 +587,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="createdBy")
     def created_by(self) -> _builtins.str:
         """
-        The user who created the common parameter.
+        (String) The user who created the common parameter.
         """
         return pulumi.get(self, "created_by")
 
@@ -554,7 +595,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the common parameter.
+        (String) The description of the common parameter.
         """
         return pulumi.get(self, "description")
 
@@ -562,7 +603,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Parameter. Its value is same as `parameter_name`.
+        (String) The ID of the Parameter. Its value is same as `parameter_name`.
         """
         return pulumi.get(self, "id")
 
@@ -570,7 +611,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="parameterId")
     def parameter_id(self) -> _builtins.str:
         """
-        The ID of the common parameter.
+        (String) The ID of the common parameter.
         """
         return pulumi.get(self, "parameter_id")
 
@@ -586,7 +627,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="parameterVersion")
     def parameter_version(self) -> _builtins.int:
         """
-        The version number of the common parameter.
+        (Int) The version number of the common parameter.
         """
         return pulumi.get(self, "parameter_version")
 
@@ -602,7 +643,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="shareType")
     def share_type(self) -> _builtins.str:
         """
-        The share type of the common parameter.
+        (String) The share type of the common parameter.
         """
         return pulumi.get(self, "share_type")
 
@@ -626,7 +667,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> _builtins.str:
         """
-        The user who updated the common parameter.
+        (String) The user who updated the common parameter.
         """
         return pulumi.get(self, "updated_by")
 
@@ -634,7 +675,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter(name="updatedDate")
     def updated_date(self) -> _builtins.str:
         """
-        The time when the common parameter was updated.
+        (String) The time when the common parameter was updated.
         """
         return pulumi.get(self, "updated_date")
 
@@ -642,7 +683,7 @@ class GetParametersParameterResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        (Available since v1.231.0) The value of the common parameter. **Note:** `value` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.231.0) The value of the common parameter.
         """
         return pulumi.get(self, "value")
 
@@ -663,18 +704,18 @@ class GetPatchBaselinesBaselineResult(dict):
                  updated_by: _builtins.str,
                  updated_date: _builtins.str):
         """
-        :param _builtins.str approval_rules: Accept the rules.
-        :param _builtins.str create_time: The create time of patch baselines.
-        :param _builtins.str created_by: The user who created the patch baselines.
-        :param _builtins.str description: Patches baseline description information.
-        :param _builtins.str id: The ID of the Patch Baseline. Its value is same as `patch_baseline_name`.
-        :param _builtins.bool is_default: Whether it is the default patch baseline.
-        :param _builtins.str operation_system: Operating system type.
-        :param _builtins.str patch_baseline_id: Patch baseline ID.
-        :param _builtins.str patch_baseline_name: The name of the patch baseline.
-        :param _builtins.str share_type: Patch baseline sharing type.
-        :param _builtins.str updated_by: The user who updated the patch baselines.
-        :param _builtins.str updated_date: The update time of patch baselines.
+        :param _builtins.str approval_rules: (String) Accept the rules.
+        :param _builtins.str create_time: (String) The create time of patch baselines.
+        :param _builtins.str created_by: (String) The user who created the patch baselines.
+        :param _builtins.str description: (String) Patches baseline description information.
+        :param _builtins.str id: (String) The ID of the Patch Baseline. Its value is same as `patch_baseline_name`.
+        :param _builtins.bool is_default: (Bool) Whether it is the default patch baseline.
+        :param _builtins.str operation_system: Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
+        :param _builtins.str patch_baseline_id: (String) Patch baseline ID.
+        :param _builtins.str patch_baseline_name: (String) The name of the patch baseline.
+        :param _builtins.str share_type: Patch baseline sharing type. Valid values: `Private`, `Public`.
+        :param _builtins.str updated_by: (String) The user who updated the patch baselines.
+        :param _builtins.str updated_date: (String) The update time of patch baselines.
         """
         pulumi.set(__self__, "approval_rules", approval_rules)
         pulumi.set(__self__, "create_time", create_time)
@@ -693,7 +734,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="approvalRules")
     def approval_rules(self) -> _builtins.str:
         """
-        Accept the rules.
+        (String) Accept the rules.
         """
         return pulumi.get(self, "approval_rules")
 
@@ -701,7 +742,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of patch baselines.
+        (String) The create time of patch baselines.
         """
         return pulumi.get(self, "create_time")
 
@@ -709,7 +750,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="createdBy")
     def created_by(self) -> _builtins.str:
         """
-        The user who created the patch baselines.
+        (String) The user who created the patch baselines.
         """
         return pulumi.get(self, "created_by")
 
@@ -717,7 +758,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Patches baseline description information.
+        (String) Patches baseline description information.
         """
         return pulumi.get(self, "description")
 
@@ -725,7 +766,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Patch Baseline. Its value is same as `patch_baseline_name`.
+        (String) The ID of the Patch Baseline. Its value is same as `patch_baseline_name`.
         """
         return pulumi.get(self, "id")
 
@@ -733,7 +774,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
         """
-        Whether it is the default patch baseline.
+        (Bool) Whether it is the default patch baseline.
         """
         return pulumi.get(self, "is_default")
 
@@ -741,7 +782,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="operationSystem")
     def operation_system(self) -> _builtins.str:
         """
-        Operating system type.
+        Operating system type. Valid values: `AliyunLinux`, `Anolis`, `CentOS`, `Centos`, `Debian`, `RedhatEnterpriseLinux`, `Ubuntu`, `Windows`.
         """
         return pulumi.get(self, "operation_system")
 
@@ -749,7 +790,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="patchBaselineId")
     def patch_baseline_id(self) -> _builtins.str:
         """
-        Patch baseline ID.
+        (String) Patch baseline ID.
         """
         return pulumi.get(self, "patch_baseline_id")
 
@@ -757,7 +798,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="patchBaselineName")
     def patch_baseline_name(self) -> _builtins.str:
         """
-        The name of the patch baseline.
+        (String) The name of the patch baseline.
         """
         return pulumi.get(self, "patch_baseline_name")
 
@@ -765,7 +806,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="shareType")
     def share_type(self) -> _builtins.str:
         """
-        Patch baseline sharing type.
+        Patch baseline sharing type. Valid values: `Private`, `Public`.
         """
         return pulumi.get(self, "share_type")
 
@@ -773,7 +814,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> _builtins.str:
         """
-        The user who updated the patch baselines.
+        (String) The user who updated the patch baselines.
         """
         return pulumi.get(self, "updated_by")
 
@@ -781,7 +822,7 @@ class GetPatchBaselinesBaselineResult(dict):
     @pulumi.getter(name="updatedDate")
     def updated_date(self) -> _builtins.str:
         """
-        The update time of patch baselines.
+        (String) The update time of patch baselines.
         """
         return pulumi.get(self, "updated_date")
 
@@ -806,22 +847,22 @@ class GetSecretParametersParameterResult(dict):
                  updated_date: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str constraints: The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str create_time: The time when the encryption parameter was created.
-        :param _builtins.str created_by: The user who created the encryption parameter.
-        :param _builtins.str description: The description of the encryption parameter.
-        :param _builtins.str id: The ID of the Secret Parameter.
-        :param _builtins.str key_id: The ID of the key of Key Management Service (KMS) that is used for encryption.
-        :param _builtins.int parameter_version: The version number of the encryption parameter.
+        :param _builtins.str constraints: (String) The constraints of the encryption parameter.
+        :param _builtins.str create_time: (String) The time when the encryption parameter was created.
+        :param _builtins.str created_by: (String) The user who created the encryption parameter.
+        :param _builtins.str description: (String) The description of the encryption parameter.
+        :param _builtins.str id: (String) The ID of the Secret Parameter.
+        :param _builtins.str key_id: (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
+        :param _builtins.int parameter_version: (Int) The version number of the encryption parameter.
         :param _builtins.str resource_group_id: The ID of the Resource Group.
-        :param _builtins.str secret_parameter_id: The ID of the encryption parameter.
+        :param _builtins.str secret_parameter_id: (String) The ID of the encryption parameter.
         :param _builtins.str secret_parameter_name: The name of the Secret Parameter.
-        :param _builtins.str share_type: The share type of the encryption parameter.
+        :param _builtins.str share_type: (String) The share type of the encryption parameter.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str type: The type of the parameter.
-        :param _builtins.str updated_by: The user who updated the encryption parameter.
-        :param _builtins.str updated_date: The time when the encryption parameter was updated.
-        :param _builtins.str value: (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `with_decryption` is set to `true`.
+        :param _builtins.str type: (String) The type of the parameter.
+        :param _builtins.str updated_by: (String) The user who updated the encryption parameter.
+        :param _builtins.str updated_date: (String) The time when the encryption parameter was updated.
+        :param _builtins.str value: (String, Available since v1.231.0) The value of the encryption parameter.
         """
         pulumi.set(__self__, "constraints", constraints)
         pulumi.set(__self__, "create_time", create_time)
@@ -844,7 +885,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter
     def constraints(self) -> _builtins.str:
         """
-        The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enable_details` is set to `true`.
+        (String) The constraints of the encryption parameter.
         """
         return pulumi.get(self, "constraints")
 
@@ -852,7 +893,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the encryption parameter was created.
+        (String) The time when the encryption parameter was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -860,7 +901,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="createdBy")
     def created_by(self) -> _builtins.str:
         """
-        The user who created the encryption parameter.
+        (String) The user who created the encryption parameter.
         """
         return pulumi.get(self, "created_by")
 
@@ -868,7 +909,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the encryption parameter.
+        (String) The description of the encryption parameter.
         """
         return pulumi.get(self, "description")
 
@@ -876,7 +917,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Secret Parameter.
+        (String) The ID of the Secret Parameter.
         """
         return pulumi.get(self, "id")
 
@@ -884,7 +925,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        The ID of the key of Key Management Service (KMS) that is used for encryption.
+        (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
         """
         return pulumi.get(self, "key_id")
 
@@ -892,7 +933,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="parameterVersion")
     def parameter_version(self) -> _builtins.int:
         """
-        The version number of the encryption parameter.
+        (Int) The version number of the encryption parameter.
         """
         return pulumi.get(self, "parameter_version")
 
@@ -908,7 +949,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="secretParameterId")
     def secret_parameter_id(self) -> _builtins.str:
         """
-        The ID of the encryption parameter.
+        (String) The ID of the encryption parameter.
         """
         return pulumi.get(self, "secret_parameter_id")
 
@@ -924,7 +965,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="shareType")
     def share_type(self) -> _builtins.str:
         """
-        The share type of the encryption parameter.
+        (String) The share type of the encryption parameter.
         """
         return pulumi.get(self, "share_type")
 
@@ -940,7 +981,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the parameter.
+        (String) The type of the parameter.
         """
         return pulumi.get(self, "type")
 
@@ -948,7 +989,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> _builtins.str:
         """
-        The user who updated the encryption parameter.
+        (String) The user who updated the encryption parameter.
         """
         return pulumi.get(self, "updated_by")
 
@@ -956,7 +997,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter(name="updatedDate")
     def updated_date(self) -> _builtins.str:
         """
-        The time when the encryption parameter was updated.
+        (String) The time when the encryption parameter was updated.
         """
         return pulumi.get(self, "updated_date")
 
@@ -964,7 +1005,7 @@ class GetSecretParametersParameterResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `with_decryption` is set to `true`.
+        (String, Available since v1.231.0) The value of the encryption parameter.
         """
         return pulumi.get(self, "value")
 
@@ -988,21 +1029,21 @@ class GetStateConfigurationsConfigurationResult(dict):
                  template_version: _builtins.str,
                  update_time: _builtins.str):
         """
-        :param _builtins.str configure_mode: The configuration mode.
-        :param _builtins.str create_time: The creation time.
-        :param _builtins.str description: The description.
-        :param _builtins.str id: The ID of the State Configuration.
-        :param _builtins.str parameters: The parameters.
+        :param _builtins.str configure_mode: (String) The configuration mode.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str description: (String) The description.
+        :param _builtins.str id: (String) The ID of the State Configuration.
+        :param _builtins.str parameters: (String) The parameters.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str schedule_expression: The schedule expression.
-        :param _builtins.str schedule_type: The schedule type.
-        :param _builtins.str state_configuration_id: The ID of the final state configuration.
+        :param _builtins.str schedule_expression: (String) The schedule expression.
+        :param _builtins.str schedule_type: (String) The schedule type.
+        :param _builtins.str state_configuration_id: (String) The ID of the final state configuration.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str targets: The target resource.
-        :param _builtins.str template_id: The ID of the template.
-        :param _builtins.str template_name: The name of the template.
-        :param _builtins.str template_version: The version of the template.
-        :param _builtins.str update_time: The time when the configuration is updated.
+        :param _builtins.str targets: (String) The target resource.
+        :param _builtins.str template_id: (String) The ID of the template.
+        :param _builtins.str template_name: (String) The name of the template.
+        :param _builtins.str template_version: (String) The version of the template.
+        :param _builtins.str update_time: (String) The time when the configuration is updated.
         """
         pulumi.set(__self__, "configure_mode", configure_mode)
         pulumi.set(__self__, "create_time", create_time)
@@ -1024,7 +1065,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="configureMode")
     def configure_mode(self) -> _builtins.str:
         """
-        The configuration mode.
+        (String) The configuration mode.
         """
         return pulumi.get(self, "configure_mode")
 
@@ -1032,7 +1073,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -1040,7 +1081,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description.
+        (String) The description.
         """
         return pulumi.get(self, "description")
 
@@ -1048,7 +1089,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the State Configuration.
+        (String) The ID of the State Configuration.
         """
         return pulumi.get(self, "id")
 
@@ -1056,7 +1097,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def parameters(self) -> _builtins.str:
         """
-        The parameters.
+        (String) The parameters.
         """
         return pulumi.get(self, "parameters")
 
@@ -1072,7 +1113,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="scheduleExpression")
     def schedule_expression(self) -> _builtins.str:
         """
-        The schedule expression.
+        (String) The schedule expression.
         """
         return pulumi.get(self, "schedule_expression")
 
@@ -1080,7 +1121,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="scheduleType")
     def schedule_type(self) -> _builtins.str:
         """
-        The schedule type.
+        (String) The schedule type.
         """
         return pulumi.get(self, "schedule_type")
 
@@ -1088,7 +1129,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="stateConfigurationId")
     def state_configuration_id(self) -> _builtins.str:
         """
-        The ID of the final state configuration.
+        (String) The ID of the final state configuration.
         """
         return pulumi.get(self, "state_configuration_id")
 
@@ -1104,7 +1145,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter
     def targets(self) -> _builtins.str:
         """
-        The target resource.
+        (String) The target resource.
         """
         return pulumi.get(self, "targets")
 
@@ -1112,7 +1153,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="templateId")
     def template_id(self) -> _builtins.str:
         """
-        The ID of the template.
+        (String) The ID of the template.
         """
         return pulumi.get(self, "template_id")
 
@@ -1120,7 +1161,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="templateName")
     def template_name(self) -> _builtins.str:
         """
-        The name of the template.
+        (String) The name of the template.
         """
         return pulumi.get(self, "template_name")
 
@@ -1128,7 +1169,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="templateVersion")
     def template_version(self) -> _builtins.str:
         """
-        The version of the template.
+        (String) The version of the template.
         """
         return pulumi.get(self, "template_version")
 
@@ -1136,7 +1177,7 @@ class GetStateConfigurationsConfigurationResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The time when the configuration is updated.
+        (String) The time when the configuration is updated.
         """
         return pulumi.get(self, "update_time")
 
@@ -1160,21 +1201,30 @@ class GetTemplatesTemplateResult(dict):
                  updated_by: _builtins.str,
                  updated_date: _builtins.str):
         """
-        :param _builtins.str category: The category of template.
+        :param _builtins.str category: The category of template. Supported values:
+               - `TimerTrigger`: Timer trigger template.
+               - `EventTrigger`: Event trigger template.
+               - `AlarmTrigger`: Alarm trigger template.
+               - `Other`: Other template.
+               
+               > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
         :param _builtins.str created_by: The creator of the template.
         :param _builtins.str created_date: The template whose creation time is less than or equal to the specified time. The format is: YYYY-MM-DDThh:mm::ssZ.
-        :param _builtins.str description: Description of the OOS Template.
+        :param _builtins.str description: (String) Description of the OOS Template.
         :param _builtins.bool has_trigger: Is it triggered successfully.
-        :param _builtins.str id: ID of the OOS Template. The value is same as template_name.
+        :param _builtins.str id: (String) ID of the OOS Template. The value is same as `template_name`.
         :param _builtins.str share_type: The sharing type of the template. Valid values: `Private`, `Public`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str template_format: The format of the template. Valid values: `JSON`, `YAML`.
-        :param _builtins.str template_id: ID of the OOS Template resource.
-        :param _builtins.str template_name: Name of the OOS Template.
-        :param _builtins.str template_type: The type of OOS Template.
-        :param _builtins.str template_version: Version of the OOS Template.
-        :param _builtins.str updated_by: The user who updated the template.
-        :param _builtins.str updated_date: The time when the template was updated.
+        :param _builtins.str template_id: (String) ID of the OOS Template resource.
+        :param _builtins.str template_name: (String) Name of the OOS Template.
+        :param _builtins.str template_type: The type of OOS template. Supported values:
+               - `Automation`: Automation template.
+               - `State`: Configuration list (State) template.
+               - `Package`: Package template.
+        :param _builtins.str template_version: (String) Version of the OOS Template.
+        :param _builtins.str updated_by: (String) The user who updated the template.
+        :param _builtins.str updated_date: (String) The time when the template was updated.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "created_by", created_by)
@@ -1196,7 +1246,13 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The category of template.
+        The category of template. Supported values:
+        - `TimerTrigger`: Timer trigger template.
+        - `EventTrigger`: Event trigger template.
+        - `AlarmTrigger`: Alarm trigger template.
+        - `Other`: Other template.
+
+        > **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
         """
         return pulumi.get(self, "category")
 
@@ -1220,7 +1276,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the OOS Template.
+        (String) Description of the OOS Template.
         """
         return pulumi.get(self, "description")
 
@@ -1236,7 +1292,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the OOS Template. The value is same as template_name.
+        (String) ID of the OOS Template. The value is same as `template_name`.
         """
         return pulumi.get(self, "id")
 
@@ -1268,7 +1324,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateId")
     def template_id(self) -> _builtins.str:
         """
-        ID of the OOS Template resource.
+        (String) ID of the OOS Template resource.
         """
         return pulumi.get(self, "template_id")
 
@@ -1276,7 +1332,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateName")
     def template_name(self) -> _builtins.str:
         """
-        Name of the OOS Template.
+        (String) Name of the OOS Template.
         """
         return pulumi.get(self, "template_name")
 
@@ -1284,7 +1340,10 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateType")
     def template_type(self) -> _builtins.str:
         """
-        The type of OOS Template.
+        The type of OOS template. Supported values:
+        - `Automation`: Automation template.
+        - `State`: Configuration list (State) template.
+        - `Package`: Package template.
         """
         return pulumi.get(self, "template_type")
 
@@ -1292,7 +1351,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="templateVersion")
     def template_version(self) -> _builtins.str:
         """
-        Version of the OOS Template.
+        (String) Version of the OOS Template.
         """
         return pulumi.get(self, "template_version")
 
@@ -1300,7 +1359,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> _builtins.str:
         """
-        The user who updated the template.
+        (String) The user who updated the template.
         """
         return pulumi.get(self, "updated_by")
 
@@ -1308,7 +1367,7 @@ class GetTemplatesTemplateResult(dict):
     @pulumi.getter(name="updatedDate")
     def updated_date(self) -> _builtins.str:
         """
-        The time when the template was updated.
+        (String) The time when the template was updated.
         """
         return pulumi.get(self, "updated_date")
 

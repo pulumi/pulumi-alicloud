@@ -270,9 +270,11 @@ import (
 type Chain struct {
 	pulumi.CustomResourceState
 
-	// The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The configuration of delivery chain. See `chainConfig` below.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	ChainConfigs ChainChainConfigArrayOutput `pulumi:"chainConfigs"`
-	// Delivery chain ID.
+	// (String) Delivery chain ID.
 	ChainId pulumi.StringOutput `pulumi:"chainId"`
 	// The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
 	ChainName pulumi.StringOutput `pulumi:"chainName"`
@@ -280,9 +282,13 @@ type Chain struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition repository.
+	//
+	// > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
 	RepoName pulumi.StringPtrOutput `pulumi:"repoName"`
-	// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition namespace.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	RepoNamespaceName pulumi.StringPtrOutput `pulumi:"repoNamespaceName"`
 }
 
@@ -322,9 +328,11 @@ func GetChain(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Chain resources.
 type chainState struct {
-	// The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The configuration of delivery chain. See `chainConfig` below.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	ChainConfigs []ChainChainConfig `pulumi:"chainConfigs"`
-	// Delivery chain ID.
+	// (String) Delivery chain ID.
 	ChainId *string `pulumi:"chainId"`
 	// The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
 	ChainName *string `pulumi:"chainName"`
@@ -332,16 +340,22 @@ type chainState struct {
 	Description *string `pulumi:"description"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition repository.
+	//
+	// > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
 	RepoName *string `pulumi:"repoName"`
-	// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition namespace.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	RepoNamespaceName *string `pulumi:"repoNamespaceName"`
 }
 
 type ChainState struct {
-	// The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The configuration of delivery chain. See `chainConfig` below.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	ChainConfigs ChainChainConfigArrayInput
-	// Delivery chain ID.
+	// (String) Delivery chain ID.
 	ChainId pulumi.StringPtrInput
 	// The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
 	ChainName pulumi.StringPtrInput
@@ -349,9 +363,13 @@ type ChainState struct {
 	Description pulumi.StringPtrInput
 	// The ID of CR Enterprise Edition instance.
 	InstanceId pulumi.StringPtrInput
-	// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition repository.
+	//
+	// > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
 	RepoName pulumi.StringPtrInput
-	// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition namespace.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	RepoNamespaceName pulumi.StringPtrInput
 }
 
@@ -366,7 +384,9 @@ func ChainExists(ctx *pulumi.Context,
 }
 
 type chainArgs struct {
-	// The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The configuration of delivery chain. See `chainConfig` below.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	ChainConfigs []ChainChainConfig `pulumi:"chainConfigs"`
 	// The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
 	ChainName string `pulumi:"chainName"`
@@ -374,15 +394,21 @@ type chainArgs struct {
 	Description *string `pulumi:"description"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition repository.
+	//
+	// > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
 	RepoName *string `pulumi:"repoName"`
-	// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition namespace.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	RepoNamespaceName *string `pulumi:"repoNamespaceName"`
 }
 
 // The set of arguments for constructing a Chain resource.
 type ChainArgs struct {
-	// The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The configuration of delivery chain. See `chainConfig` below.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	ChainConfigs ChainChainConfigArrayInput
 	// The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
 	ChainName pulumi.StringInput
@@ -390,9 +416,13 @@ type ChainArgs struct {
 	Description pulumi.StringPtrInput
 	// The ID of CR Enterprise Edition instance.
 	InstanceId pulumi.StringInput
-	// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition repository.
+	//
+	// > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
 	RepoName pulumi.StringPtrInput
-	// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+	// The name of CR Enterprise Edition namespace.
+	//
+	// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 	RepoNamespaceName pulumi.StringPtrInput
 }
 
@@ -483,12 +513,14 @@ func (o ChainOutput) ToChainOutputWithContext(ctx context.Context) ChainOutput {
 	return o
 }
 
-// The configuration of delivery chain. See `chainConfig` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+// The configuration of delivery chain. See `chainConfig` below.
+//
+// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 func (o ChainOutput) ChainConfigs() ChainChainConfigArrayOutput {
 	return o.ApplyT(func(v *Chain) ChainChainConfigArrayOutput { return v.ChainConfigs }).(ChainChainConfigArrayOutput)
 }
 
-// Delivery chain ID.
+// (String) Delivery chain ID.
 func (o ChainOutput) ChainId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Chain) pulumi.StringOutput { return v.ChainId }).(pulumi.StringOutput)
 }
@@ -508,12 +540,16 @@ func (o ChainOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Chain) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+// The name of CR Enterprise Edition repository.
+//
+// > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
 func (o ChainOutput) RepoName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Chain) pulumi.StringPtrOutput { return v.RepoName }).(pulumi.StringPtrOutput)
 }
 
-// The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+// The name of CR Enterprise Edition namespace.
+//
+// > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
 func (o ChainOutput) RepoNamespaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Chain) pulumi.StringPtrOutput { return v.RepoNamespaceName }).(pulumi.StringPtrOutput)
 }

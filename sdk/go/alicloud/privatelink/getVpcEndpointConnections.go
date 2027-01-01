@@ -70,18 +70,19 @@ type GetVpcEndpointConnectionsArgs struct {
 
 // A collection of values returned by getVpcEndpointConnections.
 type GetVpcEndpointConnectionsResult struct {
-	// A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+	// A list of Privatelink Vpc Endpoint Connections.
 	Connections []GetVpcEndpointConnectionsConnection `pulumi:"connections"`
-	// The ID of the Vpc Endpoint.
-	EndpointId      *string `pulumi:"endpointId"`
-	EndpointOwnerId *int    `pulumi:"endpointOwnerId"`
+	// (String) The ID of the Vpc Endpoint.
+	EndpointId *string `pulumi:"endpointId"`
+	// (Int) The owner ID of the endpoint.
+	EndpointOwnerId *int `pulumi:"endpointOwnerId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Vpc Endpoint Connection IDs.
+	// (List) A list of Vpc Endpoint Connection IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	ServiceId  string   `pulumi:"serviceId"`
-	// The status of Vpc Endpoint Connection.
+	// (String) The status of Vpc Endpoint Connection.
 	Status *string `pulumi:"status"`
 }
 
@@ -123,16 +124,17 @@ func (o GetVpcEndpointConnectionsResultOutput) ToGetVpcEndpointConnectionsResult
 	return o
 }
 
-// A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+// A list of Privatelink Vpc Endpoint Connections.
 func (o GetVpcEndpointConnectionsResultOutput) Connections() GetVpcEndpointConnectionsConnectionArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) []GetVpcEndpointConnectionsConnection { return v.Connections }).(GetVpcEndpointConnectionsConnectionArrayOutput)
 }
 
-// The ID of the Vpc Endpoint.
+// (String) The ID of the Vpc Endpoint.
 func (o GetVpcEndpointConnectionsResultOutput) EndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) *string { return v.EndpointId }).(pulumi.StringPtrOutput)
 }
 
+// (Int) The owner ID of the endpoint.
 func (o GetVpcEndpointConnectionsResultOutput) EndpointOwnerId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) *int { return v.EndpointOwnerId }).(pulumi.IntPtrOutput)
 }
@@ -142,7 +144,7 @@ func (o GetVpcEndpointConnectionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Vpc Endpoint Connection IDs.
+// (List) A list of Vpc Endpoint Connection IDs.
 func (o GetVpcEndpointConnectionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -155,7 +157,7 @@ func (o GetVpcEndpointConnectionsResultOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) string { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// The status of Vpc Endpoint Connection.
+// (String) The status of Vpc Endpoint Connection.
 func (o GetVpcEndpointConnectionsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcEndpointConnectionsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

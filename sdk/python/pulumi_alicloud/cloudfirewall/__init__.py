@@ -8,14 +8,17 @@ import typing
 # Export this package's modules as members:
 from .address_book import *
 from .ai_traffic_analysis_status import *
+from .asset import *
 from .control_policy import *
 from .control_policy_order import *
+from .explicit_proxy_config import *
 from .firewall_vpc_firewall import *
 from .firewall_vpc_firewall_cen import *
 from .firewall_vpc_firewall_control_policy import *
 from .fw_switch import *
 from .get_address_books import *
 from .get_control_policies import *
+from .get_explicit_proxy_configs import *
 from .get_instance_members import *
 from .get_instances import *
 from .get_nat_firewalls import *

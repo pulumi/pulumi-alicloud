@@ -83,20 +83,25 @@ type DedicatedHostGroup struct {
 
 	// AThe policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy pulumi.StringOutput `pulumi:"allocationPolicy"`
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio pulumi.IntOutput `pulumi:"cpuAllocationRatio"`
 	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc pulumi.StringPtrOutput `pulumi:"dedicatedHostGroupDesc"`
-	// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+	// The Disk Allocation Ratio of the Dedicated Host Group.
+	//
+	// > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
 	DiskAllocationRatio pulumi.IntOutput `pulumi:"diskAllocationRatio"`
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+	//
+	// > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy pulumi.StringOutput `pulumi:"hostReplacePolicy"`
 	// The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio pulumi.IntOutput `pulumi:"memAllocationRatio"`
 	// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-	// **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+	//
+	// > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
 	OpenPermission pulumi.BoolOutput `pulumi:"openPermission"`
 	// The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -140,20 +145,25 @@ func GetDedicatedHostGroup(ctx *pulumi.Context,
 type dedicatedHostGroupState struct {
 	// AThe policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy *string `pulumi:"allocationPolicy"`
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio *int `pulumi:"cpuAllocationRatio"`
 	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc *string `pulumi:"dedicatedHostGroupDesc"`
-	// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+	// The Disk Allocation Ratio of the Dedicated Host Group.
+	//
+	// > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
 	DiskAllocationRatio *int `pulumi:"diskAllocationRatio"`
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+	//
+	// > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
 	Engine *string `pulumi:"engine"`
 	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy *string `pulumi:"hostReplacePolicy"`
 	// The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio *int `pulumi:"memAllocationRatio"`
 	// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-	// **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+	//
+	// > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
 	OpenPermission *bool `pulumi:"openPermission"`
 	// The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId *string `pulumi:"vpcId"`
@@ -162,20 +172,25 @@ type dedicatedHostGroupState struct {
 type DedicatedHostGroupState struct {
 	// AThe policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy pulumi.StringPtrInput
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio pulumi.IntPtrInput
 	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc pulumi.StringPtrInput
-	// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+	// The Disk Allocation Ratio of the Dedicated Host Group.
+	//
+	// > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
 	DiskAllocationRatio pulumi.IntPtrInput
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+	//
+	// > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
 	Engine pulumi.StringPtrInput
 	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy pulumi.StringPtrInput
 	// The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio pulumi.IntPtrInput
 	// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-	// **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+	//
+	// > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
 	OpenPermission pulumi.BoolPtrInput
 	// The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId pulumi.StringPtrInput
@@ -194,20 +209,25 @@ func DedicatedHostGroupExists(ctx *pulumi.Context,
 type dedicatedHostGroupArgs struct {
 	// AThe policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy *string `pulumi:"allocationPolicy"`
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio *int `pulumi:"cpuAllocationRatio"`
 	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc *string `pulumi:"dedicatedHostGroupDesc"`
-	// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+	// The Disk Allocation Ratio of the Dedicated Host Group.
+	//
+	// > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
 	DiskAllocationRatio *int `pulumi:"diskAllocationRatio"`
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+	//
+	// > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
 	Engine string `pulumi:"engine"`
 	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy *string `pulumi:"hostReplacePolicy"`
 	// The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio *int `pulumi:"memAllocationRatio"`
 	// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-	// **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+	//
+	// > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
 	OpenPermission *bool `pulumi:"openPermission"`
 	// The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId string `pulumi:"vpcId"`
@@ -217,20 +237,25 @@ type dedicatedHostGroupArgs struct {
 type DedicatedHostGroupArgs struct {
 	// AThe policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
 	AllocationPolicy pulumi.StringPtrInput
-	// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+	// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 	CpuAllocationRatio pulumi.IntPtrInput
 	// The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
 	DedicatedHostGroupDesc pulumi.StringPtrInput
-	// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+	// The Disk Allocation Ratio of the Dedicated Host Group.
+	//
+	// > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
 	DiskAllocationRatio pulumi.IntPtrInput
-	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+	// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+	//
+	// > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
 	Engine pulumi.StringInput
 	// The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
 	HostReplacePolicy pulumi.StringPtrInput
 	// The Memory Allocation Ratio of the Dedicated Host Group.
 	MemAllocationRatio pulumi.IntPtrInput
 	// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-	// **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+	//
+	// > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
 	OpenPermission pulumi.BoolPtrInput
 	// The virtual private cloud (VPC) ID of the dedicated cluster.
 	VpcId pulumi.StringInput
@@ -328,7 +353,7 @@ func (o DedicatedHostGroupOutput) AllocationPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedHostGroup) pulumi.StringOutput { return v.AllocationPolicy }).(pulumi.StringOutput)
 }
 
-// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
 func (o DedicatedHostGroupOutput) CpuAllocationRatio() pulumi.IntOutput {
 	return o.ApplyT(func(v *DedicatedHostGroup) pulumi.IntOutput { return v.CpuAllocationRatio }).(pulumi.IntOutput)
 }
@@ -338,12 +363,16 @@ func (o DedicatedHostGroupOutput) DedicatedHostGroupDesc() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v *DedicatedHostGroup) pulumi.StringPtrOutput { return v.DedicatedHostGroupDesc }).(pulumi.StringPtrOutput)
 }
 
-// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+// The Disk Allocation Ratio of the Dedicated Host Group.
+//
+// > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
 func (o DedicatedHostGroupOutput) DiskAllocationRatio() pulumi.IntOutput {
 	return o.ApplyT(func(v *DedicatedHostGroup) pulumi.IntOutput { return v.DiskAllocationRatio }).(pulumi.IntOutput)
 }
 
-// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+//
+// > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
 func (o DedicatedHostGroupOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedHostGroup) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
@@ -359,7 +388,8 @@ func (o DedicatedHostGroupOutput) MemAllocationRatio() pulumi.IntOutput {
 }
 
 // Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-// **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+//
+// > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
 func (o DedicatedHostGroupOutput) OpenPermission() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DedicatedHostGroup) pulumi.BoolOutput { return v.OpenPermission }).(pulumi.BoolOutput)
 }

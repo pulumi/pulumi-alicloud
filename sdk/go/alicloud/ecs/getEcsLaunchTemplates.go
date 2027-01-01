@@ -190,17 +190,16 @@ type GetEcsLaunchTemplatesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The name of the Launch Template.
+	// (String) The name of the Launch Template.
 	LaunchTemplateName *string `pulumi:"launchTemplateName"`
 	NameRegex          *string `pulumi:"nameRegex"`
-	// A list of Launch Template names.
+	// (List) A list of Launch Template names.
 	Names                   []string `pulumi:"names"`
 	OutputFile              *string  `pulumi:"outputFile"`
 	TemplateResourceGroupId *string  `pulumi:"templateResourceGroupId"`
-	// The tags of the launch template.
-	// > **NOTE:** Except for the fields `id`, `launchTemplateId`, `launchTemplateName`, `defaultVersionNumber`, `latestVersionNumber`, `createdBy`, `modifiedTime`, `resourceGroupId`, `templateTags`, all other fields take effect only if `enableDetails` is set to `true`.
+	// (Map) The tags of the launch template.
 	TemplateTags map[string]string `pulumi:"templateTags"`
-	// A list of Ecs Launch Templates. Each element contains the following attributes:
+	// A list of Ecs Launch Templates.
 	Templates []GetEcsLaunchTemplatesTemplate `pulumi:"templates"`
 }
 
@@ -259,7 +258,7 @@ func (o GetEcsLaunchTemplatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of the Launch Template.
+// (String) The name of the Launch Template.
 func (o GetEcsLaunchTemplatesResultOutput) LaunchTemplateName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) *string { return v.LaunchTemplateName }).(pulumi.StringPtrOutput)
 }
@@ -268,7 +267,7 @@ func (o GetEcsLaunchTemplatesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Launch Template names.
+// (List) A list of Launch Template names.
 func (o GetEcsLaunchTemplatesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -281,13 +280,12 @@ func (o GetEcsLaunchTemplatesResultOutput) TemplateResourceGroupId() pulumi.Stri
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) *string { return v.TemplateResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the launch template.
-// > **NOTE:** Except for the fields `id`, `launchTemplateId`, `launchTemplateName`, `defaultVersionNumber`, `latestVersionNumber`, `createdBy`, `modifiedTime`, `resourceGroupId`, `templateTags`, all other fields take effect only if `enableDetails` is set to `true`.
+// (Map) The tags of the launch template.
 func (o GetEcsLaunchTemplatesResultOutput) TemplateTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) map[string]string { return v.TemplateTags }).(pulumi.StringMapOutput)
 }
 
-// A list of Ecs Launch Templates. Each element contains the following attributes:
+// A list of Ecs Launch Templates.
 func (o GetEcsLaunchTemplatesResultOutput) Templates() GetEcsLaunchTemplatesTemplateArrayOutput {
 	return o.ApplyT(func(v GetEcsLaunchTemplatesResult) []GetEcsLaunchTemplatesTemplate { return v.Templates }).(GetEcsLaunchTemplatesTemplateArrayOutput)
 }

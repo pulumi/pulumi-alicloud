@@ -61,14 +61,14 @@ public final class GetDdosCooDomainResourcesPlainArgs extends com.pulumi.resourc
     }
 
     /**
-     * Match the pattern.
+     * Match the pattern. Valid values: `fuzzy`, `exact`.
      * 
      */
     @Import(name="queryDomainPattern")
     private @Nullable String queryDomainPattern;
 
     /**
-     * @return Match the pattern.
+     * @return Match the pattern. Valid values: `fuzzy`, `exact`.
      * 
      */
     public Optional<String> queryDomainPattern() {
@@ -156,7 +156,7 @@ public final class GetDdosCooDomainResourcesPlainArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param queryDomainPattern Match the pattern.
+         * @param queryDomainPattern Match the pattern. Valid values: `fuzzy`, `exact`.
          * 
          * @return builder
          * 

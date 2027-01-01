@@ -188,11 +188,11 @@ export class RouteTargetGroup extends pulumi.CustomResource {
 
     /**
      * The configuration mode of the route target group. Supported modes include:
-     * - **Active-Standby**: active-standby mode.
+     * - `Active-Standby`: active-standby mode.
      */
     declare public readonly configMode: pulumi.Output<string>;
     /**
-     * The time when the route target group was created.
+     * (String) The time when the route target group was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -213,12 +213,13 @@ export class RouteTargetGroup extends pulumi.CustomResource {
      * The member list of the route target group.
      * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
      * In active/standby mode, the following restrictions apply to route target group members:
+     *
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      */
     declare public readonly routeTargetMemberLists: pulumi.Output<outputs.vpc.RouteTargetGroupRouteTargetMemberList[]>;
     /**
-     * The status of the route target group. Valid values: `Pending`, `Available`.
+     * (String) The status of the route target group. Valid values: `Pending`, `Available`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -284,11 +285,11 @@ export class RouteTargetGroup extends pulumi.CustomResource {
 export interface RouteTargetGroupState {
     /**
      * The configuration mode of the route target group. Supported modes include:
-     * - **Active-Standby**: active-standby mode.
+     * - `Active-Standby`: active-standby mode.
      */
     configMode?: pulumi.Input<string | undefined>;
     /**
-     * The time when the route target group was created.
+     * (String) The time when the route target group was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -309,12 +310,13 @@ export interface RouteTargetGroupState {
      * The member list of the route target group.
      * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
      * In active/standby mode, the following restrictions apply to route target group members:
+     *
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      */
     routeTargetMemberLists?: pulumi.Input<pulumi.Input<inputs.vpc.RouteTargetGroupRouteTargetMemberList>[] | undefined>;
     /**
-     * The status of the route target group. Valid values: `Pending`, `Available`.
+     * (String) The status of the route target group. Valid values: `Pending`, `Available`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -333,7 +335,7 @@ export interface RouteTargetGroupState {
 export interface RouteTargetGroupArgs {
     /**
      * The configuration mode of the route target group. Supported modes include:
-     * - **Active-Standby**: active-standby mode.
+     * - `Active-Standby`: active-standby mode.
      */
     configMode: pulumi.Input<string>;
     /**
@@ -354,6 +356,7 @@ export interface RouteTargetGroupArgs {
      * The member list of the route target group.
      * **Note: The parameter is immutable after resource creation. In active-standby mode, member weight and type cannot be changed via UpdateRouteTargetGroup; switching active/standby uses a separate SwitchActiveRouteTarget operation.
      * In active/standby mode, the following restrictions apply to route target group members:
+     *
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      */

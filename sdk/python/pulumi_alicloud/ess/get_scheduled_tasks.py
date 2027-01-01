@@ -68,7 +68,7 @@ class GetScheduledTasksResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of scheduled task ids.
+        (List) A list of scheduled task ids.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetScheduledTasksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of scheduled task names.
+        (List) A list of scheduled task names.
         """
         return pulumi.get(self, "names")
 
@@ -94,7 +94,7 @@ class GetScheduledTasksResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> Optional[_builtins.str]:
         """
-        The id of the scaling group to which the scheduled task belongs.
+        (String) The id of the scaling group to which the scheduled task belongs.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -102,7 +102,7 @@ class GetScheduledTasksResult:
     @pulumi.getter(name="scheduledAction")
     def scheduled_action(self) -> Optional[_builtins.str]:
         """
-        The operation to be performed when a scheduled task is triggered.
+        (String) The operation to be performed when a scheduled task is triggered.
         """
         return pulumi.get(self, "scheduled_action")
 
@@ -115,7 +115,7 @@ class GetScheduledTasksResult:
     @pulumi.getter
     def tasks(self) -> Sequence['outputs.GetScheduledTasksTaskResult']:
         """
-        A list of scheduled tasks. Each element contains the following attributes:
+        A list of scheduled tasks.
         """
         return pulumi.get(self, "tasks")
 

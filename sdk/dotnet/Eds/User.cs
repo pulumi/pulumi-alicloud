@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Eds
     /// 
     /// &gt; **NOTE:** Available since v1.142.0.
     /// 
+    /// &gt; **NOTE:** The arguments `Password`, `AutoLockTime`, `BusinessChannel`, `IsLocalAdmin`, `LogoutSession` and `UserPassword` are write-only: the API never returns them, so the provider cannot detect changes made outside Terraform even when they are configured. In addition, `Password`, `UserPassword` and `IsLocalAdmin` are ForceNew: configuring them for an imported existing user plans a destroy and recreate of that user.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -33,7 +35,6 @@ namespace Pulumi.AliCloud.Eds
     ///         EndUserId = "terraform_example123",
     ///         Email = "tf.example@abc.com",
     ///         Phone = "18888888888",
-    ///         Password = "Example_123",
     ///     });
     /// 
     /// });
@@ -53,6 +54,18 @@ namespace Pulumi.AliCloud.Eds
     public partial class User : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        /// </summary>
+        [Output("autoLockTime")]
+        public Output<string?> AutoLockTime { get; private set; } = null!;
+
+        /// <summary>
+        /// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        /// </summary>
+        [Output("businessChannel")]
+        public Output<string?> BusinessChannel { get; private set; } = null!;
+
+        /// <summary>
         /// The email of the user email.
         /// </summary>
         [Output("email")]
@@ -65,10 +78,46 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> EndUserId { get; private set; } = null!;
 
         /// <summary>
+        /// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `GroupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `GroupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        /// </summary>
+        [Output("groupIdLists")]
+        public Output<ImmutableArray<string>> GroupIdLists { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the account is a local administrator. Changing this argument recreates the user.
+        /// </summary>
+        [Output("isLocalAdmin")]
+        public Output<bool?> IsLocalAdmin { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `False` or `True` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        /// </summary>
+        [Output("logoutSession")]
+        public Output<bool?> LogoutSession { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Output("orgId")]
+        public Output<string> OrgId { get; private set; } = null!;
+
+        /// <summary>
+        /// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Output("ownerType")]
+        public Output<string> OwnerType { get; private set; } = null!;
+
+        /// <summary>
         /// The password of the user password.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
+
+        /// <summary>
+        /// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Output("passwordExpireDays")]
+        public Output<int> PasswordExpireDays { get; private set; } = null!;
 
         /// <summary>
         /// The phone of the mobile phone number.
@@ -77,10 +126,28 @@ namespace Pulumi.AliCloud.Eds
         public Output<string?> Phone { get; private set; } = null!;
 
         /// <summary>
+        /// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Output("realNickName")]
+        public Output<string> RealNickName { get; private set; } = null!;
+
+        /// <summary>
+        /// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Output("remark")]
+        public Output<string> Remark { get; private set; } = null!;
+
+        /// <summary>
         /// The status of the resource. Valid values: `Unlocked`, `Locked`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// The password set for the user in the `Users` list when creating the account. It is different from `Password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+        /// </summary>
+        [Output("userPassword")]
+        public Output<string?> UserPassword { get; private set; } = null!;
 
 
         /// <summary>
@@ -108,6 +175,7 @@ namespace Pulumi.AliCloud.Eds
                 AdditionalSecretOutputs =
                 {
                     "password",
+                    "userPassword",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -133,6 +201,18 @@ namespace Pulumi.AliCloud.Eds
     public sealed class UserArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        /// </summary>
+        [Input("autoLockTime")]
+        public Input<string>? AutoLockTime { get; set; }
+
+        /// <summary>
+        /// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        /// </summary>
+        [Input("businessChannel")]
+        public Input<string>? BusinessChannel { get; set; }
+
+        /// <summary>
         /// The email of the user email.
         /// </summary>
         [Input("email", required: true)]
@@ -143,6 +223,42 @@ namespace Pulumi.AliCloud.Eds
         /// </summary>
         [Input("endUserId", required: true)]
         public Input<string> EndUserId { get; set; } = null!;
+
+        [Input("groupIdLists")]
+        private InputList<string>? _groupIdLists;
+
+        /// <summary>
+        /// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `GroupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `GroupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        /// </summary>
+        public InputList<string> GroupIdLists
+        {
+            get => _groupIdLists ?? (_groupIdLists = new InputList<string>());
+            set => _groupIdLists = value;
+        }
+
+        /// <summary>
+        /// Whether the account is a local administrator. Changing this argument recreates the user.
+        /// </summary>
+        [Input("isLocalAdmin")]
+        public Input<bool>? IsLocalAdmin { get; set; }
+
+        /// <summary>
+        /// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `False` or `True` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        /// </summary>
+        [Input("logoutSession")]
+        public Input<bool>? LogoutSession { get; set; }
+
+        /// <summary>
+        /// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("orgId")]
+        public Input<string>? OrgId { get; set; }
+
+        /// <summary>
+        /// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("ownerType")]
+        public Input<string>? OwnerType { get; set; }
 
         [Input("password")]
         private Input<string>? _password;
@@ -161,16 +277,50 @@ namespace Pulumi.AliCloud.Eds
         }
 
         /// <summary>
+        /// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("passwordExpireDays")]
+        public Input<int>? PasswordExpireDays { get; set; }
+
+        /// <summary>
         /// The phone of the mobile phone number.
         /// </summary>
         [Input("phone")]
         public Input<string>? Phone { get; set; }
 
         /// <summary>
+        /// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("realNickName")]
+        public Input<string>? RealNickName { get; set; }
+
+        /// <summary>
+        /// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("remark")]
+        public Input<string>? Remark { get; set; }
+
+        /// <summary>
         /// The status of the resource. Valid values: `Unlocked`, `Locked`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        [Input("userPassword")]
+        private Input<string>? _userPassword;
+
+        /// <summary>
+        /// The password set for the user in the `Users` list when creating the account. It is different from `Password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+        /// </summary>
+        public Input<string>? UserPassword
+        {
+            get => _userPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _userPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public UserArgs()
         {
@@ -180,6 +330,18 @@ namespace Pulumi.AliCloud.Eds
 
     public sealed class UserState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The time when the account is automatically locked. When creating the account, use the `yyyy-MM-dd HH:mm:ss` format. The unlock operation only accepts a date, so a configured date-time value is normalized to its date part (`yyyy-MM-dd`) when the account is unlocked. Because the API only accepts this value through the unlock operation, changing this argument when the remote account is `Locked` requires an explicit `status = "Unlocked"` configuration; otherwise the update is rejected before any remote write. An explicitly configured `status = "Locked"` is enforced after the unlock operation. Removing this argument from the configuration is not supported.
+        /// </summary>
+        [Input("autoLockTime")]
+        public Input<string>? AutoLockTime { get; set; }
+
+        /// <summary>
+        /// The business channel sent with `CreateUsers`, `DescribeUsers`, `LockUsers`, `UnlockUsers`, `RemoveUsers` and group membership operations. When omitted, the provider omits `BusinessChannel` and the API default `ENTERPRISE` applies. The API does not return this value. Changing or removing this argument issues the operation matching the current remote status; removal restores the server-side default for subsequent operations.
+        /// </summary>
+        [Input("businessChannel")]
+        public Input<string>? BusinessChannel { get; set; }
+
         /// <summary>
         /// The email of the user email.
         /// </summary>
@@ -192,6 +354,42 @@ namespace Pulumi.AliCloud.Eds
         [Input("endUserId")]
         public Input<string>? EndUserId { get; set; }
 
+        [Input("groupIdLists")]
+        private InputList<string>? _groupIdLists;
+
+        /// <summary>
+        /// The IDs of the user groups to which the account belongs. At most `100` IDs can be configured. When configured, `GroupIdList` is the authoritative set of memberships: the provider adds missing groups and removes any group that is not listed, including groups added outside Terraform or present on an imported user. Setting `GroupIdList = []` removes the account from all groups. Removing the argument from the configuration leaves the current membership unchanged.
+        /// </summary>
+        public InputList<string> GroupIdLists
+        {
+            get => _groupIdLists ?? (_groupIdLists = new InputList<string>());
+            set => _groupIdLists = value;
+        }
+
+        /// <summary>
+        /// Whether the account is a local administrator. Changing this argument recreates the user.
+        /// </summary>
+        [Input("isLocalAdmin")]
+        public Input<bool>? IsLocalAdmin { get; set; }
+
+        /// <summary>
+        /// Whether to log out the current session when locking the account. If this argument is omitted, the provider omits `LogoutSession` from `LockUsers` and preserves the server-side default. An explicitly configured `False` or `True` value is sent with an accepted lock request. Configuring or changing this argument requires an explicit `status = "Locked"` configuration in the same apply; otherwise the operation is rejected before any remote write.
+        /// </summary>
+        [Input("logoutSession")]
+        public Input<bool>? LogoutSession { get; set; }
+
+        /// <summary>
+        /// The ID of the organization to which the account belongs. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("orgId")]
+        public Input<string>? OrgId { get; set; }
+
+        /// <summary>
+        /// The activation type of the account. Valid values: `CreateFromManager`, `Normal`. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("ownerType")]
+        public Input<string>? OwnerType { get; set; }
+
         [Input("password")]
         private Input<string>? _password;
 
@@ -209,16 +407,50 @@ namespace Pulumi.AliCloud.Eds
         }
 
         /// <summary>
+        /// The password expiration period in days. Valid values: `30` to `365`. This feature is in invitational preview. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("passwordExpireDays")]
+        public Input<int>? PasswordExpireDays { get; set; }
+
+        /// <summary>
         /// The phone of the mobile phone number.
         /// </summary>
         [Input("phone")]
         public Input<string>? Phone { get; set; }
 
         /// <summary>
+        /// The display name of the user. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("realNickName")]
+        public Input<string>? RealNickName { get; set; }
+
+        /// <summary>
+        /// The remark of the account. Changing the configured value recreates the user. Removing this argument from the configuration retains the current remote value; it does not clear the value or force replacement.
+        /// </summary>
+        [Input("remark")]
+        public Input<string>? Remark { get; set; }
+
+        /// <summary>
         /// The status of the resource. Valid values: `Unlocked`, `Locked`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        [Input("userPassword")]
+        private Input<string>? _userPassword;
+
+        /// <summary>
+        /// The password set for the user in the `Users` list when creating the account. It is different from `Password`. The password must contain at least 10 characters and at least three of the following four character classes: uppercase letters, lowercase letters, digits, and non-space special characters. Changing this argument recreates the user.
+        /// </summary>
+        public Input<string>? UserPassword
+        {
+            get => _userPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _userPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public UserState()
         {

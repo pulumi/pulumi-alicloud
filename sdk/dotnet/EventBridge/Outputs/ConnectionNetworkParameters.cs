@@ -14,7 +14,9 @@ namespace Pulumi.AliCloud.EventBridge.Outputs
     public sealed class ConnectionNetworkParameters
     {
         /// <summary>
-        /// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `NetworkType` to `PrivateNetwork`, you must configure `VpcId`, `VswitcheId`, and `SecurityGroupId`.
+        /// The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+        /// 
+        /// &gt; **NOTE:** If you set `NetworkType` to `PrivateNetwork`, you must configure `VpcId`, `VswitcheId`, and `SecurityGroupId`.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>

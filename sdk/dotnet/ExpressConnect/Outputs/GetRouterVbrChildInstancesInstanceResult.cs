@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string ChildInstanceId;
         /// <summary>
-        /// The Alibaba Cloud account ID of the child instance owner.
+        /// (String) The Alibaba Cloud account ID of the child instance owner.
         /// </summary>
         public readonly string ChildInstanceOwnerId;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string ChildInstanceType;
         /// <summary>
-        /// The time when the association was created.
+        /// (String) The time when the association was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the child instance.
+        /// (String) The description of the child instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -42,11 +42,11 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string EcrId;
         /// <summary>
-        /// The ID of the Vbr Child Instance.
+        /// (String) The ID of the Vbr Child Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the association was modified.
+        /// (String) The time when the association was modified.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>

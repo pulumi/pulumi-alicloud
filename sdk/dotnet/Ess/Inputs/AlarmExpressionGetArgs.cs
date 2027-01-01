@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Ess.Inputs
     public sealed class AlarmExpressionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+        /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
         /// </summary>
         [Input("comparisonOperator")]
         public Input<string>? ComparisonOperator { get; set; }
@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Ess.Inputs
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+        /// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+        /// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
         /// </summary>
         [Input("statistics")]
         public Input<string>? Statistics { get; set; }

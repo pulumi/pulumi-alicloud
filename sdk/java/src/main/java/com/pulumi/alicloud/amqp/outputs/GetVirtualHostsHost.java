@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetVirtualHostsHost {
     /**
-     * @return The ID of the Virtual Host.
+     * @return (String) The ID of the Virtual Host.
      * 
      */
     private String id;
@@ -21,14 +21,14 @@ public final class GetVirtualHostsHost {
      */
     private String instanceId;
     /**
-     * @return VirtualHostName.
+     * @return (String) VirtualHostName.
      * 
      */
     private String virtualHostName;
 
     private GetVirtualHostsHost() {}
     /**
-     * @return The ID of the Virtual Host.
+     * @return (String) The ID of the Virtual Host.
      * 
      */
     public String id() {
@@ -42,7 +42,7 @@ public final class GetVirtualHostsHost {
         return this.instanceId;
     }
     /**
-     * @return VirtualHostName.
+     * @return (String) VirtualHostName.
      * 
      */
     public String virtualHostName() {

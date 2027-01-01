@@ -11,38 +11,42 @@ import java.util.Objects;
 @CustomType
 public final class GetEnterpriseProxyAccessesAccess {
     /**
-     * @return The authorized account of the security agent.
+     * @return (String) The authorized account of the security agent.
      * 
      */
     private String accessId;
+    /**
+     * @return (Sensitive, String) The secret of the database access account.
+     * 
+     */
     private String accessSecret;
     /**
-     * @return The authorization time of the security access agent permission.
+     * @return (String) The authorization time of the security access agent permission.
      * 
      */
     private String createTime;
     /**
-     * @return Security Protection authorization ID.
+     * @return (String) Security Protection authorization ID.
      * 
      */
     private String id;
     /**
-     * @return Database account.
+     * @return (String) Database account.
      * 
      */
     private String indepAccount;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+     * @return (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      * 
      */
     private String originInfo;
     /**
-     * @return Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * @return (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     private String proxyAccessId;
@@ -52,69 +56,73 @@ public final class GetEnterpriseProxyAccessesAccess {
      */
     private String proxyId;
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     private String userId;
     /**
-     * @return User nickname.
+     * @return (String) User nickname.
      * 
      */
     private String userName;
     /**
-     * @return User UID.
+     * @return (String) User UID.
      * 
      */
     private String userUid;
 
     private GetEnterpriseProxyAccessesAccess() {}
     /**
-     * @return The authorized account of the security agent.
+     * @return (String) The authorized account of the security agent.
      * 
      */
     public String accessId() {
         return this.accessId;
     }
+    /**
+     * @return (Sensitive, String) The secret of the database access account.
+     * 
+     */
     public String accessSecret() {
         return this.accessSecret;
     }
     /**
-     * @return The authorization time of the security access agent permission.
+     * @return (String) The authorization time of the security access agent permission.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Security Protection authorization ID.
+     * @return (String) Security Protection authorization ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Database account.
+     * @return (String) Database account.
      * 
      */
     public String indepAccount() {
         return this.indepAccount;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
+     * @return (String) The source information of the security access agent permission is enabled, and the return value is as follows:**Owner Authorization**: The UID of the owner in parentheses.**Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      * 
      */
     public String originInfo() {
         return this.originInfo;
     }
     /**
-     * @return Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * @return (String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     public String proxyAccessId() {
@@ -128,21 +136,21 @@ public final class GetEnterpriseProxyAccessesAccess {
         return this.proxyId;
     }
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public String userId() {
         return this.userId;
     }
     /**
-     * @return User nickname.
+     * @return (String) User nickname.
      * 
      */
     public String userName() {
         return this.userName;
     }
     /**
-     * @return User UID.
+     * @return (String) User UID.
      * 
      */
     public String userUid() {

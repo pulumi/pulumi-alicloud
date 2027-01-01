@@ -18,12 +18,12 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSetting 
      */
     private List<GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingCondition> conditions;
     /**
-     * @return The relational expression.
+     * @return (String) The relational expression.
      * 
      */
     private String expression;
     /**
-     * @return The condition relation.
+     * @return (String) The condition relation.
      * 
      */
     private String relation;
@@ -37,14 +37,14 @@ public final class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSetting 
         return this.conditions;
     }
     /**
-     * @return The relational expression.
+     * @return (String) The relational expression.
      * 
      */
     public String expression() {
         return this.expression;
     }
     /**
-     * @return The condition relation.
+     * @return (String) The condition relation.
      * 
      */
     public String relation() {

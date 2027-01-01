@@ -102,12 +102,10 @@ type StoreIndex struct {
 	pulumi.CustomResourceState
 
 	// List configurations of field search index. See `fieldSearch` below.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
 	FieldSearches StoreIndexFieldSearchArrayOutput `pulumi:"fieldSearches"`
 	// The configuration of full text index. See `fullText` below.
 	FullText StoreIndexFullTextPtrOutput `pulumi:"fullText"`
-	// Whether to enable log reduce. Default to false.
+	// Whether to enable log reduce. Default to `false`.
 	LogReduce pulumi.BoolPtrOutput `pulumi:"logReduce"`
 	// The black list of log reduce.
 	LogReduceBlackLists pulumi.StringArrayOutput `pulumi:"logReduceBlackLists"`
@@ -158,12 +156,10 @@ func GetStoreIndex(ctx *pulumi.Context,
 // Input properties used for looking up and filtering StoreIndex resources.
 type storeIndexState struct {
 	// List configurations of field search index. See `fieldSearch` below.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
 	FieldSearches []StoreIndexFieldSearch `pulumi:"fieldSearches"`
 	// The configuration of full text index. See `fullText` below.
 	FullText *StoreIndexFullText `pulumi:"fullText"`
-	// Whether to enable log reduce. Default to false.
+	// Whether to enable log reduce. Default to `false`.
 	LogReduce *bool `pulumi:"logReduce"`
 	// The black list of log reduce.
 	LogReduceBlackLists []string `pulumi:"logReduceBlackLists"`
@@ -179,12 +175,10 @@ type storeIndexState struct {
 
 type StoreIndexState struct {
 	// List configurations of field search index. See `fieldSearch` below.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
 	FieldSearches StoreIndexFieldSearchArrayInput
 	// The configuration of full text index. See `fullText` below.
 	FullText StoreIndexFullTextPtrInput
-	// Whether to enable log reduce. Default to false.
+	// Whether to enable log reduce. Default to `false`.
 	LogReduce pulumi.BoolPtrInput
 	// The black list of log reduce.
 	LogReduceBlackLists pulumi.StringArrayInput
@@ -210,12 +204,10 @@ func StoreIndexExists(ctx *pulumi.Context,
 
 type storeIndexArgs struct {
 	// List configurations of field search index. See `fieldSearch` below.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
 	FieldSearches []StoreIndexFieldSearch `pulumi:"fieldSearches"`
 	// The configuration of full text index. See `fullText` below.
 	FullText *StoreIndexFullText `pulumi:"fullText"`
-	// Whether to enable log reduce. Default to false.
+	// Whether to enable log reduce. Default to `false`.
 	LogReduce *bool `pulumi:"logReduce"`
 	// The black list of log reduce.
 	LogReduceBlackLists []string `pulumi:"logReduceBlackLists"`
@@ -232,12 +224,10 @@ type storeIndexArgs struct {
 // The set of arguments for constructing a StoreIndex resource.
 type StoreIndexArgs struct {
 	// List configurations of field search index. See `fieldSearch` below.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
 	FieldSearches StoreIndexFieldSearchArrayInput
 	// The configuration of full text index. See `fullText` below.
 	FullText StoreIndexFullTextPtrInput
-	// Whether to enable log reduce. Default to false.
+	// Whether to enable log reduce. Default to `false`.
 	LogReduce pulumi.BoolPtrInput
 	// The black list of log reduce.
 	LogReduceBlackLists pulumi.StringArrayInput
@@ -339,8 +329,6 @@ func (o StoreIndexOutput) ToStoreIndexOutputWithContext(ctx context.Context) Sto
 }
 
 // List configurations of field search index. See `fieldSearch` below.
-//
-// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
 func (o StoreIndexOutput) FieldSearches() StoreIndexFieldSearchArrayOutput {
 	return o.ApplyT(func(v *StoreIndex) StoreIndexFieldSearchArrayOutput { return v.FieldSearches }).(StoreIndexFieldSearchArrayOutput)
 }
@@ -350,7 +338,7 @@ func (o StoreIndexOutput) FullText() StoreIndexFullTextPtrOutput {
 	return o.ApplyT(func(v *StoreIndex) StoreIndexFullTextPtrOutput { return v.FullText }).(StoreIndexFullTextPtrOutput)
 }
 
-// Whether to enable log reduce. Default to false.
+// Whether to enable log reduce. Default to `false`.
 func (o StoreIndexOutput) LogReduce() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *StoreIndex) pulumi.BoolPtrOutput { return v.LogReduce }).(pulumi.BoolPtrOutput)
 }

@@ -45,6 +45,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DbInstanceEndpoint{}
 	case "alicloud:rds/dbInstanceEndpointAddress:DbInstanceEndpointAddress":
 		r = &DbInstanceEndpointAddress{}
+	case "alicloud:rds/dbInstanceSecurityGroupRule:DbInstanceSecurityGroupRule":
+		r = &DbInstanceSecurityGroupRule{}
 	case "alicloud:rds/dbNode:DbNode":
 		r = &DbNode{}
 	case "alicloud:rds/dbProxyPublic:DbProxyPublic":
@@ -53,6 +55,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DdrInstance{}
 	case "alicloud:rds/instance:Instance":
 		r = &Instance{}
+	case "alicloud:rds/postgresExtensions:PostgresExtensions":
+		r = &PostgresExtensions{}
 	case "alicloud:rds/rdsAccount:RdsAccount":
 		r = &RdsAccount{}
 	case "alicloud:rds/rdsBackup:RdsBackup":
@@ -150,6 +154,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"rds/dbInstanceSecurityGroupRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"rds/dbNode",
 		&module{version},
 	)
@@ -166,6 +175,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"rds/instance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"rds/postgresExtensions",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

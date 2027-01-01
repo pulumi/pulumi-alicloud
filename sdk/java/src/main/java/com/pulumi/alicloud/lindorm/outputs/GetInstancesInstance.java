@@ -14,410 +14,410 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return AutoRenew.
+     * @return (String) AutoRenew.
      * 
      */
     private String autoRenew;
     /**
-     * @return The cold storage capacity of the instance. Unit: GB.
+     * @return (Int) The cold storage capacity of the instance. Unit: GB.
      * 
      */
     private Integer coldStorage;
     /**
-     * @return The creation date of Instance.
+     * @return (String) The creation date of Instance.
      * 
      */
     private String createTime;
     /**
-     * @return The deletion protection of instance.
+     * @return (Bool) The deletion protection of instance.
      * 
      */
     private Boolean deletionProection;
     /**
-     * @return The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
+     * @return (String) The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
      * 
      */
     private String diskCategory;
     /**
-     * @return The usage of disk.
+     * @return (String) The usage of disk.
      * 
      */
     private String diskUsage;
     /**
-     * @return The threshold of disk.
+     * @return (String) The threshold of disk.
      * 
      */
     private String diskWarningThreshold;
     /**
-     * @return The type of Instance engine .
+     * @return (Int) The type of Instance engine .
      * 
      */
     private Integer engineType;
     /**
-     * @return The expiration time of Instance.
+     * @return (String) The expiration time of Instance.
      * 
      */
     private String expiredTime;
     /**
-     * @return The count of file engine.
+     * @return (Int) The count of file engine.
      * 
      */
     private Integer fileEngineNodeCount;
     /**
-     * @return The specification of file engine. Valid values: `lindorm.c.xlarge`.
+     * @return (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
      * 
      */
     private String fileEngineSpecification;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+     * @return (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
      * 
      */
     private String instanceStorage;
     /**
-     * @return The ip white list of instance.
+     * @return (List) The ip white list of instance.
      * 
      */
     private List<String> ipWhiteLists;
     /**
-     * @return The count of lindorm tunnel service.
+     * @return (Int) The count of lindorm tunnel service.
      * 
      */
     private Integer ltsNodeCount;
     /**
-     * @return The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
      * 
      */
     private String ltsNodeSpecification;
     /**
-     * @return Instance network type, enumerative.VPC.
+     * @return (String) Instance network type, enumerative.VPC.
      * 
      */
     private String networkType;
     /**
-     * @return The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+     * @return (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return The count of phoenix.
+     * @return (Int) The count of phoenix.
      * 
      */
     private Integer phoenixNodeCount;
     /**
-     * @return The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     private String phoenixNodeSpecification;
     /**
-     * @return The owner id of resource.
+     * @return (String) The owner id of resource.
      * 
      */
     private String resourceOwnerId;
     /**
-     * @return The count of search engine.
+     * @return (Int) The count of search engine.
      * 
      */
     private Integer searchEngineNodeCount;
     /**
-     * @return The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     private String searchEngineSpecification;
     /**
-     * @return The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
+     * @return (String) The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
      * 
      */
     private String serviceType;
     /**
-     * @return The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+     * @return Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
      * 
      */
     private String status;
     /**
-     * @return The count of table engine.
+     * @return (Int) The count of table engine.
      * 
      */
     private Integer tableEngineNodeCount;
     /**
-     * @return The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     private String tableEngineSpecification;
     /**
-     * @return The count of time series engine.
+     * @return (Int) The count of time series engine.
      * 
      */
     private Integer timeSeriesEngineNodeCount;
     /**
-     * @return The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     private String timeSeriresEngineSpecification;
     /**
-     * @return The ID of the virtual private cloud (VPC) that is connected to the instance.
+     * @return (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return AutoRenew.
+     * @return (String) AutoRenew.
      * 
      */
     public String autoRenew() {
         return this.autoRenew;
     }
     /**
-     * @return The cold storage capacity of the instance. Unit: GB.
+     * @return (Int) The cold storage capacity of the instance. Unit: GB.
      * 
      */
     public Integer coldStorage() {
         return this.coldStorage;
     }
     /**
-     * @return The creation date of Instance.
+     * @return (String) The creation date of Instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The deletion protection of instance.
+     * @return (Bool) The deletion protection of instance.
      * 
      */
     public Boolean deletionProection() {
         return this.deletionProection;
     }
     /**
-     * @return The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
+     * @return (String) The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
      * 
      */
     public String diskCategory() {
         return this.diskCategory;
     }
     /**
-     * @return The usage of disk.
+     * @return (String) The usage of disk.
      * 
      */
     public String diskUsage() {
         return this.diskUsage;
     }
     /**
-     * @return The threshold of disk.
+     * @return (String) The threshold of disk.
      * 
      */
     public String diskWarningThreshold() {
         return this.diskWarningThreshold;
     }
     /**
-     * @return The type of Instance engine .
+     * @return (Int) The type of Instance engine .
      * 
      */
     public Integer engineType() {
         return this.engineType;
     }
     /**
-     * @return The expiration time of Instance.
+     * @return (String) The expiration time of Instance.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The count of file engine.
+     * @return (Int) The count of file engine.
      * 
      */
     public Integer fileEngineNodeCount() {
         return this.fileEngineNodeCount;
     }
     /**
-     * @return The specification of file engine. Valid values: `lindorm.c.xlarge`.
+     * @return (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
      * 
      */
     public String fileEngineSpecification() {
         return this.fileEngineSpecification;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+     * @return (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
      * 
      */
     public String instanceStorage() {
         return this.instanceStorage;
     }
     /**
-     * @return The ip white list of instance.
+     * @return (List) The ip white list of instance.
      * 
      */
     public List<String> ipWhiteLists() {
         return this.ipWhiteLists;
     }
     /**
-     * @return The count of lindorm tunnel service.
+     * @return (Int) The count of lindorm tunnel service.
      * 
      */
     public Integer ltsNodeCount() {
         return this.ltsNodeCount;
     }
     /**
-     * @return The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
      * 
      */
     public String ltsNodeSpecification() {
         return this.ltsNodeSpecification;
     }
     /**
-     * @return Instance network type, enumerative.VPC.
+     * @return (String) Instance network type, enumerative.VPC.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+     * @return (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The count of phoenix.
+     * @return (Int) The count of phoenix.
      * 
      */
     public Integer phoenixNodeCount() {
         return this.phoenixNodeCount;
     }
     /**
-     * @return The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     public String phoenixNodeSpecification() {
         return this.phoenixNodeSpecification;
     }
     /**
-     * @return The owner id of resource.
+     * @return (String) The owner id of resource.
      * 
      */
     public String resourceOwnerId() {
         return this.resourceOwnerId;
     }
     /**
-     * @return The count of search engine.
+     * @return (Int) The count of search engine.
      * 
      */
     public Integer searchEngineNodeCount() {
         return this.searchEngineNodeCount;
     }
     /**
-     * @return The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     public String searchEngineSpecification() {
         return this.searchEngineSpecification;
     }
     /**
-     * @return The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
+     * @return (String) The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
      * 
      */
     public String serviceType() {
         return this.serviceType;
     }
     /**
-     * @return The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+     * @return Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The count of table engine.
+     * @return (Int) The count of table engine.
      * 
      */
     public Integer tableEngineNodeCount() {
         return this.tableEngineNodeCount;
     }
     /**
-     * @return The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     public String tableEngineSpecification() {
         return this.tableEngineSpecification;
     }
     /**
-     * @return The count of time series engine.
+     * @return (Int) The count of time series engine.
      * 
      */
     public Integer timeSeriesEngineNodeCount() {
         return this.timeSeriesEngineNodeCount;
     }
     /**
-     * @return The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+     * @return (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
      * 
      */
     public String timeSeriresEngineSpecification() {
         return this.timeSeriresEngineSpecification;
     }
     /**
-     * @return The ID of the virtual private cloud (VPC) that is connected to the instance.
+     * @return (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     public String zoneId() {

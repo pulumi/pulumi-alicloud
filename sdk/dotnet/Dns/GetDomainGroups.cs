@@ -12,19 +12,19 @@ namespace Pulumi.AliCloud.Dns
     public static class GetDomainGroups
     {
         /// <summary>
-        /// &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
         /// </summary>
         public static Task<GetDomainGroupsResult> InvokeAsync(GetDomainGroupsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDomainGroupsResult>("alicloud:dns/getDomainGroups:getDomainGroups", args ?? new GetDomainGroupsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
         /// </summary>
         public static Output<GetDomainGroupsResult> Invoke(GetDomainGroupsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDomainGroupsResult>("alicloud:dns/getDomainGroups:getDomainGroups", args ?? new GetDomainGroupsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **NOTE:** This datasource has been deprecated from v1.3.2. Please use the datasource `alicloud.dns.getGroups` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated from v1.3.2. Please use the data source `alicloud.dns.getGroups` instead.
         /// </summary>
         public static Output<GetDomainGroupsResult> Invoke(GetDomainGroupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDomainGroupsResult>("alicloud:dns/getDomainGroups:getDomainGroups", args ?? new GetDomainGroupsInvokeArgs(), options.WithDefaults());
@@ -35,15 +35,25 @@ namespace Pulumi.AliCloud.Dns
     {
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of group IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
             set => _ids = value;
         }
 
+        /// <summary>
+        /// A regex string to filter results by group name.
+        /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
@@ -57,15 +67,25 @@ namespace Pulumi.AliCloud.Dns
     {
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of group IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
             set => _ids = value;
         }
 
+        /// <summary>
+        /// A regex string to filter results by group name.
+        /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 
+        /// <summary>
+        /// File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
@@ -79,6 +99,9 @@ namespace Pulumi.AliCloud.Dns
     [OutputType]
     public sealed class GetDomainGroupsResult
     {
+        /// <summary>
+        /// A list of groups.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainGroupsGroupResult> Groups;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -86,6 +109,9 @@ namespace Pulumi.AliCloud.Dns
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of group names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
 

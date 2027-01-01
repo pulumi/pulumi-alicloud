@@ -112,6 +112,7 @@ import * as utilities from "../utilities";
  *     },
  * });
  * ```
+ *
  * Multiple accounts Usage
  *
  * ```typescript
@@ -134,6 +135,7 @@ import * as utilities from "../utilities";
  *     ],
  * });
  * ```
+ *
  * Resource Directory Usage
  *
  * ```typescript
@@ -237,7 +239,7 @@ export class Audit extends pulumi.CustomResource {
      */
     declare public readonly multiAccounts: pulumi.Output<string[] | undefined>;
     /**
-     * Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      */
     declare public readonly resourceDirectoryType: pulumi.Output<string | undefined>;
     /**
@@ -299,7 +301,7 @@ export interface AuditState {
      */
     multiAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      */
     resourceDirectoryType?: pulumi.Input<string | undefined>;
     /**
@@ -325,7 +327,7 @@ export interface AuditArgs {
      */
     multiAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Resource Directory type. Optional values are all or custom. If the value is custom, argument multiAccount should be provided.
+     * Resource Directory type. Optional values are all or custom. If the value is custom, argument `multiAccount` should be provided. Valid values: `custom`, `all`.
      */
     resourceDirectoryType?: pulumi.Input<string | undefined>;
     /**

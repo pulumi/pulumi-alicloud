@@ -51,14 +51,14 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The access type of the CNAME domain name. Valid value: `PUBLIC`.
+     * The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
      * 
      */
     @Import(name="cnameType")
     private @Nullable Output<String> cnameType;
 
     /**
-     * @return The access type of the CNAME domain name. Valid value: `PUBLIC`.
+     * @return The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
      * 
      */
     public Optional<Output<String>> cnameType() {
@@ -81,14 +81,14 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The quota of detection tasks.
+     * The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Import(name="healthCheckTaskCount", required=true)
     private Output<Integer> healthCheckTaskCount;
 
     /**
-     * @return The quota of detection tasks.
+     * @return The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Output<Integer> healthCheckTaskCount() {
@@ -141,14 +141,14 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Payment Type of the resource. Valid value: `Subscription`.
+     * The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The Payment Type of the resource. Valid value: `Subscription`.
+     * @return The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -156,14 +156,14 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Import(name="period", required=true)
     private Output<Integer> period;
 
     /**
-     * @return Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+     * @return Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Output<Integer> period() {
@@ -276,18 +276,18 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The quota of SMS notifications.
+     * The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
      * 
      */
-    @Import(name="smsNotificationCount", required=true)
-    private Output<Integer> smsNotificationCount;
+    @Import(name="smsNotificationCount")
+    private @Nullable Output<Integer> smsNotificationCount;
 
     /**
-     * @return The quota of SMS notifications.
+     * @return The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
      * 
      */
-    public Output<Integer> smsNotificationCount() {
-        return this.smsNotificationCount;
+    public Optional<Output<Integer>> smsNotificationCount() {
+        return Optional.ofNullable(this.smsNotificationCount);
     }
 
     /**
@@ -426,7 +426,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cnameType The access type of the CNAME domain name. Valid value: `PUBLIC`.
+         * @param cnameType The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cnameType The access type of the CNAME domain name. Valid value: `PUBLIC`.
+         * @param cnameType The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTaskCount The quota of detection tasks.
+         * @param healthCheckTaskCount The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -479,7 +479,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTaskCount The quota of detection tasks.
+         * @param healthCheckTaskCount The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -552,7 +552,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The Payment Type of the resource. Valid value: `Subscription`.
+         * @param paymentType The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -563,7 +563,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The Payment Type of the resource. Valid value: `Subscription`.
+         * @param paymentType The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -573,7 +573,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+         * @param period Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+         * @param period Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -741,18 +741,18 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param smsNotificationCount The quota of SMS notifications.
+         * @param smsNotificationCount The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
          * 
          * @return builder
          * 
          */
-        public Builder smsNotificationCount(Output<Integer> smsNotificationCount) {
+        public Builder smsNotificationCount(@Nullable Output<Integer> smsNotificationCount) {
             $.smsNotificationCount = smsNotificationCount;
             return this;
         }
 
         /**
-         * @param smsNotificationCount The quota of SMS notifications.
+         * @param smsNotificationCount The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
          * 
          * @return builder
          * 
@@ -818,9 +818,6 @@ public final class GtmInstanceArgs extends com.pulumi.resources.ResourceArgs {
             }
             if ($.period == null) {
                 throw new MissingRequiredPropertyException("GtmInstanceArgs", "period");
-            }
-            if ($.smsNotificationCount == null) {
-                throw new MissingRequiredPropertyException("GtmInstanceArgs", "smsNotificationCount");
             }
             return $;
         }

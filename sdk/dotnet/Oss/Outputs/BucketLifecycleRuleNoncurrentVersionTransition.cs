@@ -22,11 +22,12 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly bool? IsAccessTime;
         /// <summary>
-        /// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `True`, converts the storage class of the objects to Standard; if set to `False`, does not convert the storage class of the objects to Standard.
+        /// Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `True`, converts the storage class of the objects to Standard; if set to `False`, does not convert the storage class of the objects to Standard. When `IsAccessTime` is set to `True` and `ReturnToStdWhenVisit` is set to `True`, `StorageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+        /// `NOTE`: When `IsAccessTime` is set to `True` and `ReturnToStdWhenVisit` is set to `True`, `StorageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `IsAccessTime` is not set to `True`, the provider does not send `ReturnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `AccessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         /// </summary>
         public readonly bool? ReturnToStdWhenVisit;
         /// <summary>
-        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        /// The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         /// </summary>
         public readonly string StorageClass;
 

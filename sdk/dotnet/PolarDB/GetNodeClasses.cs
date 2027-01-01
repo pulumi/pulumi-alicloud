@@ -115,25 +115,28 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetNodeClassesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The PolarDB node cluster series.
+        /// The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
 
         /// <summary>
-        /// The PolarDB node class type by the user.
+        /// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `Classes`.
         /// </summary>
         [Input("dbNodeClass")]
         public string? DbNodeClass { get; set; }
 
         /// <summary>
-        /// Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If DbType is set, DbVersion also needs to be set.
+        /// Database type. If `DbType` is set, `DbVersion` also needs to be set. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Input("dbType")]
         public string? DbType { get; set; }
 
         /// <summary>
-        /// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If DbVersion is set, DbType also needs to be set.
+        /// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `DbVersion` is set, `DbType` also needs to be set.
         /// </summary>
         [Input("dbVersion")]
         public string? DbVersion { get; set; }
@@ -171,25 +174,28 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetNodeClassesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The PolarDB node cluster series.
+        /// The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// The PolarDB node class type by the user.
+        /// The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `Classes`.
         /// </summary>
         [Input("dbNodeClass")]
         public Input<string>? DbNodeClass { get; set; }
 
         /// <summary>
-        /// Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If DbType is set, DbVersion also needs to be set.
+        /// Database type. If `DbType` is set, `DbVersion` also needs to be set. Supported values:
+        /// - `MySQL`: PolarDB for MySQL.
+        /// - `PostgreSQL`: PolarDB for PostgreSQL.
+        /// - `Oracle`: PolarDB for Oracle.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
 
         /// <summary>
-        /// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If DbVersion is set, DbType also needs to be set.
+        /// Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `DbVersion` is set, `DbType` also needs to be set.
         /// </summary>
         [Input("dbVersion")]
         public Input<string>? DbVersion { get; set; }
@@ -230,11 +236,11 @@ namespace Pulumi.AliCloud.PolarDB
     {
         public readonly string? Category;
         /// <summary>
-        /// A list of PolarDB node classes. Each element contains the following attributes:
+        /// A list of PolarDB node classes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNodeClassesClassResult> Classes;
         /// <summary>
-        /// PolarDB node available class.
+        /// (String) PolarDB node available class.
         /// </summary>
         public readonly string? DbNodeClass;
         public readonly string? DbType;
@@ -247,7 +253,7 @@ namespace Pulumi.AliCloud.PolarDB
         public readonly string PayType;
         public readonly string? RegionId;
         /// <summary>
-        /// The Zone to launch the PolarDB cluster.
+        /// (String) The Zone to launch the PolarDB cluster.
         /// </summary>
         public readonly string? ZoneId;
 

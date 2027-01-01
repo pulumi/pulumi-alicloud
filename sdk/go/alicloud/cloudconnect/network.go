@@ -30,6 +30,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cloudconnect"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -42,11 +43,16 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_, err := cloudconnect.NewNetwork(ctx, "default", &cloudconnect.NetworkArgs{
-//				Name:        pulumi.String(name),
-//				Description: pulumi.String(name),
-//				CidrBlock:   pulumi.String("192.168.0.0/24"),
-//				IsDefault:   pulumi.Bool(true),
+//			_default, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cloudconnect.NewNetwork(ctx, "default", &cloudconnect.NetworkArgs{
+//				Name:            pulumi.String(name),
+//				Description:     pulumi.String(name),
+//				CidrBlock:       pulumi.String("192.168.0.0/24"),
+//				IsDefault:       pulumi.Bool(true),
+//				ResourceGroupId: pulumi.String(_default.Ids[0]),
 //			})
 //			if err != nil {
 //				return err
@@ -69,14 +75,16 @@ import (
 type Network struct {
 	pulumi.CustomResourceState
 
-	// The CidrBlock of the CCN instance. Defaults to null.
+	// The CidrBlock of the CCN instance. Defaults to `null`.
 	CidrBlock pulumi.StringPtrOutput `pulumi:"cidrBlock"`
 	// The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
 	IsDefault pulumi.BoolOutput `pulumi:"isDefault"`
 	// The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 }
 
 // NewNetwork registers a new resource with the given unique name, arguments, and options.
@@ -112,25 +120,29 @@ func GetNetwork(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Network resources.
 type networkState struct {
-	// The CidrBlock of the CCN instance. Defaults to null.
+	// The CidrBlock of the CCN instance. Defaults to `null`.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
 	Description *string `pulumi:"description"`
-	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
 	IsDefault *bool `pulumi:"isDefault"`
 	// The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
 	Name *string `pulumi:"name"`
+	// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
 type NetworkState struct {
-	// The CidrBlock of the CCN instance. Defaults to null.
+	// The CidrBlock of the CCN instance. Defaults to `null`.
 	CidrBlock pulumi.StringPtrInput
 	// The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
 	Description pulumi.StringPtrInput
-	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
 	IsDefault pulumi.BoolPtrInput
 	// The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
 	Name pulumi.StringPtrInput
+	// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+	ResourceGroupId pulumi.StringPtrInput
 }
 
 func (NetworkState) ElementType() reflect.Type {
@@ -144,26 +156,30 @@ func NetworkExists(ctx *pulumi.Context,
 }
 
 type networkArgs struct {
-	// The CidrBlock of the CCN instance. Defaults to null.
+	// The CidrBlock of the CCN instance. Defaults to `null`.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
 	Description *string `pulumi:"description"`
-	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
 	IsDefault bool `pulumi:"isDefault"`
 	// The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
 	Name *string `pulumi:"name"`
+	// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 }
 
 // The set of arguments for constructing a Network resource.
 type NetworkArgs struct {
-	// The CidrBlock of the CCN instance. Defaults to null.
+	// The CidrBlock of the CCN instance. Defaults to `null`.
 	CidrBlock pulumi.StringPtrInput
 	// The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
 	Description pulumi.StringPtrInput
-	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+	// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
 	IsDefault pulumi.BoolInput
 	// The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
 	Name pulumi.StringPtrInput
+	// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+	ResourceGroupId pulumi.StringPtrInput
 }
 
 func (NetworkArgs) ElementType() reflect.Type {
@@ -253,7 +269,7 @@ func (o NetworkOutput) ToNetworkOutputWithContext(ctx context.Context) NetworkOu
 	return o
 }
 
-// The CidrBlock of the CCN instance. Defaults to null.
+// The CidrBlock of the CCN instance. Defaults to `null`.
 func (o NetworkOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringPtrOutput { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
@@ -263,7 +279,7 @@ func (o NetworkOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+// Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
 func (o NetworkOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Network) pulumi.BoolOutput { return v.IsDefault }).(pulumi.BoolOutput)
 }
@@ -271,6 +287,11 @@ func (o NetworkOutput) IsDefault() pulumi.BoolOutput {
 // The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
 func (o NetworkOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+func (o NetworkOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Network) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
 type NetworkArrayOutput struct{ *pulumi.OutputState }

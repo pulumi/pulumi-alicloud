@@ -20,7 +20,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     public static final VpcEndpointState Empty = new VpcEndpointState();
 
     /**
-     * The IP address version. Valid values:
+     * The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
      * - `IPv4` (default): IPv4.
      * - `DualStack`: dual-stack.
      * 
@@ -29,7 +29,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The IP address version. Valid values:
+     * @return The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
      * - `IPv4` (default): IPv4.
      * - `DualStack`: dual-stack.
      * 
@@ -39,14 +39,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+     * (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
      * 
      */
     @Import(name="bandwidth")
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+     * @return (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
      * 
      */
     public Optional<Output<Integer>> bandwidth() {
@@ -54,14 +54,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the endpoint connection.
+     * (String) The state of the endpoint connection.
      * 
      */
     @Import(name="connectionStatus")
     private @Nullable Output<String> connectionStatus;
 
     /**
-     * @return The state of the endpoint connection.
+     * @return (String) The state of the endpoint connection.
      * 
      */
     public Optional<Output<String>> connectionStatus() {
@@ -69,14 +69,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the endpoint was created.
+     * (String) The time when the endpoint was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the endpoint was created.
+     * @return (String) The time when the endpoint was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -114,14 +114,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The service state of the endpoint.
+     * (String) The service state of the endpoint.
      * 
      */
     @Import(name="endpointBusinessStatus")
     private @Nullable Output<String> endpointBusinessStatus;
 
     /**
-     * @return The service state of the endpoint.
+     * @return (String) The service state of the endpoint.
      * 
      */
     public Optional<Output<String>> endpointBusinessStatus() {
@@ -144,14 +144,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The domain name of the endpoint.
+     * (String) The domain name of the endpoint.
      * 
      */
     @Import(name="endpointDomain")
     private @Nullable Output<String> endpointDomain;
 
     /**
-     * @return The domain name of the endpoint.
+     * @return (String) The domain name of the endpoint.
      * 
      */
     public Optional<Output<String>> endpointDomain() {
@@ -161,6 +161,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     /**
      * The type of the endpoint. Valid values:
      * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+     * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
      * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
      * 
      */
@@ -170,6 +171,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The type of the endpoint. Valid values:
      * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+     * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
      * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
      * 
      */
@@ -208,14 +210,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.239.0) The region ID of the endpoint.
+     * (String, Available since v1.239.0) The region ID of the endpoint.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.239.0) The region ID of the endpoint.
+     * @return (String, Available since v1.239.0) The region ID of the endpoint.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -302,14 +304,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the endpoint.
+     * (String) The state of the endpoint.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the endpoint.
+     * @return (String) The state of the endpoint.
      * 
      */
     public Optional<Output<String>> status() {
@@ -423,7 +425,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressIpVersion The IP address version. Valid values:
+         * @param addressIpVersion The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
          * - `IPv4` (default): IPv4.
          * - `DualStack`: dual-stack.
          * 
@@ -436,7 +438,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressIpVersion The IP address version. Valid values:
+         * @param addressIpVersion The IP address version. Valid values: `IPv4`, `DualStack`, `IPv6`.
          * - `IPv4` (default): IPv4.
          * - `DualStack`: dual-stack.
          * 
@@ -448,7 +450,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidth The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+         * @param bandwidth (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
          * 
          * @return builder
          * 
@@ -459,7 +461,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidth The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
+         * @param bandwidth (Int) The bandwidth of the endpoint connection.  1024 to 10240. Unit: Mbit/s.
          * 
          * @return builder
          * 
@@ -469,7 +471,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionStatus The state of the endpoint connection.
+         * @param connectionStatus (String) The state of the endpoint connection.
          * 
          * @return builder
          * 
@@ -480,7 +482,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionStatus The state of the endpoint connection.
+         * @param connectionStatus (String) The state of the endpoint connection.
          * 
          * @return builder
          * 
@@ -490,7 +492,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the endpoint was created.
+         * @param createTime (String) The time when the endpoint was created.
          * 
          * @return builder
          * 
@@ -501,7 +503,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the endpoint was created.
+         * @param createTime (String) The time when the endpoint was created.
          * 
          * @return builder
          * 
@@ -553,7 +555,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpointBusinessStatus The service state of the endpoint.
+         * @param endpointBusinessStatus (String) The service state of the endpoint.
          * 
          * @return builder
          * 
@@ -564,7 +566,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpointBusinessStatus The service state of the endpoint.
+         * @param endpointBusinessStatus (String) The service state of the endpoint.
          * 
          * @return builder
          * 
@@ -595,7 +597,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpointDomain The domain name of the endpoint.
+         * @param endpointDomain (String) The domain name of the endpoint.
          * 
          * @return builder
          * 
@@ -606,7 +608,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpointDomain The domain name of the endpoint.
+         * @param endpointDomain (String) The domain name of the endpoint.
          * 
          * @return builder
          * 
@@ -618,6 +620,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param endpointType The type of the endpoint. Valid values:
          * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+         * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
          * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
          * 
          * @return builder
@@ -631,6 +634,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param endpointType The type of the endpoint. Valid values:
          * - `Interface`: an interface endpoint. You can add Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) instances as service resources.
+         * - `Reverse`: a reverse endpoint. You can add a VPC NAT gateway as a service resource. Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners and cannot be self-created.
          * - `GatewayLoadBalancer`: a Gateway Load Balancer endpoint. You can add a Gateway Load Balancer (GWLB) as a service resource.
          * 
          * @return builder
@@ -683,7 +687,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.239.0) The region ID of the endpoint.
+         * @param regionId (String, Available since v1.239.0) The region ID of the endpoint.
          * 
          * @return builder
          * 
@@ -694,7 +698,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.239.0) The region ID of the endpoint.
+         * @param regionId (String, Available since v1.239.0) The region ID of the endpoint.
          * 
          * @return builder
          * 
@@ -825,7 +829,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the endpoint.
+         * @param status (String) The state of the endpoint.
          * 
          * @return builder
          * 
@@ -836,7 +840,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the endpoint.
+         * @param status (String) The state of the endpoint.
          * 
          * @return builder
          * 

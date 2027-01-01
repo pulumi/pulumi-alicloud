@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available since 1.37.0+.
+        /// &gt; **NOTE:** Available since v1.37.0.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available since 1.37.0+.
+        /// &gt; **NOTE:** Available since v1.37.0.
         /// 
         /// ## Example Usage
         /// 
@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides a list of Snat Entries owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available since 1.37.0+.
+        /// &gt; **NOTE:** Available since v1.37.0.
         /// 
         /// ## Example Usage
         /// 
@@ -370,7 +370,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetSnatEntriesResult
     {
         /// <summary>
-        /// A list of Snat Entries. Each element contains the following attributes:
+        /// A list of Snat Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSnatEntriesEntryResult> Entries;
         /// <summary>
@@ -378,34 +378,34 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional) A list of Snat Entries IDs.
+        /// (Optional, List) A list of Snat Entries IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Snat Entries names.
+        /// (List) A list of Snat Entries names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of snat entry.
+        /// (String) The name of snat entry.
         /// </summary>
         public readonly string? SnatEntryName;
         /// <summary>
-        /// The public IP of the Snat Entry.
+        /// (String) The public IP of the Snat Entry.
         /// </summary>
         public readonly string? SnatIp;
         public readonly string SnatTableId;
         /// <summary>
-        /// The source CIDR block of the Snat Entry.
+        /// (String) The source CIDR block of the Snat Entry.
         /// </summary>
         public readonly string? SourceCidr;
         /// <summary>
-        /// The source vswitch ID.
+        /// (String) The source vswitch ID.
         /// </summary>
         public readonly string? SourceVswitchId;
         /// <summary>
-        /// The status of the Snat Entry.
+        /// (String) The status of the Snat Entry.
         /// </summary>
         public readonly string? Status;
 

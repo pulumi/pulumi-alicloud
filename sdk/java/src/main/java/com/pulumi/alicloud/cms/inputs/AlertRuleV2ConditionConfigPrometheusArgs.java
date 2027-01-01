@@ -24,14 +24,14 @@ public final class AlertRuleV2ConditionConfigPrometheusArgs extends com.pulumi.r
     }
 
     /**
-     * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -39,14 +39,14 @@ public final class AlertRuleV2ConditionConfigPrometheusArgs extends com.pulumi.r
     }
 
     /**
-     * Consecutive Trigger Count
+     * Consecutive trigger count.
      * 
      */
     @Import(name="times")
     private @Nullable Output<Integer> times;
 
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Output<Integer>> times() {
@@ -89,7 +89,7 @@ public final class AlertRuleV2ConditionConfigPrometheusArgs extends com.pulumi.r
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class AlertRuleV2ConditionConfigPrometheusArgs extends com.pulumi.r
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class AlertRuleV2ConditionConfigPrometheusArgs extends com.pulumi.r
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class AlertRuleV2ConditionConfigPrometheusArgs extends com.pulumi.r
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 

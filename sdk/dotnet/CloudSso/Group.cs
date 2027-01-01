@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// The GroupId of the group.
+        /// (String) The GroupId of the group.
         /// </summary>
         [Output("groupId")]
         public Output<string> GroupId { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// The GroupId of the group.
+        /// (String) The GroupId of the group.
         /// </summary>
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }

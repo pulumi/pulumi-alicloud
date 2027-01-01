@@ -23,14 +23,17 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new alicloud.hbr.CrossAccount("default", {
- *     crossAccountUserId: 1,
+ * const _default = alicloud.resourcemanager.getAccounts({});
+ * const defaultCrossAccount = new alicloud.hbr.CrossAccount("default", {
+ *     crossAccountUserId: output(_default.then(_default => _default.accounts?.[0]?.id)).apply(x =>Number(x)),
  *     crossAccountRoleName: name,
  *     alias: name,
  * });
  * ```
  *
- * 📚 Need more examples? VIEW MORE EXAMPLES
+ * Resource Directory Mode
+ *
+ * The resource-directory mode does not require `crossAccountRoleName` or `alias`. The member account ID must belong to the configured resource directory.
  *
  * ## Import
  *
@@ -38,6 +41,12 @@ import * as utilities from "../utilities";
  *
  * ```sh
  * $ pulumi import alicloud:hbr/crossAccount:CrossAccount example <cross_account_user_id>:<cross_account_role_name>
+ * ```
+ *
+ * For a resource-directory relationship, use `<cross_account_user_id>:` with the trailing colon preserved:
+ *
+ * ```sh
+ * $ pulumi import alicloud:hbr/crossAccount:CrossAccount resource_directory <cross_account_user_id>:
  * ```
  */
 export class CrossAccount extends pulumi.CustomResource {
@@ -80,17 +89,21 @@ export class CrossAccount extends pulumi.CustomResource {
     }
 
     /**
-     * Backup account alias
+     * Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      */
     declare public readonly alias: pulumi.Output<string | undefined>;
     /**
-     * Timestamp of the creation time
+     * (Int) Timestamp of the creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
-     * The name of RAM role that the backup account authorizes the management account to manage its resources
+     * The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      */
     declare public readonly crossAccountRoleName: pulumi.Output<string>;
+    /**
+     * The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     */
+    declare public readonly crossAccountType: pulumi.Output<string>;
     /**
      * The uid of the backup account.
      */
@@ -112,17 +125,16 @@ export class CrossAccount extends pulumi.CustomResource {
             resourceInputs["alias"] = state?.alias;
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["crossAccountRoleName"] = state?.crossAccountRoleName;
+            resourceInputs["crossAccountType"] = state?.crossAccountType;
             resourceInputs["crossAccountUserId"] = state?.crossAccountUserId;
         } else {
             const args = argsOrState as CrossAccountArgs | undefined;
-            if (args?.crossAccountRoleName === undefined && !opts.urn) {
-                throw new Error("Missing required property 'crossAccountRoleName'");
-            }
             if (args?.crossAccountUserId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'crossAccountUserId'");
             }
             resourceInputs["alias"] = args?.alias;
             resourceInputs["crossAccountRoleName"] = args?.crossAccountRoleName;
+            resourceInputs["crossAccountType"] = args?.crossAccountType;
             resourceInputs["crossAccountUserId"] = args?.crossAccountUserId;
             resourceInputs["createTime"] = undefined /*out*/;
         }
@@ -136,17 +148,21 @@ export class CrossAccount extends pulumi.CustomResource {
  */
 export interface CrossAccountState {
     /**
-     * Backup account alias
+     * Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      */
     alias?: pulumi.Input<string | undefined>;
     /**
-     * Timestamp of the creation time
+     * (Int) Timestamp of the creation time
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
-     * The name of RAM role that the backup account authorizes the management account to manage its resources
+     * The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      */
     crossAccountRoleName?: pulumi.Input<string | undefined>;
+    /**
+     * The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     */
+    crossAccountType?: pulumi.Input<string | undefined>;
     /**
      * The uid of the backup account.
      */
@@ -158,13 +174,17 @@ export interface CrossAccountState {
  */
 export interface CrossAccountArgs {
     /**
-     * Backup account alias
+     * Backup account alias. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      */
     alias?: pulumi.Input<string | undefined>;
     /**
-     * The name of RAM role that the backup account authorizes the management account to manage its resources
+     * The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `crossAccountType` is `CROSS_ACCOUNT` and must not be set when `crossAccountType` is `CROSS_ACCOUNT_BY_RD`.
      */
-    crossAccountRoleName: pulumi.Input<string>;
+    crossAccountRoleName?: pulumi.Input<string | undefined>;
+    /**
+     * The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+     */
+    crossAccountType?: pulumi.Input<string | undefined>;
     /**
      * The uid of the backup account.
      */

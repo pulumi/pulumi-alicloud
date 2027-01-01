@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Rds
     /// 
     ///     var exampleSecurityGroup = new AliCloud.Ecs.SecurityGroup("example", new()
     ///     {
-    ///         Name = name,
+    ///         SecurityGroupName = name,
     ///         VpcId = exampleNetwork.Id,
     ///     });
     /// 
@@ -77,6 +77,20 @@ namespace Pulumi.AliCloud.Rds
     ///         InstanceType = exampleInstance.InstanceType,
     ///         InstanceName = $"{name}readonly",
     ///         VswitchId = exampleSwitch.Id,
+    ///         ForceRestart = true,
+    ///         Parameters = new[]
+    ///         {
+    ///             new AliCloud.Rds.Inputs.ReadOnlyInstanceParameterArgs
+    ///             {
+    ///                 Name = "delayed_insert_timeout",
+    ///                 Value = "600",
+    ///             },
+    ///             new AliCloud.Rds.Inputs.ReadOnlyInstanceParameterArgs
+    ///             {
+    ///                 Name = "max_length_for_sort_data",
+    ///                 Value = "2048",
+    ///             },
+    ///         },
     ///     });
     /// 
     /// });
@@ -96,31 +110,25 @@ namespace Pulumi.AliCloud.Rds
     public partial class ReadOnlyInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values:
-        /// - cert
-        /// - perfer
-        /// - verify-ca
-        /// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+        /// The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Output("acl")]
         public Output<string> Acl { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to renewal a DB instance automatically or not. It is valid when InstanceChargeType is `PrePaid`. Default to `False`.
+        /// Whether to renewal a DB instance automatically or not. It is valid when `InstanceChargeType` is `PrePaid`. Default to `False`.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// Auto-renewal period of an instance, in the unit of the month. It is valid when InstanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+        /// Auto-renewal period of an instance, in the unit of the month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
 
         /// <summary>
         /// The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `SslEnabled  = 1`. Value range:
-        /// - aliyun: a cloud certificate
-        /// - custom: a custom certificate
         /// </summary>
         [Output("caType")]
         public Output<string> CaType { get; private set; } = null!;
@@ -154,7 +162,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<int?> ClientCrlEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// RDS database connection string.
+        /// (String) RDS database connection string.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -168,7 +176,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> DbInstanceIpArrayAttribute { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the IP address whitelist. Default value: Default.
+        /// The name of the IP address whitelist. Default value: `Default`.
         /// 
         /// &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
         /// </summary>
@@ -177,12 +185,6 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The storage type of the instance. Valid values:
-        /// - local_ssd: specifies to use local SSDs. This value is recommended.
-        /// - cloud_ssd: specifies to use standard SSDs.
-        /// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-        /// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-        /// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-        /// - general_essd: general essd.
         /// </summary>
         [Output("dbInstanceStorageType")]
         public Output<string> DbInstanceStorageType { get; private set; } = null!;
@@ -197,24 +199,24 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The instance configuration type. Valid values:
-        /// - Up
-        /// - Down
-        /// - TempUpgrade
-        /// - Serverless
+        /// - `Up`
+        /// - `Down`
+        /// - `TempUpgrade`
+        /// - `Serverless`
         /// </summary>
         [Output("direction")]
         public Output<string?> Direction { get; private set; } = null!;
 
         /// <summary>
-        /// The method to change.  Default value: Immediate. Valid values:
+        /// The method to change.  Default value: `Immediate`. Valid values:
         /// - Immediate: The change immediately takes effect.
-        /// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+        /// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
         /// </summary>
         [Output("effectiveTime")]
         public Output<string?> EffectiveTime { get; private set; } = null!;
 
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
@@ -226,7 +228,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Set it to true to make some parameter efficient when modifying them. Default to false.
+        /// Set it to true to make some parameter efficient when modifying them. Default to `False`.
         /// </summary>
         [Output("forceRestart")]
         public Output<bool?> ForceRestart { get; private set; } = null!;
@@ -262,39 +264,34 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> MasterDbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+        /// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
         /// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-        /// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-        /// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+        /// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+        /// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
         /// </summary>
         [Output("modifyMode")]
         public Output<string?> ModifyMode { get; private set; } = null!;
 
         /// <summary>
-        /// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `Parameters` below.
+        /// Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `Parameters` block that contains a `Name` and a `Value` field, and multiple blocks can be declared to set multiple parameters. See `Parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
         /// </summary>
         [Output("parameters")]
         public Output<ImmutableArray<Outputs.ReadOnlyInstanceParameter>> Parameters { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DB instance (in month). It is valid when InstanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// RDS database connection port.
+        /// (String) RDS database connection port.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values:
-        /// - cert
-        /// - perfer
-        /// - verify-ca
-        /// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-        /// &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+        /// The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Output("replicationAcl")]
         public Output<string> ReplicationAcl { get; private set; } = null!;
@@ -376,10 +373,10 @@ namespace Pulumi.AliCloud.Rds
         public Output<bool?> UpgradeDbInstanceKernelVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The method to update the minor engine version. Default value: Immediate. It is valid only when `UpgradeDbInstanceKernelVersion = true`. Valid values:
+        /// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `UpgradeDbInstanceKernelVersion = true`. Valid values:
         /// - Immediate: The minor engine version is immediately updated.
-        /// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-        /// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+        /// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+        /// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
         /// </summary>
         [Output("upgradeTime")]
         public Output<string?> UpgradeTime { get; private set; } = null!;
@@ -391,10 +388,11 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> VswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the IP address whitelist. Default value: MIX. Valid values:
-        /// - Classic: classic network in enhanced whitelist mode
-        /// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+        /// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+        /// - `Classic`: classic network in enhanced whitelist mode
+        /// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
         /// - MIX: standard whitelist mode
+        /// 
         /// &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
         /// </summary>
         [Output("whitelistNetworkType")]
@@ -453,31 +451,25 @@ namespace Pulumi.AliCloud.Rds
     public sealed class ReadOnlyInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values:
-        /// - cert
-        /// - perfer
-        /// - verify-ca
-        /// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+        /// The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
-        /// Whether to renewal a DB instance automatically or not. It is valid when InstanceChargeType is `PrePaid`. Default to `False`.
+        /// Whether to renewal a DB instance automatically or not. It is valid when `InstanceChargeType` is `PrePaid`. Default to `False`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Auto-renewal period of an instance, in the unit of the month. It is valid when InstanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+        /// Auto-renewal period of an instance, in the unit of the month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
 
         /// <summary>
         /// The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `SslEnabled  = 1`. Value range:
-        /// - aliyun: a cloud certificate
-        /// - custom: a custom certificate
         /// </summary>
         [Input("caType")]
         public Input<string>? CaType { get; set; }
@@ -519,7 +511,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceIpArrayAttribute { get; set; }
 
         /// <summary>
-        /// The name of the IP address whitelist. Default value: Default.
+        /// The name of the IP address whitelist. Default value: `Default`.
         /// 
         /// &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
         /// </summary>
@@ -528,12 +520,6 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The storage type of the instance. Valid values:
-        /// - local_ssd: specifies to use local SSDs. This value is recommended.
-        /// - cloud_ssd: specifies to use standard SSDs.
-        /// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-        /// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-        /// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-        /// - general_essd: general essd.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public Input<string>? DbInstanceStorageType { get; set; }
@@ -548,18 +534,18 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The instance configuration type. Valid values:
-        /// - Up
-        /// - Down
-        /// - TempUpgrade
-        /// - Serverless
+        /// - `Up`
+        /// - `Down`
+        /// - `TempUpgrade`
+        /// - `Serverless`
         /// </summary>
         [Input("direction")]
         public Input<string>? Direction { get; set; }
 
         /// <summary>
-        /// The method to change.  Default value: Immediate. Valid values:
+        /// The method to change.  Default value: `Immediate`. Valid values:
         /// - Immediate: The change immediately takes effect.
-        /// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+        /// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
         /// </summary>
         [Input("effectiveTime")]
         public Input<string>? EffectiveTime { get; set; }
@@ -571,7 +557,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string> EngineVersion { get; set; } = null!;
 
         /// <summary>
-        /// Set it to true to make some parameter efficient when modifying them. Default to false.
+        /// Set it to true to make some parameter efficient when modifying them. Default to `False`.
         /// </summary>
         [Input("forceRestart")]
         public Input<bool>? ForceRestart { get; set; }
@@ -607,10 +593,10 @@ namespace Pulumi.AliCloud.Rds
         public Input<string> MasterDbInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+        /// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
         /// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-        /// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-        /// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+        /// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+        /// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
         /// </summary>
         [Input("modifyMode")]
         public Input<string>? ModifyMode { get; set; }
@@ -619,7 +605,7 @@ namespace Pulumi.AliCloud.Rds
         private InputList<Inputs.ReadOnlyInstanceParameterArgs>? _parameters;
 
         /// <summary>
-        /// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `Parameters` below.
+        /// Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `Parameters` block that contains a `Name` and a `Value` field, and multiple blocks can be declared to set multiple parameters. See `Parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
         /// </summary>
         public InputList<Inputs.ReadOnlyInstanceParameterArgs> Parameters
         {
@@ -628,18 +614,13 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The duration that you will buy DB instance (in month). It is valid when InstanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values:
-        /// - cert
-        /// - perfer
-        /// - verify-ca
-        /// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-        /// &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+        /// The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("replicationAcl")]
         public Input<string>? ReplicationAcl { get; set; }
@@ -733,10 +714,10 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? UpgradeDbInstanceKernelVersion { get; set; }
 
         /// <summary>
-        /// The method to update the minor engine version. Default value: Immediate. It is valid only when `UpgradeDbInstanceKernelVersion = true`. Valid values:
+        /// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `UpgradeDbInstanceKernelVersion = true`. Valid values:
         /// - Immediate: The minor engine version is immediately updated.
-        /// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-        /// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+        /// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+        /// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
         /// </summary>
         [Input("upgradeTime")]
         public Input<string>? UpgradeTime { get; set; }
@@ -748,10 +729,11 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? VswitchId { get; set; }
 
         /// <summary>
-        /// The network type of the IP address whitelist. Default value: MIX. Valid values:
-        /// - Classic: classic network in enhanced whitelist mode
-        /// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+        /// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+        /// - `Classic`: classic network in enhanced whitelist mode
+        /// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
         /// - MIX: standard whitelist mode
+        /// 
         /// &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
         /// </summary>
         [Input("whitelistNetworkType")]
@@ -772,31 +754,25 @@ namespace Pulumi.AliCloud.Rds
     public sealed class ReadOnlyInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values:
-        /// - cert
-        /// - perfer
-        /// - verify-ca
-        /// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
+        /// The method that is used to verify the identities of clients. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("acl")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
-        /// Whether to renewal a DB instance automatically or not. It is valid when InstanceChargeType is `PrePaid`. Default to `False`.
+        /// Whether to renewal a DB instance automatically or not. It is valid when `InstanceChargeType` is `PrePaid`. Default to `False`.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// Auto-renewal period of an instance, in the unit of the month. It is valid when InstanceChargeType is `PrePaid`. Valid value:[1~12], Default to 1.
+        /// Auto-renewal period of an instance, in the unit of the month. It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1` to `12`. The default value is `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
 
         /// <summary>
         /// The type of the server certificate. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. If you set the SSLEnabled parameter to 1, the default value of this parameter is aliyun. It is valid only when `SslEnabled  = 1`. Value range:
-        /// - aliyun: a cloud certificate
-        /// - custom: a custom certificate
         /// </summary>
         [Input("caType")]
         public Input<string>? CaType { get; set; }
@@ -830,7 +806,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<int>? ClientCrlEnabled { get; set; }
 
         /// <summary>
-        /// RDS database connection string.
+        /// (String) RDS database connection string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -844,7 +820,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceIpArrayAttribute { get; set; }
 
         /// <summary>
-        /// The name of the IP address whitelist. Default value: Default.
+        /// The name of the IP address whitelist. Default value: `Default`.
         /// 
         /// &gt; **NOTE:** A maximum of 200 IP address whitelists can be configured for each instance.
         /// </summary>
@@ -853,12 +829,6 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The storage type of the instance. Valid values:
-        /// - local_ssd: specifies to use local SSDs. This value is recommended.
-        /// - cloud_ssd: specifies to use standard SSDs.
-        /// - cloud_essd: specifies to use enhanced SSDs (ESSDs).
-        /// - cloud_essd2: specifies to use enhanced SSDs (ESSDs).
-        /// - cloud_essd3: specifies to use enhanced SSDs (ESSDs).
-        /// - general_essd: general essd.
         /// </summary>
         [Input("dbInstanceStorageType")]
         public Input<string>? DbInstanceStorageType { get; set; }
@@ -873,24 +843,24 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The instance configuration type. Valid values:
-        /// - Up
-        /// - Down
-        /// - TempUpgrade
-        /// - Serverless
+        /// - `Up`
+        /// - `Down`
+        /// - `TempUpgrade`
+        /// - `Serverless`
         /// </summary>
         [Input("direction")]
         public Input<string>? Direction { get; set; }
 
         /// <summary>
-        /// The method to change.  Default value: Immediate. Valid values:
+        /// The method to change.  Default value: `Immediate`. Valid values:
         /// - Immediate: The change immediately takes effect.
-        /// - MaintainTime: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+        /// - `MaintainTime`: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
         /// </summary>
         [Input("effectiveTime")]
         public Input<string>? EffectiveTime { get; set; }
 
         /// <summary>
-        /// Database type.
+        /// (String) Database type.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -902,7 +872,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// Set it to true to make some parameter efficient when modifying them. Default to false.
+        /// Set it to true to make some parameter efficient when modifying them. Default to `False`.
         /// </summary>
         [Input("forceRestart")]
         public Input<bool>? ForceRestart { get; set; }
@@ -938,10 +908,10 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? MasterDbInstanceId { get; set; }
 
         /// <summary>
-        /// The method that is used to modify the IP address whitelist. Default value: Cover. Valid values:
+        /// The method that is used to modify the IP address whitelist. Default value: `Cover`. Valid values:
         /// - Cover: Use the value of the SecurityIps parameter to overwrite the existing entries in the IP address whitelist.
-        /// - Append: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
-        /// - Delete: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
+        /// - `Append`: Add the IP addresses and CIDR blocks that are specified in the SecurityIps parameter to the IP address whitelist.
+        /// - `Delete`: Delete IP addresses and CIDR blocks that are specified in the SecurityIps parameter from the IP address whitelist. You must retain at least one IP address or CIDR block.
         /// </summary>
         [Input("modifyMode")]
         public Input<string>? ModifyMode { get; set; }
@@ -950,7 +920,7 @@ namespace Pulumi.AliCloud.Rds
         private InputList<Inputs.ReadOnlyInstanceParameterGetArgs>? _parameters;
 
         /// <summary>
-        /// Set of parameters needs to be set after DB instance was launched. Available parameters can refer to the latest docs [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm). See `Parameters` below.
+        /// Set of parameters needs to be set after DB instance was launched. Each parameter is specified as a `Parameters` block that contains a `Name` and a `Value` field, and multiple blocks can be declared to set multiple parameters. See `Parameters` below. The available parameter names and their valid values depend on the engine and engine version of the master instance. You can call the `DescribeParameterTemplates` operation or view the parameter list of the master instance in the ApsaraDB RDS console to query them. Note that [View database parameter templates](https://www.alibabacloud.com/help/doc-detail/26284.htm) is the API reference of the `DescribeParameterTemplates` operation, which explains how to call the API to obtain the parameter list, rather than a page that itself lists the parameters.
         /// </summary>
         public InputList<Inputs.ReadOnlyInstanceParameterGetArgs> Parameters
         {
@@ -959,24 +929,19 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The duration that you will buy DB instance (in month). It is valid when InstanceChargeType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB instance (in month). It is valid when `InstanceChargeType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// RDS database connection port.
+        /// (String) RDS database connection port.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values:
-        /// - cert
-        /// - perfer
-        /// - verify-ca
-        /// - verify-full (supported only when the instance runs PostgreSQL 12 or later)
-        /// &gt; **NOTE:** Because of data backup and migration, change DB instance type and storage would cost 15~20 minutes. Please make full preparation before changing them.
+        /// The method that is used to verify the replication permission. This parameter is supported only when the instance runs PostgreSQL with standard or enhanced SSDs. In addition, this parameter is available only when the public key of the CA that issues client certificates is enabled. It is valid only when `SslEnabled  = 1`. Valid values: `Cert`, `Perfer`, `verify-ca`, `verify-full`.
         /// </summary>
         [Input("replicationAcl")]
         public Input<string>? ReplicationAcl { get; set; }
@@ -1070,10 +1035,10 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? UpgradeDbInstanceKernelVersion { get; set; }
 
         /// <summary>
-        /// The method to update the minor engine version. Default value: Immediate. It is valid only when `UpgradeDbInstanceKernelVersion = true`. Valid values:
+        /// The method to update the minor engine version. Default value: `Immediate`. It is valid only when `UpgradeDbInstanceKernelVersion = true`. Valid values:
         /// - Immediate: The minor engine version is immediately updated.
-        /// - MaintainTime: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
-        /// - SpecifyTime: The minor engine version is updated at the point in time you specify.
+        /// - `MaintainTime`: The minor engine version is updated during the maintenance window. For more information about how to change the maintenance window, see ModifyDBInstanceMaintainTime.
+        /// - `SpecifyTime`: The minor engine version is updated at the point in time you specify.
         /// </summary>
         [Input("upgradeTime")]
         public Input<string>? UpgradeTime { get; set; }
@@ -1085,10 +1050,11 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? VswitchId { get; set; }
 
         /// <summary>
-        /// The network type of the IP address whitelist. Default value: MIX. Valid values:
-        /// - Classic: classic network in enhanced whitelist mode
-        /// - VPC: virtual private cloud (VPC) in enhanced whitelist mode
+        /// The network type of the IP address whitelist. Default value: `MIX`. Valid values:
+        /// - `Classic`: classic network in enhanced whitelist mode
+        /// - `VPC`: virtual private cloud (VPC) in enhanced whitelist mode
         /// - MIX: standard whitelist mode
+        /// 
         /// &gt; **NOTE:** In standard whitelist mode, IP addresses and CIDR blocks can be added only to the default IP address whitelist. In enhanced whitelist mode, IP addresses and CIDR blocks can be added to both IP address whitelists of the classic network type and those of the VPC network type.
         /// </summary>
         [Input("whitelistNetworkType")]

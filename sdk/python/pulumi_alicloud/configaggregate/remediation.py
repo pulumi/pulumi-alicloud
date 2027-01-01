@@ -33,17 +33,16 @@ class RemediationArgs:
                For more information about how to obtain the account group ID, see ListAggregators.
         :param pulumi.Input[_builtins.str] config_rule_id: The rule ID.
                For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
-        :param pulumi.Input[_builtins.str] invoke_type: Correction of execution mode. Value:
-               - NON_EXECUTION: Not executed.
-               - AUTO_EXECUTION: Automatically executed.
-               - MANUAL_EXECUTION: Execute manually.
-               - NOT_CONFIG: Not set.
-        :param pulumi.Input[_builtins.str] remediation_origin_params: Correct the parameters of the settings.
-               For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        :param pulumi.Input[_builtins.str] invoke_type: The execution mode of the remediation. Supported values:
+               - `NON_EXECUTION`: Not executed.
+               - `AUTO_EXECUTION`: Automatically executed.
+               - `MANUAL_EXECUTION`: Execute manually.
+               - `NOT_CONFIG`: Not set.
+        :param pulumi.Input[_builtins.str] remediation_origin_params: The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         :param pulumi.Input[_builtins.str] remediation_template_id: The ID of the correction template.
-        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Value:
-               - OOS: Operation and maintenance orchestration (Template correction).
-               - FC: Function Compute (custom correction).
+        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Supported values:
+               - `OOS`: Operation and maintenance orchestration (template correction).
+               - `FC`: Function Compute (custom correction).
         :param pulumi.Input[_builtins.str] remediation_source_type: The source of the template to perform the correction. Value:
                - ALIYUN (default): Official website template.
                - CUSTOM: CUSTOM template.
@@ -88,11 +87,11 @@ class RemediationArgs:
     @pulumi.getter(name="invokeType")
     def invoke_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Correction of execution mode. Value:
-        - NON_EXECUTION: Not executed.
-        - AUTO_EXECUTION: Automatically executed.
-        - MANUAL_EXECUTION: Execute manually.
-        - NOT_CONFIG: Not set.
+        The execution mode of the remediation. Supported values:
+        - `NON_EXECUTION`: Not executed.
+        - `AUTO_EXECUTION`: Automatically executed.
+        - `MANUAL_EXECUTION`: Execute manually.
+        - `NOT_CONFIG`: Not set.
         """
         return pulumi.get(self, "invoke_type")
 
@@ -104,8 +103,7 @@ class RemediationArgs:
     @pulumi.getter(name="remediationOriginParams")
     def remediation_origin_params(self) -> pulumi.Input[_builtins.str]:
         """
-        Correct the parameters of the settings.
-        For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         """
         return pulumi.get(self, "remediation_origin_params")
 
@@ -129,9 +127,9 @@ class RemediationArgs:
     @pulumi.getter(name="remediationType")
     def remediation_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Remediation type. Value:
-        - OOS: Operation and maintenance orchestration (Template correction).
-        - FC: Function Compute (custom correction).
+        Remediation type. Supported values:
+        - `OOS`: Operation and maintenance orchestration (template correction).
+        - `FC`: Function Compute (custom correction).
         """
         return pulumi.get(self, "remediation_type")
 
@@ -173,22 +171,21 @@ class _RemediationState:
                For more information about how to obtain the account group ID, see ListAggregators.
         :param pulumi.Input[_builtins.str] config_rule_id: The rule ID.
                For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
-        :param pulumi.Input[_builtins.str] invoke_type: Correction of execution mode. Value:
-               - NON_EXECUTION: Not executed.
-               - AUTO_EXECUTION: Automatically executed.
-               - MANUAL_EXECUTION: Execute manually.
-               - NOT_CONFIG: Not set.
-        :param pulumi.Input[_builtins.str] remediation_id: Multi-account remediation ID
-        :param pulumi.Input[_builtins.str] remediation_origin_params: Correct the parameters of the settings.
-               For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        :param pulumi.Input[_builtins.str] invoke_type: The execution mode of the remediation. Supported values:
+               - `NON_EXECUTION`: Not executed.
+               - `AUTO_EXECUTION`: Automatically executed.
+               - `MANUAL_EXECUTION`: Execute manually.
+               - `NOT_CONFIG`: Not set.
+        :param pulumi.Input[_builtins.str] remediation_id: (String) Multi-account remediation ID
+        :param pulumi.Input[_builtins.str] remediation_origin_params: The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         :param pulumi.Input[_builtins.str] remediation_source_type: The source of the template to perform the correction. Value:
                - ALIYUN (default): Official website template.
                - CUSTOM: CUSTOM template.
                - NONE: NONE.
         :param pulumi.Input[_builtins.str] remediation_template_id: The ID of the correction template.
-        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Value:
-               - OOS: Operation and maintenance orchestration (Template correction).
-               - FC: Function Compute (custom correction).
+        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Supported values:
+               - `OOS`: Operation and maintenance orchestration (template correction).
+               - `FC`: Function Compute (custom correction).
         """
         if aggregator_id is not None:
             pulumi.set(__self__, "aggregator_id", aggregator_id)
@@ -237,11 +234,11 @@ class _RemediationState:
     @pulumi.getter(name="invokeType")
     def invoke_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Correction of execution mode. Value:
-        - NON_EXECUTION: Not executed.
-        - AUTO_EXECUTION: Automatically executed.
-        - MANUAL_EXECUTION: Execute manually.
-        - NOT_CONFIG: Not set.
+        The execution mode of the remediation. Supported values:
+        - `NON_EXECUTION`: Not executed.
+        - `AUTO_EXECUTION`: Automatically executed.
+        - `MANUAL_EXECUTION`: Execute manually.
+        - `NOT_CONFIG`: Not set.
         """
         return pulumi.get(self, "invoke_type")
 
@@ -253,7 +250,7 @@ class _RemediationState:
     @pulumi.getter(name="remediationId")
     def remediation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Multi-account remediation ID
+        (String) Multi-account remediation ID
         """
         return pulumi.get(self, "remediation_id")
 
@@ -265,8 +262,7 @@ class _RemediationState:
     @pulumi.getter(name="remediationOriginParams")
     def remediation_origin_params(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Correct the parameters of the settings.
-        For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         """
         return pulumi.get(self, "remediation_origin_params")
 
@@ -305,9 +301,9 @@ class _RemediationState:
     @pulumi.getter(name="remediationType")
     def remediation_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Remediation type. Value:
-        - OOS: Operation and maintenance orchestration (Template correction).
-        - FC: Function Compute (custom correction).
+        Remediation type. Supported values:
+        - `OOS`: Operation and maintenance orchestration (template correction).
+        - `FC`: Function Compute (custom correction).
         """
         return pulumi.get(self, "remediation_type")
 
@@ -431,21 +427,20 @@ class Remediation(pulumi.CustomResource):
                For more information about how to obtain the account group ID, see ListAggregators.
         :param pulumi.Input[_builtins.str] config_rule_id: The rule ID.
                For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
-        :param pulumi.Input[_builtins.str] invoke_type: Correction of execution mode. Value:
-               - NON_EXECUTION: Not executed.
-               - AUTO_EXECUTION: Automatically executed.
-               - MANUAL_EXECUTION: Execute manually.
-               - NOT_CONFIG: Not set.
-        :param pulumi.Input[_builtins.str] remediation_origin_params: Correct the parameters of the settings.
-               For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        :param pulumi.Input[_builtins.str] invoke_type: The execution mode of the remediation. Supported values:
+               - `NON_EXECUTION`: Not executed.
+               - `AUTO_EXECUTION`: Automatically executed.
+               - `MANUAL_EXECUTION`: Execute manually.
+               - `NOT_CONFIG`: Not set.
+        :param pulumi.Input[_builtins.str] remediation_origin_params: The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         :param pulumi.Input[_builtins.str] remediation_source_type: The source of the template to perform the correction. Value:
                - ALIYUN (default): Official website template.
                - CUSTOM: CUSTOM template.
                - NONE: NONE.
         :param pulumi.Input[_builtins.str] remediation_template_id: The ID of the correction template.
-        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Value:
-               - OOS: Operation and maintenance orchestration (Template correction).
-               - FC: Function Compute (custom correction).
+        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Supported values:
+               - `OOS`: Operation and maintenance orchestration (template correction).
+               - `FC`: Function Compute (custom correction).
         """
         ...
     @overload
@@ -624,22 +619,21 @@ class Remediation(pulumi.CustomResource):
                For more information about how to obtain the account group ID, see ListAggregators.
         :param pulumi.Input[_builtins.str] config_rule_id: The rule ID.
                For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
-        :param pulumi.Input[_builtins.str] invoke_type: Correction of execution mode. Value:
-               - NON_EXECUTION: Not executed.
-               - AUTO_EXECUTION: Automatically executed.
-               - MANUAL_EXECUTION: Execute manually.
-               - NOT_CONFIG: Not set.
-        :param pulumi.Input[_builtins.str] remediation_id: Multi-account remediation ID
-        :param pulumi.Input[_builtins.str] remediation_origin_params: Correct the parameters of the settings.
-               For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        :param pulumi.Input[_builtins.str] invoke_type: The execution mode of the remediation. Supported values:
+               - `NON_EXECUTION`: Not executed.
+               - `AUTO_EXECUTION`: Automatically executed.
+               - `MANUAL_EXECUTION`: Execute manually.
+               - `NOT_CONFIG`: Not set.
+        :param pulumi.Input[_builtins.str] remediation_id: (String) Multi-account remediation ID
+        :param pulumi.Input[_builtins.str] remediation_origin_params: The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         :param pulumi.Input[_builtins.str] remediation_source_type: The source of the template to perform the correction. Value:
                - ALIYUN (default): Official website template.
                - CUSTOM: CUSTOM template.
                - NONE: NONE.
         :param pulumi.Input[_builtins.str] remediation_template_id: The ID of the correction template.
-        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Value:
-               - OOS: Operation and maintenance orchestration (Template correction).
-               - FC: Function Compute (custom correction).
+        :param pulumi.Input[_builtins.str] remediation_type: Remediation type. Supported values:
+               - `OOS`: Operation and maintenance orchestration (template correction).
+               - `FC`: Function Compute (custom correction).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -699,11 +693,11 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="invokeType")
     def invoke_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Correction of execution mode. Value:
-        - NON_EXECUTION: Not executed.
-        - AUTO_EXECUTION: Automatically executed.
-        - MANUAL_EXECUTION: Execute manually.
-        - NOT_CONFIG: Not set.
+        The execution mode of the remediation. Supported values:
+        - `NON_EXECUTION`: Not executed.
+        - `AUTO_EXECUTION`: Automatically executed.
+        - `MANUAL_EXECUTION`: Execute manually.
+        - `NOT_CONFIG`: Not set.
         """
         return pulumi.get(self, "invoke_type")
 
@@ -711,7 +705,7 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="remediationId")
     def remediation_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Multi-account remediation ID
+        (String) Multi-account remediation ID
         """
         return pulumi.get(self, "remediation_id")
 
@@ -719,8 +713,7 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="remediationOriginParams")
     def remediation_origin_params(self) -> pulumi.Output[_builtins.str]:
         """
-        Correct the parameters of the settings.
-        For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+        The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
         """
         return pulumi.get(self, "remediation_origin_params")
 
@@ -747,9 +740,9 @@ class Remediation(pulumi.CustomResource):
     @pulumi.getter(name="remediationType")
     def remediation_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Remediation type. Value:
-        - OOS: Operation and maintenance orchestration (Template correction).
-        - FC: Function Compute (custom correction).
+        Remediation type. Supported values:
+        - `OOS`: Operation and maintenance orchestration (template correction).
+        - `FC`: Function Compute (custom correction).
         """
         return pulumi.get(self, "remediation_type")
 

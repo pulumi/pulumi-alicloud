@@ -59,7 +59,7 @@ type LookupAccountAliasArgs struct {
 
 // A collection of values returned by getAccountAlias.
 type LookupAccountAliasResult struct {
-	// Alias of the account.
+	// (String) Alias of the account.
 	AccountAlias string `pulumi:"accountAlias"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
@@ -96,7 +96,7 @@ func (o LookupAccountAliasResultOutput) ToLookupAccountAliasResultOutputWithCont
 	return o
 }
 
-// Alias of the account.
+// (String) Alias of the account.
 func (o LookupAccountAliasResultOutput) AccountAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountAliasResult) string { return v.AccountAlias }).(pulumi.StringOutput)
 }

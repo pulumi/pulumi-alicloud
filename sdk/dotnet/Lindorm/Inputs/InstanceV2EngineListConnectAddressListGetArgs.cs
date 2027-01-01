@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.Lindorm.Inputs
     public sealed class InstanceV2EngineListConnectAddressListGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Connect Address
+        /// (String) Connect Address
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// Connect Port
+        /// (String) Connect Port
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// Connect Type:
+        /// (String) Connect Type:
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

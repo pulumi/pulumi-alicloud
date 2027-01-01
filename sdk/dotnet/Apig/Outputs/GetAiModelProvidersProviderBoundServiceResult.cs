@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetAiModelProvidersProviderBoundServiceResult
     {
         /// <summary>
-        /// The express type of the AI service.
+        /// (String) The express type of the AI service.
         /// </summary>
         public readonly string ExpressType;
         /// <summary>
-        /// The group name of the AI service.
+        /// (String) The group name of the AI service.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The name of the AI service.
+        /// (String) The name of the AI service.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The namespace of the AI service.
+        /// (String) The namespace of the AI service.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The PAI workspace ID.
+        /// (String) The PAI workspace ID.
         /// </summary>
         public readonly string PaiWorkspaceId;
         /// <summary>
-        /// The PAI workspace name.
+        /// (String) The PAI workspace name.
         /// </summary>
         public readonly string PaiWorkspaceName;
         /// <summary>
-        /// The qualifier of the AI service.
+        /// (String) The qualifier of the AI service.
         /// </summary>
         public readonly string Qualifier;
         /// <summary>
-        /// The ID of the AI service.
+        /// (String) The ID of the AI service.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>
-        /// The source type of the AI service.
+        /// (String) The source type of the AI service.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// The status of the AI service.
+        /// (String) The status of the AI service.
         /// </summary>
         public readonly string Status;
 

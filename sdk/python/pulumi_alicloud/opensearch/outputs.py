@@ -48,7 +48,7 @@ class AppGroupOrder(dict):
                  duration: Optional[_builtins.int] = None,
                  pricing_cycle: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool auto_renew: Whether to renew automatically. It only takes effect when the parameter payment_type takes the value `Subscription`.
+        :param _builtins.bool auto_renew: Whether to renew automatically. It only takes effect when the parameter `payment_type` takes the value `Subscription`.
         :param _builtins.int duration: Order cycle. The minimum value is not less than 0.
         :param _builtins.str pricing_cycle: Order cycle unit. Valid values: `Year` and `Month`.
         """
@@ -63,7 +63,7 @@ class AppGroupOrder(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> Optional[_builtins.bool]:
         """
-        Whether to renew automatically. It only takes effect when the parameter payment_type takes the value `Subscription`.
+        Whether to renew automatically. It only takes effect when the parameter `payment_type` takes the value `Subscription`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -113,14 +113,7 @@ class AppGroupQuota(dict):
         """
         :param _builtins.int compute_resource: Computing resources. Unit: LCU.
         :param _builtins.int doc_size: Storage Size. Unit: GB.
-        :param _builtins.str spec: Specification. Valid values:
-               * `opensearch.share.junior`: Entry-level.
-               * `opensearch.share.common`: Shared universal.
-               * `opensearch.share.compute`: Shared computing.
-               * `opensearch.share.storage`: Shared storage type.
-               * `opensearch.private.common`: Exclusive universal type.
-               * `opensearch.private.compute`: Exclusive computing type.
-               * `opensearch.private.storage`: Exclusive storage type
+        :param _builtins.str spec: Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
         :param _builtins.int qps: Search request. Unit: times/second.
         """
         pulumi.set(__self__, "compute_resource", compute_resource)
@@ -149,14 +142,7 @@ class AppGroupQuota(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        Specification. Valid values:
-        * `opensearch.share.junior`: Entry-level.
-        * `opensearch.share.common`: Shared universal.
-        * `opensearch.share.compute`: Shared computing.
-        * `opensearch.share.storage`: Shared storage type.
-        * `opensearch.private.common`: Exclusive universal type.
-        * `opensearch.private.compute`: Exclusive computing type.
-        * `opensearch.private.storage`: Exclusive storage type
+        Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
         """
         return pulumi.get(self, "spec")
 
@@ -199,32 +185,32 @@ class GetAppGroupsGroupResult(dict):
                  switched_time: _builtins.int,
                  type: _builtins.str):
         """
-        :param _builtins.str app_group_id: The ID of the App Group.
-        :param _builtins.str app_group_name: Application Group Name.
-        :param _builtins.int charge_way: Billing model. Valid values:`compute_resource` and `qps`.
-        :param _builtins.str commodity_code: The commodity code.
-        :param _builtins.int create_time: The time of creation.
-        :param _builtins.str current_version: The version of Application Group Name.
-        :param _builtins.str description: The description of the resource.
-        :param _builtins.str domain: Domain name.
-        :param _builtins.str expire_on: Expiration Time.
-        :param _builtins.int first_rank_algo_deployment_id: Coarse deployment ID.
-        :param _builtins.int has_pending_quota_review_task: Whether the quota status is under approval. Valid status:
-        :param _builtins.str id: The resource ID in terraform of App Group. It is the same as `app_group_name`.
-        :param _builtins.str instance_id: The Instance ID.
-        :param _builtins.str lock_mode: Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
-        :param _builtins.int locked_by_expiration: Instance is automatically locked after expiration.
-        :param _builtins.str payment_type: The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
-        :param _builtins.int pending_second_rank_algo_deployment_id: Refine deployment ID in deployment.
-        :param _builtins.str processing_order_id: Unfinished order number.
-        :param _builtins.int produced: Whether the production is completed. Valid values:
-        :param _builtins.str project_id: The Project ID.
+        :param _builtins.str app_group_id: (String) The ID of the App Group.
+        :param _builtins.str app_group_name: (String) Application Group Name.
+        :param _builtins.int charge_way: (Int) Billing model. Valid values:`compute_resource` and `qps`.
+        :param _builtins.str commodity_code: (String) The commodity code.
+        :param _builtins.int create_time: (Int) The time of creation.
+        :param _builtins.str current_version: (String) The version of Application Group Name.
+        :param _builtins.str description: (String) The description of the resource.
+        :param _builtins.str domain: (String) Domain name.
+        :param _builtins.str expire_on: (String) Expiration Time.
+        :param _builtins.int first_rank_algo_deployment_id: (Int) Coarse deployment ID.
+        :param _builtins.int has_pending_quota_review_task: (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
+        :param _builtins.str id: (String) The resource ID in terraform of App Group. It is the same as `app_group_name`.
+        :param _builtins.str instance_id: Instance ID.
+        :param _builtins.str lock_mode: (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+        :param _builtins.int locked_by_expiration: (Int) Instance is automatically locked after expiration.
+        :param _builtins.str payment_type: (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+        :param _builtins.int pending_second_rank_algo_deployment_id: (Int) Refine deployment ID in deployment.
+        :param _builtins.str processing_order_id: (String) Unfinished order number.
+        :param _builtins.int produced: (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
+        :param _builtins.str project_id: (String) The Project ID.
         :param Sequence['GetAppGroupsGroupQuotaArgs'] quotas: Quota information.
-        :param _builtins.str resource_group_id: The Resource Group ID.
-        :param _builtins.int second_rank_algo_deployment_id: Refine deployment ID.
-        :param _builtins.str status: The status of the resource. Valid values: `producing`,`review_pending`,`config_pending`,`normal`,`frozen`.
-        :param _builtins.int switched_time: The Switched time.
-        :param _builtins.str type: Application type. Valid Values: `standard`, `enhanced`.
+        :param _builtins.str resource_group_id: Resource Group Id.
+        :param _builtins.int second_rank_algo_deployment_id: (Int) Refine deployment ID.
+        :param _builtins.str status: (String) The status of the resource. Valid values: `producing`,`review_pending`,`config_pending`,`normal`,`frozen`.
+        :param _builtins.int switched_time: (Int) The Switched time.
+        :param _builtins.str type: The Type of AppGroup. Valid values: `standard`,`enhanced`.
         """
         pulumi.set(__self__, "app_group_id", app_group_id)
         pulumi.set(__self__, "app_group_name", app_group_name)
@@ -257,7 +243,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="appGroupId")
     def app_group_id(self) -> _builtins.str:
         """
-        The ID of the App Group.
+        (String) The ID of the App Group.
         """
         return pulumi.get(self, "app_group_id")
 
@@ -265,7 +251,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="appGroupName")
     def app_group_name(self) -> _builtins.str:
         """
-        Application Group Name.
+        (String) Application Group Name.
         """
         return pulumi.get(self, "app_group_name")
 
@@ -273,7 +259,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="chargeWay")
     def charge_way(self) -> _builtins.int:
         """
-        Billing model. Valid values:`compute_resource` and `qps`.
+        (Int) Billing model. Valid values:`compute_resource` and `qps`.
         """
         return pulumi.get(self, "charge_way")
 
@@ -281,7 +267,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="commodityCode")
     def commodity_code(self) -> _builtins.str:
         """
-        The commodity code.
+        (String) The commodity code.
         """
         return pulumi.get(self, "commodity_code")
 
@@ -289,7 +275,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The time of creation.
+        (Int) The time of creation.
         """
         return pulumi.get(self, "create_time")
 
@@ -297,7 +283,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> _builtins.str:
         """
-        The version of Application Group Name.
+        (String) The version of Application Group Name.
         """
         return pulumi.get(self, "current_version")
 
@@ -305,7 +291,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the resource.
+        (String) The description of the resource.
         """
         return pulumi.get(self, "description")
 
@@ -313,7 +299,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        Domain name.
+        (String) Domain name.
         """
         return pulumi.get(self, "domain")
 
@@ -321,7 +307,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="expireOn")
     def expire_on(self) -> _builtins.str:
         """
-        Expiration Time.
+        (String) Expiration Time.
         """
         return pulumi.get(self, "expire_on")
 
@@ -329,7 +315,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="firstRankAlgoDeploymentId")
     def first_rank_algo_deployment_id(self) -> _builtins.int:
         """
-        Coarse deployment ID.
+        (Int) Coarse deployment ID.
         """
         return pulumi.get(self, "first_rank_algo_deployment_id")
 
@@ -337,7 +323,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="hasPendingQuotaReviewTask")
     def has_pending_quota_review_task(self) -> _builtins.int:
         """
-        Whether the quota status is under approval. Valid status:
+        (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
         """
         return pulumi.get(self, "has_pending_quota_review_task")
 
@@ -345,7 +331,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of App Group. It is the same as `app_group_name`.
+        (String) The resource ID in terraform of App Group. It is the same as `app_group_name`.
         """
         return pulumi.get(self, "id")
 
@@ -353,7 +339,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The Instance ID.
+        Instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -361,7 +347,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+        (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -369,7 +355,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="lockedByExpiration")
     def locked_by_expiration(self) -> _builtins.int:
         """
-        Instance is automatically locked after expiration.
+        (Int) Instance is automatically locked after expiration.
         """
         return pulumi.get(self, "locked_by_expiration")
 
@@ -377,7 +363,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+        (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -385,7 +371,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="pendingSecondRankAlgoDeploymentId")
     def pending_second_rank_algo_deployment_id(self) -> _builtins.int:
         """
-        Refine deployment ID in deployment.
+        (Int) Refine deployment ID in deployment.
         """
         return pulumi.get(self, "pending_second_rank_algo_deployment_id")
 
@@ -393,7 +379,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="processingOrderId")
     def processing_order_id(self) -> _builtins.str:
         """
-        Unfinished order number.
+        (String) Unfinished order number.
         """
         return pulumi.get(self, "processing_order_id")
 
@@ -401,7 +387,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter
     def produced(self) -> _builtins.int:
         """
-        Whether the production is completed. Valid values:
+        (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
         """
         return pulumi.get(self, "produced")
 
@@ -409,7 +395,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.str:
         """
-        The Project ID.
+        (String) The Project ID.
         """
         return pulumi.get(self, "project_id")
 
@@ -425,7 +411,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The Resource Group ID.
+        Resource Group Id.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -433,7 +419,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="secondRankAlgoDeploymentId")
     def second_rank_algo_deployment_id(self) -> _builtins.int:
         """
-        Refine deployment ID.
+        (Int) Refine deployment ID.
         """
         return pulumi.get(self, "second_rank_algo_deployment_id")
 
@@ -441,7 +427,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values: `producing`,`review_pending`,`config_pending`,`normal`,`frozen`.
+        (String) The status of the resource. Valid values: `producing`,`review_pending`,`config_pending`,`normal`,`frozen`.
         """
         return pulumi.get(self, "status")
 
@@ -449,7 +435,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter(name="switchedTime")
     def switched_time(self) -> _builtins.int:
         """
-        The Switched time.
+        (Int) The Switched time.
         """
         return pulumi.get(self, "switched_time")
 
@@ -457,7 +443,7 @@ class GetAppGroupsGroupResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Application type. Valid Values: `standard`, `enhanced`.
+        The Type of AppGroup. Valid values: `standard`,`enhanced`.
         """
         return pulumi.get(self, "type")
 
@@ -469,16 +455,9 @@ class GetAppGroupsGroupQuotaResult(dict):
                  doc_size: _builtins.str,
                  spec: _builtins.str):
         """
-        :param _builtins.str compute_resource: Computing resources. Unit: LCU.
-        :param _builtins.str doc_size: Storage Size. Unit: GB.
-        :param _builtins.str spec: Specification. Valid values:
-               * `opensearch.share.junior`: Entry-level.
-               * `opensearch.share.common`: Shared universal.
-               * `opensearch.share.compute`: Shared computing.
-               * `opensearch.share.storage`: Shared storage type.
-               * `opensearch.private.common`: Exclusive universal type.
-               * `opensearch.private.compute`: Exclusive computing type.
-               * `opensearch.private.storage`: Exclusive storage type
+        :param _builtins.str compute_resource: (String) Computing resources. Unit: LCU.
+        :param _builtins.str doc_size: (String) Storage Size. Unit: GB.
+        :param _builtins.str spec: (String) Specification.
         """
         pulumi.set(__self__, "compute_resource", compute_resource)
         pulumi.set(__self__, "doc_size", doc_size)
@@ -488,7 +467,7 @@ class GetAppGroupsGroupQuotaResult(dict):
     @pulumi.getter(name="computeResource")
     def compute_resource(self) -> _builtins.str:
         """
-        Computing resources. Unit: LCU.
+        (String) Computing resources. Unit: LCU.
         """
         return pulumi.get(self, "compute_resource")
 
@@ -496,7 +475,7 @@ class GetAppGroupsGroupQuotaResult(dict):
     @pulumi.getter(name="docSize")
     def doc_size(self) -> _builtins.str:
         """
-        Storage Size. Unit: GB.
+        (String) Storage Size. Unit: GB.
         """
         return pulumi.get(self, "doc_size")
 
@@ -504,14 +483,7 @@ class GetAppGroupsGroupQuotaResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        Specification. Valid values:
-        * `opensearch.share.junior`: Entry-level.
-        * `opensearch.share.common`: Shared universal.
-        * `opensearch.share.compute`: Shared computing.
-        * `opensearch.share.storage`: Shared storage type.
-        * `opensearch.private.common`: Exclusive universal type.
-        * `opensearch.private.compute`: Exclusive computing type.
-        * `opensearch.private.storage`: Exclusive storage type
+        (String) Specification.
         """
         return pulumi.get(self, "spec")
 

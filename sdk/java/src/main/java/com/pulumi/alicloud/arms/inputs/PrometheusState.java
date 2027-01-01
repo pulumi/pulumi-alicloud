@@ -153,14 +153,26 @@ public final class PrometheusState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The child instance json string of the globalView instance.
+     * The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      * 
      */
     @Import(name="subClustersJson")
     private @Nullable Output<String> subClustersJson;
 
     /**
-     * @return The child instance json string of the globalView instance.
+     * @return The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      * 
      */
     public Optional<Output<String>> subClustersJson() {
@@ -438,7 +450,13 @@ public final class PrometheusState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subClustersJson The child instance json string of the globalView instance.
+         * @param subClustersJson The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+         * - `clusterId`: The ID of the child Prometheus instance.
+         * - `regionId`: The region ID of the child instance.
+         * - `sourceName`: The name of the child instance.
+         * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+         * - `userId`: The ID of the account that owns the child instance.
+         * - `dataSource`: The data source of the child instance.
          * 
          * @return builder
          * 
@@ -449,7 +467,13 @@ public final class PrometheusState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subClustersJson The child instance json string of the globalView instance.
+         * @param subClustersJson The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+         * - `clusterId`: The ID of the child Prometheus instance.
+         * - `regionId`: The region ID of the child instance.
+         * - `sourceName`: The name of the child instance.
+         * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+         * - `userId`: The ID of the account that owns the child instance.
+         * - `dataSource`: The data source of the child instance.
          * 
          * @return builder
          * 

@@ -142,14 +142,14 @@ namespace Pulumi.AliCloud.Cms
         public Output<ImmutableArray<string>> ContactGroups { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.
+        /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead. This parameter conflicts with `MetricDimensions`.
         /// </summary>
         [Output("dimensions")]
         [Obsolete(@"Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.")]
         public Output<ImmutableDictionary<string, string>> Dimensions { get; private set; } = null!;
 
         /// <summary>
-        /// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        /// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `StartTime`, `EndTime`.
         /// </summary>
         [Output("effectiveInterval")]
         public Output<string?> EffectiveInterval { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<bool?> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
+        /// Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead. This parameter conflicts with `EffectiveInterval`.
         /// 
         /// &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
         /// </summary>
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> Metric { get; private set; } = null!;
 
         /// <summary>
-        /// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        /// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `Dimensions`.
         /// </summary>
         [Output("metricDimensions")]
         public Output<string> MetricDimensions { get; private set; } = null!;
@@ -213,13 +213,16 @@ namespace Pulumi.AliCloud.Cms
 
         /// <summary>
         /// The namespace of the cloud service, such as `AcsEcsDashboard` and `AcsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        /// **NOTE:** The `Dimensions` and `MetricDimensions` must be empty when `Project` is `AcsPrometheus`, otherwise, one of them must be set.
+        /// 
+        /// &gt; **NOTE:** The `Dimensions` and `MetricDimensions` must be empty when `Project` is `AcsPrometheus`, otherwise, one of them must be set.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// The Prometheus alert rule. See `Prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        /// The Prometheus alert rule. See `Prometheus` below.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         /// </summary>
         [Output("prometheuses")]
         public Output<ImmutableArray<Outputs.AlarmPrometheus>> Prometheuses { get; private set; } = null!;
@@ -231,14 +234,14 @@ namespace Pulumi.AliCloud.Cms
         public Output<int?> SilenceTime { get; private set; } = null!;
 
         /// <summary>
-        /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
+        /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead. This parameter conflicts with `EffectiveInterval`.
         /// </summary>
         [Output("startTime")]
         [Obsolete(@"Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Output<int?> StartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Alarm.
+        /// (String) The status of the Alarm.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -329,7 +332,7 @@ namespace Pulumi.AliCloud.Cms
         private InputMap<string>? _dimensions;
 
         /// <summary>
-        /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.
+        /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead. This parameter conflicts with `MetricDimensions`.
         /// </summary>
         [Obsolete(@"Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.")]
         public InputMap<string> Dimensions
@@ -339,7 +342,7 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
-        /// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        /// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `StartTime`, `EndTime`.
         /// </summary>
         [Input("effectiveInterval")]
         public Input<string>? EffectiveInterval { get; set; }
@@ -351,7 +354,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
+        /// Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead. This parameter conflicts with `EffectiveInterval`.
         /// 
         /// &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
         /// </summary>
@@ -384,7 +387,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string> Metric { get; set; } = null!;
 
         /// <summary>
-        /// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        /// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `Dimensions`.
         /// </summary>
         [Input("metricDimensions")]
         public Input<string>? MetricDimensions { get; set; }
@@ -403,7 +406,8 @@ namespace Pulumi.AliCloud.Cms
 
         /// <summary>
         /// The namespace of the cloud service, such as `AcsEcsDashboard` and `AcsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        /// **NOTE:** The `Dimensions` and `MetricDimensions` must be empty when `Project` is `AcsPrometheus`, otherwise, one of them must be set.
+        /// 
+        /// &gt; **NOTE:** The `Dimensions` and `MetricDimensions` must be empty when `Project` is `AcsPrometheus`, otherwise, one of them must be set.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
@@ -412,7 +416,9 @@ namespace Pulumi.AliCloud.Cms
         private InputList<Inputs.AlarmPrometheusArgs>? _prometheuses;
 
         /// <summary>
-        /// The Prometheus alert rule. See `Prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        /// The Prometheus alert rule. See `Prometheus` below.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         /// </summary>
         public InputList<Inputs.AlarmPrometheusArgs> Prometheuses
         {
@@ -427,7 +433,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<int>? SilenceTime { get; set; }
 
         /// <summary>
-        /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
+        /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead. This parameter conflicts with `EffectiveInterval`.
         /// </summary>
         [Input("startTime")]
         [Obsolete(@"Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
@@ -493,7 +499,7 @@ namespace Pulumi.AliCloud.Cms
         private InputMap<string>? _dimensions;
 
         /// <summary>
-        /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.
+        /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead. This parameter conflicts with `MetricDimensions`.
         /// </summary>
         [Obsolete(@"Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.")]
         public InputMap<string> Dimensions
@@ -503,7 +509,7 @@ namespace Pulumi.AliCloud.Cms
         }
 
         /// <summary>
-        /// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`.
+        /// The interval of effecting alarm rule. It format as "hh:mm-hh:mm", like "0:00-4:00". Default value: `00:00-23:59`. This parameter conflicts with `StartTime`, `EndTime`.
         /// </summary>
         [Input("effectiveInterval")]
         public Input<string>? EffectiveInterval { get; set; }
@@ -515,7 +521,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
+        /// Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead. This parameter conflicts with `EffectiveInterval`.
         /// 
         /// &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
         /// </summary>
@@ -548,7 +554,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? Metric { get; set; }
 
         /// <summary>
-        /// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+        /// Map of the resources associated with the alarm rule, such as "instanceId", "device" and "port". Each key's value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `Dimensions`.
         /// </summary>
         [Input("metricDimensions")]
         public Input<string>? MetricDimensions { get; set; }
@@ -567,7 +573,8 @@ namespace Pulumi.AliCloud.Cms
 
         /// <summary>
         /// The namespace of the cloud service, such as `AcsEcsDashboard` and `AcsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-        /// **NOTE:** The `Dimensions` and `MetricDimensions` must be empty when `Project` is `AcsPrometheus`, otherwise, one of them must be set.
+        /// 
+        /// &gt; **NOTE:** The `Dimensions` and `MetricDimensions` must be empty when `Project` is `AcsPrometheus`, otherwise, one of them must be set.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
@@ -576,7 +583,9 @@ namespace Pulumi.AliCloud.Cms
         private InputList<Inputs.AlarmPrometheusGetArgs>? _prometheuses;
 
         /// <summary>
-        /// The Prometheus alert rule. See `Prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+        /// The Prometheus alert rule. See `Prometheus` below.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         /// </summary>
         public InputList<Inputs.AlarmPrometheusGetArgs> Prometheuses
         {
@@ -591,14 +600,14 @@ namespace Pulumi.AliCloud.Cms
         public Input<int>? SilenceTime { get; set; }
 
         /// <summary>
-        /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
+        /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead. This parameter conflicts with `EffectiveInterval`.
         /// </summary>
         [Input("startTime")]
         [Obsolete(@"Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Input<int>? StartTime { get; set; }
 
         /// <summary>
-        /// The status of the Alarm.
+        /// (String) The status of the Alarm.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

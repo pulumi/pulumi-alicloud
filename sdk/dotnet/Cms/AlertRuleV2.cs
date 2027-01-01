@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Cms
     /// 
     /// &gt; **NOTE:** Available since v1.285.0.
     /// 
+    /// &gt; **NOTE:** The newly added fields under `ConditionConfig`, `DatasourceConfig`, `ObserveResourceConfig`, `QueryConfig`, and `rca_config.enable_rca` are replacement fields. Adding or changing them after upgrading the provider plans a destroy and recreate of the alert rule. An unchanged existing configuration does not require a state migration. Review the plan and allow replacement before applying; see Upgrade compatibility.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -31,8 +33,19 @@ namespace Pulumi.AliCloud.Cms
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new AliCloud.Cms.AlertRuleV2("default", new()
+    ///     var name = config.Get("name") ?? "tf-cms-alert-v2-r";
+    ///     var @default = new AliCloud.Log.Project("default", new()
+    ///     {
+    ///         ProjectName = $"{name}-sls",
+    ///     });
+    /// 
+    ///     var defaultWorkspace = new AliCloud.Cms.Workspace("default", new()
+    ///     {
+    ///         WorkspaceName = name,
+    ///         SlsProject = @default.ProjectName,
+    ///     });
+    /// 
+    ///     var defaultAlertRuleV2 = new AliCloud.Cms.AlertRuleV2("default", new()
     ///     {
     ///         ContentTemplate = "umodel example alert on ${metric}",
     ///         ScheduleConfig = new AliCloud.Cms.Inputs.AlertRuleV2ScheduleConfigArgs
@@ -54,10 +67,12 @@ namespace Pulumi.AliCloud.Cms
     ///         },
     ///         QueryConfig = new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigArgs
     ///         {
-    ///             EntityType = "instance",
+    ///             EntityType = "apm.service",
     ///             Type = "UMODEL_METRICSET_QUERY",
-    ///             EntityDomain = "ecs",
-    ///             Metric = "CPUUtilization",
+    ///             EntityDomain = "apm",
+    ///             Metric = "request_count",
+    ///             WindowSecs = 60,
+    ///             Aggregate = "AVG",
     ///             LabelFilters = new[]
     ///             {
     ///                 new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigLabelFilterArgs
@@ -73,25 +88,11 @@ namespace Pulumi.AliCloud.Cms
     ///                     Name = "env",
     ///                 },
     ///             },
-    ///             MetricSet = "acs_ecs_dashboard",
+    ///             MetricSet = "apm.metric.apm.service",
     ///         },
-    ///         DisplayName = "regression-umodel-10",
+    ///         DisplayName = name,
     ///         Enabled = true,
-    ///         NotifyConfig = new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigArgs
-    ///         {
-    ///             Type = "DIRECT_NOTIFY",
-    ///             Channels = new[]
-    ///             {
-    ///                 new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigChannelArgs
-    ///                 {
-    ///                     Type = "GROUP",
-    ///                     Identifiers = new[]
-    ///                     {
-    ///                         "regression-example",
-    ///                     },
-    ///                 },
-    ///             },
-    ///         },
+    ///         Workspace = defaultWorkspace.Id,
     ///         ConditionConfig = new AliCloud.Cms.Inputs.AlertRuleV2ConditionConfigArgs
     ///         {
     ///             Operator = "GT",
@@ -100,12 +101,40 @@ namespace Pulumi.AliCloud.Cms
     ///             DurationSecs = 60,
     ///             Threshold = 90.0,
     ///         },
+    ///         ObserveResourceConfig = new AliCloud.Cms.Inputs.AlertRuleV2ObserveResourceConfigArgs
+    ///         {
+    ///             RelationType = "ALL",
+    ///             Resources = new() { },
+    ///         },
+    ///         RcaConfig = new AliCloud.Cms.Inputs.AlertRuleV2RcaConfigArgs
+    ///         {
+    ///             EnableRca = false,
+    ///             DigitalEmployeeName = "employee-a",
+    ///         },
     ///     });
     /// 
     /// });
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Upgrade compatibility
+    /// 
+    /// The following newly added field groups use `ForceNew`. Changing an existing rule by adding or modifying any of these fields replaces that rule. Leaving a valid previous configuration unchanged produces no replacement solely because the provider was upgraded. Older configurations must first satisfy the documented conditional requirements, including `query_config.window_secs` and `Aggregate` for UModel metric-set queries, `WindowSecs`, `LogSet`, and `Expr` for UModel log-set queries, and the fields required by the selected condition type.
+    /// 
+    /// | Configuration group | Replacement fields |
+    /// | --- | --- |
+    /// | `ConditionConfig` | `NoDataAlertSeverity`, `NoDataAlertLevel`, `NoDataDurationSecs`, `NoDataAppendValue`, `MatchOperator`, `MatchField`, `MatchValue`, `CountOperator`, `CountThreshold`, `AlertCount`, `Min`, `Max`, `Sensitivity`, `AbsDeviation`, `BaselinePeriod`, `EnableSeveritySuppression` |
+    /// | `condition_config.triggers` | `Triggers`, `ExpressionType`, `QueryName`, `Operator`, `Threshold`, `Min`, `Max`, `LogicOperator`, `Conditions`, `Condition`, `CountCondition`, `MatchField`, `MatchOperator`, `MatchValue`, `CountOperator`, `CountThreshold`, `DurationSecs`, `Severity` |
+    /// | `condition_config.triggers.conditions` | `ExpressionType`, `QueryName`, `Operator`, `Threshold`, `Min`, `Max`, `Sensitivity`, `AbsDeviation`, `BaselinePeriod` |
+    /// | `DatasourceConfig` | `Project`, `Stores`, `stores.store`, `stores.store_type` |
+    /// | `ObserveResourceConfig` | the block itself, `EntityDomain`, `EntityType`, `Resources`, `RelationType`, `Namespace`, `ProductCategory` |
+    /// | `QueryConfig` | `LogSet`, `WindowSecs`, `OffsetSecs`, `Aggregate`, `GroupType`, `GroupFieldList` |
+    /// | `query_config.queries` | `Queries`, `Name`, `Expr`, `MetricSet`, `Metric`, `LabelFilters`, `label_filters.name`, `label_filters.operator`, `label_filters.value`, `TimeUnit`, `Start`, `End`, `Window` |
+    /// | `query_config.joinings` | `Joinings`, `Type`, `Conditions`, `conditions.lhs_field`, `conditions.rhs_field`, `conditions.operator` |
+    /// | `RcaConfig` | `EnableRca` |
+    /// 
+    /// Before applying an upgrade or configuration change, run `pulumi preview` and confirm that the rule's destroy/recreate action is acceptable. Apply the plan only when replacement is intended. Existing state remains in the current schema; no manual state edit is required.
     /// 
     /// ## Import
     /// 
@@ -125,7 +154,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.AlertRuleV2ActionIntegrationConfig> ActionIntegrationConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        /// (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         /// </summary>
         [Output("alertRuleV2Id")]
         public Output<string> AlertRuleV2Id { get; private set; } = null!;
@@ -149,13 +178,13 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.AlertRuleV2ConditionConfig> ConditionConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The alert content template.
+        /// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         /// </summary>
         [Output("contentTemplate")]
         public Output<string> ContentTemplate { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time (read-only), in ISO 8601 format.
+        /// (String) Creation time (read-only), in ISO 8601 format.
         /// </summary>
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
@@ -167,7 +196,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.AlertRuleV2DatasourceConfig> DatasourceConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Data source type (read-only, derived).
+        /// (String) Data source type (read-only, derived).
         /// </summary>
         [Output("datasourceType")]
         public Output<string> DatasourceType { get; private set; } = null!;
@@ -197,25 +226,31 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.AlertRuleV2NotifyConfig> NotifyConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Notification policy ID (read-only, derived).
+        /// (String) Notification policy ID (read-only, derived).
         /// </summary>
         [Output("notifyStrategyId")]
         public Output<string> NotifyStrategyId { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        /// Observable resource configuration. See `ObserveResourceConfig` below.
+        /// </summary>
+        [Output("observeResourceConfig")]
+        public Output<Outputs.AlertRuleV2ObserveResourceConfig> ObserveResourceConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
         /// </summary>
         [Output("observeResourceGlobalScope")]
         public Output<bool> ObserveResourceGlobalScope { get; private set; } = null!;
 
         /// <summary>
-        /// Observable resource type (read-only, derived).
+        /// (String) Observable resource type (read-only, derived).
         /// </summary>
         [Output("observeResourceType")]
         public Output<string> ObserveResourceType { get; private set; } = null!;
 
         /// <summary>
-        /// The partition key.
+        /// (String) The partition key.
         /// </summary>
         [Output("partitionKey")]
         public Output<string> PartitionKey { get; private set; } = null!;
@@ -227,31 +262,37 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.AlertRuleV2QueryConfig> QueryConfig { get; private set; } = null!;
 
         /// <summary>
+        /// RCA configuration. See `RcaConfig` below.
+        /// </summary>
+        [Output("rcaConfig")]
+        public Output<Outputs.AlertRuleV2RcaConfig> RcaConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Unified scheduling configuration. See `ScheduleConfig` below.
         /// </summary>
         [Output("scheduleConfig")]
         public Output<Outputs.AlertRuleV2ScheduleConfig> ScheduleConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The severity levels covered by this rule, separated by commas (read-only derived).
+        /// (String) The severity levels covered by this rule, separated by commas (read-only derived).
         /// </summary>
         [Output("severityLevels")]
         public Output<string> SeverityLevels { get; private set; } = null!;
 
         /// <summary>
-        /// Alert status (read-only).
+        /// (String) Alert status (read-only).
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The update time (read-only), in ISO 8601 format.
+        /// (String) The update time (read-only), in ISO 8601 format.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace.
+        /// Workspace. The example creates and references a CloudMonitor workspace.
         /// </summary>
         [Output("workspace")]
         public Output<string> Workspace { get; private set; } = null!;
@@ -333,7 +374,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2ConditionConfigArgs>? ConditionConfig { get; set; }
 
         /// <summary>
-        /// The alert content template.
+        /// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         /// </summary>
         [Input("contentTemplate")]
         public Input<string>? ContentTemplate { get; set; }
@@ -375,10 +416,22 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2NotifyConfigArgs>? NotifyConfig { get; set; }
 
         /// <summary>
+        /// Observable resource configuration. See `ObserveResourceConfig` below.
+        /// </summary>
+        [Input("observeResourceConfig")]
+        public Input<Inputs.AlertRuleV2ObserveResourceConfigArgs>? ObserveResourceConfig { get; set; }
+
+        /// <summary>
         /// Unified query configuration. See `QueryConfig` below.
         /// </summary>
         [Input("queryConfig")]
         public Input<Inputs.AlertRuleV2QueryConfigArgs>? QueryConfig { get; set; }
+
+        /// <summary>
+        /// RCA configuration. See `RcaConfig` below.
+        /// </summary>
+        [Input("rcaConfig")]
+        public Input<Inputs.AlertRuleV2RcaConfigArgs>? RcaConfig { get; set; }
 
         /// <summary>
         /// Unified scheduling configuration. See `ScheduleConfig` below.
@@ -387,7 +440,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2ScheduleConfigArgs>? ScheduleConfig { get; set; }
 
         /// <summary>
-        /// Workspace.
+        /// Workspace. The example creates and references a CloudMonitor workspace.
         /// </summary>
         [Input("workspace")]
         public Input<string>? Workspace { get; set; }
@@ -407,7 +460,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2ActionIntegrationConfigGetArgs>? ActionIntegrationConfig { get; set; }
 
         /// <summary>
-        /// The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        /// (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         /// </summary>
         [Input("alertRuleV2Id")]
         public Input<string>? AlertRuleV2Id { get; set; }
@@ -437,13 +490,13 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2ConditionConfigGetArgs>? ConditionConfig { get; set; }
 
         /// <summary>
-        /// The alert content template.
+        /// The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
         /// </summary>
         [Input("contentTemplate")]
         public Input<string>? ContentTemplate { get; set; }
 
         /// <summary>
-        /// Creation time (read-only), in ISO 8601 format.
+        /// (String) Creation time (read-only), in ISO 8601 format.
         /// </summary>
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }
@@ -455,7 +508,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2DatasourceConfigGetArgs>? DatasourceConfig { get; set; }
 
         /// <summary>
-        /// Data source type (read-only, derived).
+        /// (String) Data source type (read-only, derived).
         /// </summary>
         [Input("datasourceType")]
         public Input<string>? DatasourceType { get; set; }
@@ -491,25 +544,31 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2NotifyConfigGetArgs>? NotifyConfig { get; set; }
 
         /// <summary>
-        /// Notification policy ID (read-only, derived).
+        /// (String) Notification policy ID (read-only, derived).
         /// </summary>
         [Input("notifyStrategyId")]
         public Input<string>? NotifyStrategyId { get; set; }
 
         /// <summary>
-        /// Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        /// Observable resource configuration. See `ObserveResourceConfig` below.
+        /// </summary>
+        [Input("observeResourceConfig")]
+        public Input<Inputs.AlertRuleV2ObserveResourceConfigGetArgs>? ObserveResourceConfig { get; set; }
+
+        /// <summary>
+        /// (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
         /// </summary>
         [Input("observeResourceGlobalScope")]
         public Input<bool>? ObserveResourceGlobalScope { get; set; }
 
         /// <summary>
-        /// Observable resource type (read-only, derived).
+        /// (String) Observable resource type (read-only, derived).
         /// </summary>
         [Input("observeResourceType")]
         public Input<string>? ObserveResourceType { get; set; }
 
         /// <summary>
-        /// The partition key.
+        /// (String) The partition key.
         /// </summary>
         [Input("partitionKey")]
         public Input<string>? PartitionKey { get; set; }
@@ -521,31 +580,37 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.AlertRuleV2QueryConfigGetArgs>? QueryConfig { get; set; }
 
         /// <summary>
+        /// RCA configuration. See `RcaConfig` below.
+        /// </summary>
+        [Input("rcaConfig")]
+        public Input<Inputs.AlertRuleV2RcaConfigGetArgs>? RcaConfig { get; set; }
+
+        /// <summary>
         /// Unified scheduling configuration. See `ScheduleConfig` below.
         /// </summary>
         [Input("scheduleConfig")]
         public Input<Inputs.AlertRuleV2ScheduleConfigGetArgs>? ScheduleConfig { get; set; }
 
         /// <summary>
-        /// The severity levels covered by this rule, separated by commas (read-only derived).
+        /// (String) The severity levels covered by this rule, separated by commas (read-only derived).
         /// </summary>
         [Input("severityLevels")]
         public Input<string>? SeverityLevels { get; set; }
 
         /// <summary>
-        /// Alert status (read-only).
+        /// (String) Alert status (read-only).
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The update time (read-only), in ISO 8601 format.
+        /// (String) The update time (read-only), in ISO 8601 format.
         /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// Workspace.
+        /// Workspace. The example creates and references a CloudMonitor workspace.
         /// </summary>
         [Input("workspace")]
         public Input<string>? Workspace { get; set; }

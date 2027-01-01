@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.DatabaseFilesystem
 {
     /// <summary>
-    /// &gt; **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+    /// &gt; **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS API documentation](https://next.api.alibabacloud.com/product/DBFS).
     /// 
     /// Using this data source can create Dbfs service-linked roles(SLR). Dbfs may need to access another Alibaba Cloud service to implement a specific feature. In this case, Dbfs must assume a specific service-linked role, which is a Resource Access Management (RAM) role, to obtain permissions to access another Alibaba Cloud service.
     /// 
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Output<string> ProductName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the service Associated role. Valid Values: `True`: Created. `False`: not created.
+        /// (Bool) The status of the service Associated role. Valid Values: `True`: Created. `False`: not created.
         /// </summary>
         [Output("status")]
         public Output<bool> Status { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         public Input<string>? ProductName { get; set; }
 
         /// <summary>
-        /// The status of the service Associated role. Valid Values: `True`: Created. `False`: not created.
+        /// (Bool) The status of the service Associated role. Valid Values: `True`: Created. `False`: not created.
         /// </summary>
         [Input("status")]
         public Input<bool>? Status { get; set; }

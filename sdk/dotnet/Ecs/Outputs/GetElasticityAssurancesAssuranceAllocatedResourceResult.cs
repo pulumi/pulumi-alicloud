@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetElasticityAssurancesAssuranceAllocatedResourceResult
     {
         /// <summary>
-        /// Instance type.
+        /// (String) Instance type.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The total number of instances that need to be reserved within an instance type.
+        /// (Int) The total number of instances that need to be reserved within an instance type.
         /// </summary>
         public readonly int TotalAmount;
         /// <summary>
-        /// The number of instances that have been used.
+        /// (Int) The number of instances that have been used.
         /// </summary>
         public readonly int UsedAmount;
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
 

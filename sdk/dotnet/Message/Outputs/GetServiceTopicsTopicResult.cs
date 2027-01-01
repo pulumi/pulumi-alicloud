@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Message.Outputs
     public sealed class GetServiceTopicsTopicResult
     {
         /// <summary>
-        /// The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        /// (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The id of the Topic. Its value is same as Topic Name.
+        /// (String) The id of the Topic. Its value is same as Topic Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+        /// (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
         /// </summary>
         public readonly int LastModifyTime;
         /// <summary>
-        /// Indicates whether the log management feature is enabled.
+        /// (Bool) Indicates whether the log management feature is enabled.
         /// </summary>
         public readonly bool LoggingEnabled;
         /// <summary>
-        /// The maximum size of a message body that can be sent to the topic. Unit: bytes.
+        /// (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
         /// </summary>
         public readonly int MaxMessageSize;
         /// <summary>
-        /// The number of messages in the topic.
+        /// (Int) The number of messages in the topic.
         /// </summary>
         public readonly int MessageCount;
         /// <summary>
-        /// The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+        /// (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
         /// </summary>
         public readonly int MessageRetentionPeriod;
         /// <summary>
-        /// The inner url of the topic.
+        /// (String) The inner url of the topic.
         /// </summary>
         public readonly string TopicInnerUrl;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Message.Outputs
         /// </summary>
         public readonly string TopicName;
         /// <summary>
-        /// The url of the topic.
+        /// (String) The url of the topic.
         /// </summary>
         public readonly string TopicUrl;
 

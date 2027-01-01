@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstanceAttachmentsResult {
     /**
-     * @return A list of instance attachments. Each element contains the following attributes:
+     * @return A list of instance attachments.
      * 
      */
     private List<GetInstanceAttachmentsAttachment> attachments;
@@ -25,26 +25,26 @@ public final class GetInstanceAttachmentsResult {
      */
     private String id;
     /**
-     * @return The instance name.
+     * @return (String) The instance name.
      * 
      */
     private String instanceName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of vpc names.
+     * @return (List) A list of vpc names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of vpc ids.
+     * @return (List) A list of vpc ids.
      * 
      */
     private List<String> vpcIds;
 
     private GetInstanceAttachmentsResult() {}
     /**
-     * @return A list of instance attachments. Each element contains the following attributes:
+     * @return A list of instance attachments.
      * 
      */
     public List<GetInstanceAttachmentsAttachment> attachments() {
@@ -58,7 +58,7 @@ public final class GetInstanceAttachmentsResult {
         return this.id;
     }
     /**
-     * @return The instance name.
+     * @return (String) The instance name.
      * 
      */
     public String instanceName() {
@@ -68,7 +68,7 @@ public final class GetInstanceAttachmentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of vpc names.
+     * @return (List) A list of vpc names.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetInstanceAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of vpc ids.
+     * @return (List) A list of vpc ids.
      * 
      */
     public List<String> vpcIds() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ots.Outputs
     public sealed class SearchIndexSchema
     {
         /// <summary>
-        /// A list of field schemas. See `FieldSchema` below.
+        /// A list of field schemas. The Provider ignores field order when comparing the enclosing `Schema` block. See `FieldSchema` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.SearchIndexSchemaFieldSchema> FieldSchemas;
         /// <summary>

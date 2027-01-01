@@ -17,146 +17,146 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateScratchesScratch {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the Template Scratch.
+     * @return (String) The description of the Template Scratch.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Template Scratch.
+     * @return (String) The ID of the Template Scratch.
      * 
      */
     private String id;
     /**
-     * @return The Logical ID generation strategy of the Template Scratch.
+     * @return (String) The Logical ID generation strategy of the Template Scratch.
      * 
      */
     private String logicalIdStrategy;
     /**
-     * @return Priority parameter.
+     * @return Priority parameter. See `preferenceParameters` below.
      * 
      */
     private List<GetTemplateScratchesScratchPreferenceParameter> preferenceParameters;
     /**
-     * @return Source resource grouping.
+     * @return Source Resource grouping. See `sourceResourceGroup` below.
      * 
      */
     private List<GetTemplateScratchesScratchSourceResourceGroup> sourceResourceGroups;
     /**
-     * @return Source resource.
+     * @return Source Resource. See `sourceResources` below.
      * 
      */
     private List<GetTemplateScratchesScratchSourceResource> sourceResources;
     /**
-     * @return The Source label list.
+     * @return The Source label list. See `sourceTag` below.
      * 
      */
     private List<GetTemplateScratchesScratchSourceTag> sourceTags;
     /**
-     * @return A list of resource stacks associated with the resource scene.
+     * @return A list of resource stacks associated with the resource scene. See `stacks` below.
      * 
      */
     private List<GetTemplateScratchesScratchStack> stacks;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
      * 
      */
     private String status;
     /**
-     * @return The ID of the Template Scratch.
+     * @return (String) The ID of the Template Scratch.
      * 
      */
     private String templateScratchId;
     /**
-     * @return The type of the Template Scratch.
+     * @return The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
      * 
      */
     private String templateScratchType;
 
     private GetTemplateScratchesScratch() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the Template Scratch.
+     * @return (String) The description of the Template Scratch.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Template Scratch.
+     * @return (String) The ID of the Template Scratch.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Logical ID generation strategy of the Template Scratch.
+     * @return (String) The Logical ID generation strategy of the Template Scratch.
      * 
      */
     public String logicalIdStrategy() {
         return this.logicalIdStrategy;
     }
     /**
-     * @return Priority parameter.
+     * @return Priority parameter. See `preferenceParameters` below.
      * 
      */
     public List<GetTemplateScratchesScratchPreferenceParameter> preferenceParameters() {
         return this.preferenceParameters;
     }
     /**
-     * @return Source resource grouping.
+     * @return Source Resource grouping. See `sourceResourceGroup` below.
      * 
      */
     public List<GetTemplateScratchesScratchSourceResourceGroup> sourceResourceGroups() {
         return this.sourceResourceGroups;
     }
     /**
-     * @return Source resource.
+     * @return Source Resource. See `sourceResources` below.
      * 
      */
     public List<GetTemplateScratchesScratchSourceResource> sourceResources() {
         return this.sourceResources;
     }
     /**
-     * @return The Source label list.
+     * @return The Source label list. See `sourceTag` below.
      * 
      */
     public List<GetTemplateScratchesScratchSourceTag> sourceTags() {
         return this.sourceTags;
     }
     /**
-     * @return A list of resource stacks associated with the resource scene.
+     * @return A list of resource stacks associated with the resource scene. See `stacks` below.
      * 
      */
     public List<GetTemplateScratchesScratchStack> stacks() {
         return this.stacks;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid Values: `GENERATE_IN_PROGRESS`, `GENERATE_COMPLETE` and `GENERATE_FAILED`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the Template Scratch.
+     * @return (String) The ID of the Template Scratch.
      * 
      */
     public String templateScratchId() {
         return this.templateScratchId;
     }
     /**
-     * @return The type of the Template Scratch.
+     * @return The type of the template scratch. Valid Values: `ResourceImport`, `ArchitectureReplication`.
      * 
      */
     public String templateScratchType() {

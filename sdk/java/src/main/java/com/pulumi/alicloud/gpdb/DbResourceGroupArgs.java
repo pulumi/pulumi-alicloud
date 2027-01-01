@@ -33,14 +33,14 @@ public final class DbResourceGroupArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Resource group configuration.
+     * The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{&#34;CpuRateLimit&#34;:10,&#34;MemoryLimit&#34;:10,&#34;MemorySharedQuota&#34;:80,&#34;MemorySpillRatio&#34;:0,&#34;Concurrency&#34;:10}`.
      * 
      */
     @Import(name="resourceGroupConfig", required=true)
     private Output<String> resourceGroupConfig;
 
     /**
-     * @return Resource group configuration.
+     * @return The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{&#34;CpuRateLimit&#34;:10,&#34;MemoryLimit&#34;:10,&#34;MemorySharedQuota&#34;:80,&#34;MemorySpillRatio&#34;:0,&#34;Concurrency&#34;:10}`.
      * 
      */
     public Output<String> resourceGroupConfig() {
@@ -126,7 +126,7 @@ public final class DbResourceGroupArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param resourceGroupConfig Resource group configuration.
+         * @param resourceGroupConfig The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{&#34;CpuRateLimit&#34;:10,&#34;MemoryLimit&#34;:10,&#34;MemorySharedQuota&#34;:80,&#34;MemorySpillRatio&#34;:0,&#34;Concurrency&#34;:10}`.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class DbResourceGroupArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param resourceGroupConfig Resource group configuration.
+         * @param resourceGroupConfig The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{&#34;CpuRateLimit&#34;:10,&#34;MemoryLimit&#34;:10,&#34;MemorySharedQuota&#34;:80,&#34;MemorySpillRatio&#34;:0,&#34;Concurrency&#34;:10}`.
          * 
          * @return builder
          * 

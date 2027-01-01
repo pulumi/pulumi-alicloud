@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCertificatesResult {
     /**
-     * @return A list of Waf Certificates. Each element contains the following attributes:
+     * @return A list of Waf Certificates.
      * 
      */
     private List<GetCertificatesCertificate> certificates;
     /**
-     * @return The domain that you want to add to WAF.
+     * @return (String) The domain that you want to add to WAF.
      * 
      */
     private @Nullable String domain;
@@ -31,13 +31,13 @@ public final class GetCertificatesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return WAF instance ID.
+     * @return (String) WAF instance ID.
      * 
      */
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Certificate names.
+     * @return (List) A list of Certificate names.
      * 
      */
     private List<String> names;
@@ -45,14 +45,14 @@ public final class GetCertificatesResult {
 
     private GetCertificatesResult() {}
     /**
-     * @return A list of Waf Certificates. Each element contains the following attributes:
+     * @return A list of Waf Certificates.
      * 
      */
     public List<GetCertificatesCertificate> certificates() {
         return this.certificates;
     }
     /**
-     * @return The domain that you want to add to WAF.
+     * @return (String) The domain that you want to add to WAF.
      * 
      */
     public Optional<String> domain() {
@@ -69,7 +69,7 @@ public final class GetCertificatesResult {
         return this.ids;
     }
     /**
-     * @return WAF instance ID.
+     * @return (String) WAF instance ID.
      * 
      */
     public String instanceId() {
@@ -79,7 +79,7 @@ public final class GetCertificatesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Certificate names.
+     * @return (List) A list of Certificate names.
      * 
      */
     public List<String> names() {

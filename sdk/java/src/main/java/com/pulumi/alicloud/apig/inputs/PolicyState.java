@@ -17,14 +17,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     public static final PolicyState Empty = new PolicyState();
 
     /**
-     * The Mount point id list.
+     * The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     @Import(name="attachResourceIds")
     private @Nullable Output<List<String>> attachResourceIds;
 
     /**
-     * @return The Mount point id list.
+     * @return The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     public Optional<Output<List<String>>> attachResourceIds() {
@@ -32,7 +32,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Policies support mount point types.
+     * Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attachResourceIds`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * - HttpApi:HttpApi.
      * - Operation: the Operation of the HttpApi.
      * - GatewayRoute: Gateway route.
@@ -41,12 +41,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
      * - Domain: The Gateway Domain name.
      * - Gateway: Gateway.
      * 
+     * These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through alicloud.apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
+     * 
      */
     @Import(name="attachResourceType")
     private @Nullable Output<String> attachResourceType;
 
     /**
-     * @return Policies support mount point types.
+     * @return Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attachResourceIds`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * - HttpApi:HttpApi.
      * - Operation: the Operation of the HttpApi.
      * - GatewayRoute: Gateway route.
@@ -54,6 +56,8 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
      * - GatewayServicePort: The Gateway service port.
      * - Domain: The Gateway Domain name.
      * - Gateway: Gateway.
+     * 
+     * These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through alicloud.apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
      * 
      */
     public Optional<Output<String>> attachResourceType() {
@@ -61,14 +65,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Environment id
+     * Environment id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     @Import(name="environmentId")
     private @Nullable Output<String> environmentId;
 
     /**
-     * @return Environment id
+     * @return Environment id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     public Optional<Output<String>> environmentId() {
@@ -76,14 +80,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Gateway id
+     * Gateway id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     @Import(name="gatewayId")
     private @Nullable Output<String> gatewayId;
 
     /**
-     * @return Gateway id
+     * @return Gateway id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
      * 
      */
     public Optional<Output<String>> gatewayId() {
@@ -121,14 +125,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Policy Configuration
+     * Policy Configuration. The value is a JSON object whose fields depend on `policyClassName`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{&#34;unit&#34;:&#34;Second&#34;,&#34;limit&#34;:100,&#34;responseStatusCode&#34;:429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{&#34;mode&#34;:&#34;SIMPLE&#34;,&#34;sni&#34;:&#34;aaaa&#34;,&#34;enable&#34;:true}`.
      * 
      */
     @Import(name="policyConfig")
     private @Nullable Output<String> policyConfig;
 
     /**
-     * @return Policy Configuration
+     * @return Policy Configuration. The value is a JSON object whose fields depend on `policyClassName`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{&#34;unit&#34;:&#34;Second&#34;,&#34;limit&#34;:100,&#34;responseStatusCode&#34;:429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{&#34;mode&#34;:&#34;SIMPLE&#34;,&#34;sni&#34;:&#34;aaaa&#34;,&#34;enable&#34;:true}`.
      * 
      */
     public Optional<Output<String>> policyConfig() {
@@ -136,14 +140,14 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Policy Name
+     * Policy Name. Required when `attachResourceType` and `attachResourceIds` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
      * 
      */
     @Import(name="policyName")
     private @Nullable Output<String> policyName;
 
     /**
-     * @return Policy Name
+     * @return Policy Name. Required when `attachResourceType` and `attachResourceIds` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
      * 
      */
     public Optional<Output<String>> policyName() {
@@ -182,7 +186,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attachResourceIds The Mount point id list.
+         * @param attachResourceIds The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 
@@ -193,7 +197,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attachResourceIds The Mount point id list.
+         * @param attachResourceIds The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 
@@ -203,7 +207,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attachResourceIds The Mount point id list.
+         * @param attachResourceIds The Mount point id list. Required only in the create-and-attach mode, where the policy is created and attached in one step; omit it to create a standalone policy whose mounts are managed by `alicloud.apig.PolicyAttachment`. Must be set together with `attachResourceType`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 
@@ -213,7 +217,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attachResourceType Policies support mount point types.
+         * @param attachResourceType Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attachResourceIds`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * - HttpApi:HttpApi.
          * - Operation: the Operation of the HttpApi.
          * - GatewayRoute: Gateway route.
@@ -221,6 +225,8 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
          * - GatewayServicePort: The Gateway service port.
          * - Domain: The Gateway Domain name.
          * - Gateway: Gateway.
+         * 
+         * These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through alicloud.apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
          * 
          * @return builder
          * 
@@ -231,7 +237,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attachResourceType Policies support mount point types.
+         * @param attachResourceType Policies support mount point types. Required only in the create-and-attach mode and must be set together with `attachResourceIds`. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * - HttpApi:HttpApi.
          * - Operation: the Operation of the HttpApi.
          * - GatewayRoute: Gateway route.
@@ -239,6 +245,8 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
          * - GatewayServicePort: The Gateway service port.
          * - Domain: The Gateway Domain name.
          * - Gateway: Gateway.
+         * 
+         * These are the values documented for the create-and-attach API family (`CreateAndAttachPolicy`). Mounting through alicloud.apig.PolicyAttachment uses the `CreatePolicyAttachment` API instead, whose value set differs: it accepts `Route`, `Service`, `ServicePort` and `LLMApi` and does not accept `GatewayServicePort`.
          * 
          * @return builder
          * 
@@ -248,7 +256,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environmentId Environment id
+         * @param environmentId Environment id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
          * 
          * @return builder
          * 
@@ -259,7 +267,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environmentId Environment id
+         * @param environmentId Environment id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
          * 
          * @return builder
          * 
@@ -269,7 +277,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayId Gateway id
+         * @param gatewayId Gateway id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
          * 
          * @return builder
          * 
@@ -280,7 +288,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayId Gateway id
+         * @param gatewayId Gateway id. Only used when the policy is created and attached in one step, i.e. when `attachResourceType` and `attachResourceIds` are set; it is not sent to the API for a standalone policy. The ForceNew applies regardless: changing the value in the create-and-attach mode, or adding it to a standalone policy together with the attach fields, triggers a replacement of the policy — so omit it for standalone policies instead of relying on it being ignored.
          * 
          * @return builder
          * 
@@ -332,7 +340,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyConfig Policy Configuration
+         * @param policyConfig Policy Configuration. The value is a JSON object whose fields depend on `policyClassName`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{&#34;unit&#34;:&#34;Second&#34;,&#34;limit&#34;:100,&#34;responseStatusCode&#34;:429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{&#34;mode&#34;:&#34;SIMPLE&#34;,&#34;sni&#34;:&#34;aaaa&#34;,&#34;enable&#34;:true}`.
          * 
          * @return builder
          * 
@@ -343,7 +351,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyConfig Policy Configuration
+         * @param policyConfig Policy Configuration. The value is a JSON object whose fields depend on `policyClassName`. For `RateLimit` it holds `unit` (for example `Second` or `Minute`), `limit` (the maximum number of requests allowed per unit, as an integer) and `responseStatusCode` (the status code returned after the limit is exceeded, for example `429`), for example `{&#34;unit&#34;:&#34;Second&#34;,&#34;limit&#34;:100,&#34;responseStatusCode&#34;:429}`. For `ServiceTls` it holds `mode` (for example `SIMPLE`), `sni` (the Server Name Indication to match) and `enable` (whether the rule takes effect), for example `{&#34;mode&#34;:&#34;SIMPLE&#34;,&#34;sni&#34;:&#34;aaaa&#34;,&#34;enable&#34;:true}`.
          * 
          * @return builder
          * 
@@ -353,7 +361,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyName Policy Name
+         * @param policyName Policy Name. Required when `attachResourceType` and `attachResourceIds` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
          * 
          * @return builder
          * 
@@ -364,7 +372,7 @@ public final class PolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyName Policy Name
+         * @param policyName Policy Name. Required when `attachResourceType` and `attachResourceIds` are omitted (standalone mode): the CreatePolicy and UpdatePolicy APIs always carry the name, so a standalone policy must keep one on every write and removing it is rejected at plan time. Optional in the create-and-attach mode.
          * 
          * @return builder
          * 

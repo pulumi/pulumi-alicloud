@@ -113,14 +113,14 @@ public class KeywordLib extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bizTypes);
     }
     /**
-     * The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
+     * @return The category of the text library. Valid values: `BLACK`: a blacklist. WHITE: a whitelist. REVIEW: a review list
      * 
      */
     public Output<String> category() {
@@ -183,42 +183,42 @@ public class KeywordLib extends com.pulumi.resources.CustomResource {
         return this.language;
     }
     /**
-     * The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      * 
      */
     @Export(name="libType", refs={String.class}, tree="[0]")
     private Output<String> libType;
 
     /**
-     * @return The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
+     * @return The category of the text library in each moderation scenario. Valid values: `textKeyword`: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      * 
      */
     public Output<String> libType() {
         return this.libType;
     }
     /**
-     * The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      * 
      */
     @Export(name="matchMode", refs={String.class}, tree="[0]")
     private Output<String> matchMode;
 
     /**
-     * @return The matching method. Valid values:fuzzy: fuzzy match precise: exact match
+     * @return The matching method. Valid values: `fuzzy` (fuzzy match) and `precise` (exact match).
      * 
      */
     public Output<String> matchMode() {
         return this.matchMode;
     }
     /**
-     * The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      * 
      */
     @Export(name="resourceType", refs={String.class}, tree="[0]")
     private Output<String> resourceType;
 
     /**
-     * @return The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
+     * @return The moderation scenario to which the text library applies. Valid values: `TEXT` (text anti-spam), `IMAGE` (ad violation detection) and `VOICE` (audio anti-spam).
      * 
      */
     public Output<String> resourceType() {

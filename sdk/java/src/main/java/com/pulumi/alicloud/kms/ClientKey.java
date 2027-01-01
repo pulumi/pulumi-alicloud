@@ -101,14 +101,14 @@ public class ClientKey extends com.pulumi.resources.CustomResource {
         return this.aapName;
     }
     /**
-     * Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
+     * (String) Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
+     * @return (String) Create timestamp, e.g. &#34;2022-08-10T08:03:30Z&#34;.
      * 
      */
     public Output<String> createTime() {

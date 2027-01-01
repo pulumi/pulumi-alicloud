@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about DAS Switch Das Pro and how to use it, see [What is Switch Das Pro](https://www.alibabacloud.com/help/en/database-autonomy-service/latest/enabledaspro).
  *
- * > **NOTE:** Deprecated since v1.249.0.
+ * > **DEPRECATED:** Deprecated since v1.249.0.
  *
  * > **DEPRECATED:**  This resource has been deprecated from version `1.249.0`.
  *
@@ -119,7 +119,7 @@ export class SwitchDasPro extends pulumi.CustomResource {
      */
     declare public readonly sqlRetention: pulumi.Output<number>;
     /**
-     * Whether the database instance has DAS professional.
+     * (Bool) Whether the database instance has DAS professional.
      */
     declare public /*out*/ readonly status: pulumi.Output<boolean>;
     /**
@@ -172,7 +172,7 @@ export interface SwitchDasProState {
      */
     sqlRetention?: pulumi.Input<number | undefined>;
     /**
-     * Whether the database instance has DAS professional.
+     * (Bool) Whether the database instance has DAS professional.
      */
     status?: pulumi.Input<boolean | undefined>;
     /**

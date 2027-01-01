@@ -183,10 +183,10 @@ class _RemoteAdbDataSourceState:
         :param pulumi.Input[_builtins.str] local_db_instance_id: The instanceId of the local instance which connection data.
         :param pulumi.Input[_builtins.str] manager_user_name: The Management user name of the local instance.
         :param pulumi.Input[_builtins.str] manager_user_password: Password of the Manager user of the local instance
-        :param pulumi.Input[_builtins.int] remote_adb_data_source_id: The first ID of the resource
+        :param pulumi.Input[_builtins.int] remote_adb_data_source_id: (Int) The first ID of the resource
         :param pulumi.Input[_builtins.str] remote_database: The database of the remote instance which provide data.
         :param pulumi.Input[_builtins.str] remote_db_instance_id: The instanceId of the remote instance which provide data.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] user_name: The user name used to connect to the remote instance
         :param pulumi.Input[_builtins.str] user_password: The user password used to connect to the remote instance
         """
@@ -277,7 +277,7 @@ class _RemoteAdbDataSourceState:
     @pulumi.getter(name="remoteAdbDataSourceId")
     def remote_adb_data_source_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The first ID of the resource
+        (Int) The first ID of the resource
         """
         return pulumi.get(self, "remote_adb_data_source_id")
 
@@ -313,7 +313,7 @@ class _RemoteAdbDataSourceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -663,10 +663,10 @@ class RemoteAdbDataSource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] local_db_instance_id: The instanceId of the local instance which connection data.
         :param pulumi.Input[_builtins.str] manager_user_name: The Management user name of the local instance.
         :param pulumi.Input[_builtins.str] manager_user_password: Password of the Manager user of the local instance
-        :param pulumi.Input[_builtins.int] remote_adb_data_source_id: The first ID of the resource
+        :param pulumi.Input[_builtins.int] remote_adb_data_source_id: (Int) The first ID of the resource
         :param pulumi.Input[_builtins.str] remote_database: The database of the remote instance which provide data.
         :param pulumi.Input[_builtins.str] remote_db_instance_id: The instanceId of the remote instance which provide data.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] user_name: The user name used to connect to the remote instance
         :param pulumi.Input[_builtins.str] user_password: The user password used to connect to the remote instance
         """
@@ -759,7 +759,7 @@ class RemoteAdbDataSource(pulumi.CustomResource):
     @pulumi.getter(name="remoteAdbDataSourceId")
     def remote_adb_data_source_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The first ID of the resource
+        (Int) The first ID of the resource
         """
         return pulumi.get(self, "remote_adb_data_source_id")
 
@@ -783,7 +783,7 @@ class RemoteAdbDataSource(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

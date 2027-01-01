@@ -39,7 +39,7 @@ namespace Pulumi.AliCloud.Inputs
         }
 
         /// <summary>
-        /// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+        /// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
         /// </summary>
         [Input("diskSizeType")]
         public Input<string>? DiskSizeType { get; set; }

@@ -31,14 +31,14 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Logstore that receives NAS logs.
+     * (String) The name of the Logstore that receives NAS logs.
      * 
      */
     @Import(name="logstore")
     private @Nullable Output<String> logstore;
 
     /**
-     * @return The name of the Logstore that receives NAS logs.
+     * @return (String) The name of the Logstore that receives NAS logs.
      * 
      */
     public Optional<Output<String>> logstore() {
@@ -46,14 +46,14 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the project that receives NAS logs.
+     * (String) The name of the project that receives NAS logs.
      * 
      */
     @Import(name="project")
     private @Nullable Output<String> project;
 
     /**
-     * @return The name of the project that receives NAS logs.
+     * @return (String) The name of the project that receives NAS logs.
      * 
      */
     public Optional<Output<String>> project() {
@@ -61,14 +61,14 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Simple Log Service region of the log project.
+     * (String) The Simple Log Service region of the log project.
      * 
      */
     @Import(name="region")
     private @Nullable Output<String> region;
 
     /**
-     * @return The Simple Log Service region of the log project.
+     * @return (String) The Simple Log Service region of the log project.
      * 
      */
     public Optional<Output<String>> region() {
@@ -76,14 +76,14 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      * 
      */
     @Import(name="roleArn")
     private @Nullable Output<String> roleArn;
 
     /**
-     * @return The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * @return (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      * 
      */
     public Optional<Output<String>> roleArn() {
@@ -140,7 +140,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logstore The name of the Logstore that receives NAS logs.
+         * @param logstore (String) The name of the Logstore that receives NAS logs.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logstore The name of the Logstore that receives NAS logs.
+         * @param logstore (String) The name of the Logstore that receives NAS logs.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project The name of the project that receives NAS logs.
+         * @param project (String) The name of the project that receives NAS logs.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project The name of the project that receives NAS logs.
+         * @param project (String) The name of the project that receives NAS logs.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param region The Simple Log Service region of the log project.
+         * @param region (String) The Simple Log Service region of the log project.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param region The Simple Log Service region of the log project.
+         * @param region (String) The Simple Log Service region of the log project.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleArn The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+         * @param roleArn (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class LogAnalysisState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleArn The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+         * @param roleArn (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
          * 
          * @return builder
          * 

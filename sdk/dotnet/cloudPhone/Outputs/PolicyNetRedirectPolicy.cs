@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.cloudPhone.Outputs
     public sealed class PolicyNetRedirectPolicy
     {
         /// <summary>
-        /// Whether to manually configure the transparent proxy.
+        /// Whether to manually configure the transparent proxy. Valid values: `On`, `Off`.
         /// </summary>
         public readonly string? CustomProxy;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.cloudPhone.Outputs
         /// </summary>
         public readonly string? HostAddr;
         /// <summary>
-        /// Whether to enable network redirection.
+        /// Whether to enable network redirection. Valid values: `On`, `Off`.
         /// </summary>
         public readonly string? NetRedirect;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.cloudPhone.Outputs
         /// </summary>
         public readonly string? ProxyPassword;
         /// <summary>
-        /// Agent protocol type.
+        /// Agent protocol type. Valid values: `Socks5`.
         /// </summary>
         public readonly string? ProxyType;
         /// <summary>

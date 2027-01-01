@@ -27,7 +27,10 @@ class GetRulesResult:
     """
     A collection of values returned by getRules.
     """
-    def __init__(__self__, id=None, ids=None, listener_ids=None, load_balancer_ids=None, name_regex=None, names=None, output_file=None, rule_ids=None, rules=None, status=None):
+    def __init__(__self__, direction=None, id=None, ids=None, listener_ids=None, load_balancer_ids=None, name_regex=None, names=None, output_file=None, rule_ids=None, rules=None, status=None):
+        if direction and not isinstance(direction, str):
+            raise TypeError("Expected argument 'direction' to be a str")
+        pulumi.set(__self__, "direction", direction)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -61,6 +64,14 @@ class GetRulesResult:
 
     @_builtins.property
     @pulumi.getter
+    def direction(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.7.0) The direction of the forwarding rule.
+        """
+        return pulumi.get(self, "direction")
+
+    @_builtins.property
+    @pulumi.getter
     def id(self) -> _builtins.str:
         """
         The provider-assigned unique ID for this managed resource.
@@ -91,7 +102,7 @@ class GetRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Rule names.
+        (List) A list of Rule names.
         """
         return pulumi.get(self, "names")
 
@@ -109,7 +120,7 @@ class GetRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetRulesRuleResult']:
         """
-        A list of Alb Rules. Each element contains the following attributes:
+        A list of Alb Rules.
         """
         return pulumi.get(self, "rules")
 
@@ -117,7 +128,7 @@ class GetRulesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the forwarding rule.
+        (String) The status of the forwarding rule.
         """
         return pulumi.get(self, "status")
 
@@ -128,6 +139,7 @@ class AwaitableGetRulesResult(GetRulesResult):
         if False:
             yield self
         return GetRulesResult(
+            direction=self.direction,
             id=self.id,
             ids=self.ids,
             listener_ids=self.listener_ids,
@@ -140,7 +152,8 @@ class AwaitableGetRulesResult(GetRulesResult):
             status=self.status)
 
 
-def get_rules(ids: Optional[Sequence[_builtins.str]] = None,
+def get_rules(direction: Optional[_builtins.str] = None,
+              ids: Optional[Sequence[_builtins.str]] = None,
               listener_ids: Optional[Sequence[_builtins.str]] = None,
               load_balancer_ids: Optional[Sequence[_builtins.str]] = None,
               name_regex: Optional[_builtins.str] = None,
@@ -258,6 +271,7 @@ def get_rules(ids: Optional[Sequence[_builtins.str]] = None,
     ```
 
 
+    :param _builtins.str direction: The direction of the forwarding rule. Valid values: `Request`, `Response`.
     :param Sequence[_builtins.str] ids: A list of Rule IDs.
     :param Sequence[_builtins.str] listener_ids: The listener ids.
     :param Sequence[_builtins.str] load_balancer_ids: The load balancer ids.
@@ -267,6 +281,7 @@ def get_rules(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str status: The status of the forwarding rule. Valid values: `Provisioning`, `Configuring`, `Available`.
     """
     __args__ = dict()
+    __args__['direction'] = direction
     __args__['ids'] = ids
     __args__['listenerIds'] = listener_ids
     __args__['loadBalancerIds'] = load_balancer_ids
@@ -278,6 +293,7 @@ def get_rules(ids: Optional[Sequence[_builtins.str]] = None,
     __ret__ = pulumi.runtime.invoke('alicloud:alb/getRules:getRules', __args__, opts=opts, typ=GetRulesResult).value
 
     return AwaitableGetRulesResult(
+        direction=pulumi.get(__ret__, 'direction'),
         id=pulumi.get(__ret__, 'id'),
         ids=pulumi.get(__ret__, 'ids'),
         listener_ids=pulumi.get(__ret__, 'listener_ids'),
@@ -288,7 +304,8 @@ def get_rules(ids: Optional[Sequence[_builtins.str]] = None,
         rule_ids=pulumi.get(__ret__, 'rule_ids'),
         rules=pulumi.get(__ret__, 'rules'),
         status=pulumi.get(__ret__, 'status'))
-def get_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+def get_rules_output(direction: pulumi.Input[Optional[_builtins.str]] = None,
+                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                      listener_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                      load_balancer_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
@@ -406,6 +423,7 @@ def get_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.
     ```
 
 
+    :param _builtins.str direction: The direction of the forwarding rule. Valid values: `Request`, `Response`.
     :param Sequence[_builtins.str] ids: A list of Rule IDs.
     :param Sequence[_builtins.str] listener_ids: The listener ids.
     :param Sequence[_builtins.str] load_balancer_ids: The load balancer ids.
@@ -415,6 +433,7 @@ def get_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.
     :param _builtins.str status: The status of the forwarding rule. Valid values: `Provisioning`, `Configuring`, `Available`.
     """
     __args__ = dict()
+    __args__['direction'] = direction
     __args__['ids'] = ids
     __args__['listenerIds'] = listener_ids
     __args__['loadBalancerIds'] = load_balancer_ids
@@ -425,6 +444,7 @@ def get_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('alicloud:alb/getRules:getRules', __args__, opts=opts, typ=GetRulesResult)
     return __ret__.apply(lambda __response__: GetRulesResult(
+        direction=pulumi.get(__response__, 'direction'),
         id=pulumi.get(__response__, 'id'),
         ids=pulumi.get(__response__, 'ids'),
         listener_ids=pulumi.get(__response__, 'listener_ids'),

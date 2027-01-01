@@ -19,22 +19,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetApplicationLoadBalancersResult {
     /**
-     * @return The IP address that the SLB instance uses to provide services.
+     * @return (String) The IP address that the SLB instance uses to provide services.
      * 
      */
     private @Nullable String address;
     /**
-     * @return The address ip version.
+     * @return (String) The address ip version.
      * 
      */
     private @Nullable String addressIpVersion;
     /**
-     * @return The address type.
+     * @return (String) The address type.
      * 
      */
     private @Nullable String addressType;
     /**
-     * @return A list of SLBs. Each element contains the following attributes:
+     * @return A list of SLBs.
      * 
      */
     private List<GetApplicationLoadBalancersBalancer> balancers;
@@ -45,33 +45,33 @@ public final class GetApplicationLoadBalancersResult {
      */
     private String id;
     /**
-     * @return A list of slb IDs.
+     * @return (List) A list of slb IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The billing method of the Internet-facing SLB instance.
+     * @return (String) The billing method of the Internet-facing SLB instance.
      * 
      */
     private @Nullable String internetChargeType;
     /**
-     * @return The name of the SLB.
+     * @return (String) The name of the SLB.
      * 
      */
     private @Nullable String loadBalancerName;
     /**
-     * @return Master availability zone of the SLBs.
+     * @return (String) Master availability zone of the SLBs.
      * 
      */
     private @Nullable String masterZoneId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of slb names.
+     * @return (List) A list of slb names.
      * 
      */
     private List<String> names;
     /**
-     * @return Network type of the SLB. Possible values: `vpc` and `classic`.
+     * @return (String) Network type of the SLB. Possible values: `vpc` and `classic`.
      * 
      */
     private @Nullable String networkType;
@@ -79,28 +79,28 @@ public final class GetApplicationLoadBalancersResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The payment type of the SLB.
+     * @return (String) The payment type of the SLB.
      * 
      */
     private @Nullable String paymentType;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+     * @return (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
      * 
      */
     private @Nullable String serverId;
     private @Nullable String serverIntranetAddress;
     /**
-     * @return Slave availability zone of the SLBs.
+     * @return (String) Slave availability zone of the SLBs.
      * 
      */
     private @Nullable String slaveZoneId;
     /**
-     * @return **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`. Each element contains the following attributes:
+     * @return (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`.
      * 
      * @deprecated Field &#39;slbs&#39; has deprecated from v1.123.1 and replace by &#39;balancers&#39;.
      * 
@@ -108,51 +108,51 @@ public final class GetApplicationLoadBalancersResult {
     @Deprecated
     private List<GetApplicationLoadBalancersSlb> slbs;
     /**
-     * @return SLB current status. Possible values: `inactive`, `active` and `locked`.
+     * @return (String) SLB current status. Possible values: `inactive`, `active` and `locked`.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tags of the SLB.
+     * @return (Map) The tags of the SLB.
      * 
      */
     private @Nullable Map<String,String> tags;
     private Integer totalCount;
     /**
-     * @return ID of the VPC the SLB belongs to.
+     * @return (String) ID of the VPC the SLB belongs to.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return ID of the vSwitch the SLB belongs to.
+     * @return (String) ID of the vSwitch the SLB belongs to.
      * 
      */
     private @Nullable String vswitchId;
 
     private GetApplicationLoadBalancersResult() {}
     /**
-     * @return The IP address that the SLB instance uses to provide services.
+     * @return (String) The IP address that the SLB instance uses to provide services.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return The address ip version.
+     * @return (String) The address ip version.
      * 
      */
     public Optional<String> addressIpVersion() {
         return Optional.ofNullable(this.addressIpVersion);
     }
     /**
-     * @return The address type.
+     * @return (String) The address type.
      * 
      */
     public Optional<String> addressType() {
         return Optional.ofNullable(this.addressType);
     }
     /**
-     * @return A list of SLBs. Each element contains the following attributes:
+     * @return A list of SLBs.
      * 
      */
     public List<GetApplicationLoadBalancersBalancer> balancers() {
@@ -169,28 +169,28 @@ public final class GetApplicationLoadBalancersResult {
         return this.id;
     }
     /**
-     * @return A list of slb IDs.
+     * @return (List) A list of slb IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The billing method of the Internet-facing SLB instance.
+     * @return (String) The billing method of the Internet-facing SLB instance.
      * 
      */
     public Optional<String> internetChargeType() {
         return Optional.ofNullable(this.internetChargeType);
     }
     /**
-     * @return The name of the SLB.
+     * @return (String) The name of the SLB.
      * 
      */
     public Optional<String> loadBalancerName() {
         return Optional.ofNullable(this.loadBalancerName);
     }
     /**
-     * @return Master availability zone of the SLBs.
+     * @return (String) Master availability zone of the SLBs.
      * 
      */
     public Optional<String> masterZoneId() {
@@ -200,14 +200,14 @@ public final class GetApplicationLoadBalancersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of slb names.
+     * @return (List) A list of slb names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return Network type of the SLB. Possible values: `vpc` and `classic`.
+     * @return (String) Network type of the SLB. Possible values: `vpc` and `classic`.
      * 
      */
     public Optional<String> networkType() {
@@ -223,21 +223,21 @@ public final class GetApplicationLoadBalancersResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The payment type of the SLB.
+     * @return (String) The payment type of the SLB.
      * 
      */
     public Optional<String> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+     * @return (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
      * 
      */
     public Optional<String> serverId() {
@@ -247,14 +247,14 @@ public final class GetApplicationLoadBalancersResult {
         return Optional.ofNullable(this.serverIntranetAddress);
     }
     /**
-     * @return Slave availability zone of the SLBs.
+     * @return (String) Slave availability zone of the SLBs.
      * 
      */
     public Optional<String> slaveZoneId() {
         return Optional.ofNullable(this.slaveZoneId);
     }
     /**
-     * @return **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`. Each element contains the following attributes:
+     * @return (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`.
      * 
      * @deprecated Field &#39;slbs&#39; has deprecated from v1.123.1 and replace by &#39;balancers&#39;.
      * 
@@ -264,14 +264,14 @@ public final class GetApplicationLoadBalancersResult {
         return this.slbs;
     }
     /**
-     * @return SLB current status. Possible values: `inactive`, `active` and `locked`.
+     * @return (String) SLB current status. Possible values: `inactive`, `active` and `locked`.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tags of the SLB.
+     * @return (Map) The tags of the SLB.
      * 
      */
     public Map<String,String> tags() {
@@ -281,14 +281,14 @@ public final class GetApplicationLoadBalancersResult {
         return this.totalCount;
     }
     /**
-     * @return ID of the VPC the SLB belongs to.
+     * @return (String) ID of the VPC the SLB belongs to.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return ID of the vSwitch the SLB belongs to.
+     * @return (String) ID of the vSwitch the SLB belongs to.
      * 
      */
     public Optional<String> vswitchId() {

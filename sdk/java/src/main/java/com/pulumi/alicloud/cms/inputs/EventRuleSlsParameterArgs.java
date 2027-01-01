@@ -16,14 +16,14 @@ public final class EventRuleSlsParameterArgs extends com.pulumi.resources.Resour
     public static final EventRuleSlsParameterArgs Empty = new EventRuleSlsParameterArgs();
 
     /**
-     * (Available since v1.211.1) The ARN of the API operation.
+     * (String, Available since v1.211.1) The ARN of the API operation.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return (Available since v1.211.1) The ARN of the API operation.
+     * @return (String, Available since v1.211.1) The ARN of the API operation.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -119,7 +119,7 @@ public final class EventRuleSlsParameterArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param arn (Available since v1.211.1) The ARN of the API operation.
+         * @param arn (String, Available since v1.211.1) The ARN of the API operation.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class EventRuleSlsParameterArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param arn (Available since v1.211.1) The ARN of the API operation.
+         * @param arn (String, Available since v1.211.1) The ARN of the API operation.
          * 
          * @return builder
          * 

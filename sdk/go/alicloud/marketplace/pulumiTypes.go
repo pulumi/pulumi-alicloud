@@ -14,13 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetProductProduct struct {
-	// The code of the product.
+	// (String) The code of the product.
 	Code string `pulumi:"code"`
-	// The description of the product.
+	// (String) The description of the product.
 	Description string `pulumi:"description"`
-	// The name of the product.
+	// (String) The name of the product.
 	Name string `pulumi:"name"`
-	// A list of one element containing sku attributes of an object. Each element contains the following attributes:
+	// A list of one element containing sku attributes of an object.
 	Skuses []GetProductProductSkus `pulumi:"skuses"`
 }
 
@@ -36,13 +36,13 @@ type GetProductProductInput interface {
 }
 
 type GetProductProductArgs struct {
-	// The code of the product.
+	// (String) The code of the product.
 	Code pulumi.StringInput `pulumi:"code"`
-	// The description of the product.
+	// (String) The description of the product.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The name of the product.
+	// (String) The name of the product.
 	Name pulumi.StringInput `pulumi:"name"`
-	// A list of one element containing sku attributes of an object. Each element contains the following attributes:
+	// A list of one element containing sku attributes of an object.
 	Skuses GetProductProductSkusArrayInput `pulumi:"skuses"`
 }
 
@@ -97,22 +97,22 @@ func (o GetProductProductOutput) ToGetProductProductOutputWithContext(ctx contex
 	return o
 }
 
-// The code of the product.
+// (String) The code of the product.
 func (o GetProductProductOutput) Code() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProduct) string { return v.Code }).(pulumi.StringOutput)
 }
 
-// The description of the product.
+// (String) The description of the product.
 func (o GetProductProductOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProduct) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The name of the product.
+// (String) The name of the product.
 func (o GetProductProductOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProduct) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// A list of one element containing sku attributes of an object. Each element contains the following attributes:
+// A list of one element containing sku attributes of an object.
 func (o GetProductProductOutput) Skuses() GetProductProductSkusArrayOutput {
 	return o.ApplyT(func(v GetProductProduct) []GetProductProductSkus { return v.Skuses }).(GetProductProductSkusArrayOutput)
 }
@@ -138,13 +138,13 @@ func (o GetProductProductArrayOutput) Index(i pulumi.IntInput) GetProductProduct
 }
 
 type GetProductProductSkus struct {
-	// The list of custom ECS images, Each element contains the following attributes:
+	// The list of custom ECS images,
 	Images []GetProductProductSkusImage `pulumi:"images"`
-	// The list of package version details of this product sku, Each element contains the following attributes:
+	// The list of package version details of this product sku,
 	PackageVersions []GetProductProductSkusPackageVersion `pulumi:"packageVersions"`
-	// The sku code of this product sku.
+	// (String) The sku code of this product sku.
 	SkuCode string `pulumi:"skuCode"`
-	// The sku name of this product sku.
+	// (String) The sku name of this product sku.
 	SkuName string `pulumi:"skuName"`
 }
 
@@ -160,13 +160,13 @@ type GetProductProductSkusInput interface {
 }
 
 type GetProductProductSkusArgs struct {
-	// The list of custom ECS images, Each element contains the following attributes:
+	// The list of custom ECS images,
 	Images GetProductProductSkusImageArrayInput `pulumi:"images"`
-	// The list of package version details of this product sku, Each element contains the following attributes:
+	// The list of package version details of this product sku,
 	PackageVersions GetProductProductSkusPackageVersionArrayInput `pulumi:"packageVersions"`
-	// The sku code of this product sku.
+	// (String) The sku code of this product sku.
 	SkuCode pulumi.StringInput `pulumi:"skuCode"`
-	// The sku name of this product sku.
+	// (String) The sku name of this product sku.
 	SkuName pulumi.StringInput `pulumi:"skuName"`
 }
 
@@ -221,22 +221,22 @@ func (o GetProductProductSkusOutput) ToGetProductProductSkusOutputWithContext(ct
 	return o
 }
 
-// The list of custom ECS images, Each element contains the following attributes:
+// The list of custom ECS images,
 func (o GetProductProductSkusOutput) Images() GetProductProductSkusImageArrayOutput {
 	return o.ApplyT(func(v GetProductProductSkus) []GetProductProductSkusImage { return v.Images }).(GetProductProductSkusImageArrayOutput)
 }
 
-// The list of package version details of this product sku, Each element contains the following attributes:
+// The list of package version details of this product sku,
 func (o GetProductProductSkusOutput) PackageVersions() GetProductProductSkusPackageVersionArrayOutput {
 	return o.ApplyT(func(v GetProductProductSkus) []GetProductProductSkusPackageVersion { return v.PackageVersions }).(GetProductProductSkusPackageVersionArrayOutput)
 }
 
-// The sku code of this product sku.
+// (String) The sku code of this product sku.
 func (o GetProductProductSkusOutput) SkuCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkus) string { return v.SkuCode }).(pulumi.StringOutput)
 }
 
-// The sku name of this product sku.
+// (String) The sku name of this product sku.
 func (o GetProductProductSkusOutput) SkuName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkus) string { return v.SkuName }).(pulumi.StringOutput)
 }
@@ -262,11 +262,11 @@ func (o GetProductProductSkusArrayOutput) Index(i pulumi.IntInput) GetProductPro
 }
 
 type GetProductProductSkusImage struct {
-	// The Ecs image id.
+	// (String) The Ecs image id.
 	ImageId string `pulumi:"imageId"`
-	// The Ecs image display name.
+	// (String) The Ecs image display name.
 	ImageName string `pulumi:"imageName"`
-	// The Ecs image region.
+	// (String) The Ecs image region.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -282,11 +282,11 @@ type GetProductProductSkusImageInput interface {
 }
 
 type GetProductProductSkusImageArgs struct {
-	// The Ecs image id.
+	// (String) The Ecs image id.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The Ecs image display name.
+	// (String) The Ecs image display name.
 	ImageName pulumi.StringInput `pulumi:"imageName"`
-	// The Ecs image region.
+	// (String) The Ecs image region.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -341,17 +341,17 @@ func (o GetProductProductSkusImageOutput) ToGetProductProductSkusImageOutputWith
 	return o
 }
 
-// The Ecs image id.
+// (String) The Ecs image id.
 func (o GetProductProductSkusImageOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkusImage) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The Ecs image display name.
+// (String) The Ecs image display name.
 func (o GetProductProductSkusImageOutput) ImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkusImage) string { return v.ImageName }).(pulumi.StringOutput)
 }
 
-// The Ecs image region.
+// (String) The Ecs image region.
 func (o GetProductProductSkusImageOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkusImage) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -377,9 +377,9 @@ func (o GetProductProductSkusImageArrayOutput) Index(i pulumi.IntInput) GetProdu
 }
 
 type GetProductProductSkusPackageVersion struct {
-	// The package name of this product sku package.
+	// (String) The package name of this product sku package.
 	PackageName string `pulumi:"packageName"`
-	// The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+	// (String) The package version of this product sku package. Currently, the API products can return `packageVersion`, but others can not for ensure.
 	PackageVersion string `pulumi:"packageVersion"`
 }
 
@@ -395,9 +395,9 @@ type GetProductProductSkusPackageVersionInput interface {
 }
 
 type GetProductProductSkusPackageVersionArgs struct {
-	// The package name of this product sku package.
+	// (String) The package name of this product sku package.
 	PackageName pulumi.StringInput `pulumi:"packageName"`
-	// The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+	// (String) The package version of this product sku package. Currently, the API products can return `packageVersion`, but others can not for ensure.
 	PackageVersion pulumi.StringInput `pulumi:"packageVersion"`
 }
 
@@ -452,12 +452,12 @@ func (o GetProductProductSkusPackageVersionOutput) ToGetProductProductSkusPackag
 	return o
 }
 
-// The package name of this product sku package.
+// (String) The package name of this product sku package.
 func (o GetProductProductSkusPackageVersionOutput) PackageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkusPackageVersion) string { return v.PackageName }).(pulumi.StringOutput)
 }
 
-// The package version of this product sku package. Currently, the API products can return package_version, but others can not for ensure.
+// (String) The package version of this product sku package. Currently, the API products can return `packageVersion`, but others can not for ensure.
 func (o GetProductProductSkusPackageVersionOutput) PackageVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductProductSkusPackageVersion) string { return v.PackageVersion }).(pulumi.StringOutput)
 }
@@ -485,33 +485,33 @@ func (o GetProductProductSkusPackageVersionArrayOutput) Index(i pulumi.IntInput)
 type GetProductsProduct struct {
 	// The Category ID of products.
 	CategoryId int `pulumi:"categoryId"`
-	// The code of the product.
+	// (String) The code of the product.
 	Code string `pulumi:"code"`
-	// The delivery date of the product.
+	// (String) The delivery date of the product.
 	DeliveryDate string `pulumi:"deliveryDate"`
-	// The delivery way of the product.
+	// (String) The delivery way of the product.
 	DeliveryWay string `pulumi:"deliveryWay"`
-	// The image URL of the product.
+	// (String) The image URL of the product.
 	ImageUrl string `pulumi:"imageUrl"`
-	// The name of the product.
+	// (String) The name of the product.
 	Name string `pulumi:"name"`
-	// The operation system of the product.
+	// (String) The operation system of the product.
 	OperationSystem string `pulumi:"operationSystem"`
-	// The rating information of the product.
+	// (String) The rating information of the product.
 	Score string `pulumi:"score"`
-	// The short description of the product.
+	// (String) The short description of the product.
 	ShortDescription string `pulumi:"shortDescription"`
 	// The suggested price of the product.
 	SuggestedPrice string `pulumi:"suggestedPrice"`
 	// The supplier id of the product.
 	SupplierId int `pulumi:"supplierId"`
-	// The supplier name of the product.
+	// (String) The supplier name of the product.
 	SupplierName string `pulumi:"supplierName"`
-	// The tags of the product.
+	// (String) The tags of the product.
 	Tags string `pulumi:"tags"`
-	// The detail page URL of the product.
+	// (String) The detail page URL of the product.
 	TargetUrl string `pulumi:"targetUrl"`
-	// The warranty date of the product.
+	// (String) The warranty date of the product.
 	WarrantyDate string `pulumi:"warrantyDate"`
 }
 
@@ -529,33 +529,33 @@ type GetProductsProductInput interface {
 type GetProductsProductArgs struct {
 	// The Category ID of products.
 	CategoryId pulumi.IntInput `pulumi:"categoryId"`
-	// The code of the product.
+	// (String) The code of the product.
 	Code pulumi.StringInput `pulumi:"code"`
-	// The delivery date of the product.
+	// (String) The delivery date of the product.
 	DeliveryDate pulumi.StringInput `pulumi:"deliveryDate"`
-	// The delivery way of the product.
+	// (String) The delivery way of the product.
 	DeliveryWay pulumi.StringInput `pulumi:"deliveryWay"`
-	// The image URL of the product.
+	// (String) The image URL of the product.
 	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
-	// The name of the product.
+	// (String) The name of the product.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The operation system of the product.
+	// (String) The operation system of the product.
 	OperationSystem pulumi.StringInput `pulumi:"operationSystem"`
-	// The rating information of the product.
+	// (String) The rating information of the product.
 	Score pulumi.StringInput `pulumi:"score"`
-	// The short description of the product.
+	// (String) The short description of the product.
 	ShortDescription pulumi.StringInput `pulumi:"shortDescription"`
 	// The suggested price of the product.
 	SuggestedPrice pulumi.StringInput `pulumi:"suggestedPrice"`
 	// The supplier id of the product.
 	SupplierId pulumi.IntInput `pulumi:"supplierId"`
-	// The supplier name of the product.
+	// (String) The supplier name of the product.
 	SupplierName pulumi.StringInput `pulumi:"supplierName"`
-	// The tags of the product.
+	// (String) The tags of the product.
 	Tags pulumi.StringInput `pulumi:"tags"`
-	// The detail page URL of the product.
+	// (String) The detail page URL of the product.
 	TargetUrl pulumi.StringInput `pulumi:"targetUrl"`
-	// The warranty date of the product.
+	// (String) The warranty date of the product.
 	WarrantyDate pulumi.StringInput `pulumi:"warrantyDate"`
 }
 
@@ -615,42 +615,42 @@ func (o GetProductsProductOutput) CategoryId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetProductsProduct) int { return v.CategoryId }).(pulumi.IntOutput)
 }
 
-// The code of the product.
+// (String) The code of the product.
 func (o GetProductsProductOutput) Code() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.Code }).(pulumi.StringOutput)
 }
 
-// The delivery date of the product.
+// (String) The delivery date of the product.
 func (o GetProductsProductOutput) DeliveryDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.DeliveryDate }).(pulumi.StringOutput)
 }
 
-// The delivery way of the product.
+// (String) The delivery way of the product.
 func (o GetProductsProductOutput) DeliveryWay() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.DeliveryWay }).(pulumi.StringOutput)
 }
 
-// The image URL of the product.
+// (String) The image URL of the product.
 func (o GetProductsProductOutput) ImageUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.ImageUrl }).(pulumi.StringOutput)
 }
 
-// The name of the product.
+// (String) The name of the product.
 func (o GetProductsProductOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The operation system of the product.
+// (String) The operation system of the product.
 func (o GetProductsProductOutput) OperationSystem() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.OperationSystem }).(pulumi.StringOutput)
 }
 
-// The rating information of the product.
+// (String) The rating information of the product.
 func (o GetProductsProductOutput) Score() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.Score }).(pulumi.StringOutput)
 }
 
-// The short description of the product.
+// (String) The short description of the product.
 func (o GetProductsProductOutput) ShortDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.ShortDescription }).(pulumi.StringOutput)
 }
@@ -665,22 +665,22 @@ func (o GetProductsProductOutput) SupplierId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetProductsProduct) int { return v.SupplierId }).(pulumi.IntOutput)
 }
 
-// The supplier name of the product.
+// (String) The supplier name of the product.
 func (o GetProductsProductOutput) SupplierName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.SupplierName }).(pulumi.StringOutput)
 }
 
-// The tags of the product.
+// (String) The tags of the product.
 func (o GetProductsProductOutput) Tags() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.Tags }).(pulumi.StringOutput)
 }
 
-// The detail page URL of the product.
+// (String) The detail page URL of the product.
 func (o GetProductsProductOutput) TargetUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.TargetUrl }).(pulumi.StringOutput)
 }
 
-// The warranty date of the product.
+// (String) The warranty date of the product.
 func (o GetProductsProductOutput) WarrantyDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProductsProduct) string { return v.WarrantyDate }).(pulumi.StringOutput)
 }

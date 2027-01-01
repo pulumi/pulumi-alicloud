@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in v1.183.0+ .
+// > **NOTE:** Available since v1.183.0+ .
 //
 // ## Example Usage
 //
@@ -81,12 +81,12 @@ type GetDdosBgpInstancesArgs struct {
 type GetDdosBgpInstancesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance IDs.
+	// (List) A list of instance IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of apis. Each element contains the following attributes:
+	// A list of apis.
 	Instances []GetDdosBgpInstancesInstance `pulumi:"instances"`
 	NameRegex *string                       `pulumi:"nameRegex"`
-	// A list of instance names.
+	// (List) A list of instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -130,12 +130,12 @@ func (o GetDdosBgpInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance IDs.
+// (List) A list of instance IDs.
 func (o GetDdosBgpInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of apis. Each element contains the following attributes:
+// A list of apis.
 func (o GetDdosBgpInstancesResultOutput) Instances() GetDdosBgpInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesResult) []GetDdosBgpInstancesInstance { return v.Instances }).(GetDdosBgpInstancesInstanceArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetDdosBgpInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of instance names.
+// (List) A list of instance names.
 func (o GetDdosBgpInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDdosBgpInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

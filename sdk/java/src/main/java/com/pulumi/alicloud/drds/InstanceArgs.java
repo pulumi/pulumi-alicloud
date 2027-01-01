@@ -48,7 +48,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * The parameter of the instance series.
+     * 
+     * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * 
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -58,7 +61,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> instanceSeries;
 
     /**
-     * @return The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * @return The parameter of the instance series.
+     * 
+     * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * 
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -233,7 +239,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceSeries The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * @param instanceSeries The parameter of the instance series.
+         * 
+         * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * 
          * - `drds.sn2.4c16g` Starter Edition.
          * - `drds.sn2.8c32g` Standard Edition.
          * - `drds.sn2.16c64g` Enterprise Edition.
@@ -247,7 +256,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceSeries The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * @param instanceSeries The parameter of the instance series.
+         * 
+         * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * 
          * - `drds.sn2.4c16g` Starter Edition.
          * - `drds.sn2.8c32g` Standard Edition.
          * - `drds.sn2.16c64g` Enterprise Edition.

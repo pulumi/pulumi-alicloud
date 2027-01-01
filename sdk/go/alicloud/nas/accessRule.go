@@ -88,21 +88,21 @@ type AccessRule struct {
 
 	// AccessGroupName.
 	AccessGroupName pulumi.StringOutput `pulumi:"accessGroupName"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AccessRuleId pulumi.StringOutput `pulumi:"accessRuleId"`
-	// filesystem type. include standard, extreme.
+	// filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
 	FileSystemType pulumi.StringOutput `pulumi:"fileSystemType"`
 	// Ipv6SourceCidrIp.
 	Ipv6SourceCidrIp pulumi.StringPtrOutput `pulumi:"ipv6SourceCidrIp"`
-	// Priority.
+	// Priority. Default Value: `1`.
 	Priority pulumi.IntPtrOutput `pulumi:"priority"`
-	// (Available since v1.256.0) The region ID.
+	// (String, Available since v1.256.0) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// RWAccess.
+	// RWAccess. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType pulumi.StringOutput `pulumi:"rwAccessType"`
 	// SourceCidrIp.
 	SourceCidrIp pulumi.StringPtrOutput `pulumi:"sourceCidrIp"`
-	// UserAccess.
+	// UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
 	UserAccessType pulumi.StringOutput `pulumi:"userAccessType"`
 }
 
@@ -141,42 +141,42 @@ func GetAccessRule(ctx *pulumi.Context,
 type accessRuleState struct {
 	// AccessGroupName.
 	AccessGroupName *string `pulumi:"accessGroupName"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AccessRuleId *string `pulumi:"accessRuleId"`
-	// filesystem type. include standard, extreme.
+	// filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
 	FileSystemType *string `pulumi:"fileSystemType"`
 	// Ipv6SourceCidrIp.
 	Ipv6SourceCidrIp *string `pulumi:"ipv6SourceCidrIp"`
-	// Priority.
+	// Priority. Default Value: `1`.
 	Priority *int `pulumi:"priority"`
-	// (Available since v1.256.0) The region ID.
+	// (String, Available since v1.256.0) The region ID.
 	RegionId *string `pulumi:"regionId"`
-	// RWAccess.
+	// RWAccess. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType *string `pulumi:"rwAccessType"`
 	// SourceCidrIp.
 	SourceCidrIp *string `pulumi:"sourceCidrIp"`
-	// UserAccess.
+	// UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
 	UserAccessType *string `pulumi:"userAccessType"`
 }
 
 type AccessRuleState struct {
 	// AccessGroupName.
 	AccessGroupName pulumi.StringPtrInput
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AccessRuleId pulumi.StringPtrInput
-	// filesystem type. include standard, extreme.
+	// filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
 	FileSystemType pulumi.StringPtrInput
 	// Ipv6SourceCidrIp.
 	Ipv6SourceCidrIp pulumi.StringPtrInput
-	// Priority.
+	// Priority. Default Value: `1`.
 	Priority pulumi.IntPtrInput
-	// (Available since v1.256.0) The region ID.
+	// (String, Available since v1.256.0) The region ID.
 	RegionId pulumi.StringPtrInput
-	// RWAccess.
+	// RWAccess. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType pulumi.StringPtrInput
 	// SourceCidrIp.
 	SourceCidrIp pulumi.StringPtrInput
-	// UserAccess.
+	// UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
 	UserAccessType pulumi.StringPtrInput
 }
 
@@ -193,17 +193,17 @@ func AccessRuleExists(ctx *pulumi.Context,
 type accessRuleArgs struct {
 	// AccessGroupName.
 	AccessGroupName string `pulumi:"accessGroupName"`
-	// filesystem type. include standard, extreme.
+	// filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
 	FileSystemType *string `pulumi:"fileSystemType"`
 	// Ipv6SourceCidrIp.
 	Ipv6SourceCidrIp *string `pulumi:"ipv6SourceCidrIp"`
-	// Priority.
+	// Priority. Default Value: `1`.
 	Priority *int `pulumi:"priority"`
-	// RWAccess.
+	// RWAccess. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType *string `pulumi:"rwAccessType"`
 	// SourceCidrIp.
 	SourceCidrIp *string `pulumi:"sourceCidrIp"`
-	// UserAccess.
+	// UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
 	UserAccessType *string `pulumi:"userAccessType"`
 }
 
@@ -211,17 +211,17 @@ type accessRuleArgs struct {
 type AccessRuleArgs struct {
 	// AccessGroupName.
 	AccessGroupName pulumi.StringInput
-	// filesystem type. include standard, extreme.
+	// filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
 	FileSystemType pulumi.StringPtrInput
 	// Ipv6SourceCidrIp.
 	Ipv6SourceCidrIp pulumi.StringPtrInput
-	// Priority.
+	// Priority. Default Value: `1`.
 	Priority pulumi.IntPtrInput
-	// RWAccess.
+	// RWAccess. Valid values: `RDWR`, `RDONLY`.
 	RwAccessType pulumi.StringPtrInput
 	// SourceCidrIp.
 	SourceCidrIp pulumi.StringPtrInput
-	// UserAccess.
+	// UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
 	UserAccessType pulumi.StringPtrInput
 }
 
@@ -317,12 +317,12 @@ func (o AccessRuleOutput) AccessGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.AccessGroupName }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o AccessRuleOutput) AccessRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.AccessRuleId }).(pulumi.StringOutput)
 }
 
-// filesystem type. include standard, extreme.
+// filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
 func (o AccessRuleOutput) FileSystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.FileSystemType }).(pulumi.StringOutput)
 }
@@ -332,17 +332,17 @@ func (o AccessRuleOutput) Ipv6SourceCidrIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringPtrOutput { return v.Ipv6SourceCidrIp }).(pulumi.StringPtrOutput)
 }
 
-// Priority.
+// Priority. Default Value: `1`.
 func (o AccessRuleOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.IntPtrOutput { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// (Available since v1.256.0) The region ID.
+// (String, Available since v1.256.0) The region ID.
 func (o AccessRuleOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// RWAccess.
+// RWAccess. Valid values: `RDWR`, `RDONLY`.
 func (o AccessRuleOutput) RwAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.RwAccessType }).(pulumi.StringOutput)
 }
@@ -352,7 +352,7 @@ func (o AccessRuleOutput) SourceCidrIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringPtrOutput { return v.SourceCidrIp }).(pulumi.StringPtrOutput)
 }
 
-// UserAccess.
+// UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
 func (o AccessRuleOutput) UserAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessRule) pulumi.StringOutput { return v.UserAccessType }).(pulumi.StringOutput)
 }

@@ -70,12 +70,12 @@ class _BackupState:
         """
         Input properties used for looking up and filtering Backup resources.
 
-        :param pulumi.Input[_builtins.int] backup_id: Backup ID.
+        :param pulumi.Input[_builtins.int] backup_id: (Int) Backup ID.
         :param pulumi.Input[_builtins.int] backup_retention_period: The expiration period for this manual backup ranges from 7 to 730 days. When you pass in -1, it indicates that this manual backup will not expire (during the instance's lifecycle). If you do not pass any value (default case), it means the expiration policy will be consistent with the current automatic backup strategy.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] instance_id: InstanceId
-        :param pulumi.Input[_builtins.str] status: Backup status.
+        :param pulumi.Input[_builtins.str] status: (String) Backup status.
         """
         if backup_id is not None:
             pulumi.set(__self__, "backup_id", backup_id)
@@ -90,7 +90,7 @@ class _BackupState:
     @pulumi.getter(name="backupId")
     def backup_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Backup ID.
+        (Int) Backup ID.
         """
         return pulumi.get(self, "backup_id")
 
@@ -128,7 +128,7 @@ class _BackupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup status.
+        (String) Backup status.
         """
         return pulumi.get(self, "status")
 
@@ -354,12 +354,12 @@ class Backup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] backup_id: Backup ID.
+        :param pulumi.Input[_builtins.int] backup_id: (Int) Backup ID.
         :param pulumi.Input[_builtins.int] backup_retention_period: The expiration period for this manual backup ranges from 7 to 730 days. When you pass in -1, it indicates that this manual backup will not expire (during the instance's lifecycle). If you do not pass any value (default case), it means the expiration policy will be consistent with the current automatic backup strategy.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] instance_id: InstanceId
-        :param pulumi.Input[_builtins.str] status: Backup status.
+        :param pulumi.Input[_builtins.str] status: (String) Backup status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -389,7 +389,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupId")
     def backup_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Backup ID.
+        (Int) Backup ID.
         """
         return pulumi.get(self, "backup_id")
 
@@ -415,7 +415,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup status.
+        (String) Backup status.
         """
         return pulumi.get(self, "status")
 

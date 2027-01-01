@@ -106,7 +106,7 @@ export class Callback extends pulumi.CustomResource {
      */
     declare public readonly callbackUrl: pulumi.Output<string>;
     /**
-     * The creation time of the Callback.
+     * (String) The creation time of the Callback.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -180,7 +180,7 @@ export interface CallbackState {
      */
     callbackUrl?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the Callback.
+     * (String) The creation time of the Callback.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

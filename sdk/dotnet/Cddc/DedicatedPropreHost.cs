@@ -299,7 +299,7 @@ namespace Pulumi.AliCloud.Cddc
         public Output<string?> EcsHostName { get; private set; } = null!;
 
         /// <summary>
-        /// ECS instance ID.
+        /// (String) ECS instance ID.
         /// </summary>
         [Output("ecsInstanceId")]
         public Output<string> EcsInstanceId { get; private set; } = null!;
@@ -327,29 +327,26 @@ namespace Pulumi.AliCloud.Cddc
 
         /// <summary>
         /// Database type, value:
-        /// - **alisql**
-        /// - **tair**
-        /// - **mssql**
-        ///   Must be consistent with the parent resource cluster engine attributes.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the custom image.
+        /// 
         /// &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
         /// </summary>
         [Output("imageId")]
         public Output<string?> ImageId { get; private set; } = null!;
 
         /// <summary>
-        /// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+        /// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Output("internetChargeType")]
         public Output<string?> InternetChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        /// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         /// </summary>
         [Output("internetMaxBandwidthOut")]
         public Output<int?> InternetMaxBandwidthOut { get; private set; } = null!;
@@ -365,6 +362,7 @@ namespace Pulumi.AliCloud.Cddc
         /// - Length is 8~30 characters.
         /// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
         /// - Special symbol '()\' ~! @#$%^&amp; *-_+ =|{}[]:;',.? /'
+        /// 
         /// &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         /// </summary>
         [Output("osPassword")]
@@ -374,25 +372,26 @@ namespace Pulumi.AliCloud.Cddc
         /// Whether to use the default password of the image.
         /// - **false**: (default)Do not use
         /// - **true**: Use
+        /// 
         /// &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
         /// </summary>
         [Output("passwordInherit")]
         public Output<string?> PasswordInherit { get; private set; } = null!;
 
         /// <summary>
-        /// The Payment type. Currently, only **Subscription** is supported.
+        /// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// Duration of purchase.
+        /// Duration of purchase. Default value: `1`.
         /// </summary>
         [Output("period")]
         public Output<string?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription type. Currently, only **Monthly** (subscription) is supported.
+        /// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         /// </summary>
         [Output("periodType")]
         public Output<string?> PeriodType { get; private set; } = null!;
@@ -552,29 +551,26 @@ namespace Pulumi.AliCloud.Cddc
 
         /// <summary>
         /// Database type, value:
-        /// - **alisql**
-        /// - **tair**
-        /// - **mssql**
-        ///   Must be consistent with the parent resource cluster engine attributes.
         /// </summary>
         [Input("engine", required: true)]
         public Input<string> Engine { get; set; } = null!;
 
         /// <summary>
         /// The ID of the custom image.
+        /// 
         /// &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
         /// </summary>
         [Input("imageId")]
         public Input<string>? ImageId { get; set; }
 
         /// <summary>
-        /// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+        /// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
 
         /// <summary>
-        /// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        /// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         /// </summary>
         [Input("internetMaxBandwidthOut")]
         public Input<int>? InternetMaxBandwidthOut { get; set; }
@@ -590,6 +586,7 @@ namespace Pulumi.AliCloud.Cddc
         /// - Length is 8~30 characters.
         /// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
         /// - Special symbol '()\' ~! @#$%^&amp; *-_+ =|{}[]:;',.? /'
+        /// 
         /// &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         /// </summary>
         [Input("osPassword")]
@@ -599,25 +596,26 @@ namespace Pulumi.AliCloud.Cddc
         /// Whether to use the default password of the image.
         /// - **false**: (default)Do not use
         /// - **true**: Use
+        /// 
         /// &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
         /// </summary>
         [Input("passwordInherit")]
         public Input<string>? PasswordInherit { get; set; }
 
         /// <summary>
-        /// The Payment type. Currently, only **Subscription** is supported.
+        /// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// Duration of purchase.
+        /// Duration of purchase. Default value: `1`.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// The subscription type. Currently, only **Monthly** (subscription) is supported.
+        /// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         /// </summary>
         [Input("periodType")]
         public Input<string>? PeriodType { get; set; }
@@ -723,7 +721,7 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? EcsHostName { get; set; }
 
         /// <summary>
-        /// ECS instance ID.
+        /// (String) ECS instance ID.
         /// </summary>
         [Input("ecsInstanceId")]
         public Input<string>? EcsInstanceId { get; set; }
@@ -751,29 +749,26 @@ namespace Pulumi.AliCloud.Cddc
 
         /// <summary>
         /// Database type, value:
-        /// - **alisql**
-        /// - **tair**
-        /// - **mssql**
-        ///   Must be consistent with the parent resource cluster engine attributes.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
         /// The ID of the custom image.
+        /// 
         /// &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
         /// </summary>
         [Input("imageId")]
         public Input<string>? ImageId { get; set; }
 
         /// <summary>
-        /// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+        /// Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
 
         /// <summary>
-        /// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+        /// The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
         /// </summary>
         [Input("internetMaxBandwidthOut")]
         public Input<int>? InternetMaxBandwidthOut { get; set; }
@@ -789,6 +784,7 @@ namespace Pulumi.AliCloud.Cddc
         /// - Length is 8~30 characters.
         /// - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
         /// - Special symbol '()\' ~! @#$%^&amp; *-_+ =|{}[]:;',.? /'
+        /// 
         /// &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
         /// </summary>
         [Input("osPassword")]
@@ -798,25 +794,26 @@ namespace Pulumi.AliCloud.Cddc
         /// Whether to use the default password of the image.
         /// - **false**: (default)Do not use
         /// - **true**: Use
+        /// 
         /// &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
         /// </summary>
         [Input("passwordInherit")]
         public Input<string>? PasswordInherit { get; set; }
 
         /// <summary>
-        /// The Payment type. Currently, only **Subscription** is supported.
+        /// The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Duration of purchase.
+        /// Duration of purchase. Default value: `1`.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// The subscription type. Currently, only **Monthly** (subscription) is supported.
+        /// The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
         /// </summary>
         [Input("periodType")]
         public Input<string>? PeriodType { get; set; }

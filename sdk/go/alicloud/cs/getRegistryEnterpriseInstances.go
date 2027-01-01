@@ -55,7 +55,7 @@ func GetRegistryEnterpriseInstances(ctx *pulumi.Context, args *GetRegistryEnterp
 
 // A collection of arguments for invoking getRegistryEnterpriseInstances.
 type GetRegistryEnterpriseInstancesArgs struct {
-	// Default to `true`. Set it to true can output instance authorization token.
+	// Default to `false`. Set it to true can output instance authorization token.
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// A list of ids to filter results by instance id.
 	Ids []string `pulumi:"ids"`
@@ -72,15 +72,15 @@ type GetRegistryEnterpriseInstancesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+	// (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
 	Ids []string `pulumi:"ids"`
-	// A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+	// A list of matched Container Registry Enterprise Editioninstances.
 	Instances []GetRegistryEnterpriseInstancesInstance `pulumi:"instances"`
 	NameRegex *string                                  `pulumi:"nameRegex"`
-	// A list of instance names.
+	// (List) A list of instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// (Available since v1.288.0) A mapping of tags assigned to the instance.
+	// (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -91,7 +91,7 @@ func GetRegistryEnterpriseInstancesOutput(ctx *pulumi.Context, args GetRegistryE
 
 // A collection of arguments for invoking getRegistryEnterpriseInstances.
 type GetRegistryEnterpriseInstancesOutputArgs struct {
-	// Default to `true`. Set it to true can output instance authorization token.
+	// Default to `false`. Set it to true can output instance authorization token.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
 	// A list of ids to filter results by instance id.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
@@ -131,12 +131,12 @@ func (o GetRegistryEnterpriseInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
+// (List) A list of matched Container Registry Enterprise Edition instances. Its element is an instance uuid.
 func (o GetRegistryEnterpriseInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of matched Container Registry Enterprise Editioninstances. Each element contains the following attributes:
+// A list of matched Container Registry Enterprise Editioninstances.
 func (o GetRegistryEnterpriseInstancesResultOutput) Instances() GetRegistryEnterpriseInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) []GetRegistryEnterpriseInstancesInstance {
 		return v.Instances
@@ -147,7 +147,7 @@ func (o GetRegistryEnterpriseInstancesResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of instance names.
+// (List) A list of instance names.
 func (o GetRegistryEnterpriseInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -156,7 +156,7 @@ func (o GetRegistryEnterpriseInstancesResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.288.0) A mapping of tags assigned to the instance.
+// (Map, Available since v1.288.0) A mapping of tags assigned to the instance.
 func (o GetRegistryEnterpriseInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

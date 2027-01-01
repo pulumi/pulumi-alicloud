@@ -96,7 +96,7 @@ export class DynamicTagGroup extends pulumi.CustomResource {
      */
     declare public readonly matchExpresses: pulumi.Output<outputs.cms.DynamicTagGroupMatchExpress[]>;
     /**
-     * The status of the Dynamic Tag Group.
+     * (String) The status of the Dynamic Tag Group.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export interface DynamicTagGroupState {
      */
     matchExpresses?: pulumi.Input<pulumi.Input<inputs.cms.DynamicTagGroupMatchExpress>[] | undefined>;
     /**
-     * The status of the Dynamic Tag Group.
+     * (String) The status of the Dynamic Tag Group.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetInstancesInstanceUpgradeServiceDetailInfoResult
     {
         /// <summary>
-        /// The Current2OpenSourceVersion of the instance.
+        /// (String) The Current2OpenSourceVersion of the instance.
         /// </summary>
         public readonly string Current2OpenSourceVersion;
 

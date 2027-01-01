@@ -128,11 +128,11 @@ export class SslVpnServer extends pulumi.CustomResource {
      */
     declare public readonly compress: pulumi.Output<boolean | undefined>;
     /**
-     * The number of current connections.
+     * (Int) The number of current connections.
      */
     declare public /*out*/ readonly connections: pulumi.Output<number>;
     /**
-     * The internet IP of the SSL-VPN server.
+     * (String) The internet IP of the SSL-VPN server.
      */
     declare public /*out*/ readonly internetIp: pulumi.Output<string>;
     /**
@@ -140,7 +140,7 @@ export class SslVpnServer extends pulumi.CustomResource {
      */
     declare public readonly localSubnet: pulumi.Output<string>;
     /**
-     * The maximum number of connections.
+     * (Int) The maximum number of connections.
      */
     declare public /*out*/ readonly maxConnections: pulumi.Output<number>;
     /**
@@ -152,7 +152,7 @@ export class SslVpnServer extends pulumi.CustomResource {
      */
     declare public readonly port: pulumi.Output<number | undefined>;
     /**
-     * The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      */
     declare public readonly protocol: pulumi.Output<string | undefined>;
     /**
@@ -232,11 +232,11 @@ export interface SslVpnServerState {
      */
     compress?: pulumi.Input<boolean | undefined>;
     /**
-     * The number of current connections.
+     * (Int) The number of current connections.
      */
     connections?: pulumi.Input<number | undefined>;
     /**
-     * The internet IP of the SSL-VPN server.
+     * (String) The internet IP of the SSL-VPN server.
      */
     internetIp?: pulumi.Input<string | undefined>;
     /**
@@ -244,7 +244,7 @@ export interface SslVpnServerState {
      */
     localSubnet?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of connections.
+     * (Int) The maximum number of connections.
      */
     maxConnections?: pulumi.Input<number | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface SslVpnServerState {
      */
     port?: pulumi.Input<number | undefined>;
     /**
-     * The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -297,7 +297,7 @@ export interface SslVpnServerArgs {
      */
     port?: pulumi.Input<number | undefined>;
     /**
-     * The protocol used by the SSL-VPN server. Valid value: UDP(default) |TCP
+     * The protocol used by the SSL-VPN server. Valid value: `UDP`(default) |TCP
      */
     protocol?: pulumi.Input<string | undefined>;
     /**

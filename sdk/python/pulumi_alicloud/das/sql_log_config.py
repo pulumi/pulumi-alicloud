@@ -119,15 +119,15 @@ class _SqlLogConfigState:
         """
         Input properties used for looking up and filtering SqlLogConfig resources.
 
-        :param pulumi.Input[_builtins.int] cold_retention: The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
+        :param pulumi.Input[_builtins.int] cold_retention: (Int) The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
         :param pulumi.Input[_builtins.bool] enable: Specifies whether SQL Explorer is enabled.
         :param pulumi.Input[_builtins.int] hot_retention: The retention period of hot SQL audit logs. Unit: days.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the database instance.
-        :param pulumi.Input[_builtins.str] log_filter: The configuration of log filters.
+        :param pulumi.Input[_builtins.str] log_filter: (String) The configuration of log filters.
         :param pulumi.Input[_builtins.bool] request_enable: The requested state of SQL Explorer.
         :param pulumi.Input[_builtins.int] retention: The retention period of SQL audit logs. Unit: days.
-        :param pulumi.Input[_builtins.int] sql_log_visible_time: The visible start time of SQL audit logs.
-        :param pulumi.Input[_builtins.str] version: The current version of SQL audit logs.
+        :param pulumi.Input[_builtins.int] sql_log_visible_time: (Int) The visible start time of SQL audit logs.
+        :param pulumi.Input[_builtins.str] version: (String) The current version of SQL audit logs.
         """
         if cold_retention is not None:
             pulumi.set(__self__, "cold_retention", cold_retention)
@@ -152,7 +152,7 @@ class _SqlLogConfigState:
     @pulumi.getter(name="coldRetention")
     def cold_retention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
+        (Int) The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
         """
         return pulumi.get(self, "cold_retention")
 
@@ -200,7 +200,7 @@ class _SqlLogConfigState:
     @pulumi.getter(name="logFilter")
     def log_filter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configuration of log filters.
+        (String) The configuration of log filters.
         """
         return pulumi.get(self, "log_filter")
 
@@ -236,7 +236,7 @@ class _SqlLogConfigState:
     @pulumi.getter(name="sqlLogVisibleTime")
     def sql_log_visible_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The visible start time of SQL audit logs.
+        (Int) The visible start time of SQL audit logs.
         """
         return pulumi.get(self, "sql_log_visible_time")
 
@@ -248,7 +248,7 @@ class _SqlLogConfigState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The current version of SQL audit logs.
+        (String) The current version of SQL audit logs.
         """
         return pulumi.get(self, "version")
 
@@ -439,15 +439,15 @@ class SqlLogConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] cold_retention: The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
+        :param pulumi.Input[_builtins.int] cold_retention: (Int) The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
         :param pulumi.Input[_builtins.bool] enable: Specifies whether SQL Explorer is enabled.
         :param pulumi.Input[_builtins.int] hot_retention: The retention period of hot SQL audit logs. Unit: days.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the database instance.
-        :param pulumi.Input[_builtins.str] log_filter: The configuration of log filters.
+        :param pulumi.Input[_builtins.str] log_filter: (String) The configuration of log filters.
         :param pulumi.Input[_builtins.bool] request_enable: The requested state of SQL Explorer.
         :param pulumi.Input[_builtins.int] retention: The retention period of SQL audit logs. Unit: days.
-        :param pulumi.Input[_builtins.int] sql_log_visible_time: The visible start time of SQL audit logs.
-        :param pulumi.Input[_builtins.str] version: The current version of SQL audit logs.
+        :param pulumi.Input[_builtins.int] sql_log_visible_time: (Int) The visible start time of SQL audit logs.
+        :param pulumi.Input[_builtins.str] version: (String) The current version of SQL audit logs.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -492,7 +492,7 @@ class SqlLogConfig(pulumi.CustomResource):
     @pulumi.getter(name="coldRetention")
     def cold_retention(self) -> pulumi.Output[_builtins.int]:
         """
-        The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
+        (Int) The retention period of cold SQL audit logs. Calculated as `retention - hot_retention`.
         """
         return pulumi.get(self, "cold_retention")
 
@@ -524,7 +524,7 @@ class SqlLogConfig(pulumi.CustomResource):
     @pulumi.getter(name="logFilter")
     def log_filter(self) -> pulumi.Output[_builtins.str]:
         """
-        The configuration of log filters.
+        (String) The configuration of log filters.
         """
         return pulumi.get(self, "log_filter")
 
@@ -548,7 +548,7 @@ class SqlLogConfig(pulumi.CustomResource):
     @pulumi.getter(name="sqlLogVisibleTime")
     def sql_log_visible_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The visible start time of SQL audit logs.
+        (Int) The visible start time of SQL audit logs.
         """
         return pulumi.get(self, "sql_log_visible_time")
 
@@ -556,7 +556,7 @@ class SqlLogConfig(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        The current version of SQL audit logs.
+        (String) The current version of SQL audit logs.
         """
         return pulumi.get(self, "version")
 

@@ -29,10 +29,9 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ecs"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/nlb"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/privatelink"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/slb"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
@@ -46,17 +45,7 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			example, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-//				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			exampleVpcEndpointService, err := privatelink.NewVpcEndpointService(ctx, "example", &privatelink.VpcEndpointServiceArgs{
-//				ServiceDescription:   pulumi.String(name),
-//				ConnectBandwidth:     pulumi.Int(103),
-//				AutoAcceptConnection: pulumi.Bool(false),
-//			})
+//			example, err := nlb.GetZones(ctx, &nlb.GetZonesArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -67,7 +56,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleSwitch, err := vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
+//			_, err = vpc.NewSwitch(ctx, "example", &vpc.SwitchArgs{
 //				VswitchName: pulumi.String(name),
 //				CidrBlock:   pulumi.String("10.1.0.0/16"),
 //				VpcId:       exampleNetwork.ID(),
@@ -77,25 +66,69 @@ import (
 //				return err
 //			}
 //			exampleSecurityGroup, err := ecs.NewSecurityGroup(ctx, "example", &ecs.SecurityGroupArgs{
-//				Name:  pulumi.String(name),
-//				VpcId: exampleNetwork.ID(),
+//				SecurityGroupName: pulumi.String(name),
+//				VpcId:             exampleNetwork.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			exampleApplicationLoadBalancer, err := slb.NewApplicationLoadBalancer(ctx, "example", &slb.ApplicationLoadBalancerArgs{
+//			exampleVpcEndpointService, err := privatelink.NewVpcEndpointService(ctx, "example", &privatelink.VpcEndpointServiceArgs{
+//				ServiceDescription:   pulumi.String(name),
+//				ConnectBandwidth:     pulumi.Int(3072),
+//				AutoAcceptConnection: pulumi.Bool(false),
+//				ServiceResourceType:  pulumi.String("nlb"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			service, err := vpc.NewNetwork(ctx, "service", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("172.16.0.0/12"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			serviceA, err := vpc.NewSwitch(ctx, "service_a", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("172.16.1.0/24"),
+//				VpcId:       service.ID(),
+//				ZoneId:      pulumi.String(example.Zones[0].Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			serviceB, err := vpc.NewSwitch(ctx, "service_b", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("172.16.2.0/24"),
+//				VpcId:       service.ID(),
+//				ZoneId:      pulumi.String(example.Zones[1].Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleLoadBalancer, err := nlb.NewLoadBalancer(ctx, "example", &nlb.LoadBalancerArgs{
 //				LoadBalancerName: pulumi.String(name),
-//				VswitchId:        exampleSwitch.ID(),
-//				LoadBalancerSpec: pulumi.String("slb.s2.small"),
-//				AddressType:      pulumi.String("intranet"),
+//				VpcId:            service.ID(),
+//				AddressType:      pulumi.String("Intranet"),
+//				ZoneMappings: nlb.LoadBalancerZoneMappingArray{
+//					&nlb.LoadBalancerZoneMappingArgs{
+//						VswitchId: serviceA.ID(),
+//						ZoneId:    pulumi.String(example.Zones[0].Id),
+//					},
+//					&nlb.LoadBalancerZoneMappingArgs{
+//						VswitchId: serviceB.ID(),
+//						ZoneId:    pulumi.String(example.Zones[1].Id),
+//					},
+//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleVpcEndpointServiceResource, err := privatelink.NewVpcEndpointServiceResource(ctx, "example", &privatelink.VpcEndpointServiceResourceArgs{
 //				ServiceId:    exampleVpcEndpointService.ID(),
-//				ResourceId:   exampleApplicationLoadBalancer.ID(),
-//				ResourceType: pulumi.String("slb"),
+//				ResourceId:   exampleLoadBalancer.ID(),
+//				ResourceType: pulumi.String("nlb"),
+//				ZoneId:       pulumi.String(example.Zones[0].Id),
 //			})
 //			if err != nil {
 //				return err
@@ -112,9 +145,10 @@ import (
 //				return err
 //			}
 //			_, err = privatelink.NewVpcEndpointServiceConnection(ctx, "example", &privatelink.VpcEndpointServiceConnectionArgs{
-//				EndpointId: exampleVpcEndpoint.ID(),
-//				ServiceId:  exampleVpcEndpoint.ServiceId,
-//				Bandwidth:  pulumi.Int(1024),
+//				EndpointId:         exampleVpcEndpoint.ID(),
+//				ServiceId:          exampleVpcEndpoint.ServiceId,
+//				Bandwidth:          pulumi.Int(1024),
+//				TrafficControlMode: pulumi.String("BandwidthLimit"),
 //			})
 //			if err != nil {
 //				return err
@@ -137,18 +171,27 @@ import (
 type VpcEndpointServiceConnection struct {
 	pulumi.CustomResourceState
 
-	// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-	//
-	// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+	// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+	// - NLB: `100` to `50000`.
+	// - ALB: `100` to `25000`.
+	// - CLB: `100` to `10240`; default `3072`.
+	// - GWLB: `100` to `25000`.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The endpoint ID.
 	EndpointId pulumi.StringOutput `pulumi:"endpointId"`
+	// (Int) The owner ID of the endpoint.
+	EndpointOwnerId pulumi.IntOutput `pulumi:"endpointOwnerId"`
 	// The endpoint service ID.
 	ServiceId pulumi.StringOutput `pulumi:"serviceId"`
-	// The state of the endpoint connection.
+	// (String) The state of the endpoint connection.
 	Status pulumi.StringOutput `pulumi:"status"`
+	// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+	// - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+	// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+	// - When the service resource is GWLB, only `Scalability` is supported.
+	TrafficControlMode pulumi.StringOutput `pulumi:"trafficControlMode"`
 }
 
 // NewVpcEndpointServiceConnection registers a new resource with the given unique name, arguments, and options.
@@ -187,33 +230,51 @@ func GetVpcEndpointServiceConnection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcEndpointServiceConnection resources.
 type vpcEndpointServiceConnectionState struct {
-	// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-	//
-	// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+	// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+	// - NLB: `100` to `50000`.
+	// - ALB: `100` to `25000`.
+	// - CLB: `100` to `10240`; default `3072`.
+	// - GWLB: `100` to `25000`.
 	Bandwidth *int `pulumi:"bandwidth"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
 	// The endpoint ID.
 	EndpointId *string `pulumi:"endpointId"`
+	// (Int) The owner ID of the endpoint.
+	EndpointOwnerId *int `pulumi:"endpointOwnerId"`
 	// The endpoint service ID.
 	ServiceId *string `pulumi:"serviceId"`
-	// The state of the endpoint connection.
+	// (String) The state of the endpoint connection.
 	Status *string `pulumi:"status"`
+	// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+	// - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+	// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+	// - When the service resource is GWLB, only `Scalability` is supported.
+	TrafficControlMode *string `pulumi:"trafficControlMode"`
 }
 
 type VpcEndpointServiceConnectionState struct {
-	// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-	//
-	// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+	// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+	// - NLB: `100` to `50000`.
+	// - ALB: `100` to `25000`.
+	// - CLB: `100` to `10240`; default `3072`.
+	// - GWLB: `100` to `25000`.
 	Bandwidth pulumi.IntPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrInput
 	// The endpoint ID.
 	EndpointId pulumi.StringPtrInput
+	// (Int) The owner ID of the endpoint.
+	EndpointOwnerId pulumi.IntPtrInput
 	// The endpoint service ID.
 	ServiceId pulumi.StringPtrInput
-	// The state of the endpoint connection.
+	// (String) The state of the endpoint connection.
 	Status pulumi.StringPtrInput
+	// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+	// - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+	// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+	// - When the service resource is GWLB, only `Scalability` is supported.
+	TrafficControlMode pulumi.StringPtrInput
 }
 
 func (VpcEndpointServiceConnectionState) ElementType() reflect.Type {
@@ -227,9 +288,11 @@ func VpcEndpointServiceConnectionExists(ctx *pulumi.Context,
 }
 
 type vpcEndpointServiceConnectionArgs struct {
-	// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-	//
-	// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+	// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+	// - NLB: `100` to `50000`.
+	// - ALB: `100` to `25000`.
+	// - CLB: `100` to `10240`; default `3072`.
+	// - GWLB: `100` to `25000`.
 	Bandwidth *int `pulumi:"bandwidth"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
@@ -237,13 +300,20 @@ type vpcEndpointServiceConnectionArgs struct {
 	EndpointId string `pulumi:"endpointId"`
 	// The endpoint service ID.
 	ServiceId string `pulumi:"serviceId"`
+	// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+	// - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+	// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+	// - When the service resource is GWLB, only `Scalability` is supported.
+	TrafficControlMode *string `pulumi:"trafficControlMode"`
 }
 
 // The set of arguments for constructing a VpcEndpointServiceConnection resource.
 type VpcEndpointServiceConnectionArgs struct {
-	// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-	//
-	// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+	// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+	// - NLB: `100` to `50000`.
+	// - ALB: `100` to `25000`.
+	// - CLB: `100` to `10240`; default `3072`.
+	// - GWLB: `100` to `25000`.
 	Bandwidth pulumi.IntPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrInput
@@ -251,6 +321,11 @@ type VpcEndpointServiceConnectionArgs struct {
 	EndpointId pulumi.StringInput
 	// The endpoint service ID.
 	ServiceId pulumi.StringInput
+	// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+	// - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+	// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+	// - When the service resource is GWLB, only `Scalability` is supported.
+	TrafficControlMode pulumi.StringPtrInput
 }
 
 func (VpcEndpointServiceConnectionArgs) ElementType() reflect.Type {
@@ -340,9 +415,11 @@ func (o VpcEndpointServiceConnectionOutput) ToVpcEndpointServiceConnectionOutput
 	return o
 }
 
-// The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-//
-// Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+// The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+// - NLB: `100` to `50000`.
+// - ALB: `100` to `25000`.
+// - CLB: `100` to `10240`; default `3072`.
+// - GWLB: `100` to `25000`.
 func (o VpcEndpointServiceConnectionOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceConnection) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
@@ -357,14 +434,27 @@ func (o VpcEndpointServiceConnectionOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceConnection) pulumi.StringOutput { return v.EndpointId }).(pulumi.StringOutput)
 }
 
+// (Int) The owner ID of the endpoint.
+func (o VpcEndpointServiceConnectionOutput) EndpointOwnerId() pulumi.IntOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceConnection) pulumi.IntOutput { return v.EndpointOwnerId }).(pulumi.IntOutput)
+}
+
 // The endpoint service ID.
 func (o VpcEndpointServiceConnectionOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceConnection) pulumi.StringOutput { return v.ServiceId }).(pulumi.StringOutput)
 }
 
-// The state of the endpoint connection.
+// (String) The state of the endpoint connection.
 func (o VpcEndpointServiceConnectionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceConnection) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
+}
+
+// The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+// - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+// - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+// - When the service resource is GWLB, only `Scalability` is supported.
+func (o VpcEndpointServiceConnectionOutput) TrafficControlMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceConnection) pulumi.StringOutput { return v.TrafficControlMode }).(pulumi.StringOutput)
 }
 
 type VpcEndpointServiceConnectionArrayOutput struct{ *pulumi.OutputState }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the multicast domain. Valid Value: `Active`.
+        /// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the multicast domain. Valid Value: `Active`.
+        /// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRouterMulticastDomainsResult
     {
         /// <summary>
-        /// A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+        /// A list of Cen Transit Router Multicast Domains.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterMulticastDomainsDomainResult> Domains;
         /// <summary>
@@ -257,20 +257,20 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Transit Router Multicast Domain names.
+        /// (List) A list of Transit Router Multicast Domain names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the Transit Router Multicast Domain.
+        /// (String) The status of the Transit Router Multicast Domain.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the transit router.
+        /// (String) The ID of the transit router.
         /// </summary>
         public readonly string TransitRouterId;
         /// <summary>
-        /// The ID of the Transit Router Multicast Domain.
+        /// (String) The ID of the Transit Router Multicast Domain.
         /// </summary>
         public readonly string? TransitRouterMulticastDomainId;
 

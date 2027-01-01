@@ -3,34 +3,57 @@
 
 package com.pulumi.alicloud.nas.outputs;
 
+import com.pulumi.alicloud.nas.outputs.GetFileSystemsSystemAutoUpgradeConfig;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
 public final class GetFileSystemsSystem {
     /**
-     * @return (Optional, Available in v1.140.0+) The capacity of the file system.
+     * @return (List, Available since v2.1.0) The automatic capacity expansion configuration.
+     * 
+     */
+    private List<GetFileSystemsSystemAutoUpgradeConfig> autoUpgradeConfigs;
+    /**
+     * @return (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `fileSystemType` is `cpfs`.
+     * 
+     */
+    private Integer bandwidth;
+    /**
+     * @return (Computed, Int, Available in v1.140.0+) The capacity of the file system.
      * 
      */
     private Integer capacity;
     /**
-     * @return Time of creation.
+     * @return (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     */
+    private String chargeType;
+    /**
+     * @return (String) Time of creation.
      * 
      */
     private String createTime;
     /**
-     * @return Description of the FileSystem.
+     * @return (String) Description of the FileSystem.
      * 
      */
     private String description;
     /**
-     * @return (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+     * @return (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
      * 
      */
     private Integer encryptType;
+    /**
+     * @return (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+     * 
+     */
+    private String expiredTime;
     /**
      * @return The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
      * Valid values:
@@ -42,17 +65,17 @@ public final class GetFileSystemsSystem {
      */
     private String fileSystemType;
     /**
-     * @return ID of the FileSystem.
+     * @return (String) ID of the FileSystem.
      * 
      */
     private String id;
     /**
-     * @return (Optional, Available in v1.140.0+) The id of the KMS key.
+     * @return (Computed, String, Available in v1.140.0+) The id of the KMS key.
      * 
      */
     private String kmsKeyId;
     /**
-     * @return MeteredSize of the FileSystem.
+     * @return (Int) MeteredSize of the FileSystem.
      * 
      */
     private Integer meteredSize;
@@ -65,10 +88,30 @@ public final class GetFileSystemsSystem {
      */
     private String protocolType;
     /**
-     * @return ID of the region where the FileSystem is located.
+     * @return (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `fileSystemType` is `cpfs`.
+     * 
+     */
+    private String quorumVswId;
+    /**
+     * @return (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+     * 
+     */
+    private String redundancyType;
+    /**
+     * @return (String) ID of the region where the FileSystem is located.
      * 
      */
     private String regionId;
+    /**
+     * @return (Computed, String, Available since v2.7.0) The ID of the resource group.
+     * 
+     */
+    private String resourceGroupId;
+    /**
+     * @return (Computed, String, Available since v2.7.0) The status of the file system.
+     * 
+     */
+    private String status;
     /**
      * @return The storage type of the file system.
      * * Valid values:
@@ -78,39 +121,82 @@ public final class GetFileSystemsSystem {
      */
     private String storageType;
     /**
-     * @return (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+     * @return (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+     * 
+     */
+    private Map<String,String> tags;
+    /**
+     * @return (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `fileSystemType` is `cpfs`.
+     * 
+     */
+    private String version;
+    /**
+     * @return (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+     * 
+     */
+    private String vpcId;
+    /**
+     * @return (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
      * 
      */
     private String zoneId;
 
     private GetFileSystemsSystem() {}
     /**
-     * @return (Optional, Available in v1.140.0+) The capacity of the file system.
+     * @return (List, Available since v2.1.0) The automatic capacity expansion configuration.
+     * 
+     */
+    public List<GetFileSystemsSystemAutoUpgradeConfig> autoUpgradeConfigs() {
+        return this.autoUpgradeConfigs;
+    }
+    /**
+     * @return (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `fileSystemType` is `cpfs`.
+     * 
+     */
+    public Integer bandwidth() {
+        return this.bandwidth;
+    }
+    /**
+     * @return (Computed, Int, Available in v1.140.0+) The capacity of the file system.
      * 
      */
     public Integer capacity() {
         return this.capacity;
     }
     /**
-     * @return Time of creation.
+     * @return (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     */
+    public String chargeType() {
+        return this.chargeType;
+    }
+    /**
+     * @return (String) Time of creation.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Description of the FileSystem.
+     * @return (String) Description of the FileSystem.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+     * @return (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
      * 
      */
     public Integer encryptType() {
         return this.encryptType;
+    }
+    /**
+     * @return (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+     * 
+     */
+    public String expiredTime() {
+        return this.expiredTime;
     }
     /**
      * @return The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
@@ -125,21 +211,21 @@ public final class GetFileSystemsSystem {
         return this.fileSystemType;
     }
     /**
-     * @return ID of the FileSystem.
+     * @return (String) ID of the FileSystem.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Optional, Available in v1.140.0+) The id of the KMS key.
+     * @return (Computed, String, Available in v1.140.0+) The id of the KMS key.
      * 
      */
     public String kmsKeyId() {
         return this.kmsKeyId;
     }
     /**
-     * @return MeteredSize of the FileSystem.
+     * @return (Int) MeteredSize of the FileSystem.
      * 
      */
     public Integer meteredSize() {
@@ -156,11 +242,39 @@ public final class GetFileSystemsSystem {
         return this.protocolType;
     }
     /**
-     * @return ID of the region where the FileSystem is located.
+     * @return (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `fileSystemType` is `cpfs`.
+     * 
+     */
+    public String quorumVswId() {
+        return this.quorumVswId;
+    }
+    /**
+     * @return (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+     * 
+     */
+    public String redundancyType() {
+        return this.redundancyType;
+    }
+    /**
+     * @return (String) ID of the region where the FileSystem is located.
      * 
      */
     public String regionId() {
         return this.regionId;
+    }
+    /**
+     * @return (Computed, String, Available since v2.7.0) The ID of the resource group.
+     * 
+     */
+    public String resourceGroupId() {
+        return this.resourceGroupId;
+    }
+    /**
+     * @return (Computed, String, Available since v2.7.0) The status of the file system.
+     * 
+     */
+    public String status() {
+        return this.status;
     }
     /**
      * @return The storage type of the file system.
@@ -173,7 +287,28 @@ public final class GetFileSystemsSystem {
         return this.storageType;
     }
     /**
-     * @return (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+     * @return (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+     * 
+     */
+    public Map<String,String> tags() {
+        return this.tags;
+    }
+    /**
+     * @return (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `fileSystemType` is `cpfs`.
+     * 
+     */
+    public String version() {
+        return this.version;
+    }
+    /**
+     * @return (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+     * 
+     */
+    public String vpcId() {
+        return this.vpcId;
+    }
+    /**
+     * @return (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
      * 
      */
     public String zoneId() {
@@ -189,41 +324,90 @@ public final class GetFileSystemsSystem {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetFileSystemsSystemAutoUpgradeConfig> autoUpgradeConfigs;
+        private Integer bandwidth;
         private Integer capacity;
+        private String chargeType;
         private String createTime;
         private String description;
         private Integer encryptType;
+        private String expiredTime;
         private String fileSystemType;
         private String id;
         private String kmsKeyId;
         private Integer meteredSize;
         private String protocolType;
+        private String quorumVswId;
+        private String redundancyType;
         private String regionId;
+        private String resourceGroupId;
+        private String status;
         private String storageType;
+        private Map<String,String> tags;
+        private String version;
+        private String vpcId;
         private String zoneId;
         public Builder() {}
         public Builder(GetFileSystemsSystem defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.autoUpgradeConfigs = defaults.autoUpgradeConfigs;
+    	      this.bandwidth = defaults.bandwidth;
     	      this.capacity = defaults.capacity;
+    	      this.chargeType = defaults.chargeType;
     	      this.createTime = defaults.createTime;
     	      this.description = defaults.description;
     	      this.encryptType = defaults.encryptType;
+    	      this.expiredTime = defaults.expiredTime;
     	      this.fileSystemType = defaults.fileSystemType;
     	      this.id = defaults.id;
     	      this.kmsKeyId = defaults.kmsKeyId;
     	      this.meteredSize = defaults.meteredSize;
     	      this.protocolType = defaults.protocolType;
+    	      this.quorumVswId = defaults.quorumVswId;
+    	      this.redundancyType = defaults.redundancyType;
     	      this.regionId = defaults.regionId;
+    	      this.resourceGroupId = defaults.resourceGroupId;
+    	      this.status = defaults.status;
     	      this.storageType = defaults.storageType;
+    	      this.tags = defaults.tags;
+    	      this.version = defaults.version;
+    	      this.vpcId = defaults.vpcId;
     	      this.zoneId = defaults.zoneId;
         }
 
+        @CustomType.Setter
+        public Builder autoUpgradeConfigs(List<GetFileSystemsSystemAutoUpgradeConfig> autoUpgradeConfigs) {
+            if (autoUpgradeConfigs == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "autoUpgradeConfigs");
+            }
+            this.autoUpgradeConfigs = autoUpgradeConfigs;
+            return this;
+        }
+        public Builder autoUpgradeConfigs(GetFileSystemsSystemAutoUpgradeConfig... autoUpgradeConfigs) {
+            return autoUpgradeConfigs(List.of(autoUpgradeConfigs));
+        }
+        @CustomType.Setter
+        public Builder bandwidth(Integer bandwidth) {
+            if (bandwidth == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "bandwidth");
+            }
+            this.bandwidth = bandwidth;
+            return this;
+        }
         @CustomType.Setter
         public Builder capacity(Integer capacity) {
             if (capacity == null) {
               throw new MissingRequiredPropertyException("GetFileSystemsSystem", "capacity");
             }
             this.capacity = capacity;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder chargeType(String chargeType) {
+            if (chargeType == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "chargeType");
+            }
+            this.chargeType = chargeType;
             return this;
         }
         @CustomType.Setter
@@ -248,6 +432,14 @@ public final class GetFileSystemsSystem {
               throw new MissingRequiredPropertyException("GetFileSystemsSystem", "encryptType");
             }
             this.encryptType = encryptType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder expiredTime(String expiredTime) {
+            if (expiredTime == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "expiredTime");
+            }
+            this.expiredTime = expiredTime;
             return this;
         }
         @CustomType.Setter
@@ -291,6 +483,22 @@ public final class GetFileSystemsSystem {
             return this;
         }
         @CustomType.Setter
+        public Builder quorumVswId(String quorumVswId) {
+            if (quorumVswId == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "quorumVswId");
+            }
+            this.quorumVswId = quorumVswId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder redundancyType(String redundancyType) {
+            if (redundancyType == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "redundancyType");
+            }
+            this.redundancyType = redundancyType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder regionId(String regionId) {
             if (regionId == null) {
               throw new MissingRequiredPropertyException("GetFileSystemsSystem", "regionId");
@@ -299,11 +507,51 @@ public final class GetFileSystemsSystem {
             return this;
         }
         @CustomType.Setter
+        public Builder resourceGroupId(String resourceGroupId) {
+            if (resourceGroupId == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "resourceGroupId");
+            }
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder status(String status) {
+            if (status == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "status");
+            }
+            this.status = status;
+            return this;
+        }
+        @CustomType.Setter
         public Builder storageType(String storageType) {
             if (storageType == null) {
               throw new MissingRequiredPropertyException("GetFileSystemsSystem", "storageType");
             }
             this.storageType = storageType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder tags(Map<String,String> tags) {
+            if (tags == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "tags");
+            }
+            this.tags = tags;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder version(String version) {
+            if (version == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "version");
+            }
+            this.version = version;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder vpcId(String vpcId) {
+            if (vpcId == null) {
+              throw new MissingRequiredPropertyException("GetFileSystemsSystem", "vpcId");
+            }
+            this.vpcId = vpcId;
             return this;
         }
         @CustomType.Setter
@@ -316,17 +564,28 @@ public final class GetFileSystemsSystem {
         }
         public GetFileSystemsSystem build() {
             final var _resultValue = new GetFileSystemsSystem();
+            _resultValue.autoUpgradeConfigs = autoUpgradeConfigs;
+            _resultValue.bandwidth = bandwidth;
             _resultValue.capacity = capacity;
+            _resultValue.chargeType = chargeType;
             _resultValue.createTime = createTime;
             _resultValue.description = description;
             _resultValue.encryptType = encryptType;
+            _resultValue.expiredTime = expiredTime;
             _resultValue.fileSystemType = fileSystemType;
             _resultValue.id = id;
             _resultValue.kmsKeyId = kmsKeyId;
             _resultValue.meteredSize = meteredSize;
             _resultValue.protocolType = protocolType;
+            _resultValue.quorumVswId = quorumVswId;
+            _resultValue.redundancyType = redundancyType;
             _resultValue.regionId = regionId;
+            _resultValue.resourceGroupId = resourceGroupId;
+            _resultValue.status = status;
             _resultValue.storageType = storageType;
+            _resultValue.tags = tags;
+            _resultValue.version = version;
+            _resultValue.vpcId = vpcId;
             _resultValue.zoneId = zoneId;
             return _resultValue;
         }

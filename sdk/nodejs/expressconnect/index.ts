@@ -45,6 +45,11 @@ export const getRouterInterfaces: typeof import("./getRouterInterfaces").getRout
 export const getRouterInterfacesOutput: typeof import("./getRouterInterfaces").getRouterInterfacesOutput = null as any;
 utilities.lazyLoad(exports, ["getRouterInterfaces","getRouterInterfacesOutput"], () => require("./getRouterInterfaces"));
 
+export { GetRouterRouteMapAssociationsArgs, GetRouterRouteMapAssociationsResult, GetRouterRouteMapAssociationsOutputArgs } from "./getRouterRouteMapAssociations";
+export const getRouterRouteMapAssociations: typeof import("./getRouterRouteMapAssociations").getRouterRouteMapAssociations = null as any;
+export const getRouterRouteMapAssociationsOutput: typeof import("./getRouterRouteMapAssociations").getRouterRouteMapAssociationsOutput = null as any;
+utilities.lazyLoad(exports, ["getRouterRouteMapAssociations","getRouterRouteMapAssociationsOutput"], () => require("./getRouterRouteMapAssociations"));
+
 export { GetRouterTrAssociationsArgs, GetRouterTrAssociationsResult, GetRouterTrAssociationsOutputArgs } from "./getRouterTrAssociations";
 export const getRouterTrAssociations: typeof import("./getRouterTrAssociations").getRouterTrAssociations = null as any;
 export const getRouterTrAssociationsOutput: typeof import("./getRouterTrAssociations").getRouterTrAssociationsOutput = null as any;
@@ -99,6 +104,11 @@ export { RouterInterfaceArgs, RouterInterfaceState } from "./routerInterface";
 export type RouterInterface = import("./routerInterface").RouterInterface;
 export const RouterInterface: typeof import("./routerInterface").RouterInterface = null as any;
 utilities.lazyLoad(exports, ["RouterInterface"], () => require("./routerInterface"));
+
+export { RouterRouteMapAssociationArgs, RouterRouteMapAssociationState } from "./routerRouteMapAssociation";
+export type RouterRouteMapAssociation = import("./routerRouteMapAssociation").RouterRouteMapAssociation;
+export const RouterRouteMapAssociation: typeof import("./routerRouteMapAssociation").RouterRouteMapAssociation = null as any;
+utilities.lazyLoad(exports, ["RouterRouteMapAssociation"], () => require("./routerRouteMapAssociation"));
 
 export { RouterTrAssociationArgs, RouterTrAssociationState } from "./routerTrAssociation";
 export type RouterTrAssociation = import("./routerTrAssociation").RouterTrAssociation;
@@ -167,6 +177,8 @@ const _module = {
                 return new RouterGrantAssociation(name, <any>undefined, { urn })
             case "alicloud:expressconnect/routerInterface:RouterInterface":
                 return new RouterInterface(name, <any>undefined, { urn })
+            case "alicloud:expressconnect/routerRouteMapAssociation:RouterRouteMapAssociation":
+                return new RouterRouteMapAssociation(name, <any>undefined, { urn })
             case "alicloud:expressconnect/routerTrAssociation:RouterTrAssociation":
                 return new RouterTrAssociation(name, <any>undefined, { urn })
             case "alicloud:expressconnect/routerVbrChildInstance:RouterVbrChildInstance":
@@ -198,6 +210,7 @@ pulumi.runtime.registerResourceModule("alicloud", "expressconnect/physicalConnec
 pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerExpressConnectRouter", _module)
 pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerGrantAssociation", _module)
 pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerInterface", _module)
+pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerRouteMapAssociation", _module)
 pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerTrAssociation", _module)
 pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerVbrChildInstance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "expressconnect/routerVpcAssociation", _module)

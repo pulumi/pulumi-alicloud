@@ -120,7 +120,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly containerImageScanNew: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -131,18 +131,16 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly honeypot: pulumi.Output<string | undefined>;
     /**
      * Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      */
     declare public readonly honeypotSwitch: pulumi.Output<string>;
     /**
      * Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      */
     declare public readonly modifyType: pulumi.Output<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -177,6 +175,7 @@ export class Instance extends pulumi.CustomResource {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     *
      * > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      *
      * @deprecated Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -198,16 +197,16 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly renewPeriod: pulumi.Output<number>;
     /**
      * Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      *
      * > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      */
     declare public readonly renewalPeriodUnit: pulumi.Output<string>;
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * Default ManualRenewal.
      */
@@ -226,8 +225,6 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly sasCspm: pulumi.Output<string | undefined>;
     /**
      * Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     declare public readonly sasCspmSwitch: pulumi.Output<string>;
     /**
@@ -243,7 +240,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly sasSdk: pulumi.Output<string | undefined>;
     /**
-     * Malicious file detection SDK.
+     * Malicious file detection SDK. Valid values: `0`, `1`.
      */
     declare public readonly sasSdkSwitch: pulumi.Output<string>;
     /**
@@ -254,8 +251,6 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly sasSlsStorage: pulumi.Output<string | undefined>;
     /**
      * Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     declare public readonly sasWebguardBoolean: pulumi.Output<string>;
     /**
@@ -265,13 +260,13 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly sasWebguardOrderNum: pulumi.Output<string | undefined>;
     /**
-     * The resource attribute field representing the resource status.
+     * (String) The resource attribute field representing the resource status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      */
     declare public readonly subscriptionType: pulumi.Output<string | undefined>;
     /**
@@ -294,14 +289,10 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly threatAnalysisSlsStorage: pulumi.Output<string | undefined>;
     /**
      * Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     declare public readonly threatAnalysisSwitch: pulumi.Output<string>;
     /**
      * Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      */
     declare public readonly threatAnalysisSwitch1: pulumi.Output<string>;
     /**
@@ -310,11 +301,6 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly vCore: pulumi.Output<string | undefined>;
     /**
      * Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      */
     declare public readonly versionCode: pulumi.Output<string | undefined>;
     /**
@@ -325,10 +311,6 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly vulCount: pulumi.Output<string | undefined>;
     /**
      * Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     *
-     * > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      */
     declare public readonly vulSwitch: pulumi.Output<string>;
 
@@ -455,7 +437,7 @@ export interface InstanceState {
      */
     containerImageScanNew?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -466,18 +448,16 @@ export interface InstanceState {
     honeypot?: pulumi.Input<string | undefined>;
     /**
      * Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      */
     honeypotSwitch?: pulumi.Input<string | undefined>;
     /**
      * Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -512,6 +492,7 @@ export interface InstanceState {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     *
      * > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      *
      * @deprecated Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -533,16 +514,16 @@ export interface InstanceState {
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
      * Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      *
      * > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      */
     renewalPeriodUnit?: pulumi.Input<string | undefined>;
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * Default ManualRenewal.
      */
@@ -561,8 +542,6 @@ export interface InstanceState {
     sasCspm?: pulumi.Input<string | undefined>;
     /**
      * Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     sasCspmSwitch?: pulumi.Input<string | undefined>;
     /**
@@ -578,7 +557,7 @@ export interface InstanceState {
      */
     sasSdk?: pulumi.Input<string | undefined>;
     /**
-     * Malicious file detection SDK.
+     * Malicious file detection SDK. Valid values: `0`, `1`.
      */
     sasSdkSwitch?: pulumi.Input<string | undefined>;
     /**
@@ -589,8 +568,6 @@ export interface InstanceState {
     sasSlsStorage?: pulumi.Input<string | undefined>;
     /**
      * Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     sasWebguardBoolean?: pulumi.Input<string | undefined>;
     /**
@@ -600,13 +577,13 @@ export interface InstanceState {
      */
     sasWebguardOrderNum?: pulumi.Input<string | undefined>;
     /**
-     * The resource attribute field representing the resource status.
+     * (String) The resource attribute field representing the resource status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
      * The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      */
     subscriptionType?: pulumi.Input<string | undefined>;
     /**
@@ -629,14 +606,10 @@ export interface InstanceState {
     threatAnalysisSlsStorage?: pulumi.Input<string | undefined>;
     /**
      * Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     threatAnalysisSwitch?: pulumi.Input<string | undefined>;
     /**
      * Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      */
     threatAnalysisSwitch1?: pulumi.Input<string | undefined>;
     /**
@@ -645,11 +618,6 @@ export interface InstanceState {
     vCore?: pulumi.Input<string | undefined>;
     /**
      * Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      */
     versionCode?: pulumi.Input<string | undefined>;
     /**
@@ -660,10 +628,6 @@ export interface InstanceState {
     vulCount?: pulumi.Input<string | undefined>;
     /**
      * Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     *
-     * > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      */
     vulSwitch?: pulumi.Input<string | undefined>;
 }
@@ -698,18 +662,16 @@ export interface InstanceArgs {
     honeypot?: pulumi.Input<string | undefined>;
     /**
      * Cloud honeypot. Value:
-     * - 1: Yes.
-     * - 2: No.
      */
     honeypotSwitch?: pulumi.Input<string | undefined>;
     /**
      * Change configuration type, value
-     * - Upgrade: Upgrade.
-     * - Downgrade: Downgrade.
+     * - `Upgrade`: Upgrade.
+     * - `Downgrade`: Downgrade.
      */
     modifyType?: pulumi.Input<string | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -744,6 +706,7 @@ export interface InstanceArgs {
      * - `CTDR_STORAGE`: Log Management Module.
      * - `ANTI_RANSOMWARE`: Anti-Ransomware Management.
      * - Value: `0` means off, `1` means on
+     *
      * > **NOTE:** Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
      *
      * @deprecated Field `postPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `postPayModuleSwitchObj` instead.
@@ -765,16 +728,16 @@ export interface InstanceArgs {
     renewPeriod?: pulumi.Input<number | undefined>;
     /**
      * Automatic renewal period unit, value:
-     * - M: month.
-     * - Y: years.
+     * - `M`: month.
+     * - `Y`: years.
      *
      * > **NOTE:**  Must be set when RenewalStatus = AutoRenewal.
      */
     renewalPeriodUnit?: pulumi.Input<string | undefined>;
     /**
      * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      *
      * Default ManualRenewal.
      */
@@ -793,8 +756,6 @@ export interface InstanceArgs {
     sasCspm?: pulumi.Input<string | undefined>;
     /**
      * Cloud platform configuration check switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     sasCspmSwitch?: pulumi.Input<string | undefined>;
     /**
@@ -810,7 +771,7 @@ export interface InstanceArgs {
      */
     sasSdk?: pulumi.Input<string | undefined>;
     /**
-     * Malicious file detection SDK.
+     * Malicious file detection SDK. Valid values: `0`, `1`.
      */
     sasSdkSwitch?: pulumi.Input<string | undefined>;
     /**
@@ -821,8 +782,6 @@ export interface InstanceArgs {
     sasSlsStorage?: pulumi.Input<string | undefined>;
     /**
      * Web tamper-proof switch. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     sasWebguardBoolean?: pulumi.Input<string | undefined>;
     /**
@@ -833,8 +792,8 @@ export interface InstanceArgs {
     sasWebguardOrderNum?: pulumi.Input<string | undefined>;
     /**
      * The subscription type. Value:
-     * - Subscription: Prepaid.
-     * - PayAsYouGo: Post-paid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Post-paid.
      */
     subscriptionType?: pulumi.Input<string | undefined>;
     /**
@@ -857,14 +816,10 @@ export interface InstanceArgs {
     threatAnalysisSlsStorage?: pulumi.Input<string | undefined>;
     /**
      * Threat analysis. Value:
-     * - 0: No.
-     * - 1: Yes.
      */
     threatAnalysisSwitch?: pulumi.Input<string | undefined>;
     /**
      * Threat analysis and response switch (new), values:
-     * - 0: No
-     * - 1: Yes
      */
     threatAnalysisSwitch1?: pulumi.Input<string | undefined>;
     /**
@@ -873,11 +828,6 @@ export interface InstanceArgs {
     vCore?: pulumi.Input<string | undefined>;
     /**
      * Select the security center version. Value:
-     * - level7: Antivirus Edition.
-     * - level3: Premium version.
-     * - level2: Enterprise Edition.
-     * - level8: Ultimate.
-     * - level10: Purchase value-added services only.
      */
     versionCode?: pulumi.Input<string | undefined>;
     /**
@@ -888,10 +838,6 @@ export interface InstanceArgs {
     vulCount?: pulumi.Input<string | undefined>;
     /**
      * Vulnerability fix switch. Value:
-     * - 0: No.
-     * - 1: Yes.
-     *
-     * > **NOTE:**  When the value of versionCode is level7 or level10, the purchase is allowed. Other versions do not need to be purchased separately.
      */
     vulSwitch?: pulumi.Input<string | undefined>;
 }

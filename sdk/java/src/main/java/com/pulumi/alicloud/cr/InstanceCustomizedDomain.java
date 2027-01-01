@@ -122,14 +122,14 @@ public class InstanceCustomizedDomain extends com.pulumi.resources.CustomResourc
         return Codegen.optional(this.certRegionId);
     }
     /**
-     * The creation time.
+     * (Int) The creation time.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The creation time.
+     * @return (Int) The creation time.
      * 
      */
     public Output<Integer> createTime() {
@@ -164,14 +164,14 @@ public class InstanceCustomizedDomain extends com.pulumi.resources.CustomResourc
         return this.instanceId;
     }
     /**
-     * The modification time.
+     * (Int) The modification time.
      * 
      */
     @Export(name="modifiedTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> modifiedTime;
 
     /**
-     * @return The modification time.
+     * @return (Int) The modification time.
      * 
      */
     public Output<Integer> modifiedTime() {
@@ -192,14 +192,14 @@ public class InstanceCustomizedDomain extends com.pulumi.resources.CustomResourc
         return this.moduleName;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {

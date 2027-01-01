@@ -53,14 +53,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Import(name="cacheSizePostpaid")
     private @Nullable Output<Integer> cacheSizePostpaid;
 
     /**
-     * @return The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> cacheSizePostpaid() {
@@ -68,14 +68,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of cache size for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      * 
      */
     @Import(name="cacheSizePrepaid")
     private @Nullable Output<Integer> cacheSizePrepaid;
 
     /**
-     * @return The sum of cache size for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> cacheSizePrepaid() {
@@ -83,14 +83,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Import(name="clusterCountPostpaid")
     private @Nullable Output<Integer> clusterCountPostpaid;
 
     /**
-     * @return The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> clusterCountPostpaid() {
@@ -98,14 +98,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      * 
      */
     @Import(name="clusterCountPrepaid")
     private @Nullable Output<Integer> clusterCountPrepaid;
 
     /**
-     * @return The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> clusterCountPrepaid() {
@@ -113,14 +113,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Import(name="cpuPostpaid")
     private @Nullable Output<Integer> cpuPostpaid;
 
     /**
-     * @return The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> cpuPostpaid() {
@@ -128,14 +128,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      * 
      */
     @Import(name="cpuPrepaid")
     private @Nullable Output<Integer> cpuPrepaid;
 
     /**
-     * @return The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> cpuPrepaid() {
@@ -143,14 +143,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     @Import(name="dbInstanceClass")
     private @Nullable Output<String> dbInstanceClass;
 
     /**
-     * @return The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * @return The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      * 
      */
     public Optional<Output<String>> dbInstanceClass() {
@@ -203,14 +203,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The engine of DBInstance. Always `selectdb`.
+     * (String) The engine of DBInstance. Always `selectdb`.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return The engine of DBInstance. Always `selectdb`.
+     * @return (String) The engine of DBInstance. Always `selectdb`.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -218,14 +218,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      * 
      */
     @Import(name="engineMinorVersion")
     private @Nullable Output<String> engineMinorVersion;
 
     /**
-     * @return The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * @return The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      * 
      */
     public Optional<Output<String>> engineMinorVersion() {
@@ -233,14 +233,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when DBInstance is created.
+     * (String) The time when DBInstance is created.
      * 
      */
     @Import(name="gmtCreated")
     private @Nullable Output<String> gmtCreated;
 
     /**
-     * @return The time when DBInstance is created.
+     * @return (String) The time when DBInstance is created.
      * 
      */
     public Optional<Output<String>> gmtCreated() {
@@ -248,14 +248,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      * 
      */
     @Import(name="gmtExpired")
     private @Nullable Output<String> gmtExpired;
 
     /**
-     * @return The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * @return (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      * 
      */
     public Optional<Output<String>> gmtExpired() {
@@ -263,14 +263,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when DBInstance is modified.
+     * (String) The time when DBInstance is modified.
      * 
      */
     @Import(name="gmtModified")
     private @Nullable Output<String> gmtModified;
 
     /**
-     * @return The time when DBInstance is modified.
+     * @return (String) The time when DBInstance is modified.
      * 
      */
     public Optional<Output<String>> gmtModified() {
@@ -293,14 +293,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      * 
      */
     @Import(name="lockMode")
     private @Nullable Output<String> lockMode;
 
     /**
-     * @return The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * @return (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      * 
      */
     public Optional<Output<String>> lockMode() {
@@ -308,14 +308,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reason why the instance is locked.
+     * (String) The reason why the instance is locked.
      * 
      */
     @Import(name="lockReason")
     private @Nullable Output<String> lockReason;
 
     /**
-     * @return The reason why the instance is locked.
+     * @return (String) The reason why the instance is locked.
      * 
      */
     public Optional<Output<String>> lockReason() {
@@ -323,14 +323,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     @Import(name="memoryPostpaid")
     private @Nullable Output<Integer> memoryPostpaid;
 
     /**
-     * @return The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> memoryPostpaid() {
@@ -338,14 +338,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      * 
      */
     @Import(name="memoryPrepaid")
     private @Nullable Output<Integer> memoryPrepaid;
 
     /**
-     * @return The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * @return (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      * 
      */
     public Optional<Output<Integer>> memoryPrepaid() {
@@ -368,14 +368,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * @return It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      * 
      */
     public Optional<Output<String>> period() {
@@ -383,14 +383,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     @Import(name="periodTime")
     private @Nullable Output<Integer> periodTime;
 
     /**
-     * @return The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     public Optional<Output<Integer>> periodTime() {
@@ -398,14 +398,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -428,14 +428,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * @return (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -443,14 +443,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sub domain of DBInstance.
+     * (String) The sub domain of DBInstance.
      * 
      */
     @Import(name="subDomain")
     private @Nullable Output<String> subDomain;
 
     /**
-     * @return The sub domain of DBInstance.
+     * @return (String) The sub domain of DBInstance.
      * 
      */
     public Optional<Output<String>> subDomain() {
@@ -477,7 +477,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      * 
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      * 
@@ -487,7 +487,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> upgradedEngineMinorVersion;
 
     /**
-     * @return Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * @return Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      * 
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      * 
@@ -642,7 +642,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheSizePostpaid The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+         * @param cacheSizePostpaid (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -653,7 +653,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheSizePostpaid The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+         * @param cacheSizePostpaid (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheSizePrepaid The sum of cache size for every `Subscription` clusters in DBInstance.
+         * @param cacheSizePrepaid (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -674,7 +674,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheSizePrepaid The sum of cache size for every `Subscription` clusters in DBInstance.
+         * @param cacheSizePrepaid (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -684,7 +684,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterCountPostpaid The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+         * @param clusterCountPostpaid (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -695,7 +695,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterCountPostpaid The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+         * @param clusterCountPostpaid (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -705,7 +705,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterCountPrepaid The sum of cluster counts for `Subscription` clusters in DBInstance.
+         * @param clusterCountPrepaid (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -716,7 +716,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterCountPrepaid The sum of cluster counts for `Subscription` clusters in DBInstance.
+         * @param clusterCountPrepaid (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -726,7 +726,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuPostpaid The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+         * @param cpuPostpaid (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -737,7 +737,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuPostpaid The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+         * @param cpuPostpaid (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -747,7 +747,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuPrepaid The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+         * @param cpuPrepaid (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -758,7 +758,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuPrepaid The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+         * @param cpuPrepaid (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -768,7 +768,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbInstanceClass The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbInstanceClass The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
          * 
          * @return builder
          * 
@@ -779,7 +779,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbInstanceClass The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+         * @param dbInstanceClass The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
          * 
          * @return builder
          * 
@@ -862,7 +862,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engine The engine of DBInstance. Always `selectdb`.
+         * @param engine (String) The engine of DBInstance. Always `selectdb`.
          * 
          * @return builder
          * 
@@ -873,7 +873,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engine The engine of DBInstance. Always `selectdb`.
+         * @param engine (String) The engine of DBInstance. Always `selectdb`.
          * 
          * @return builder
          * 
@@ -883,7 +883,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
          * 
          * @return builder
          * 
@@ -894,7 +894,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+         * @param engineMinorVersion The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
          * 
          * @return builder
          * 
@@ -904,7 +904,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtCreated The time when DBInstance is created.
+         * @param gmtCreated (String) The time when DBInstance is created.
          * 
          * @return builder
          * 
@@ -915,7 +915,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtCreated The time when DBInstance is created.
+         * @param gmtCreated (String) The time when DBInstance is created.
          * 
          * @return builder
          * 
@@ -925,7 +925,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtExpired The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+         * @param gmtExpired (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
          * 
          * @return builder
          * 
@@ -936,7 +936,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtExpired The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+         * @param gmtExpired (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
          * 
          * @return builder
          * 
@@ -946,7 +946,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified The time when DBInstance is modified.
+         * @param gmtModified (String) The time when DBInstance is modified.
          * 
          * @return builder
          * 
@@ -957,7 +957,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gmtModified The time when DBInstance is modified.
+         * @param gmtModified (String) The time when DBInstance is modified.
          * 
          * @return builder
          * 
@@ -998,7 +998,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lockMode The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+         * @param lockMode (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
          * 
          * @return builder
          * 
@@ -1009,7 +1009,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lockMode The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+         * @param lockMode (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
          * 
          * @return builder
          * 
@@ -1019,7 +1019,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lockReason The reason why the instance is locked.
+         * @param lockReason (String) The reason why the instance is locked.
          * 
          * @return builder
          * 
@@ -1030,7 +1030,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lockReason The reason why the instance is locked.
+         * @param lockReason (String) The reason why the instance is locked.
          * 
          * @return builder
          * 
@@ -1040,7 +1040,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memoryPostpaid The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+         * @param memoryPostpaid (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -1051,7 +1051,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memoryPostpaid The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+         * @param memoryPostpaid (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -1061,7 +1061,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memoryPrepaid The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+         * @param memoryPrepaid (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -1072,7 +1072,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memoryPrepaid The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+         * @param memoryPrepaid (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
          * 
          * @return builder
          * 
@@ -1103,7 +1103,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+         * @param period It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
          * 
          * @return builder
          * 
@@ -1114,7 +1114,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+         * @param period It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
          * 
          * @return builder
          * 
@@ -1124,7 +1124,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodTime The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+         * @param periodTime The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -1135,7 +1135,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodTime The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+         * @param periodTime The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -1145,7 +1145,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the instance.
+         * @param regionId (String) The region ID of the instance.
          * 
          * @return builder
          * 
@@ -1156,7 +1156,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the instance.
+         * @param regionId (String) The region ID of the instance.
          * 
          * @return builder
          * 
@@ -1197,7 +1197,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+         * @param status (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
          * 
          * @return builder
          * 
@@ -1208,7 +1208,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+         * @param status (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
          * 
          * @return builder
          * 
@@ -1218,7 +1218,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subDomain The sub domain of DBInstance.
+         * @param subDomain (String) The sub domain of DBInstance.
          * 
          * @return builder
          * 
@@ -1229,7 +1229,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subDomain The sub domain of DBInstance.
+         * @param subDomain (String) The sub domain of DBInstance.
          * 
          * @return builder
          * 
@@ -1264,7 +1264,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
          * 
          * @return builder
          * 
@@ -1278,7 +1278,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+         * @param upgradedEngineMinorVersion Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
          * 
          * @return builder
          * 

@@ -22,10 +22,26 @@ public final class GetSnapshotsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Snapshot names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The name of the snapshot.
+     * 
+     */
     private @Nullable String snapshotName;
+    /**
+     * @return A list of Nas Snapshots.
+     * 
+     */
     private List<GetSnapshotsSnapshot> snapshots;
+    /**
+     * @return (String) The status of the snapshot.
+     * 
+     */
     private @Nullable String status;
 
     private GetSnapshotsResult() {}
@@ -45,18 +61,34 @@ public final class GetSnapshotsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Snapshot names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The name of the snapshot.
+     * 
+     */
     public Optional<String> snapshotName() {
         return Optional.ofNullable(this.snapshotName);
     }
+    /**
+     * @return A list of Nas Snapshots.
+     * 
+     */
     public List<GetSnapshotsSnapshot> snapshots() {
         return this.snapshots;
     }
+    /**
+     * @return (String) The status of the snapshot.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

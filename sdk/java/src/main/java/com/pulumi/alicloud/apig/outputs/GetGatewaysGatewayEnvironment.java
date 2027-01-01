@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGatewayEnvironment {
     /**
-     * @return The alias of the environment.
+     * @return (String) The alias of the environment.
      * 
      */
     private String alias;
     /**
-     * @return The ID of the environment.
+     * @return (String) The ID of the environment.
      * 
      */
     private String environmentId;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private String name;
 
     private GetGatewaysGatewayEnvironment() {}
     /**
-     * @return The alias of the environment.
+     * @return (String) The alias of the environment.
      * 
      */
     public String alias() {
         return this.alias;
     }
     /**
-     * @return The ID of the environment.
+     * @return (String) The ID of the environment.
      * 
      */
     public String environmentId() {
         return this.environmentId;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public String name() {

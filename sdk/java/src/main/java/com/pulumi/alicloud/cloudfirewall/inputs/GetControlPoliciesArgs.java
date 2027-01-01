@@ -137,14 +137,14 @@ public final class GetControlPoliciesArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+     * The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
      * 
      */
     @Import(name="proto")
     private @Nullable Output<String> proto;
 
     /**
-     * @return The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+     * @return The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
      * 
      */
     public Optional<Output<String>> proto() {
@@ -368,7 +368,7 @@ public final class GetControlPoliciesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param proto The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+         * @param proto The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class GetControlPoliciesArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param proto The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+         * @param proto The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
          * 
          * @return builder
          * 

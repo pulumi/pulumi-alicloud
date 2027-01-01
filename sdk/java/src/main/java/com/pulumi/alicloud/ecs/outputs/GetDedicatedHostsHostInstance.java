@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostsHostInstance {
     /**
-     * @return The ID of the ECS instance.
+     * @return (String) The ID of the ECS instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The ID of the ECS instance owner.
+     * @return (Int) The ID of the ECS instance owner.
      * 
      */
     private Integer instanceOwnerId;
     /**
-     * @return The instance type of the ECS instance that was created on the dedicated host.
+     * @return (String) The instance type of the ECS instance that was created on the dedicated host.
      * 
      */
     private String instanceType;
     /**
-     * @return The ID of the socket to which the ECS instance belongs.
+     * @return (String) The ID of the socket to which the ECS instance belongs.
      * 
      */
     private String socketId;
 
     private GetDedicatedHostsHostInstance() {}
     /**
-     * @return The ID of the ECS instance.
+     * @return (String) The ID of the ECS instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The ID of the ECS instance owner.
+     * @return (Int) The ID of the ECS instance owner.
      * 
      */
     public Integer instanceOwnerId() {
         return this.instanceOwnerId;
     }
     /**
-     * @return The instance type of the ECS instance that was created on the dedicated host.
+     * @return (String) The instance type of the ECS instance that was created on the dedicated host.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The ID of the socket to which the ECS instance belongs.
+     * @return (String) The ID of the socket to which the ECS instance belongs.
      * 
      */
     public String socketId() {

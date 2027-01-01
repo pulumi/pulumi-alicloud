@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetEndpointsEndpointAddressItemResult
     {
         /// <summary>
-        /// Connection instance string.
+        /// (String) Connection instance string.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The ip address of connection string.
+        /// (String) The ip address of connection string.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// IP network type:`Public` or `Private`.
+        /// (String) IP network type:`Public` or `Private`.
         /// </summary>
         public readonly string NetType;
         /// <summary>
-        /// Intranet connection port.
+        /// (String) Intranet connection port.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// ID of the VPC the instance belongs to.
+        /// (String) ID of the VPC the instance belongs to.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// ID of the vSwitch the cluster belongs to.
+        /// (String) ID of the vSwitch the cluster belongs to.
         /// </summary>
         public readonly string VswitchId;
 

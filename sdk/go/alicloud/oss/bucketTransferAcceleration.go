@@ -86,7 +86,7 @@ type BucketTransferAcceleration struct {
 
 	// The name of the Bucket.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+	// Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
 }
 
@@ -125,14 +125,14 @@ func GetBucketTransferAcceleration(ctx *pulumi.Context,
 type bucketTransferAccelerationState struct {
 	// The name of the Bucket.
 	Bucket *string `pulumi:"bucket"`
-	// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+	// Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
 	Enabled *bool `pulumi:"enabled"`
 }
 
 type BucketTransferAccelerationState struct {
 	// The name of the Bucket.
 	Bucket pulumi.StringPtrInput
-	// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+	// Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
 	Enabled pulumi.BoolPtrInput
 }
 
@@ -149,7 +149,7 @@ func BucketTransferAccelerationExists(ctx *pulumi.Context,
 type bucketTransferAccelerationArgs struct {
 	// The name of the Bucket.
 	Bucket string `pulumi:"bucket"`
-	// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+	// Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
 	Enabled *bool `pulumi:"enabled"`
 }
 
@@ -157,7 +157,7 @@ type bucketTransferAccelerationArgs struct {
 type BucketTransferAccelerationArgs struct {
 	// The name of the Bucket.
 	Bucket pulumi.StringInput
-	// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+	// Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
 	Enabled pulumi.BoolPtrInput
 }
 
@@ -253,7 +253,7 @@ func (o BucketTransferAccelerationOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketTransferAcceleration) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+// Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
 func (o BucketTransferAccelerationOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BucketTransferAcceleration) pulumi.BoolPtrOutput { return v.Enabled }).(pulumi.BoolPtrOutput)
 }

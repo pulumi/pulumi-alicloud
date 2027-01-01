@@ -48,14 +48,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creator of the template.
+     * (String) The creator of the template.
      * 
      */
     @Import(name="createdBy")
     private @Nullable Output<String> createdBy;
 
     /**
-     * @return The creator of the template.
+     * @return (String) The creator of the template.
      * 
      */
     public Optional<Output<String>> createdBy() {
@@ -63,14 +63,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the template is created.
+     * (String) The time when the template is created.
      * 
      */
     @Import(name="createdDate")
     private @Nullable Output<String> createdDate;
 
     /**
-     * @return The time when the template is created.
+     * @return (String) The time when the template is created.
      * 
      */
     public Optional<Output<String>> createdDate() {
@@ -78,14 +78,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the template.
+     * (String) The description of the template.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the template.
+     * @return (String) The description of the template.
      * 
      */
     public Optional<Output<String>> description() {
@@ -93,14 +93,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Is it triggered successfully.
+     * (Bool) Is it triggered successfully.
      * 
      */
     @Import(name="hasTrigger")
     private @Nullable Output<Boolean> hasTrigger;
 
     /**
-     * @return Is it triggered successfully.
+     * @return (Bool) Is it triggered successfully.
      * 
      */
     public Optional<Output<Boolean>> hasTrigger() {
@@ -123,14 +123,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+     * (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
      * 
      */
     @Import(name="shareType")
     private @Nullable Output<String> shareType;
 
     /**
-     * @return The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+     * @return (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
      * 
      */
     public Optional<Output<String>> shareType() {
@@ -153,14 +153,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+     * (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
      * 
      */
     @Import(name="templateFormat")
     private @Nullable Output<String> templateFormat;
 
     /**
-     * @return The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+     * @return (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
      * 
      */
     public Optional<Output<String>> templateFormat() {
@@ -168,14 +168,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The id of OOS Template.
+     * (String) The id of OOS Template.
      * 
      */
     @Import(name="templateId")
     private @Nullable Output<String> templateId;
 
     /**
-     * @return The id of OOS Template.
+     * @return (String) The id of OOS Template.
      * 
      */
     public Optional<Output<String>> templateId() {
@@ -198,14 +198,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+     * (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
      * 
      */
     @Import(name="templateType")
     private @Nullable Output<String> templateType;
 
     /**
-     * @return The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+     * @return (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
      * 
      */
     public Optional<Output<String>> templateType() {
@@ -213,14 +213,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of OOS Template.
+     * (String) The version of OOS Template.
      * 
      */
     @Import(name="templateVersion")
     private @Nullable Output<String> templateVersion;
 
     /**
-     * @return The version of OOS Template.
+     * @return (String) The version of OOS Template.
      * 
      */
     public Optional<Output<String>> templateVersion() {
@@ -228,14 +228,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user who updated the template.
+     * (String) The user who updated the template.
      * 
      */
     @Import(name="updatedBy")
     private @Nullable Output<String> updatedBy;
 
     /**
-     * @return The user who updated the template.
+     * @return (String) The user who updated the template.
      * 
      */
     public Optional<Output<String>> updatedBy() {
@@ -243,14 +243,14 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the template was updated.
+     * (String) The time when the template was updated.
      * 
      */
     @Import(name="updatedDate")
     private @Nullable Output<String> updatedDate;
 
     /**
-     * @return The time when the template was updated.
+     * @return (String) The time when the template was updated.
      * 
      */
     public Optional<Output<String>> updatedDate() {
@@ -355,7 +355,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdBy The creator of the template.
+         * @param createdBy (String) The creator of the template.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdBy The creator of the template.
+         * @param createdBy (String) The creator of the template.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdDate The time when the template is created.
+         * @param createdDate (String) The time when the template is created.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdDate The time when the template is created.
+         * @param createdDate (String) The time when the template is created.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the template.
+         * @param description (String) The description of the template.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the template.
+         * @param description (String) The description of the template.
          * 
          * @return builder
          * 
@@ -418,7 +418,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hasTrigger Is it triggered successfully.
+         * @param hasTrigger (Bool) Is it triggered successfully.
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hasTrigger Is it triggered successfully.
+         * @param hasTrigger (Bool) Is it triggered successfully.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareType The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+         * @param shareType (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
          * 
          * @return builder
          * 
@@ -471,7 +471,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareType The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+         * @param shareType (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
          * 
          * @return builder
          * 
@@ -502,7 +502,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateFormat The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+         * @param templateFormat (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
          * 
          * @return builder
          * 
@@ -513,7 +513,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateFormat The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+         * @param templateFormat (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateId The id of OOS Template.
+         * @param templateId (String) The id of OOS Template.
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateId The id of OOS Template.
+         * @param templateId (String) The id of OOS Template.
          * 
          * @return builder
          * 
@@ -565,7 +565,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateType The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+         * @param templateType (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
          * 
          * @return builder
          * 
@@ -576,7 +576,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateType The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+         * @param templateType (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
          * 
          * @return builder
          * 
@@ -586,7 +586,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateVersion The version of OOS Template.
+         * @param templateVersion (String) The version of OOS Template.
          * 
          * @return builder
          * 
@@ -597,7 +597,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param templateVersion The version of OOS Template.
+         * @param templateVersion (String) The version of OOS Template.
          * 
          * @return builder
          * 
@@ -607,7 +607,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedBy The user who updated the template.
+         * @param updatedBy (String) The user who updated the template.
          * 
          * @return builder
          * 
@@ -618,7 +618,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedBy The user who updated the template.
+         * @param updatedBy (String) The user who updated the template.
          * 
          * @return builder
          * 
@@ -628,7 +628,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedDate The time when the template was updated.
+         * @param updatedDate (String) The time when the template was updated.
          * 
          * @return builder
          * 
@@ -639,7 +639,7 @@ public final class TemplateState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedDate The time when the template was updated.
+         * @param updatedDate (String) The time when the template was updated.
          * 
          * @return builder
          * 

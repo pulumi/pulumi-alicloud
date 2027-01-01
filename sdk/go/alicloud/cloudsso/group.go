@@ -109,7 +109,7 @@ type Group struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
-	// The GroupId of the group.
+	// (String) The GroupId of the group.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
 	// The Name of the group. The name must be `1` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
 	GroupName pulumi.StringOutput `pulumi:"groupName"`
@@ -155,7 +155,7 @@ type groupState struct {
 	Description *string `pulumi:"description"`
 	// The ID of the Directory.
 	DirectoryId *string `pulumi:"directoryId"`
-	// The GroupId of the group.
+	// (String) The GroupId of the group.
 	GroupId *string `pulumi:"groupId"`
 	// The Name of the group. The name must be `1` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
 	GroupName *string `pulumi:"groupName"`
@@ -166,7 +166,7 @@ type GroupState struct {
 	Description pulumi.StringPtrInput
 	// The ID of the Directory.
 	DirectoryId pulumi.StringPtrInput
-	// The GroupId of the group.
+	// (String) The GroupId of the group.
 	GroupId pulumi.StringPtrInput
 	// The Name of the group. The name must be `1` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
 	GroupName pulumi.StringPtrInput
@@ -298,7 +298,7 @@ func (o GroupOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The GroupId of the group.
+// (String) The GroupId of the group.
 func (o GroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }

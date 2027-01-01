@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+ * > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
  *
  * This resource will help you to manager Container Registry repositories, see [What is Repository](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createrepository).
  *
@@ -93,7 +93,7 @@ export class Repo extends pulumi.CustomResource {
      */
     declare public readonly detail: pulumi.Output<string | undefined>;
     /**
-     * (Optional) A list of repository domain.
+     * (Computed) A list of repository domain.
      */
     declare public /*out*/ readonly domainLists: pulumi.Output<outputs.cr.RepoDomainList[]>;
     /**
@@ -105,7 +105,9 @@ export class Repo extends pulumi.CustomResource {
      */
     declare public readonly namespace: pulumi.Output<string>;
     /**
-     * `PUBLIC` or `PRIVATE`, repo's visibility.
+     * The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      */
     declare public readonly repoType: pulumi.Output<string>;
     /**
@@ -164,7 +166,7 @@ export interface RepoState {
      */
     detail?: pulumi.Input<string | undefined>;
     /**
-     * (Optional) A list of repository domain.
+     * (Computed) A list of repository domain.
      */
     domainLists?: pulumi.Input<pulumi.Input<inputs.cr.RepoDomainList>[] | undefined>;
     /**
@@ -176,7 +178,9 @@ export interface RepoState {
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * `PUBLIC` or `PRIVATE`, repo's visibility.
+     * The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      */
     repoType?: pulumi.Input<string | undefined>;
     /**
@@ -202,7 +206,9 @@ export interface RepoArgs {
      */
     namespace: pulumi.Input<string>;
     /**
-     * `PUBLIC` or `PRIVATE`, repo's visibility.
+     * The visibility of the repository. Supported values:
+     * - `PUBLIC`: Public repository.
+     * - `PRIVATE`: Private repository.
      */
     repoType: pulumi.Input<string>;
     /**

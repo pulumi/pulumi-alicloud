@@ -26,8 +26,6 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.133.0.
  * 
- * &gt; **NOTE:** This version only supports forwarding rules in the request direction.
- * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -379,14 +377,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.ruleName;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

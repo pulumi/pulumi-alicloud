@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.Ga
     public partial class BasicAccelerateIp : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The address of the Basic Accelerate IP.
+        /// (String) The address of the Basic Accelerate IP.
         /// </summary>
         [Output("accelerateIpAddress")]
         public Output<string> AccelerateIpAddress { get; private set; } = null!;
@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> IpSetId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Basic Accelerate IP instance.
+        /// (String) The status of the Basic Accelerate IP instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.AliCloud.Ga
     public sealed class BasicAccelerateIpState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The address of the Basic Accelerate IP.
+        /// (String) The address of the Basic Accelerate IP.
         /// </summary>
         [Input("accelerateIpAddress")]
         public Input<string>? AccelerateIpAddress { get; set; }
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? IpSetId { get; set; }
 
         /// <summary>
-        /// The status of the Basic Accelerate IP instance.
+        /// (String) The status of the Basic Accelerate IP instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

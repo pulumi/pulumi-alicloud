@@ -12,32 +12,32 @@ import java.util.Objects;
 @CustomType
 public final class GetStoresStore {
     /**
-     * @return The storage capacity of the instance. Unit: GiB.
+     * @return (Int) The storage capacity of the instance. Unit: GiB.
      * 
      */
     private Integer capacity;
     /**
-     * @return The creation time of the instance (ISO 8601).
+     * @return (String) The creation time of the instance (ISO 8601).
      * 
      */
     private String createTime;
     /**
-     * @return The description of the instance.
+     * @return (String) The description of the instance.
      * 
      */
     private String description;
     /**
-     * @return The cluster ID (HPN zone) of the instance.
+     * @return (String) The cluster ID (HPN zone) of the instance.
      * 
      */
     private String hpnZone;
     /**
-     * @return The ID of the instance. The value is the same as `kvcsId`.
+     * @return (String) The ID of the instance. The value is the same as `kvcsId`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String kvcsId;
@@ -47,12 +47,12 @@ public final class GetStoresStore {
      */
     private String name;
     /**
-     * @return The payment type of the instance.
+     * @return (String) The payment type of the instance.
      * 
      */
     private String paymentType;
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     private String regionId;
@@ -69,42 +69,42 @@ public final class GetStoresStore {
 
     private GetStoresStore() {}
     /**
-     * @return The storage capacity of the instance. Unit: GiB.
+     * @return (Int) The storage capacity of the instance. Unit: GiB.
      * 
      */
     public Integer capacity() {
         return this.capacity;
     }
     /**
-     * @return The creation time of the instance (ISO 8601).
+     * @return (String) The creation time of the instance (ISO 8601).
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the instance.
+     * @return (String) The description of the instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The cluster ID (HPN zone) of the instance.
+     * @return (String) The cluster ID (HPN zone) of the instance.
      * 
      */
     public String hpnZone() {
         return this.hpnZone;
     }
     /**
-     * @return The ID of the instance. The value is the same as `kvcsId`.
+     * @return (String) The ID of the instance. The value is the same as `kvcsId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String kvcsId() {
@@ -118,14 +118,14 @@ public final class GetStoresStore {
         return this.name;
     }
     /**
-     * @return The payment type of the instance.
+     * @return (String) The payment type of the instance.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The region ID of the instance.
+     * @return (String) The region ID of the instance.
      * 
      */
     public String regionId() {

@@ -144,13 +144,13 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<string> ConsumerGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Delivery order.
+        /// Delivery order. Valid values: `Concurrently`, `Orderly`.
         /// </summary>
         [Output("deliveryOrderType")]
         public Output<string?> DeliveryOrderType { get; private set; } = null!;
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<int?> MaxReceiveTps { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.247.0) The ID of the region in which the instance resides.
+        /// (String, Available since v1.247.0) The ID of the region in which the instance resides.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -180,7 +180,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<string?> Remark { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string> ConsumerGroupId { get; set; } = null!;
 
         /// <summary>
-        /// Delivery order.
+        /// Delivery order. Valid values: `Concurrently`, `Orderly`.
         /// </summary>
         [Input("deliveryOrderType")]
         public Input<string>? DeliveryOrderType { get; set; }
@@ -288,13 +288,13 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string>? ConsumerGroupId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Delivery order.
+        /// Delivery order. Valid values: `Concurrently`, `Orderly`.
         /// </summary>
         [Input("deliveryOrderType")]
         public Input<string>? DeliveryOrderType { get; set; }
@@ -312,7 +312,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<int>? MaxReceiveTps { get; set; }
 
         /// <summary>
-        /// (Available since v1.247.0) The ID of the region in which the instance resides.
+        /// (String, Available since v1.247.0) The ID of the region in which the instance resides.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -324,7 +324,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string>? Remark { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

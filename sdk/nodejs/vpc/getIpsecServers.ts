@@ -77,21 +77,21 @@ export interface GetIpsecServersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The name of the IPsec server.
+     * (String) The name of the IPsec server.
      */
     readonly ipsecServerName?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Ipsec Server names.
+     * (List) A list of Ipsec Server names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Vpn Ipsec Servers. Each element contains the following attributes:
+     * A list of Vpn Ipsec Servers.
      */
     readonly servers: outputs.vpc.GetIpsecServersServer[];
     /**
-     * The ID of the VPN gateway.
+     * (String) The ID of the VPN gateway.
      */
     readonly vpnGatewayId?: string;
 }

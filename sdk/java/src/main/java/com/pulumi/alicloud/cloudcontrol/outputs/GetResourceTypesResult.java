@@ -20,18 +20,18 @@ public final class GetResourceTypesResult {
      */
     private String id;
     /**
-     * @return A list of Resource Type IDs.
+     * @return (List) A list of Resource Type IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return Product Code.
+     * @return (String) Product Code.
      * 
      */
     private String product;
     /**
-     * @return A list of Resource Type Entries. Each element contains the following attributes:
+     * @return A list of Resource Type Entries.
      * 
      */
     private List<GetResourceTypesType> types;
@@ -45,7 +45,7 @@ public final class GetResourceTypesResult {
         return this.id;
     }
     /**
-     * @return A list of Resource Type IDs.
+     * @return (List) A list of Resource Type IDs.
      * 
      */
     public List<String> ids() {
@@ -55,14 +55,14 @@ public final class GetResourceTypesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Product Code.
+     * @return (String) Product Code.
      * 
      */
     public String product() {
         return this.product;
     }
     /**
-     * @return A list of Resource Type Entries. Each element contains the following attributes:
+     * @return A list of Resource Type Entries.
      * 
      */
     public List<GetResourceTypesType> types() {

@@ -484,9 +484,12 @@ public final class Endpoints {
      */
     private @Nullable String kms;
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints.
+     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+     * 
+     * @deprecated Field &#39;kvstore&#39; has been deprecated. Use &#39;r_kvstore&#39; in the endpoints block instead.
      * 
      */
+    @Deprecated
     private @Nullable String kvstore;
     /**
      * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom Location Service endpoints.
@@ -579,10 +582,15 @@ public final class Endpoints {
      */
     private @Nullable String oss;
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom Table Store endpoints.
+     * @return Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `alicloud.ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
      * 
      */
     private @Nullable String ots;
+    /**
+     * @return Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It&#39;s typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+     * 
+     */
+    private @Nullable String otsOpenapi;
     /**
      * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom PolarDB endpoints.
      * 
@@ -619,7 +627,7 @@ public final class Endpoints {
      */
     private @Nullable String quotas;
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom rKvstore endpoints.
+     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
      * 
      */
     private @Nullable String rKvstore;
@@ -634,9 +642,12 @@ public final class Endpoints {
      */
     private @Nullable String rds;
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom redisa endpoints.
+     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+     * 
+     * @deprecated Field &#39;redisa&#39; has been deprecated. Use &#39;r_kvstore&#39; in the endpoints block instead.
      * 
      */
+    @Deprecated
     private @Nullable String redisa;
     /**
      * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom resourcemanager endpoints.
@@ -1446,9 +1457,12 @@ public final class Endpoints {
         return Optional.ofNullable(this.kms);
     }
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints.
+     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+     * 
+     * @deprecated Field &#39;kvstore&#39; has been deprecated. Use &#39;r_kvstore&#39; in the endpoints block instead.
      * 
      */
+    @Deprecated
     public Optional<String> kvstore() {
         return Optional.ofNullable(this.kvstore);
     }
@@ -1579,11 +1593,18 @@ public final class Endpoints {
         return Optional.ofNullable(this.oss);
     }
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom Table Store endpoints.
+     * @return Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `alicloud.ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
      * 
      */
     public Optional<String> ots() {
         return Optional.ofNullable(this.ots);
+    }
+    /**
+     * @return Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It&#39;s typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+     * 
+     */
+    public Optional<String> otsOpenapi() {
+        return Optional.ofNullable(this.otsOpenapi);
     }
     /**
      * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom PolarDB endpoints.
@@ -1635,7 +1656,7 @@ public final class Endpoints {
         return Optional.ofNullable(this.quotas);
     }
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom rKvstore endpoints.
+     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
      * 
      */
     public Optional<String> rKvstore() {
@@ -1656,9 +1677,12 @@ public final class Endpoints {
         return Optional.ofNullable(this.rds);
     }
     /**
-     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom redisa endpoints.
+     * @return Use this to override the default endpoint URL constructed from the `region`. It&#39;s typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+     * 
+     * @deprecated Field &#39;redisa&#39; has been deprecated. Use &#39;r_kvstore&#39; in the endpoints block instead.
      * 
      */
+    @Deprecated
     public Optional<String> redisa() {
         return Optional.ofNullable(this.redisa);
     }
@@ -1983,6 +2007,7 @@ public final class Endpoints {
         private @Nullable String opensearch;
         private @Nullable String oss;
         private @Nullable String ots;
+        private @Nullable String otsOpenapi;
         private @Nullable String polardb;
         private @Nullable String polardbx;
         private @Nullable String privatelink;
@@ -2146,6 +2171,7 @@ public final class Endpoints {
     	      this.opensearch = defaults.opensearch;
     	      this.oss = defaults.oss;
     	      this.ots = defaults.ots;
+    	      this.otsOpenapi = defaults.otsOpenapi;
     	      this.polardb = defaults.polardb;
     	      this.polardbx = defaults.polardbx;
     	      this.privatelink = defaults.privatelink;
@@ -2909,6 +2935,12 @@ public final class Endpoints {
             return this;
         }
         @CustomType.Setter
+        public Builder otsOpenapi(@Nullable String otsOpenapi) {
+
+            this.otsOpenapi = otsOpenapi;
+            return this;
+        }
+        @CustomType.Setter
         public Builder polardb(@Nullable String polardb) {
 
             this.polardb = polardb;
@@ -3270,6 +3302,7 @@ public final class Endpoints {
             _resultValue.opensearch = opensearch;
             _resultValue.oss = oss;
             _resultValue.ots = ots;
+            _resultValue.otsOpenapi = otsOpenapi;
             _resultValue.polardb = polardb;
             _resultValue.polardbx = polardbx;
             _resultValue.privatelink = privatelink;

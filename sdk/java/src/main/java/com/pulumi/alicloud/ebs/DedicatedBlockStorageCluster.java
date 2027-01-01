@@ -51,7 +51,6 @@ import javax.annotation.Nullable;
  *             .zoneId("cn-heyuan-b")
  *             .dedicatedBlockStorageClusterName("dedicated_block_storage_cluster_name")
  *             .totalCapacity("61440")
- *             .regionId("cn-heyuan")
  *             .build());
  * 
  *     }
@@ -73,56 +72,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ebs/dedicatedBlockStorageCluster:DedicatedBlockStorageCluster")
 public class DedicatedBlockStorageCluster extends com.pulumi.resources.CustomResource {
     /**
-     * The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     @Export(name="availableCapacity", refs={String.class}, tree="[0]")
     private Output<String> availableCapacity;
 
     /**
-     * @return The available capacity of the dedicated block storage cluster. Unit: GiB.
+     * @return (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
      * 
      */
     public Output<String> availableCapacity() {
         return this.availableCapacity;
     }
     /**
-     * The type of cloud disk that can be created by a dedicated block storage cluster.
+     * (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return The type of cloud disk that can be created by a dedicated block storage cluster.
+     * @return (String) The type of cloud disk that can be created by a dedicated block storage cluster.
      * 
      */
     public Output<String> category() {
         return this.category;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="dedicatedBlockStorageClusterId", refs={String.class}, tree="[0]")
     private Output<String> dedicatedBlockStorageClusterId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> dedicatedBlockStorageClusterId() {
@@ -143,14 +142,14 @@ public class DedicatedBlockStorageCluster extends com.pulumi.resources.CustomRes
         return this.dedicatedBlockStorageClusterName;
     }
     /**
-     * Capacity to be delivered in GB.
+     * (String) Capacity to be delivered in GB.
      * 
      */
     @Export(name="deliveryCapacity", refs={String.class}, tree="[0]")
     private Output<String> deliveryCapacity;
 
     /**
-     * @return Capacity to be delivered in GB.
+     * @return (String) Capacity to be delivered in GB.
      * 
      */
     public Output<String> deliveryCapacity() {
@@ -171,70 +170,70 @@ public class DedicatedBlockStorageCluster extends com.pulumi.resources.CustomRes
         return this.description;
     }
     /**
-     * The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      * 
      */
     @Export(name="expiredTime", refs={String.class}, tree="[0]")
     private Output<String> expiredTime;
 
     /**
-     * @return The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+     * @return (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
      * 
      */
     public Output<String> expiredTime() {
         return this.expiredTime;
     }
     /**
-     * Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+     * (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      * 
      */
     @Export(name="performanceLevel", refs={String.class}, tree="[0]")
     private Output<String> performanceLevel;
 
     /**
-     * @return Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.&gt; Only valid in SupportedCategory = cloud_essd.
+     * @return (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
      * 
      */
     public Output<String> performanceLevel() {
         return this.performanceLevel;
     }
     /**
-     * The ID of the resource group
+     * (String) The ID of the resource group
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     public Output<String> resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * This parameter is not supported.
+     * (String) This parameter is not supported.
      * 
      */
     @Export(name="supportedCategory", refs={String.class}, tree="[0]")
     private Output<String> supportedCategory;
 
     /**
-     * @return This parameter is not supported.
+     * @return (String) This parameter is not supported.
      * 
      */
     public Output<String> supportedCategory() {
@@ -269,14 +268,14 @@ public class DedicatedBlockStorageCluster extends com.pulumi.resources.CustomRes
         return this.type;
     }
     /**
-     * The used (created disk) capacity of the current cluster, in GB
+     * (String) The used (created disk) capacity of the current cluster, in GB
      * 
      */
     @Export(name="usedCapacity", refs={String.class}, tree="[0]")
     private Output<String> usedCapacity;
 
     /**
-     * @return The used (created disk) capacity of the current cluster, in GB
+     * @return (String) The used (created disk) capacity of the current cluster, in GB
      * 
      */
     public Output<String> usedCapacity() {

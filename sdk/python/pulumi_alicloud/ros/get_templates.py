@@ -85,6 +85,9 @@ class GetTemplatesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Template names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -95,21 +98,33 @@ class GetTemplatesResult:
     @_builtins.property
     @pulumi.getter(name="shareType")
     def share_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Share Type.
+        """
         return pulumi.get(self, "share_type")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        (Map) Tags.
+        """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="templateName")
     def template_name(self) -> Optional[_builtins.str]:
+        """
+        (String) The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+        """
         return pulumi.get(self, "template_name")
 
     @_builtins.property
     @pulumi.getter
     def templates(self) -> Sequence['outputs.GetTemplatesTemplateResult']:
+        """
+        A list of Ros Templates.
+        """
         return pulumi.get(self, "templates")
 
 
@@ -142,7 +157,7 @@ def get_templates(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Ros Templates of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.108.0+.
+    > **NOTE:** Available since v1.108.0.
 
     ## Example Usage
 
@@ -164,7 +179,7 @@ def get_templates(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str share_type: Share Type. Valid Values: `Private`, `Shared`
     :param Mapping[str, _builtins.str] tags: Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
-    :param _builtins.str template_name: The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+    :param _builtins.str template_name: The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -199,7 +214,7 @@ def get_templates_output(enable_details: pulumi.Input[Optional[_builtins.bool]] 
     """
     This data source provides the Ros Templates of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.108.0+.
+    > **NOTE:** Available since v1.108.0.
 
     ## Example Usage
 
@@ -221,7 +236,7 @@ def get_templates_output(enable_details: pulumi.Input[Optional[_builtins.bool]] 
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str share_type: Share Type. Valid Values: `Private`, `Shared`
     :param Mapping[str, _builtins.str] tags: Query the resource bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
-    :param _builtins.str template_name: The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+    :param _builtins.str template_name: The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

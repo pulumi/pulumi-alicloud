@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodePoolScalingConfig {
     /**
-     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
      * 
      */
     private @Nullable Integer eipBandwidth;
     /**
-     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     private @Nullable String eipInternetChargeType;
@@ -29,7 +29,7 @@ public final class NodePoolScalingConfig {
      */
     private @Nullable Boolean enable;
     /**
-     * @return Whether to bind EIP for an instance. Default: `false`.
+     * @return Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
      * 
      */
     private @Nullable Boolean isBondEip;
@@ -51,14 +51,14 @@ public final class NodePoolScalingConfig {
 
     private NodePoolScalingConfig() {}
     /**
-     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+     * @return Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
      * 
      */
     public Optional<Integer> eipBandwidth() {
         return Optional.ofNullable(this.eipBandwidth);
     }
     /**
-     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+     * @return EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     public Optional<String> eipInternetChargeType() {
@@ -72,7 +72,7 @@ public final class NodePoolScalingConfig {
         return Optional.ofNullable(this.enable);
     }
     /**
-     * @return Whether to bind EIP for an instance. Default: `false`.
+     * @return Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
      * 
      */
     public Optional<Boolean> isBondEip() {

@@ -56,12 +56,12 @@ export interface GetQueuesResult {
     readonly id: string;
     readonly namePrefix?: string;
     /**
-     * A list of queue names.
+     * (List) A list of queue names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of queues. Each element contains the following attributes:
+     * A list of queues.
      */
     readonly queues: outputs.mns.GetQueuesQueue[];
 }

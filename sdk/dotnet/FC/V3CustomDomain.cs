@@ -292,13 +292,13 @@ namespace Pulumi.AliCloud.FC
     public partial class V3CustomDomain : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of your Alibaba Cloud account (primary account).
+        /// (String) The ID of your Alibaba Cloud account (primary account).
         /// </summary>
         [Output("accountId")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// API version of Function Compute.
+        /// (String) API version of Function Compute.
         /// </summary>
         [Output("apiVersion")]
         public Output<string> ApiVersion { get; private set; } = null!;
@@ -328,7 +328,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3CustomDomainCorsConfig?> CorsConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -340,13 +340,13 @@ namespace Pulumi.AliCloud.FC
         public Output<string> CustomDomainName { get; private set; } = null!;
 
         /// <summary>
-        /// The last time the custom domain name was Updated.
+        /// (String) The last time the custom domain name was Updated.
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        /// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         /// </summary>
         [Output("protocol")]
         public Output<string?> Protocol { get; private set; } = null!;
@@ -358,7 +358,7 @@ namespace Pulumi.AliCloud.FC
         public Output<Outputs.V3CustomDomainRouteConfig?> RouteConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Number of subdomains.
+        /// (String) Number of subdomains.
         /// </summary>
         [Output("subdomainCount")]
         public Output<string> SubdomainCount { get; private set; } = null!;
@@ -452,7 +452,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? CustomDomainName { get; set; }
 
         /// <summary>
-        /// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        /// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -484,13 +484,13 @@ namespace Pulumi.AliCloud.FC
     public sealed class V3CustomDomainState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of your Alibaba Cloud account (primary account).
+        /// (String) The ID of your Alibaba Cloud account (primary account).
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// API version of Function Compute.
+        /// (String) API version of Function Compute.
         /// </summary>
         [Input("apiVersion")]
         public Input<string>? ApiVersion { get; set; }
@@ -520,7 +520,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3CustomDomainCorsConfigGetArgs>? CorsConfig { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -532,13 +532,13 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? CustomDomainName { get; set; }
 
         /// <summary>
-        /// The last time the custom domain name was Updated.
+        /// (String) The last time the custom domain name was Updated.
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
 
         /// <summary>
-        /// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+        /// The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -550,7 +550,7 @@ namespace Pulumi.AliCloud.FC
         public Input<Inputs.V3CustomDomainRouteConfigGetArgs>? RouteConfig { get; set; }
 
         /// <summary>
-        /// Number of subdomains.
+        /// (String) Number of subdomains.
         /// </summary>
         [Input("subdomainCount")]
         public Input<string>? SubdomainCount { get; set; }

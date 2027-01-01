@@ -18,14 +18,14 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
     public static final EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs Empty = new EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs();
 
     /**
-     * The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+     * The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
      * 
      */
     @Import(name="dayInWeeks")
     private @Nullable Output<List<Integer>> dayInWeeks;
 
     /**
-     * @return The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+     * @return The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
      * 
      */
     public Optional<Output<List<Integer>>> dayInWeeks() {
@@ -33,14 +33,14 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
     }
 
     /**
-     * The end time in minutes. Valid values: 0 to 1439.
+     * The end time in minutes. Valid values: `0` to `1439`.
      * 
      */
     @Import(name="endTimeInMinute")
     private @Nullable Output<Integer> endTimeInMinute;
 
     /**
-     * @return The end time in minutes. Valid values: 0 to 1439.
+     * @return The end time in minutes. Valid values: `0` to `1439`.
      * 
      */
     public Optional<Output<Integer>> endTimeInMinute() {
@@ -48,14 +48,14 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
     }
 
     /**
-     * The start time in minutes. Valid values: 0 to 1438.
+     * The start time in minutes. Valid values: `0` to `1438`.
      * 
      */
     @Import(name="startTimeInMinute")
     private @Nullable Output<Integer> startTimeInMinute;
 
     /**
-     * @return The start time in minutes. Valid values: 0 to 1438.
+     * @return The start time in minutes. Valid values: `0` to `1438`.
      * 
      */
     public Optional<Output<Integer>> startTimeInMinute() {
@@ -105,7 +105,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param dayInWeeks The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+         * @param dayInWeeks The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param dayInWeeks The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+         * @param dayInWeeks The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param dayInWeeks The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+         * @param dayInWeeks The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param endTimeInMinute The end time in minutes. Valid values: 0 to 1439.
+         * @param endTimeInMinute The end time in minutes. Valid values: `0` to `1439`.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param endTimeInMinute The end time in minutes. Valid values: 0 to 1439.
+         * @param endTimeInMinute The end time in minutes. Valid values: `0` to `1439`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param startTimeInMinute The start time in minutes. Valid values: 0 to 1438.
+         * @param startTimeInMinute The start time in minutes. Valid values: `0` to `1438`.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs exten
         }
 
         /**
-         * @param startTimeInMinute The start time in minutes. Valid values: 0 to 1438.
+         * @param startTimeInMinute The start time in minutes. Valid values: `0` to `1438`.
          * 
          * @return builder
          * 

@@ -84,11 +84,11 @@ class _OriginCaCertificateState:
         Input properties used for looking up and filtering OriginCaCertificate resources.
 
         :param pulumi.Input[_builtins.str] certificate: Certificate content.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] name: The certificate name.
-        :param pulumi.Input[_builtins.str] origin_ca_certificate_id: OriginCaCertificate Id
+        :param pulumi.Input[_builtins.str] origin_ca_certificate_id: (String) OriginCaCertificate Id
         :param pulumi.Input[_builtins.str] site_id: Site Id
-        :param pulumi.Input[_builtins.str] status: Certificate status.
+        :param pulumi.Input[_builtins.str] status: (String) Certificate status.
         """
         if certificate is not None:
             pulumi.set(__self__, "certificate", certificate)
@@ -119,7 +119,7 @@ class _OriginCaCertificateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -143,7 +143,7 @@ class _OriginCaCertificateState:
     @pulumi.getter(name="originCaCertificateId")
     def origin_ca_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OriginCaCertificate Id
+        (String) OriginCaCertificate Id
         """
         return pulumi.get(self, "origin_ca_certificate_id")
 
@@ -167,7 +167,7 @@ class _OriginCaCertificateState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Certificate status.
+        (String) Certificate status.
         """
         return pulumi.get(self, "status")
 
@@ -381,11 +381,11 @@ class OriginCaCertificate(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate: Certificate content.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] name: The certificate name.
-        :param pulumi.Input[_builtins.str] origin_ca_certificate_id: OriginCaCertificate Id
+        :param pulumi.Input[_builtins.str] origin_ca_certificate_id: (String) OriginCaCertificate Id
         :param pulumi.Input[_builtins.str] site_id: Site Id
-        :param pulumi.Input[_builtins.str] status: Certificate status.
+        :param pulumi.Input[_builtins.str] status: (String) Certificate status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -429,7 +429,7 @@ class OriginCaCertificate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -445,7 +445,7 @@ class OriginCaCertificate(pulumi.CustomResource):
     @pulumi.getter(name="originCaCertificateId")
     def origin_ca_certificate_id(self) -> pulumi.Output[_builtins.str]:
         """
-        OriginCaCertificate Id
+        (String) OriginCaCertificate Id
         """
         return pulumi.get(self, "origin_ca_certificate_id")
 
@@ -461,7 +461,7 @@ class OriginCaCertificate(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Certificate status.
+        (String) Certificate status.
         """
         return pulumi.get(self, "status")
 

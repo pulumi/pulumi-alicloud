@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.151.0+.
+// > **NOTE:** Available since v1.151.0+.
 //
 // ## Example Usage
 //
@@ -72,16 +72,19 @@ type GetCustomLinesArgs struct {
 
 // A collection of values returned by getCustomLines.
 type GetCustomLinesResult struct {
+	// (String) The Domain name.
 	DomainName    string `pulumi:"domainName"`
 	EnableDetails *bool  `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string               `pulumi:"id"`
-	Ids        []string             `pulumi:"ids"`
-	Lang       *string              `pulumi:"lang"`
-	Lines      []GetCustomLinesLine `pulumi:"lines"`
-	NameRegex  *string              `pulumi:"nameRegex"`
-	Names      []string             `pulumi:"names"`
-	OutputFile *string              `pulumi:"outputFile"`
+	Id   string   `pulumi:"id"`
+	Ids  []string `pulumi:"ids"`
+	Lang *string  `pulumi:"lang"`
+	// A list of Alidns Custom Lines.
+	Lines     []GetCustomLinesLine `pulumi:"lines"`
+	NameRegex *string              `pulumi:"nameRegex"`
+	// (List) A list of Custom Line names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
 }
 
 func GetCustomLinesOutput(ctx *pulumi.Context, args GetCustomLinesOutputArgs, opts ...pulumi.InvokeOption) GetCustomLinesResultOutput {
@@ -124,6 +127,7 @@ func (o GetCustomLinesResultOutput) ToGetCustomLinesResultOutputWithContext(ctx 
 	return o
 }
 
+// (String) The Domain name.
 func (o GetCustomLinesResultOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesResult) string { return v.DomainName }).(pulumi.StringOutput)
 }
@@ -145,6 +149,7 @@ func (o GetCustomLinesResultOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomLinesResult) *string { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
+// A list of Alidns Custom Lines.
 func (o GetCustomLinesResultOutput) Lines() GetCustomLinesLineArrayOutput {
 	return o.ApplyT(func(v GetCustomLinesResult) []GetCustomLinesLine { return v.Lines }).(GetCustomLinesLineArrayOutput)
 }
@@ -153,6 +158,7 @@ func (o GetCustomLinesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCustomLinesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Custom Line names.
 func (o GetCustomLinesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomLinesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

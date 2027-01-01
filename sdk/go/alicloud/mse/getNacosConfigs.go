@@ -142,14 +142,14 @@ type GetNacosConfigsArgs struct {
 // A collection of values returned by getNacosConfigs.
 type GetNacosConfigsResult struct {
 	AcceptLanguage *string `pulumi:"acceptLanguage"`
-	// The name of the application.
+	// (String) The name of the application.
 	AppName *string `pulumi:"appName"`
-	// A list of Mse Nacos Configs. Each element contains the following attributes:
+	// A list of Mse Nacos Configs.
 	Configs []GetNacosConfigsConfig `pulumi:"configs"`
-	// The ID of the data.
+	// (String) The ID of the data.
 	DataId        *string `pulumi:"dataId"`
 	EnableDetails *bool   `pulumi:"enableDetails"`
-	// The ID of the group.
+	// (String) The ID of the group.
 	Group *string `pulumi:"group"`
 	// The provider-assigned unique ID for this managed resource.
 	Id          string   `pulumi:"id"`
@@ -158,7 +158,7 @@ type GetNacosConfigsResult struct {
 	NamespaceId *string  `pulumi:"namespaceId"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	RequestPars *string  `pulumi:"requestPars"`
-	// The tags of the configuration.
+	// (String) The tags of the configuration.
 	Tags *string `pulumi:"tags"`
 }
 
@@ -217,17 +217,17 @@ func (o GetNacosConfigsResultOutput) AcceptLanguage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *string { return v.AcceptLanguage }).(pulumi.StringPtrOutput)
 }
 
-// The name of the application.
+// (String) The name of the application.
 func (o GetNacosConfigsResultOutput) AppName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *string { return v.AppName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Mse Nacos Configs. Each element contains the following attributes:
+// A list of Mse Nacos Configs.
 func (o GetNacosConfigsResultOutput) Configs() GetNacosConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) []GetNacosConfigsConfig { return v.Configs }).(GetNacosConfigsConfigArrayOutput)
 }
 
-// The ID of the data.
+// (String) The ID of the data.
 func (o GetNacosConfigsResultOutput) DataId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *string { return v.DataId }).(pulumi.StringPtrOutput)
 }
@@ -236,7 +236,7 @@ func (o GetNacosConfigsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of the group.
+// (String) The ID of the group.
 func (o GetNacosConfigsResultOutput) Group() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *string { return v.Group }).(pulumi.StringPtrOutput)
 }
@@ -266,7 +266,7 @@ func (o GetNacosConfigsResultOutput) RequestPars() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *string { return v.RequestPars }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the configuration.
+// (String) The tags of the configuration.
 func (o GetNacosConfigsResultOutput) Tags() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNacosConfigsResult) *string { return v.Tags }).(pulumi.StringPtrOutput)
 }

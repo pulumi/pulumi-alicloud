@@ -65,6 +65,9 @@ class GetGatewaysResult:
     @_builtins.property
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetGatewaysGatewayResult']:
+        """
+        A list of Cloud Storage Gateway Gateways.
+        """
         return pulumi.get(self, "gateways")
 
     @_builtins.property
@@ -88,6 +91,9 @@ class GetGatewaysResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Gateway names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -108,11 +114,17 @@ class GetGatewaysResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) gateway status.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="storageBundleId")
     def storage_bundle_id(self) -> _builtins.str:
+        """
+        (String) storage bundle id.
+        """
         return pulumi.get(self, "storage_bundle_id")
 
     @_builtins.property
@@ -151,7 +163,7 @@ def get_gateways(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Cloud Storage Gateway Gateways of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.132.0+.
+    > **NOTE:** Available since v1.132.0.
 
     ## Example Usage
 
@@ -171,7 +183,7 @@ def get_gateways(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of Gateway IDs.
     :param _builtins.str name_regex: A regex string to filter results by Gateway name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: gateway status.
+    :param _builtins.str status: gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
     :param _builtins.str storage_bundle_id: storage bundle id.
     """
     __args__ = dict()
@@ -208,7 +220,7 @@ def get_gateways_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
     """
     This data source provides the Cloud Storage Gateway Gateways of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.132.0+.
+    > **NOTE:** Available since v1.132.0.
 
     ## Example Usage
 
@@ -228,7 +240,7 @@ def get_gateways_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
     :param Sequence[_builtins.str] ids: A list of Gateway IDs.
     :param _builtins.str name_regex: A regex string to filter results by Gateway name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: gateway status.
+    :param _builtins.str status: gateway status. Valid values: `Deactivated`, `Rebooting`, `Failed`, `Starting`, `Stopped`, `Unknown`, `Stopping`, `Activated`, `Deleting`, `Deploying`, `Initialized`, `Modifying`, `Running`, `Upgrading`.
     :param _builtins.str storage_bundle_id: storage bundle id.
     """
     __args__ = dict()

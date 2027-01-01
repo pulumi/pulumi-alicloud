@@ -17,32 +17,32 @@ public final class GetLogBackupsLogbackup {
      */
     private String dbInstanceId;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String logBackupId;
     /**
-     * @return Log file name (OSS path).
+     * @return (String) Log file name (OSS path).
      * 
      */
     private String logFileName;
     /**
-     * @return Size of the backup log file. Unit: Byte.
+     * @return (Int) Size of the backup log file. Unit: Byte.
      * 
      */
     private Integer logFileSize;
     /**
-     * @return The log timestamp.
+     * @return (String) The log timestamp.
      * 
      */
     private String logTime;
     /**
-     * @return Total number of records.
+     * @return (Int) Total number of records.
      * 
      */
     private Integer recordTotal;
     /**
-     * @return The node name.
+     * @return (String) The node name.
      * 
      */
     private String segmentName;
@@ -56,42 +56,42 @@ public final class GetLogBackupsLogbackup {
         return this.dbInstanceId;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String logBackupId() {
         return this.logBackupId;
     }
     /**
-     * @return Log file name (OSS path).
+     * @return (String) Log file name (OSS path).
      * 
      */
     public String logFileName() {
         return this.logFileName;
     }
     /**
-     * @return Size of the backup log file. Unit: Byte.
+     * @return (Int) Size of the backup log file. Unit: Byte.
      * 
      */
     public Integer logFileSize() {
         return this.logFileSize;
     }
     /**
-     * @return The log timestamp.
+     * @return (String) The log timestamp.
      * 
      */
     public String logTime() {
         return this.logTime;
     }
     /**
-     * @return Total number of records.
+     * @return (Int) Total number of records.
      * 
      */
     public Integer recordTotal() {
         return this.recordTotal;
     }
     /**
-     * @return The node name.
+     * @return (String) The node name.
      * 
      */
     public String segmentName() {

@@ -31,14 +31,14 @@ public final class V3CustomDomainAuthConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Authentication type. anonymous, function, or jwt.
+     * Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
      * 
      */
     @Import(name="authType")
     private @Nullable Output<String> authType;
 
     /**
-     * @return Authentication type. anonymous, function, or jwt.
+     * @return Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
      * 
      */
     public Optional<Output<String>> authType() {
@@ -92,7 +92,7 @@ public final class V3CustomDomainAuthConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param authType Authentication type. anonymous, function, or jwt.
+         * @param authType Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class V3CustomDomainAuthConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param authType Authentication type. anonymous, function, or jwt.
+         * @param authType Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
          * 
          * @return builder
          * 

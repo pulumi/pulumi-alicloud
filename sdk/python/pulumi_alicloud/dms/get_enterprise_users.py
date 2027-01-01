@@ -71,7 +71,7 @@ class GetEnterpriseUsersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of DMS Enterprise User IDs (UID).
+        (List) A list of DMS Enterprise User IDs (UID).
         """
         return pulumi.get(self, "ids")
 
@@ -84,7 +84,7 @@ class GetEnterpriseUsersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of DMS Enterprise User names.
+        (List) A list of DMS Enterprise User names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetEnterpriseUsersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the user.
+        (String) The status of the user.
         """
         return pulumi.get(self, "status")
 
@@ -120,7 +120,7 @@ class GetEnterpriseUsersResult:
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetEnterpriseUsersUserResult']:
         """
-        A list of DMS Enterprise Users. Each element contains the following attributes:
+        A list of DMS Enterprise Users.
         """
         return pulumi.get(self, "users")
 
@@ -154,7 +154,7 @@ def get_enterprise_users(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.90.0+
+    > **NOTE:** Available since v1.90.0.
 
     ## Example Usage
 
@@ -171,11 +171,11 @@ def get_enterprise_users(ids: Optional[Sequence[_builtins.str]] = None,
 
 
     :param Sequence[_builtins.str] ids: A list of DMS Enterprise User IDs (UID).
-    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise User nick_name.
+    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise User `nick_name`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str role: The role of the user to query.
     :param _builtins.str search_key: The keyword used to query users.
-    :param _builtins.str status: The status of the user.
+    :param _builtins.str status: The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
     :param _builtins.int tid: The ID of the tenant in DMS Enterprise.
     """
     __args__ = dict()
@@ -211,7 +211,7 @@ def get_enterprise_users_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input
     """
     This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.90.0+
+    > **NOTE:** Available since v1.90.0.
 
     ## Example Usage
 
@@ -228,11 +228,11 @@ def get_enterprise_users_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input
 
 
     :param Sequence[_builtins.str] ids: A list of DMS Enterprise User IDs (UID).
-    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise User nick_name.
+    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise User `nick_name`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str role: The role of the user to query.
     :param _builtins.str search_key: The keyword used to query users.
-    :param _builtins.str status: The status of the user.
+    :param _builtins.str status: The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
     :param _builtins.int tid: The ID of the tenant in DMS Enterprise.
     """
     __args__ = dict()

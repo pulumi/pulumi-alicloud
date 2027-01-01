@@ -58,15 +58,15 @@ import (
 type ServiceLinkedRole struct {
 	pulumi.CustomResourceState
 
-	// The Alibaba Cloud Resource Name (ARN) of the role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
 	CustomSuffix pulumi.StringPtrOutput `pulumi:"customSuffix"`
 	// The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId pulumi.StringOutput `pulumi:"roleId"`
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName pulumi.StringOutput `pulumi:"roleName"`
 	// The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
@@ -105,30 +105,30 @@ func GetServiceLinkedRole(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceLinkedRole resources.
 type serviceLinkedRoleState struct {
-	// The Alibaba Cloud Resource Name (ARN) of the role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 	Arn *string `pulumi:"arn"`
-	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
 	CustomSuffix *string `pulumi:"customSuffix"`
 	// The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
 	Description *string `pulumi:"description"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId *string `pulumi:"roleId"`
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName *string `pulumi:"roleName"`
 	// The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
 	ServiceName *string `pulumi:"serviceName"`
 }
 
 type ServiceLinkedRoleState struct {
-	// The Alibaba Cloud Resource Name (ARN) of the role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 	Arn pulumi.StringPtrInput
-	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
 	CustomSuffix pulumi.StringPtrInput
 	// The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
 	Description pulumi.StringPtrInput
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId pulumi.StringPtrInput
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName pulumi.StringPtrInput
 	// The service name. For more information about the service name, see [Cloud services that support service linked roles](https://www.alibabacloud.com/help/en/doc-detail/160674.htm)
 	ServiceName pulumi.StringPtrInput
@@ -145,7 +145,7 @@ func ServiceLinkedRoleExists(ctx *pulumi.Context,
 }
 
 type serviceLinkedRoleArgs struct {
-	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
 	CustomSuffix *string `pulumi:"customSuffix"`
 	// The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
 	Description *string `pulumi:"description"`
@@ -155,7 +155,7 @@ type serviceLinkedRoleArgs struct {
 
 // The set of arguments for constructing a ServiceLinkedRole resource.
 type ServiceLinkedRoleArgs struct {
-	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+	// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
 	CustomSuffix pulumi.StringPtrInput
 	// The description of the service linked role.  This parameter must be specified for only the service linked roles that support custom suffixes. Otherwise, the preset value is used and cannot be modified. The description must be 1 to 1,024 characters in length.
 	Description pulumi.StringPtrInput
@@ -250,12 +250,12 @@ func (o ServiceLinkedRoleOutput) ToServiceLinkedRoleOutputWithContext(ctx contex
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the role.
+// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 func (o ServiceLinkedRoleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
 func (o ServiceLinkedRoleOutput) CustomSuffix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.StringPtrOutput { return v.CustomSuffix }).(pulumi.StringPtrOutput)
 }
@@ -265,12 +265,12 @@ func (o ServiceLinkedRoleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the role.
+// (String) The ID of the role.
 func (o ServiceLinkedRoleOutput) RoleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.StringOutput { return v.RoleId }).(pulumi.StringOutput)
 }
 
-// The name of the role.
+// (String) The name of the role.
 func (o ServiceLinkedRoleOutput) RoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceLinkedRole) pulumi.StringOutput { return v.RoleName }).(pulumi.StringOutput)
 }

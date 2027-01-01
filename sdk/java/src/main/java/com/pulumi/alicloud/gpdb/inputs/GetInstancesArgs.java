@@ -49,14 +49,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The db instance modes.
+     * The DB instance modes. Supported values:
      * 
      */
     @Import(name="dbInstanceModes")
     private @Nullable Output<String> dbInstanceModes;
 
     /**
-     * @return The db instance modes.
+     * @return The DB instance modes. Supported values:
      * 
      */
     public Optional<Output<String>> dbInstanceModes() {
@@ -94,14 +94,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The ids list of AnalyticDB for PostgreSQL instances.
+     * A list of DB Instance IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
     /**
-     * @return The ids list of AnalyticDB for PostgreSQL instances.
+     * @return A list of DB Instance IDs.
      * 
      */
     public Optional<Output<List<String>>> ids() {
@@ -109,14 +109,18 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The network type of the instance.
+     * The network type of the instance. Supported values:
+     * - `VPC`: Virtual Private Cloud.
+     * - `Classic`: Classic network.
      * 
      */
     @Import(name="instanceNetworkType")
     private @Nullable Output<String> instanceNetworkType;
 
     /**
-     * @return The network type of the instance.
+     * @return The network type of the instance. Supported values:
+     * - `VPC`: Virtual Private Cloud.
+     * - `Classic`: Classic network.
      * 
      */
     public Optional<Output<String>> instanceNetworkType() {
@@ -183,9 +187,17 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * A mapping of tags to assign to the resource.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
+    /**
+     * @return A mapping of tags to assign to the resource.
+     * 
+     */
     public Optional<Output<Map<String,String>>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -284,7 +296,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param dbInstanceModes The db instance modes.
+         * @param dbInstanceModes The DB instance modes. Supported values:
          * 
          * @return builder
          * 
@@ -295,7 +307,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param dbInstanceModes The db instance modes.
+         * @param dbInstanceModes The DB instance modes. Supported values:
          * 
          * @return builder
          * 
@@ -347,7 +359,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids The ids list of AnalyticDB for PostgreSQL instances.
+         * @param ids A list of DB Instance IDs.
          * 
          * @return builder
          * 
@@ -358,7 +370,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids The ids list of AnalyticDB for PostgreSQL instances.
+         * @param ids A list of DB Instance IDs.
          * 
          * @return builder
          * 
@@ -368,7 +380,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids The ids list of AnalyticDB for PostgreSQL instances.
+         * @param ids A list of DB Instance IDs.
          * 
          * @return builder
          * 
@@ -378,7 +390,9 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param instanceNetworkType The network type of the instance.
+         * @param instanceNetworkType The network type of the instance. Supported values:
+         * - `VPC`: Virtual Private Cloud.
+         * - `Classic`: Classic network.
          * 
          * @return builder
          * 
@@ -389,7 +403,9 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param instanceNetworkType The network type of the instance.
+         * @param instanceNetworkType The network type of the instance. Supported values:
+         * - `VPC`: Virtual Private Cloud.
+         * - `Classic`: Classic network.
          * 
          * @return builder
          * 
@@ -482,11 +498,23 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
             return status(Output.of(status));
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Output<Map<String,String>> tags) {
             $.tags = tags;
             return this;
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(Map<String,String> tags) {
             return tags(Output.of(tags));
         }

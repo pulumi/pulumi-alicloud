@@ -33,13 +33,14 @@ import * as utilities from "../utilities";
  * });
  * const _this = new alicloud.cms.GroupMetricRule("this", {
  *     groupId: defaultMonitorGroup.id,
+ *     contactGroups: _default.id,
  *     groupMetricRuleName: name,
  *     category: "ecs",
  *     metricName: "cpu_total",
  *     namespace: "acs_ecs_dashboard",
  *     ruleId: name,
  *     period: 60,
- *     interval: "3600",
+ *     interval: "60",
  *     silenceTime: 85800,
  *     noEffectiveInterval: "00:00-05:30",
  *     webhook: "http://www.aliyun.com",
@@ -114,7 +115,7 @@ export class GroupMetricRule extends pulumi.CustomResource {
      */
     declare public readonly category: pulumi.Output<string | undefined>;
     /**
-     * Alarm contact group.
+     * The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      */
     declare public readonly contactGroups: pulumi.Output<string>;
     /**
@@ -122,7 +123,7 @@ export class GroupMetricRule extends pulumi.CustomResource {
      */
     declare public readonly dimensions: pulumi.Output<string>;
     /**
-     * The time period during which the alert rule is effective.
+     * The time window when the rule is active, for example `05:31-23:59`.
      */
     declare public readonly effectiveInterval: pulumi.Output<string | undefined>;
     /**
@@ -142,9 +143,9 @@ export class GroupMetricRule extends pulumi.CustomResource {
      */
     declare public readonly groupMetricRuleName: pulumi.Output<string>;
     /**
-     * The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      */
-    declare public readonly interval: pulumi.Output<string | undefined>;
+    declare public readonly interval: pulumi.Output<string>;
     /**
      * The name of the metric.
      */
@@ -154,11 +155,11 @@ export class GroupMetricRule extends pulumi.CustomResource {
      */
     declare public readonly namespace: pulumi.Output<string>;
     /**
-     * The time period during which the alert rule is ineffective.
+     * The time window when the rule is inactive, for example `00:00-05:30`.
      */
     declare public readonly noEffectiveInterval: pulumi.Output<string | undefined>;
     /**
-     * The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      */
     declare public readonly period: pulumi.Output<number>;
     /**
@@ -170,7 +171,7 @@ export class GroupMetricRule extends pulumi.CustomResource {
      */
     declare public readonly silenceTime: pulumi.Output<number>;
     /**
-     * The status of Group Metric Rule.
+     * (String) The status of Group Metric Rule.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -178,7 +179,7 @@ export class GroupMetricRule extends pulumi.CustomResource {
      */
     declare public readonly targets: pulumi.Output<outputs.cms.GroupMetricRuleTarget[]>;
     /**
-     * The callback URL.
+     * A publicly reachable callback URL that accepts HTTP `POST` notifications.
      */
     declare public readonly webhook: pulumi.Output<string | undefined>;
 
@@ -266,7 +267,7 @@ export interface GroupMetricRuleState {
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * Alarm contact group.
+     * The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      */
     contactGroups?: pulumi.Input<string | undefined>;
     /**
@@ -274,7 +275,7 @@ export interface GroupMetricRuleState {
      */
     dimensions?: pulumi.Input<string | undefined>;
     /**
-     * The time period during which the alert rule is effective.
+     * The time window when the rule is active, for example `05:31-23:59`.
      */
     effectiveInterval?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +295,7 @@ export interface GroupMetricRuleState {
      */
     groupMetricRuleName?: pulumi.Input<string | undefined>;
     /**
-     * The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      */
     interval?: pulumi.Input<string | undefined>;
     /**
@@ -306,11 +307,11 @@ export interface GroupMetricRuleState {
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * The time period during which the alert rule is ineffective.
+     * The time window when the rule is inactive, for example `00:00-05:30`.
      */
     noEffectiveInterval?: pulumi.Input<string | undefined>;
     /**
-     * The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -322,7 +323,7 @@ export interface GroupMetricRuleState {
      */
     silenceTime?: pulumi.Input<number | undefined>;
     /**
-     * The status of Group Metric Rule.
+     * (String) The status of Group Metric Rule.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -330,7 +331,7 @@ export interface GroupMetricRuleState {
      */
     targets?: pulumi.Input<pulumi.Input<inputs.cms.GroupMetricRuleTarget>[] | undefined>;
     /**
-     * The callback URL.
+     * A publicly reachable callback URL that accepts HTTP `POST` notifications.
      */
     webhook?: pulumi.Input<string | undefined>;
 }
@@ -344,7 +345,7 @@ export interface GroupMetricRuleArgs {
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * Alarm contact group.
+     * The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      */
     contactGroups?: pulumi.Input<string | undefined>;
     /**
@@ -352,7 +353,7 @@ export interface GroupMetricRuleArgs {
      */
     dimensions?: pulumi.Input<string | undefined>;
     /**
-     * The time period during which the alert rule is effective.
+     * The time window when the rule is active, for example `05:31-23:59`.
      */
     effectiveInterval?: pulumi.Input<string | undefined>;
     /**
@@ -372,7 +373,7 @@ export interface GroupMetricRuleArgs {
      */
     groupMetricRuleName: pulumi.Input<string>;
     /**
-     * The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      */
     interval?: pulumi.Input<string | undefined>;
     /**
@@ -384,11 +385,11 @@ export interface GroupMetricRuleArgs {
      */
     namespace: pulumi.Input<string>;
     /**
-     * The time period during which the alert rule is ineffective.
+     * The time window when the rule is inactive, for example `00:00-05:30`.
      */
     noEffectiveInterval?: pulumi.Input<string | undefined>;
     /**
-     * The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -404,7 +405,7 @@ export interface GroupMetricRuleArgs {
      */
     targets?: pulumi.Input<pulumi.Input<inputs.cms.GroupMetricRuleTarget>[] | undefined>;
     /**
-     * The callback URL.
+     * A publicly reachable callback URL that accepts HTTP `POST` notifications.
      */
     webhook?: pulumi.Input<string | undefined>;
 }

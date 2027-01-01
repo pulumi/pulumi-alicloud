@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterVpcAttachmentsAttachment {
     /**
-     * @return (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+     * @return (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
      * 
      */
     private Boolean autoPublishRouteEnabled;
@@ -25,7 +25,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
      */
     private String cenId;
     /**
-     * @return The resource ID in terraform of Transit Router VPC Attachment. It formats as `&lt;cen_id&gt;:&lt;transit_router_attachment_id&gt;`.
+     * @return (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `&lt;cen_id&gt;:&lt;transit_router_attachment_id&gt;`.
      * 
      */
     private String id;
@@ -35,12 +35,17 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
      */
     private List<GetTransitRouterVpcAttachmentsAttachmentOption> options;
     /**
-     * @return The payment type of the resource.
+     * @return The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     * 
+     */
+    private String orderType;
+    /**
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The resource type of the Transit Router VPC Attachment.
+     * @return (String) The resource type of the Transit Router VPC Attachment.
      * 
      */
     private String resourceType;
@@ -50,7 +55,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
      */
     private String status;
     /**
-     * @return The description of the Transit Router VPC Attachment.
+     * @return (String) The description of the Transit Router VPC Attachment.
      * 
      */
     private String transitRouterAttachmentDescription;
@@ -60,7 +65,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
      */
     private String transitRouterAttachmentId;
     /**
-     * @return The name of the Transit Router VPC Attachment.
+     * @return (String) The name of the Transit Router VPC Attachment.
      * 
      */
     private String transitRouterAttachmentName;
@@ -75,7 +80,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
      */
     private String vpcId;
     /**
-     * @return The Owner ID of the VPC.
+     * @return (String) The Owner ID of the VPC.
      * 
      */
     private String vpcOwnerId;
@@ -87,7 +92,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
 
     private GetTransitRouterVpcAttachmentsAttachment() {}
     /**
-     * @return (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+     * @return (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
      * 
      */
     public Boolean autoPublishRouteEnabled() {
@@ -101,7 +106,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         return this.cenId;
     }
     /**
-     * @return The resource ID in terraform of Transit Router VPC Attachment. It formats as `&lt;cen_id&gt;:&lt;transit_router_attachment_id&gt;`.
+     * @return (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `&lt;cen_id&gt;:&lt;transit_router_attachment_id&gt;`.
      * 
      */
     public String id() {
@@ -115,14 +120,21 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         return this.options;
     }
     /**
-     * @return The payment type of the resource.
+     * @return The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     * 
+     */
+    public String orderType() {
+        return this.orderType;
+    }
+    /**
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The resource type of the Transit Router VPC Attachment.
+     * @return (String) The resource type of the Transit Router VPC Attachment.
      * 
      */
     public String resourceType() {
@@ -136,7 +148,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         return this.status;
     }
     /**
-     * @return The description of the Transit Router VPC Attachment.
+     * @return (String) The description of the Transit Router VPC Attachment.
      * 
      */
     public String transitRouterAttachmentDescription() {
@@ -150,7 +162,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         return this.transitRouterAttachmentId;
     }
     /**
-     * @return The name of the Transit Router VPC Attachment.
+     * @return (String) The name of the Transit Router VPC Attachment.
      * 
      */
     public String transitRouterAttachmentName() {
@@ -171,7 +183,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         return this.vpcId;
     }
     /**
-     * @return The Owner ID of the VPC.
+     * @return (String) The Owner ID of the VPC.
      * 
      */
     public String vpcOwnerId() {
@@ -198,6 +210,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         private String cenId;
         private String id;
         private List<GetTransitRouterVpcAttachmentsAttachmentOption> options;
+        private String orderType;
         private String paymentType;
         private String resourceType;
         private String status;
@@ -215,6 +228,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
     	      this.cenId = defaults.cenId;
     	      this.id = defaults.id;
     	      this.options = defaults.options;
+    	      this.orderType = defaults.orderType;
     	      this.paymentType = defaults.paymentType;
     	      this.resourceType = defaults.resourceType;
     	      this.status = defaults.status;
@@ -261,6 +275,14 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
         }
         public Builder options(GetTransitRouterVpcAttachmentsAttachmentOption... options) {
             return options(List.of(options));
+        }
+        @CustomType.Setter
+        public Builder orderType(String orderType) {
+            if (orderType == null) {
+              throw new MissingRequiredPropertyException("GetTransitRouterVpcAttachmentsAttachment", "orderType");
+            }
+            this.orderType = orderType;
+            return this;
         }
         @CustomType.Setter
         public Builder paymentType(String paymentType) {
@@ -351,6 +373,7 @@ public final class GetTransitRouterVpcAttachmentsAttachment {
             _resultValue.cenId = cenId;
             _resultValue.id = id;
             _resultValue.options = options;
+            _resultValue.orderType = orderType;
             _resultValue.paymentType = paymentType;
             _resultValue.resourceType = resourceType;
             _resultValue.status = status;

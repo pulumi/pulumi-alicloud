@@ -108,28 +108,28 @@ public class TransitRouterMulticastDomain extends com.pulumi.resources.CustomRes
         return this.options;
     }
     /**
-     * (Available since v1.242.0) The region ID of the transit router.
+     * (String, Available since v1.242.0) The region ID of the transit router.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.242.0) The region ID of the transit router.
+     * @return (String, Available since v1.242.0) The region ID of the transit router.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The status of the Transit Router Multicast Domain.
+     * (String) The status of the Transit Router Multicast Domain.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Transit Router Multicast Domain.
+     * @return (String) The status of the Transit Router Multicast Domain.
      * 
      */
     public Output<String> status() {

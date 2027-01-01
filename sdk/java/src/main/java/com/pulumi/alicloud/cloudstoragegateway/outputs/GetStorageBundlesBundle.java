@@ -10,29 +10,77 @@ import java.util.Objects;
 
 @CustomType
 public final class GetStorageBundlesBundle {
+    /**
+     * @return (String) Storage Bundle created time.
+     * 
+     */
     private String createTime;
+    /**
+     * @return (String) Storage Bundle description.
+     * 
+     */
     private String description;
+    /**
+     * @return (String) The ID of the Storage Bundle.
+     * 
+     */
     private String id;
+    /**
+     * @return (String) Storage Bundle location.
+     * 
+     */
     private String location;
+    /**
+     * @return (String) The ID of the Storage Bundle.
+     * 
+     */
     private String storageBundleId;
+    /**
+     * @return (String) The name of the Storage Bundle.
+     * 
+     */
     private String storageBundleName;
 
     private GetStorageBundlesBundle() {}
+    /**
+     * @return (String) Storage Bundle created time.
+     * 
+     */
     public String createTime() {
         return this.createTime;
     }
+    /**
+     * @return (String) Storage Bundle description.
+     * 
+     */
     public String description() {
         return this.description;
     }
+    /**
+     * @return (String) The ID of the Storage Bundle.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) Storage Bundle location.
+     * 
+     */
     public String location() {
         return this.location;
     }
+    /**
+     * @return (String) The ID of the Storage Bundle.
+     * 
+     */
     public String storageBundleId() {
         return this.storageBundleId;
     }
+    /**
+     * @return (String) The name of the Storage Bundle.
+     * 
+     */
     public String storageBundleName() {
         return this.storageBundleName;
     }

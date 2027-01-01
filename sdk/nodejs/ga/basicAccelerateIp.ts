@@ -91,7 +91,7 @@ export class BasicAccelerateIp extends pulumi.CustomResource {
     }
 
     /**
-     * The address of the Basic Accelerate IP.
+     * (String) The address of the Basic Accelerate IP.
      */
     declare public /*out*/ readonly accelerateIpAddress: pulumi.Output<string>;
     /**
@@ -103,7 +103,7 @@ export class BasicAccelerateIp extends pulumi.CustomResource {
      */
     declare public readonly ipSetId: pulumi.Output<string>;
     /**
-     * The status of the Basic Accelerate IP instance.
+     * (String) The status of the Basic Accelerate IP instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -147,7 +147,7 @@ export class BasicAccelerateIp extends pulumi.CustomResource {
  */
 export interface BasicAccelerateIpState {
     /**
-     * The address of the Basic Accelerate IP.
+     * (String) The address of the Basic Accelerate IP.
      */
     accelerateIpAddress?: pulumi.Input<string | undefined>;
     /**
@@ -159,7 +159,7 @@ export interface BasicAccelerateIpState {
      */
     ipSetId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Basic Accelerate IP instance.
+     * (String) The status of the Basic Accelerate IP instance.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -150,6 +150,20 @@ public class WorkspaceModelVersion extends com.pulumi.resources.CustomResource {
         return this.approvalStatus;
     }
     /**
+     * The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     * 
+     */
+    @Export(name="distillationSpec", refs={String.class}, tree="[0]")
+    private Output<String> distillationSpec;
+
+    /**
+     * @return The distillation configuration, in JSON object format. If omitted, the value returned by the service is used.
+     * 
+     */
+    public Output<String> distillationSpec() {
+        return this.distillationSpec;
+    }
+    /**
      * Other information.
      * 
      */
@@ -282,14 +296,14 @@ public class WorkspaceModelVersion extends com.pulumi.resources.CustomResource {
         return this.modelId;
     }
     /**
-     * The extended field. This is a JSON string.
+     * The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{&#34;test&#34;:&#34;options&#34;}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      * 
      */
     @Export(name="options", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> options;
 
     /**
-     * @return The extended field. This is a JSON string.
+     * @return The extended field, as a free-form JSON object string without fixed keys defined by the API, for example `{&#34;test&#34;:&#34;options&#34;}`. The value is passed through to the API, and the `options` attribute is populated from the API response.
      * 
      */
     public Output<Optional<String>> options() {

@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "alicloud:apig/aiModelProvider:AiModelProvider":
 		r = &AiModelProvider{}
+	case "alicloud:apig/consumerGroup:ConsumerGroup":
+		r = &ConsumerGroup{}
 	case "alicloud:apig/domain:Domain":
 		r = &Domain{}
 	case "alicloud:apig/environment:Environment":
@@ -31,12 +33,18 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Gateway{}
 	case "alicloud:apig/httpApi:HttpApi":
 		r = &HttpApi{}
+	case "alicloud:apig/operation:Operation":
+		r = &Operation{}
 	case "alicloud:apig/plugin:Plugin":
 		r = &Plugin{}
+	case "alicloud:apig/pluginAttachment:PluginAttachment":
+		r = &PluginAttachment{}
 	case "alicloud:apig/pluginClass:PluginClass":
 		r = &PluginClass{}
 	case "alicloud:apig/policy:Policy":
 		r = &Policy{}
+	case "alicloud:apig/policyAttachment:PolicyAttachment":
+		r = &PolicyAttachment{}
 	case "alicloud:apig/route:Route":
 		r = &Route{}
 	case "alicloud:apig/secret:Secret":
@@ -65,6 +73,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"apig/consumerGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"apig/domain",
 		&module{version},
 	)
@@ -85,7 +98,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"apig/operation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"apig/plugin",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"apig/pluginAttachment",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -96,6 +119,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"apig/policy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"apig/policyAttachment",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

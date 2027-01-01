@@ -22,14 +22,14 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
     public static final DirectoryState Empty = new DirectoryState();
 
     /**
-     * CreateTime
+     * (String) CreateTime
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -37,14 +37,14 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Directory Global Acceleration activation status
+     * Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      * 
      */
     @Import(name="directoryGlobalAccessStatus")
     private @Nullable Output<String> directoryGlobalAccessStatus;
 
     /**
-     * @return Directory Global Acceleration activation status
+     * @return Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
      * 
      */
     public Optional<Output<String>> directoryGlobalAccessStatus() {
@@ -97,14 +97,14 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * MFA Authentication Status
+     * MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     @Import(name="mfaAuthenticationStatus")
     private @Nullable Output<String> mfaAuthenticationStatus;
 
     /**
-     * @return MFA Authentication Status
+     * @return MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public Optional<Output<String>> mfaAuthenticationStatus() {
@@ -157,14 +157,14 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SCIM Synchronization Status
+     * SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     @Import(name="scimSynchronizationStatus")
     private @Nullable Output<String> scimSynchronizationStatus;
 
     /**
-     * @return SCIM Synchronization Status
+     * @return SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public Optional<Output<String>> scimSynchronizationStatus() {
@@ -221,7 +221,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime CreateTime
+         * @param createTime (String) CreateTime
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime CreateTime
+         * @param createTime (String) CreateTime
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryGlobalAccessStatus Directory Global Acceleration activation status
+         * @param directoryGlobalAccessStatus Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryGlobalAccessStatus Directory Global Acceleration activation status
+         * @param directoryGlobalAccessStatus Directory Global Acceleration activation status. Valid values: `Disabled`, `Enabled`.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mfaAuthenticationStatus MFA Authentication Status
+         * @param mfaAuthenticationStatus MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mfaAuthenticationStatus MFA Authentication Status
+         * @param mfaAuthenticationStatus MFA Authentication Status. Valid values: `Enabled`, `Disabled`.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scimSynchronizationStatus SCIM Synchronization Status
+         * @param scimSynchronizationStatus SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
          * 
          * @return builder
          * 
@@ -421,7 +421,7 @@ public final class DirectoryState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scimSynchronizationStatus SCIM Synchronization Status
+         * @param scimSynchronizationStatus SCIM Synchronization Status. Valid values: `Enabled`, `Disabled`.
          * 
          * @return builder
          * 

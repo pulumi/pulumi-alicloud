@@ -22,14 +22,14 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
     public static final V3CustomDomainState Empty = new V3CustomDomainState();
 
     /**
-     * The ID of your Alibaba Cloud account (primary account).
+     * (String) The ID of your Alibaba Cloud account (primary account).
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return The ID of your Alibaba Cloud account (primary account).
+     * @return (String) The ID of your Alibaba Cloud account (primary account).
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -37,14 +37,14 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * API version of Function Compute.
+     * (String) API version of Function Compute.
      * 
      */
     @Import(name="apiVersion")
     private @Nullable Output<String> apiVersion;
 
     /**
-     * @return API version of Function Compute.
+     * @return (String) API version of Function Compute.
      * 
      */
     public Optional<Output<String>> apiVersion() {
@@ -112,14 +112,14 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -142,14 +142,14 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The last time the custom domain name was Updated.
+     * (String) The last time the custom domain name was Updated.
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return The last time the custom domain name was Updated.
+     * @return (String) The last time the custom domain name was Updated.
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -157,14 +157,14 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+     * @return The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -187,14 +187,14 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Number of subdomains.
+     * (String) Number of subdomains.
      * 
      */
     @Import(name="subdomainCount")
     private @Nullable Output<String> subdomainCount;
 
     /**
-     * @return Number of subdomains.
+     * @return (String) Number of subdomains.
      * 
      */
     public Optional<Output<String>> subdomainCount() {
@@ -269,7 +269,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param accountId The ID of your Alibaba Cloud account (primary account).
+         * @param accountId (String) The ID of your Alibaba Cloud account (primary account).
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param accountId The ID of your Alibaba Cloud account (primary account).
+         * @param accountId (String) The ID of your Alibaba Cloud account (primary account).
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param apiVersion API version of Function Compute.
+         * @param apiVersion (String) API version of Function Compute.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param apiVersion API version of Function Compute.
+         * @param apiVersion (String) API version of Function Compute.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param lastModifiedTime The last time the custom domain name was Updated.
+         * @param lastModifiedTime (String) The last time the custom domain name was Updated.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param lastModifiedTime The last time the custom domain name was Updated.
+         * @param lastModifiedTime (String) The last time the custom domain name was Updated.
          * 
          * @return builder
          * 
@@ -458,7 +458,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param protocol The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+         * @param protocol The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param protocol The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols.
+         * @param protocol The protocol type supported by the domain name. HTTP: only HTTP protocol is supported. HTTPS: only HTTPS is supported. HTTP,HTTPS: Supports HTTP and HTTPS protocols. Valid values: `HTTP`, `HTTPS`, `HTTP,HTTPS`.
          * 
          * @return builder
          * 
@@ -500,7 +500,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subdomainCount Number of subdomains.
+         * @param subdomainCount (String) Number of subdomains.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class V3CustomDomainState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subdomainCount Number of subdomains.
+         * @param subdomainCount (String) Number of subdomains.
          * 
          * @return builder
          * 

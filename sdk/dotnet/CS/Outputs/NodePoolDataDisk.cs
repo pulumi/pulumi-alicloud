@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class NodePoolDataDisk
     {
         /// <summary>
-        /// Whether to automatically mount the data disk. Valid values: true and false.
+        /// Whether to automatically mount the data disk. Valid values: `True` and `False`.
         /// </summary>
         public readonly string? AutoFormat;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? AutoSnapshotPolicyId;
         /// <summary>
-        /// Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+        /// Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `CloudAuto`.
         /// </summary>
         public readonly bool? BurstingEnabled;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? Device;
         /// <summary>
-        /// Specifies whether to encrypt data disks. Valid values: true and false. Default to `False`.
+        /// Specifies whether to encrypt data disks. Valid values: `True` and `False`. Default to `False`.
         /// </summary>
         public readonly string? Encrypted;
         /// <summary>
-        /// The type of the mounted file system. Works when AutoFormat is true. Optional value: `Ext4`, `Xfs`.
+        /// The type of the mounted file system. Works when `AutoFormat` is true. Optional value: `Ext4`, `Xfs`.
         /// </summary>
         public readonly string? FileSystem;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? KmsKeyId;
         /// <summary>
-        /// The Mount path. Works when AutoFormat is true.
+        /// The Mount path. Works when `AutoFormat` is true.
         /// </summary>
         public readonly string? MountTarget;
         /// <summary>
-        /// The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if AutoFormat is set.
+        /// The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `AutoFormat` is set.
         /// </summary>
         public readonly string? Name;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string? PerformanceLevel;
         /// <summary>
-        /// The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+        /// The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `CloudAuto`.
         /// </summary>
         public readonly int? ProvisionedIops;
         /// <summary>

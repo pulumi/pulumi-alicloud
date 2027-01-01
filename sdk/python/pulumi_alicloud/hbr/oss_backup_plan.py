@@ -409,7 +409,7 @@ class OssBackupPlan(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.131.0.
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 
@@ -476,7 +476,7 @@ class OssBackupPlan(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.131.0.
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:** This resource has been deprecated from version `1.249.0`. Please use new resource hbr.Policy and alicloud_hbr_policy_binding.
 

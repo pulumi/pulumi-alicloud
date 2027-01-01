@@ -16,14 +16,14 @@ public final class GlobalEventsStorageRegionState extends com.pulumi.resources.R
     public static final GlobalEventsStorageRegionState Empty = new GlobalEventsStorageRegionState();
 
     /**
-     * Global Events Storage Region.
+     * The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      * 
      */
     @Import(name="storageRegion")
     private @Nullable Output<String> storageRegion;
 
     /**
-     * @return Global Events Storage Region.
+     * @return The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
      * 
      */
     public Optional<Output<String>> storageRegion() {
@@ -55,7 +55,7 @@ public final class GlobalEventsStorageRegionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param storageRegion Global Events Storage Region.
+         * @param storageRegion The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class GlobalEventsStorageRegionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param storageRegion Global Events Storage Region.
+         * @param storageRegion The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
          * 
          * @return builder
          * 

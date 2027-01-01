@@ -184,14 +184,14 @@ public class Connection extends com.pulumi.resources.CustomResource {
         return this.connectionName;
     }
     /**
-     * The creation time of the Connection.
+     * (String) The creation time of the Connection.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the Connection.
+     * @return (String) The creation time of the Connection.
      * 
      */
     public Output<String> createTime() {

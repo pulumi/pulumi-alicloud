@@ -20,13 +20,13 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of Instance IDs.
+     * @return (List) A list of Instance IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String instanceName;
     /**
-     * @return A list of Instance Entries. Each element contains the following attributes:
+     * @return A list of Instance Entries.
      * 
      */
     private List<GetInstancesInstance> instances;
@@ -41,7 +41,7 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of Instance IDs.
+     * @return (List) A list of Instance IDs.
      * 
      */
     public List<String> ids() {
@@ -51,7 +51,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.instanceName);
     }
     /**
-     * @return A list of Instance Entries. Each element contains the following attributes:
+     * @return A list of Instance Entries.
      * 
      */
     public List<GetInstancesInstance> instances() {

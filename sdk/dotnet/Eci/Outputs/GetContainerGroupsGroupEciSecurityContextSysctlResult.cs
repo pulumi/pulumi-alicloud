@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetContainerGroupsGroupEciSecurityContextSysctlResult
     {
         /// <summary>
-        /// The name of the variable.
+        /// (String) The name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The value of the variable.
+        /// (String) The value of the variable.
         /// </summary>
         public readonly string Value;
 

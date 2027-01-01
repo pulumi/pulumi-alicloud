@@ -20,12 +20,12 @@ public final class GetInstancesInstance {
      */
     private String availabilityZone;
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return Instance description.
+     * @return (String) Instance description.
      * 
      */
     private String description;
@@ -35,12 +35,12 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceDiskDeviceMapping> diskDeviceMappings;
     /**
-     * @return EIP address the VPC instance is using.
+     * @return (String) EIP address the VPC instance is using.
      * 
      */
     private String eip;
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     private String id;
@@ -50,42 +50,42 @@ public final class GetInstancesInstance {
      */
     private String imageId;
     /**
-     * @return Instance charge type.
+     * @return (String) Instance charge type.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return Instance type.
+     * @return (String) Instance type.
      * 
      */
     private String instanceType;
     /**
-     * @return Instance network charge type.
+     * @return (String) Instance network charge type.
      * 
      */
     private String internetChargeType;
     /**
-     * @return Max output bandwidth for internet.
+     * @return (Int) Max output bandwidth for internet.
      * 
      */
     private Integer internetMaxBandwidthOut;
     /**
-     * @return Key pair the instance is using.
+     * @return (String) Key pair the instance is using.
      * 
      */
     private String keyName;
     /**
-     * @return Instance name.
+     * @return (String) Instance name.
      * 
      */
     private String name;
     /**
-     * @return Instance private IP address.
+     * @return (String) Instance private IP address.
      * 
      */
     private String privateIp;
     /**
-     * @return Instance public IP address.
+     * @return (String) Instance public IP address.
      * 
      */
     private String publicIp;
@@ -95,7 +95,7 @@ public final class GetInstancesInstance {
      */
     private String ramRoleName;
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     private String regionId;
@@ -105,22 +105,23 @@ public final class GetInstancesInstance {
      */
     private String resourceGroupId;
     /**
-     * @return List of security group IDs the instance belongs to.
+     * @return (List) List of security group IDs the instance belongs to.
      * 
      */
     private List<String> securityGroups;
     /**
-     * @return Spot strategy the instance is using.
+     * @return (String) Spot strategy the instance is using.
      * 
      */
     private String spotStrategy;
     /**
-     * @return Instance status. Valid values: &#34;Creating&#34;, &#34;Starting&#34;, &#34;Running&#34;, &#34;Stopping&#34; and &#34;Stopped&#34;. If undefined, all statuses are considered.
+     * @return Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
      * 
      */
     private String status;
     /**
      * @return A map of tags assigned to the ECS instances. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -177,14 +178,14 @@ public final class GetInstancesInstance {
         return this.availabilityZone;
     }
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Instance description.
+     * @return (String) Instance description.
      * 
      */
     public String description() {
@@ -198,14 +199,14 @@ public final class GetInstancesInstance {
         return this.diskDeviceMappings;
     }
     /**
-     * @return EIP address the VPC instance is using.
+     * @return (String) EIP address the VPC instance is using.
      * 
      */
     public String eip() {
         return this.eip;
     }
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     public String id() {
@@ -219,56 +220,56 @@ public final class GetInstancesInstance {
         return this.imageId;
     }
     /**
-     * @return Instance charge type.
+     * @return (String) Instance charge type.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return Instance type.
+     * @return (String) Instance type.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return Instance network charge type.
+     * @return (String) Instance network charge type.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return Max output bandwidth for internet.
+     * @return (Int) Max output bandwidth for internet.
      * 
      */
     public Integer internetMaxBandwidthOut() {
         return this.internetMaxBandwidthOut;
     }
     /**
-     * @return Key pair the instance is using.
+     * @return (String) Key pair the instance is using.
      * 
      */
     public String keyName() {
         return this.keyName;
     }
     /**
-     * @return Instance name.
+     * @return (String) Instance name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Instance private IP address.
+     * @return (String) Instance private IP address.
      * 
      */
     public String privateIp() {
         return this.privateIp;
     }
     /**
-     * @return Instance public IP address.
+     * @return (String) Instance public IP address.
      * 
      */
     public String publicIp() {
@@ -282,7 +283,7 @@ public final class GetInstancesInstance {
         return this.ramRoleName;
     }
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     public String regionId() {
@@ -296,21 +297,21 @@ public final class GetInstancesInstance {
         return this.resourceGroupId;
     }
     /**
-     * @return List of security group IDs the instance belongs to.
+     * @return (List) List of security group IDs the instance belongs to.
      * 
      */
     public List<String> securityGroups() {
         return this.securityGroups;
     }
     /**
-     * @return Spot strategy the instance is using.
+     * @return (String) Spot strategy the instance is using.
      * 
      */
     public String spotStrategy() {
         return this.spotStrategy;
     }
     /**
-     * @return Instance status. Valid values: &#34;Creating&#34;, &#34;Starting&#34;, &#34;Running&#34;, &#34;Stopping&#34; and &#34;Stopped&#34;. If undefined, all statuses are considered.
+     * @return Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
      * 
      */
     public String status() {
@@ -318,6 +319,7 @@ public final class GetInstancesInstance {
     }
     /**
      * @return A map of tags assigned to the ECS instances. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;

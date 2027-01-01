@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationLoadBalancersBalancerListenerPortsAndProtocol {
     /**
-     * @return The description of protocol.
+     * @return (String) The description of protocol.
      * 
      */
     private String description;
     /**
-     * @return The forward port.
+     * @return (Int) The forward port.
      * 
      */
     private Integer forwardPort;
     /**
-     * @return The listener forward.
+     * @return (String) The listener forward.
      * 
      */
     private String listenerForward;
     /**
-     * @return The listener port.
+     * @return (Int) The listener port.
      * 
      */
     private Integer listenerPort;
     /**
-     * @return The listener protocol.
+     * @return (String) The listener protocol.
      * 
      */
     private String listenerProtocol;
 
     private GetApplicationLoadBalancersBalancerListenerPortsAndProtocol() {}
     /**
-     * @return The description of protocol.
+     * @return (String) The description of protocol.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The forward port.
+     * @return (Int) The forward port.
      * 
      */
     public Integer forwardPort() {
         return this.forwardPort;
     }
     /**
-     * @return The listener forward.
+     * @return (String) The listener forward.
      * 
      */
     public String listenerForward() {
         return this.listenerForward;
     }
     /**
-     * @return The listener port.
+     * @return (Int) The listener port.
      * 
      */
     public Integer listenerPort() {
         return this.listenerPort;
     }
     /**
-     * @return The listener protocol.
+     * @return (String) The listener protocol.
      * 
      */
     public String listenerProtocol() {

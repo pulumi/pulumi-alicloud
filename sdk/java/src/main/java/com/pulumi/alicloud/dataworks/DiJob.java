@@ -229,14 +229,14 @@ public class DiJob extends com.pulumi.resources.CustomResource {
         return this.destinationDataSourceType;
     }
     /**
-     * Integration Task Id
+     * (Int) Integration Task Id
      * 
      */
     @Export(name="diJobId", refs={Integer.class}, tree="[0]")
     private Output<Integer> diJobId;
 
     /**
-     * @return Integration Task Id
+     * @return (Int) Integration Task Id
      * 
      */
     public Output<Integer> diJobId() {
@@ -271,34 +271,24 @@ public class DiJob extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.jobSettings);
     }
     /**
-     * Synchronization type, optional enumeration values are:
-     * 
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     * 
-     * RealtimeIncremental
-     * 
-     * Full
-     * 
-     * Offflineincremental
-     * 
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      * 
      */
     @Export(name="migrationType", refs={String.class}, tree="[0]")
     private Output<String> migrationType;
 
     /**
-     * @return Synchronization type, optional enumeration values are:
-     * 
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     * 
-     * RealtimeIncremental
-     * 
-     * Full
-     * 
-     * Offflineincremental
-     * 
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * @return Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      * 
      */
     public Output<String> migrationType() {

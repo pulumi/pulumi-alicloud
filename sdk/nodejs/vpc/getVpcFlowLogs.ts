@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.122.0+.
+ * > **NOTE:** Available since v1.122.0+.
  *
  * ## Example Usage
  *
@@ -98,28 +98,58 @@ export interface GetVpcFlowLogsArgs {
  * A collection of values returned by getVpcFlowLogs.
  */
 export interface GetVpcFlowLogsResult {
+    /**
+     * (String) The Description of flow log.
+     */
     readonly description?: string;
+    /**
+     * (String) The flow log name.
+     */
     readonly flowLogName?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) The log store name.
+     */
     readonly logStoreName?: string;
+    /**
+     * A list of Vpc Flow Logs.
+     */
     readonly logs: outputs.vpc.GetVpcFlowLogsLog[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Flow Log names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The project name.
+     */
     readonly projectName?: string;
+    /**
+     * (String) The resource id.
+     */
     readonly resourceId?: string;
+    /**
+     * (String) The resource type.
+     */
     readonly resourceType?: string;
+    /**
+     * (String) The status of flow log.
+     */
     readonly status?: string;
+    /**
+     * (String) The traffic type.
+     */
     readonly trafficType?: string;
 }
 /**
  * This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.122.0+.
+ * > **NOTE:** Available since v1.122.0+.
  *
  * ## Example Usage
  *

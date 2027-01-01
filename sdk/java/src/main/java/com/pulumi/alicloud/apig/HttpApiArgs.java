@@ -125,7 +125,15 @@ public final class HttpApiArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * AI model category
+     * The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+     * - `Text`: Text generation.
+     * - `Image`: Image generation.
+     * - `Audio`: Audio processing.
+     * - `Video`: Video generation.
+     * - `MultiModal`: Multimodal.
+     * - `Embedding`: Vector embedding.
+     * - `Rerank`: Reranking.
+     * - `Others`: Others.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -134,7 +142,15 @@ public final class HttpApiArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> modelCategory;
 
     /**
-     * @return AI model category
+     * @return The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+     * - `Text`: Text generation.
+     * - `Image`: Image generation.
+     * - `Audio`: Audio processing.
+     * - `Video`: Video generation.
+     * - `MultiModal`: Multimodal.
+     * - `Embedding`: Vector embedding.
+     * - `Rerank`: Reranking.
+     * - `Others`: Others.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -398,7 +414,15 @@ public final class HttpApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modelCategory AI model category
+         * @param modelCategory The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+         * - `Text`: Text generation.
+         * - `Image`: Image generation.
+         * - `Audio`: Audio processing.
+         * - `Video`: Video generation.
+         * - `MultiModal`: Multimodal.
+         * - `Embedding`: Vector embedding.
+         * - `Rerank`: Reranking.
+         * - `Others`: Others.
          * 
          * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
          * 
@@ -411,7 +435,15 @@ public final class HttpApiArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modelCategory AI model category
+         * @param modelCategory The AI model category. Only applicable when `type` is `LLM`; it is not required for other API types. Supported values:
+         * - `Text`: Text generation.
+         * - `Image`: Image generation.
+         * - `Audio`: Audio processing.
+         * - `Video`: Video generation.
+         * - `MultiModal`: Multimodal.
+         * - `Embedding`: Vector embedding.
+         * - `Rerank`: Reranking.
+         * - `Others`: Others.
          * 
          * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
          * 

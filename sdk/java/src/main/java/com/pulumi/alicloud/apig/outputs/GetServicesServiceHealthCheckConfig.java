@@ -14,110 +14,110 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesServiceHealthCheckConfig {
     /**
-     * @return Whether to enable outlier detection.
+     * @return (Bool) Whether to enable outlier detection.
      * 
      */
     private Boolean enable;
     /**
-     * @return Expected HTTP status codes.
+     * @return (List) Expected HTTP status codes.
      * 
      */
     private List<String> expectedStatuses;
     /**
-     * @return Healthy threshold.
+     * @return (Int) Healthy threshold.
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return Health check host (optional when protocol is HTTP).
+     * @return (String) Health check host (optional when protocol is HTTP).
      * 
      */
     private String httpHost;
     /**
-     * @return Health check path (required when protocol is HTTP).
+     * @return (String) Health check path (required when protocol is HTTP).
      * 
      */
     private String httpPath;
     /**
-     * @return Detection interval.
+     * @return (Int) Detection interval.
      * 
      */
     private Integer interval;
     /**
-     * @return Service protocol.
+     * @return (String) Protocol TCP|UDP.
      * 
      */
     private String protocol;
     /**
-     * @return Health check response timeout.
+     * @return (Int) Health check response timeout.
      * 
      */
     private Integer timeout;
     /**
-     * @return Unhealthy threshold.
+     * @return (Int) Unhealthy threshold.
      * 
      */
     private Integer unhealthyThreshold;
 
     private GetServicesServiceHealthCheckConfig() {}
     /**
-     * @return Whether to enable outlier detection.
+     * @return (Bool) Whether to enable outlier detection.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return Expected HTTP status codes.
+     * @return (List) Expected HTTP status codes.
      * 
      */
     public List<String> expectedStatuses() {
         return this.expectedStatuses;
     }
     /**
-     * @return Healthy threshold.
+     * @return (Int) Healthy threshold.
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return Health check host (optional when protocol is HTTP).
+     * @return (String) Health check host (optional when protocol is HTTP).
      * 
      */
     public String httpHost() {
         return this.httpHost;
     }
     /**
-     * @return Health check path (required when protocol is HTTP).
+     * @return (String) Health check path (required when protocol is HTTP).
      * 
      */
     public String httpPath() {
         return this.httpPath;
     }
     /**
-     * @return Detection interval.
+     * @return (Int) Detection interval.
      * 
      */
     public Integer interval() {
         return this.interval;
     }
     /**
-     * @return Service protocol.
+     * @return (String) Protocol TCP|UDP.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return Health check response timeout.
+     * @return (Int) Health check response timeout.
      * 
      */
     public Integer timeout() {
         return this.timeout;
     }
     /**
-     * @return Unhealthy threshold.
+     * @return (Int) Unhealthy threshold.
      * 
      */
     public Integer unhealthyThreshold() {

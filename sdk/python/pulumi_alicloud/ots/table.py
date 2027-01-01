@@ -29,10 +29,12 @@ class TableArgs:
                  allow_update: pulumi.Input[Optional[_builtins.bool]] = None,
                  defined_columns: pulumi.Input[Optional[Sequence[pulumi.Input['TableDefinedColumnArgs']]]] = None,
                  deviation_cell_version_in_sec: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_local_txn: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_sse: pulumi.Input[Optional[_builtins.bool]] = None,
                  sse_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_key_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None):
+                 sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 stream_specification: pulumi.Input[Optional['TableStreamSpecificationArgs']] = None):
         """
         The set of arguments for constructing a Table resource.
 
@@ -43,11 +45,13 @@ class TableArgs:
         :param pulumi.Input[_builtins.int] time_to_live: The retention time of data stored in this table (unit: second). The value maximum is 2147483647 and -1 means never expired.
         :param pulumi.Input[_builtins.bool] allow_update: Whether allow data update operations. Default value is true. Skipping the resource state refresh step may result in unnecessary execution plan when upgrading from an earlier version.
         :param pulumi.Input[Sequence[pulumi.Input['TableDefinedColumnArgs']]] defined_columns: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of defined column. The number of `defined_column` should not be more than 32. See `defined_column` below.
-        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
-        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false.
-        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
-        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
-        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
+        :param pulumi.Input[_builtins.bool] enable_local_txn: Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input['TableStreamSpecificationArgs'] stream_specification: The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
         """
         pulumi.set(__self__, "instance_name", instance_name)
         pulumi.set(__self__, "max_version", max_version)
@@ -60,6 +64,8 @@ class TableArgs:
             pulumi.set(__self__, "defined_columns", defined_columns)
         if deviation_cell_version_in_sec is not None:
             pulumi.set(__self__, "deviation_cell_version_in_sec", deviation_cell_version_in_sec)
+        if enable_local_txn is not None:
+            pulumi.set(__self__, "enable_local_txn", enable_local_txn)
         if enable_sse is not None:
             pulumi.set(__self__, "enable_sse", enable_sse)
         if sse_key_id is not None:
@@ -68,6 +74,8 @@ class TableArgs:
             pulumi.set(__self__, "sse_key_type", sse_key_type)
         if sse_role_arn is not None:
             pulumi.set(__self__, "sse_role_arn", sse_role_arn)
+        if stream_specification is not None:
+            pulumi.set(__self__, "stream_specification", stream_specification)
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
@@ -157,7 +165,7 @@ class TableArgs:
     @pulumi.getter(name="deviationCellVersionInSec")
     def deviation_cell_version_in_sec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+        The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
         """
         return pulumi.get(self, "deviation_cell_version_in_sec")
 
@@ -166,10 +174,22 @@ class TableArgs:
         pulumi.set(self, "deviation_cell_version_in_sec", value)
 
     @_builtins.property
+    @pulumi.getter(name="enableLocalTxn")
+    def enable_local_txn(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        """
+        return pulumi.get(self, "enable_local_txn")
+
+    @enable_local_txn.setter
+    def enable_local_txn(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_local_txn", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableSse")
     def enable_sse(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether enable OTS server side encryption. Default value is false.
+        Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "enable_sse")
 
@@ -181,7 +201,7 @@ class TableArgs:
     @pulumi.getter(name="sseKeyId")
     def sse_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_key_id")
 
@@ -193,7 +213,7 @@ class TableArgs:
     @pulumi.getter(name="sseKeyType")
     def sse_key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+        The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_key_type")
 
@@ -205,13 +225,25 @@ class TableArgs:
     @pulumi.getter(name="sseRoleArn")
     def sse_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_role_arn")
 
     @sse_role_arn.setter
     def sse_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sse_role_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="streamSpecification")
+    def stream_specification(self) -> pulumi.Input[Optional['TableStreamSpecificationArgs']]:
+        """
+        The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
+        """
+        return pulumi.get(self, "stream_specification")
+
+    @stream_specification.setter
+    def stream_specification(self, value: pulumi.Input[Optional['TableStreamSpecificationArgs']]):
+        pulumi.set(self, "stream_specification", value)
 
 
 @pulumi.input_type
@@ -220,6 +252,7 @@ class _TableState:
                  allow_update: pulumi.Input[Optional[_builtins.bool]] = None,
                  defined_columns: pulumi.Input[Optional[Sequence[pulumi.Input['TableDefinedColumnArgs']]]] = None,
                  deviation_cell_version_in_sec: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_local_txn: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_sse: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  max_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -227,6 +260,8 @@ class _TableState:
                  sse_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 stream_specification: pulumi.Input[Optional['TableStreamSpecificationArgs']] = None,
+                 stream_specification_managed: pulumi.Input[Optional[_builtins.bool]] = None,
                  table_name: pulumi.Input[Optional[_builtins.str]] = None,
                  time_to_live: pulumi.Input[Optional[_builtins.int]] = None):
         """
@@ -234,14 +269,17 @@ class _TableState:
 
         :param pulumi.Input[_builtins.bool] allow_update: Whether allow data update operations. Default value is true. Skipping the resource state refresh step may result in unnecessary execution plan when upgrading from an earlier version.
         :param pulumi.Input[Sequence[pulumi.Input['TableDefinedColumnArgs']]] defined_columns: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of defined column. The number of `defined_column` should not be more than 32. See `defined_column` below.
-        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
-        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false.
+        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
+        :param pulumi.Input[_builtins.bool] enable_local_txn: Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[_builtins.int] max_version: The maximum number of versions stored in this table. The valid value is 1-2147483647.
         :param pulumi.Input[Sequence[pulumi.Input['TablePrimaryKeyArgs']]] primary_keys: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of primary key. The number of `primary_key` should not be less than one and not be more than four. See `primary_key` below.
-        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
-        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
-        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input['TableStreamSpecificationArgs'] stream_specification: The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
+        :param pulumi.Input[_builtins.bool] stream_specification_managed: (Bool) Whether Terraform manages the table's Stream configuration. It is `true` when the configuration declares a `stream_specification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
         :param pulumi.Input[_builtins.str] table_name: The table name of the OTS instance. If changed, a new table would be created.
         :param pulumi.Input[_builtins.int] time_to_live: The retention time of data stored in this table (unit: second). The value maximum is 2147483647 and -1 means never expired.
         """
@@ -251,6 +289,8 @@ class _TableState:
             pulumi.set(__self__, "defined_columns", defined_columns)
         if deviation_cell_version_in_sec is not None:
             pulumi.set(__self__, "deviation_cell_version_in_sec", deviation_cell_version_in_sec)
+        if enable_local_txn is not None:
+            pulumi.set(__self__, "enable_local_txn", enable_local_txn)
         if enable_sse is not None:
             pulumi.set(__self__, "enable_sse", enable_sse)
         if instance_name is not None:
@@ -265,6 +305,10 @@ class _TableState:
             pulumi.set(__self__, "sse_key_type", sse_key_type)
         if sse_role_arn is not None:
             pulumi.set(__self__, "sse_role_arn", sse_role_arn)
+        if stream_specification is not None:
+            pulumi.set(__self__, "stream_specification", stream_specification)
+        if stream_specification_managed is not None:
+            pulumi.set(__self__, "stream_specification_managed", stream_specification_managed)
         if table_name is not None:
             pulumi.set(__self__, "table_name", table_name)
         if time_to_live is not None:
@@ -298,7 +342,7 @@ class _TableState:
     @pulumi.getter(name="deviationCellVersionInSec")
     def deviation_cell_version_in_sec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+        The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
         """
         return pulumi.get(self, "deviation_cell_version_in_sec")
 
@@ -307,10 +351,22 @@ class _TableState:
         pulumi.set(self, "deviation_cell_version_in_sec", value)
 
     @_builtins.property
+    @pulumi.getter(name="enableLocalTxn")
+    def enable_local_txn(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        """
+        return pulumi.get(self, "enable_local_txn")
+
+    @enable_local_txn.setter
+    def enable_local_txn(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_local_txn", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableSse")
     def enable_sse(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether enable OTS server side encryption. Default value is false.
+        Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "enable_sse")
 
@@ -358,7 +414,7 @@ class _TableState:
     @pulumi.getter(name="sseKeyId")
     def sse_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_key_id")
 
@@ -370,7 +426,7 @@ class _TableState:
     @pulumi.getter(name="sseKeyType")
     def sse_key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+        The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_key_type")
 
@@ -382,13 +438,37 @@ class _TableState:
     @pulumi.getter(name="sseRoleArn")
     def sse_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_role_arn")
 
     @sse_role_arn.setter
     def sse_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sse_role_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="streamSpecification")
+    def stream_specification(self) -> pulumi.Input[Optional['TableStreamSpecificationArgs']]:
+        """
+        The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
+        """
+        return pulumi.get(self, "stream_specification")
+
+    @stream_specification.setter
+    def stream_specification(self, value: pulumi.Input[Optional['TableStreamSpecificationArgs']]):
+        pulumi.set(self, "stream_specification", value)
+
+    @_builtins.property
+    @pulumi.getter(name="streamSpecificationManaged")
+    def stream_specification_managed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Bool) Whether Terraform manages the table's Stream configuration. It is `true` when the configuration declares a `stream_specification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+        """
+        return pulumi.get(self, "stream_specification_managed")
+
+    @stream_specification_managed.setter
+    def stream_specification_managed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "stream_specification_managed", value)
 
     @_builtins.property
     @pulumi.getter(name="tableName")
@@ -424,6 +504,7 @@ class Table(pulumi.CustomResource):
                  allow_update: pulumi.Input[Optional[_builtins.bool]] = None,
                  defined_columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableDefinedColumnArgs', 'TableDefinedColumnArgsDict', 'outputs.TableDefinedColumn']]]]] = None,
                  deviation_cell_version_in_sec: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_local_txn: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_sse: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  max_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -431,16 +512,21 @@ class Table(pulumi.CustomResource):
                  sse_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 stream_specification: pulumi.Input[Optional[Union['TableStreamSpecificationArgs', 'TableStreamSpecificationArgsDict', 'outputs.TableStreamSpecification']]] = None,
                  table_name: pulumi.Input[Optional[_builtins.str]] = None,
                  time_to_live: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Provides an OTS table resource.
 
-        > **NOTE:** From Provider version 1.10.0, the provider field 'ots_instance_name' has been deprecated and
-        you should use resource alicloud_ots_table's new field 'instance_name' and 'table_name' to re-import this resource.
+        > **NOTE:** From Provider version 1.10.0, the provider field `ots_instance_name` has been deprecated and
+        you should use resource alicloud_ots_table's new field `instance_name` and `table_name` to re-import this resource.
 
         > **NOTE:** Available since v1.9.2.
+
+        > **NOTE:** Stream enabled outside Terraform, for example by an OTS tunnel, is preserved while it is unmanaged. A configured `stream_specification` block is managed by Terraform. Importing a table with Stream enabled adopts that Stream into Terraform management immediately, so include the desired block in the configuration; without it, the next plan proposes removing Stream. Removing a managed block or setting `enable_stream = false` disables Stream explicitly.
+
+        > **NOTE:** A table can have at most one primary key with `auto_increment` enabled, the primary key with `auto_increment` enabled cannot be the first primary key (the partition key) of the table, and `enable_local_txn` cannot be enabled together with a primary key that enables `auto_increment`.
 
         ## Example Usage
 
@@ -466,7 +552,7 @@ class Table(pulumi.CustomResource):
             })
         default_table = alicloud.ots.Table("default",
             instance_name=default_instance.name,
-            table_name="tf_example",
+            table_name="terraform_example",
             time_to_live=-1,
             max_version=1,
             enable_sse=True,
@@ -498,7 +584,81 @@ class Table(pulumi.CustomResource):
                     "name": "col3",
                     "type": "Binary",
                 },
+            ],
+            stream_specification={
+                "enable_stream": True,
+                "expiration_time": 24,
+            })
+        ```
+
+        ### Auto-Increment Primary Key
+
+        The following example creates a table whose second primary key column is an auto-increment column. The first primary key column is the partition key and cannot be auto-incremented.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+        import pulumi_random as random
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "tf-example"
+        default = random.Integer("default",
+            min=10000,
+            max=99999)
+        default_instance = alicloud.ots.Instance("default",
+            name=f"{name}-{default['result']}",
+            description=name,
+            accessed_by="Any")
+        default_table = alicloud.ots.Table("default",
+            instance_name=default_instance.name,
+            table_name="terraform_example_auto_increment",
+            time_to_live=-1,
+            max_version=1,
+            primary_keys=[
+                {
+                    "name": "pk1",
+                    "type": "Integer",
+                },
+                {
+                    "name": "pk2",
+                    "type": "Integer",
+                    "auto_increment": True,
+                },
             ])
+        ```
+
+        ### Local Transaction
+
+        The following example creates a table with local transactions enabled.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+        import pulumi_random as random
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "tf-example"
+        default = random.Integer("default",
+            min=10000,
+            max=99999)
+        default_instance = alicloud.ots.Instance("default",
+            name=f"{name}-{default['result']}",
+            description=name,
+            accessed_by="Any")
+        default_table = alicloud.ots.Table("default",
+            instance_name=default_instance.name,
+            table_name="terraform_example_local_txn",
+            time_to_live=-1,
+            max_version=1,
+            enable_local_txn=True,
+            primary_keys=[{
+                "name": "pk1",
+                "type": "Integer",
+            }])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -516,14 +676,16 @@ class Table(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_update: Whether allow data update operations. Default value is true. Skipping the resource state refresh step may result in unnecessary execution plan when upgrading from an earlier version.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TableDefinedColumnArgs', 'TableDefinedColumnArgsDict', 'outputs.TableDefinedColumn']]]] defined_columns: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of defined column. The number of `defined_column` should not be more than 32. See `defined_column` below.
-        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
-        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false.
+        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
+        :param pulumi.Input[_builtins.bool] enable_local_txn: Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[_builtins.int] max_version: The maximum number of versions stored in this table. The valid value is 1-2147483647.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']]]] primary_keys: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of primary key. The number of `primary_key` should not be less than one and not be more than four. See `primary_key` below.
-        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
-        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
-        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[Union['TableStreamSpecificationArgs', 'TableStreamSpecificationArgsDict', 'outputs.TableStreamSpecification']] stream_specification: The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
         :param pulumi.Input[_builtins.str] table_name: The table name of the OTS instance. If changed, a new table would be created.
         :param pulumi.Input[_builtins.int] time_to_live: The retention time of data stored in this table (unit: second). The value maximum is 2147483647 and -1 means never expired.
         """
@@ -536,10 +698,14 @@ class Table(pulumi.CustomResource):
         """
         Provides an OTS table resource.
 
-        > **NOTE:** From Provider version 1.10.0, the provider field 'ots_instance_name' has been deprecated and
-        you should use resource alicloud_ots_table's new field 'instance_name' and 'table_name' to re-import this resource.
+        > **NOTE:** From Provider version 1.10.0, the provider field `ots_instance_name` has been deprecated and
+        you should use resource alicloud_ots_table's new field `instance_name` and `table_name` to re-import this resource.
 
         > **NOTE:** Available since v1.9.2.
+
+        > **NOTE:** Stream enabled outside Terraform, for example by an OTS tunnel, is preserved while it is unmanaged. A configured `stream_specification` block is managed by Terraform. Importing a table with Stream enabled adopts that Stream into Terraform management immediately, so include the desired block in the configuration; without it, the next plan proposes removing Stream. Removing a managed block or setting `enable_stream = false` disables Stream explicitly.
+
+        > **NOTE:** A table can have at most one primary key with `auto_increment` enabled, the primary key with `auto_increment` enabled cannot be the first primary key (the partition key) of the table, and `enable_local_txn` cannot be enabled together with a primary key that enables `auto_increment`.
 
         ## Example Usage
 
@@ -565,7 +731,7 @@ class Table(pulumi.CustomResource):
             })
         default_table = alicloud.ots.Table("default",
             instance_name=default_instance.name,
-            table_name="tf_example",
+            table_name="terraform_example",
             time_to_live=-1,
             max_version=1,
             enable_sse=True,
@@ -597,7 +763,81 @@ class Table(pulumi.CustomResource):
                     "name": "col3",
                     "type": "Binary",
                 },
+            ],
+            stream_specification={
+                "enable_stream": True,
+                "expiration_time": 24,
+            })
+        ```
+
+        ### Auto-Increment Primary Key
+
+        The following example creates a table whose second primary key column is an auto-increment column. The first primary key column is the partition key and cannot be auto-incremented.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+        import pulumi_random as random
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "tf-example"
+        default = random.Integer("default",
+            min=10000,
+            max=99999)
+        default_instance = alicloud.ots.Instance("default",
+            name=f"{name}-{default['result']}",
+            description=name,
+            accessed_by="Any")
+        default_table = alicloud.ots.Table("default",
+            instance_name=default_instance.name,
+            table_name="terraform_example_auto_increment",
+            time_to_live=-1,
+            max_version=1,
+            primary_keys=[
+                {
+                    "name": "pk1",
+                    "type": "Integer",
+                },
+                {
+                    "name": "pk2",
+                    "type": "Integer",
+                    "auto_increment": True,
+                },
             ])
+        ```
+
+        ### Local Transaction
+
+        The following example creates a table with local transactions enabled.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+        import pulumi_random as random
+
+        config = pulumi.Config()
+        name = config.get("name")
+        if name is None:
+            name = "tf-example"
+        default = random.Integer("default",
+            min=10000,
+            max=99999)
+        default_instance = alicloud.ots.Instance("default",
+            name=f"{name}-{default['result']}",
+            description=name,
+            accessed_by="Any")
+        default_table = alicloud.ots.Table("default",
+            instance_name=default_instance.name,
+            table_name="terraform_example_local_txn",
+            time_to_live=-1,
+            max_version=1,
+            enable_local_txn=True,
+            primary_keys=[{
+                "name": "pk1",
+                "type": "Integer",
+            }])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -629,6 +869,7 @@ class Table(pulumi.CustomResource):
                  allow_update: pulumi.Input[Optional[_builtins.bool]] = None,
                  defined_columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableDefinedColumnArgs', 'TableDefinedColumnArgsDict', 'outputs.TableDefinedColumn']]]]] = None,
                  deviation_cell_version_in_sec: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_local_txn: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_sse: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  max_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -636,6 +877,7 @@ class Table(pulumi.CustomResource):
                  sse_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 stream_specification: pulumi.Input[Optional[Union['TableStreamSpecificationArgs', 'TableStreamSpecificationArgsDict', 'outputs.TableStreamSpecification']]] = None,
                  table_name: pulumi.Input[Optional[_builtins.str]] = None,
                  time_to_live: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
@@ -650,6 +892,7 @@ class Table(pulumi.CustomResource):
             __props__.__dict__["allow_update"] = allow_update
             __props__.__dict__["defined_columns"] = defined_columns
             __props__.__dict__["deviation_cell_version_in_sec"] = deviation_cell_version_in_sec
+            __props__.__dict__["enable_local_txn"] = enable_local_txn
             __props__.__dict__["enable_sse"] = enable_sse
             if instance_name is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_name'")
@@ -663,12 +906,14 @@ class Table(pulumi.CustomResource):
             __props__.__dict__["sse_key_id"] = sse_key_id
             __props__.__dict__["sse_key_type"] = sse_key_type
             __props__.__dict__["sse_role_arn"] = sse_role_arn
+            __props__.__dict__["stream_specification"] = stream_specification
             if table_name is None and not opts.urn:
                 raise TypeError("Missing required property 'table_name'")
             __props__.__dict__["table_name"] = table_name
             if time_to_live is None and not opts.urn:
                 raise TypeError("Missing required property 'time_to_live'")
             __props__.__dict__["time_to_live"] = time_to_live
+            __props__.__dict__["stream_specification_managed"] = None
         super(Table, __self__).__init__(
             'alicloud:ots/table:Table',
             resource_name,
@@ -682,6 +927,7 @@ class Table(pulumi.CustomResource):
             allow_update: pulumi.Input[Optional[_builtins.bool]] = None,
             defined_columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableDefinedColumnArgs', 'TableDefinedColumnArgsDict', 'outputs.TableDefinedColumn']]]]] = None,
             deviation_cell_version_in_sec: pulumi.Input[Optional[_builtins.str]] = None,
+            enable_local_txn: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_sse: pulumi.Input[Optional[_builtins.bool]] = None,
             instance_name: pulumi.Input[Optional[_builtins.str]] = None,
             max_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -689,6 +935,8 @@ class Table(pulumi.CustomResource):
             sse_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             sse_key_type: pulumi.Input[Optional[_builtins.str]] = None,
             sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+            stream_specification: pulumi.Input[Optional[Union['TableStreamSpecificationArgs', 'TableStreamSpecificationArgsDict', 'outputs.TableStreamSpecification']]] = None,
+            stream_specification_managed: pulumi.Input[Optional[_builtins.bool]] = None,
             table_name: pulumi.Input[Optional[_builtins.str]] = None,
             time_to_live: pulumi.Input[Optional[_builtins.int]] = None) -> 'Table':
         """
@@ -700,14 +948,17 @@ class Table(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_update: Whether allow data update operations. Default value is true. Skipping the resource state refresh step may result in unnecessary execution plan when upgrading from an earlier version.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TableDefinedColumnArgs', 'TableDefinedColumnArgsDict', 'outputs.TableDefinedColumn']]]] defined_columns: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of defined column. The number of `defined_column` should not be more than 32. See `defined_column` below.
-        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
-        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false.
+        :param pulumi.Input[_builtins.str] deviation_cell_version_in_sec: The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
+        :param pulumi.Input[_builtins.bool] enable_local_txn: Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        :param pulumi.Input[_builtins.bool] enable_sse: Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         :param pulumi.Input[_builtins.str] instance_name: The name of the OTS instance in which table will located.
         :param pulumi.Input[_builtins.int] max_version: The maximum number of versions stored in this table. The valid value is 1-2147483647.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']]]] primary_keys: The property of `TableMeta` which indicates the structure information of a table. It describes the attribute value of primary key. The number of `primary_key` should not be less than one and not be more than four. See `primary_key` below.
-        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
-        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
-        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        :param pulumi.Input[_builtins.str] sse_key_id: . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_key_type: The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[_builtins.str] sse_role_arn: The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
+        :param pulumi.Input[Union['TableStreamSpecificationArgs', 'TableStreamSpecificationArgsDict', 'outputs.TableStreamSpecification']] stream_specification: The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
+        :param pulumi.Input[_builtins.bool] stream_specification_managed: (Bool) Whether Terraform manages the table's Stream configuration. It is `true` when the configuration declares a `stream_specification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
         :param pulumi.Input[_builtins.str] table_name: The table name of the OTS instance. If changed, a new table would be created.
         :param pulumi.Input[_builtins.int] time_to_live: The retention time of data stored in this table (unit: second). The value maximum is 2147483647 and -1 means never expired.
         """
@@ -718,6 +969,7 @@ class Table(pulumi.CustomResource):
         __props__.__dict__["allow_update"] = allow_update
         __props__.__dict__["defined_columns"] = defined_columns
         __props__.__dict__["deviation_cell_version_in_sec"] = deviation_cell_version_in_sec
+        __props__.__dict__["enable_local_txn"] = enable_local_txn
         __props__.__dict__["enable_sse"] = enable_sse
         __props__.__dict__["instance_name"] = instance_name
         __props__.__dict__["max_version"] = max_version
@@ -725,6 +977,8 @@ class Table(pulumi.CustomResource):
         __props__.__dict__["sse_key_id"] = sse_key_id
         __props__.__dict__["sse_key_type"] = sse_key_type
         __props__.__dict__["sse_role_arn"] = sse_role_arn
+        __props__.__dict__["stream_specification"] = stream_specification
+        __props__.__dict__["stream_specification_managed"] = stream_specification_managed
         __props__.__dict__["table_name"] = table_name
         __props__.__dict__["time_to_live"] = time_to_live
         return Table(resource_name, opts=opts, __props__=__props__)
@@ -735,6 +989,7 @@ class Table(pulumi.CustomResource):
             allow_update: pulumi.Input[Optional[_builtins.bool]] = None,
             defined_columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableDefinedColumnArgs', 'TableDefinedColumnArgsDict', 'outputs.TableDefinedColumn']]]]] = None,
             deviation_cell_version_in_sec: pulumi.Input[Optional[_builtins.str]] = None,
+            enable_local_txn: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_sse: pulumi.Input[Optional[_builtins.bool]] = None,
             instance_name: pulumi.Input[Optional[_builtins.str]] = None,
             max_version: pulumi.Input[Optional[_builtins.int]] = None,
@@ -742,12 +997,15 @@ class Table(pulumi.CustomResource):
             sse_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             sse_key_type: pulumi.Input[Optional[_builtins.str]] = None,
             sse_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+            stream_specification: pulumi.Input[Optional[Union['TableStreamSpecificationArgs', 'TableStreamSpecificationArgsDict', 'outputs.TableStreamSpecification']]] = None,
+            stream_specification_managed: pulumi.Input[Optional[_builtins.bool]] = None,
             table_name: pulumi.Input[Optional[_builtins.str]] = None,
             time_to_live: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["allowUpdate"] = allow_update
         __props__["definedColumns"] = defined_columns
         __props__["deviationCellVersionInSec"] = deviation_cell_version_in_sec
+        __props__["enableLocalTxn"] = enable_local_txn
         __props__["enableSse"] = enable_sse
         __props__["instanceName"] = instance_name
         __props__["maxVersion"] = max_version
@@ -755,6 +1013,8 @@ class Table(pulumi.CustomResource):
         __props__["sseKeyId"] = sse_key_id
         __props__["sseKeyType"] = sse_key_type
         __props__["sseRoleArn"] = sse_role_arn
+        __props__["streamSpecification"] = stream_specification
+        __props__["streamSpecificationManaged"] = stream_specification_managed
         __props__["tableName"] = table_name
         __props__["timeToLive"] = time_to_live
         return pulumi.runtime.exists_resource(None, 'alicloud:ots/table:Table', id, __props__, opts or pulumi.ResourceOptions())
@@ -779,15 +1039,23 @@ class Table(pulumi.CustomResource):
     @pulumi.getter(name="deviationCellVersionInSec")
     def deviation_cell_version_in_sec(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+        The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
         """
         return pulumi.get(self, "deviation_cell_version_in_sec")
+
+    @_builtins.property
+    @pulumi.getter(name="enableLocalTxn")
+    def enable_local_txn(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+        """
+        return pulumi.get(self, "enable_local_txn")
 
     @_builtins.property
     @pulumi.getter(name="enableSse")
     def enable_sse(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether enable OTS server side encryption. Default value is false.
+        Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "enable_sse")
 
@@ -819,7 +1087,7 @@ class Table(pulumi.CustomResource):
     @pulumi.getter(name="sseKeyId")
     def sse_key_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        . The key ID of secret. `sse_key_id` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_key_id")
 
@@ -827,7 +1095,7 @@ class Table(pulumi.CustomResource):
     @pulumi.getter(name="sseKeyType")
     def sse_key_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+        The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_key_type")
 
@@ -835,9 +1103,25 @@ class Table(pulumi.CustomResource):
     @pulumi.getter(name="sseRoleArn")
     def sse_role_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`.
+        The arn of role that can access kms service. `sse_role_arn` is valid only when `sse_key_type` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         """
         return pulumi.get(self, "sse_role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="streamSpecification")
+    def stream_specification(self) -> pulumi.Output[Optional['outputs.TableStreamSpecification']]:
+        """
+        The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `stream_specification` below.
+        """
+        return pulumi.get(self, "stream_specification")
+
+    @_builtins.property
+    @pulumi.getter(name="streamSpecificationManaged")
+    def stream_specification_managed(self) -> pulumi.Output[_builtins.bool]:
+        """
+        (Bool) Whether Terraform manages the table's Stream configuration. It is `true` when the configuration declares a `stream_specification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+        """
+        return pulumi.get(self, "stream_specification_managed")
 
     @_builtins.property
     @pulumi.getter(name="tableName")

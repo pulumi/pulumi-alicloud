@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetSlsGroupsGroupResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Sls Group. Its value is same as Queue Name.
+        /// (String) The ID of the Sls Group. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSlsGroupsGroupSlsGroupConfigResult> SlsGroupConfigs;
         /// <summary>
-        /// The Description of the Sls Group.
+        /// (String) The Description of the Sls Group.
         /// </summary>
         public readonly string SlsGroupDescription;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string SlsGroupName;
 

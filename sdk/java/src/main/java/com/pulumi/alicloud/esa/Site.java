@@ -290,14 +290,14 @@ public class Site extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.coverage);
     }
     /**
-     * The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when the website was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> createTime() {
@@ -391,7 +391,7 @@ public class Site extends com.pulumi.resources.CustomResource {
     }
     /**
      * The region in which Ipv6 is enabled. The default value is x.x:
-     * - &#39;x.x&#39;: Global.
+     * - `x.x`: Global.
      * - &#39;Cn.cn &#39;: Mainland China.
      * 
      */
@@ -400,7 +400,7 @@ public class Site extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The region in which Ipv6 is enabled. The default value is x.x:
-     * - &#39;x.x&#39;: Global.
+     * - `x.x`: Global.
      * - &#39;Cn.cn &#39;: Mainland China.
      * 
      */
@@ -534,14 +534,14 @@ public class Site extends com.pulumi.resources.CustomResource {
         return this.siteWafSettings;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetLoadBalancersBalancerModificationProtectionConfigResult
     {
         /// <summary>
-        /// The reason for modification protection.
+        /// (String) The reason for modification protection.
         /// </summary>
         public readonly string Reason;
         /// <summary>

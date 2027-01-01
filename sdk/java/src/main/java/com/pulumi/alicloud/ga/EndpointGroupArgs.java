@@ -84,6 +84,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+     * 
      * &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
      * 
      */
@@ -92,6 +93,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+     * 
      * &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
      * 
      */
@@ -101,6 +103,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+     * 
      * &gt; **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
      * 
      */
@@ -109,6 +112,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+     * 
      * &gt; **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
      * 
      */
@@ -118,6 +122,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+     * 
      * &gt; **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
      * 
      */
@@ -126,6 +131,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+     * 
      * &gt; **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
      * 
      */
@@ -198,6 +204,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
      * - `TCP` or `tcp`: TCP protocol.
      * - `HTTP` or `http`: HTTP protocol.
      * - `HTTPS` or `https`: HTTPS protocol.
+     * 
      * &gt; **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
      * 
      */
@@ -209,6 +216,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
      * - `TCP` or `tcp`: TCP protocol.
      * - `HTTP` or `http`: HTTP protocol.
      * - `HTTPS` or `https`: HTTPS protocol.
+     * 
      * &gt; **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
      * 
      */
@@ -248,7 +256,8 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-     * &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+     * 
+     * &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
      * 
      */
     @Import(name="portOverrides")
@@ -256,7 +265,8 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-     * &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+     * 
+     * &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
      * 
      */
     public Optional<Output<EndpointGroupPortOverridesArgs>> portOverrides() {
@@ -445,6 +455,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param endpointGroupType The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+         * 
          * &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
          * 
          * @return builder
@@ -457,6 +468,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param endpointGroupType The endpoint group type. Default value: `default`. Valid values: `default`, `virtual`.
+         * 
          * &gt; **NOTE:** Currently, only `HTTP` or `HTTPS` protocol listener can directly create a `virtual` Endpoint Group. If it is `TCP` protocol listener, and you want to create a `virtual` Endpoint Group, please ensure that the `default` Endpoint Group has been created.
          * 
          * @return builder
@@ -468,6 +480,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param endpointProtocolVersion The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+         * 
          * &gt; **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
          * 
          * @return builder
@@ -480,6 +493,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param endpointProtocolVersion The backend service protocol of the endpoint that is associated with the intelligent routing listener. Valid values: `HTTP1.1`, `HTTP2`.
+         * 
          * &gt; **NOTE:** `endpointProtocolVersion` is valid only when `endpointRequestProtocol` is set to `HTTPS`.
          * 
          * @return builder
@@ -491,6 +505,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param endpointRequestProtocol The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+         * 
          * &gt; **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
          * 
          * @return builder
@@ -503,6 +518,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param endpointRequestProtocol The protocol that is used by the backend server. Valid values: `HTTP`, `HTTPS`.
+         * 
          * &gt; **NOTE:** `endpointRequestProtocol` can be specified only if the listener that is associated with the endpoint group uses `HTTP` or `HTTPS`. For the listener of `HTTP` protocol, `endpointRequestProtocol` can only be set to `HTTP`.
          * 
          * @return builder
@@ -601,6 +617,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
          * - `TCP` or `tcp`: TCP protocol.
          * - `HTTP` or `http`: HTTP protocol.
          * - `HTTPS` or `https`: HTTPS protocol.
+         * 
          * &gt; **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
          * 
          * @return builder
@@ -616,6 +633,7 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
          * - `TCP` or `tcp`: TCP protocol.
          * - `HTTP` or `http`: HTTP protocol.
          * - `HTTPS` or `https`: HTTPS protocol.
+         * 
          * &gt; **NOTE:** From version 1.223.0, `healthCheckProtocol` can be set to `TCP`, `HTTP`, `HTTPS`.
          * 
          * @return builder
@@ -669,7 +687,8 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param portOverrides Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-         * &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+         * 
+         * &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
          * 
          * @return builder
          * 
@@ -681,7 +700,8 @@ public final class EndpointGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param portOverrides Mapping between listening port and forwarding port of boarding point. See `portOverrides` below.
-         * &gt; **NOTE:** Port mapping is only supported when creating terminal node group for listening instance of HTTP or HTTPS protocol. The listening port in the port map must be consistent with the listening port of the current listening instance.
+         * 
+         * &gt; **NOTE:** Port mapping is supported for listener instances of `HTTP`, `HTTPS`, `TCP` or `UDP` protocol. For a `TCP` listener, port mapping cannot be configured for a `virtual` Endpoint Group: if the listener already has a `virtual` Endpoint Group, the `default` Endpoint Group cannot configure port mapping, and if the `default` Endpoint Group has configured port mapping, `virtual` Endpoint Groups cannot be added. After port mapping is configured, the listener protocol cannot be changed, except switching between `HTTP` and `HTTPS`. When the listener port range is changed, it must include all the listening ports configured in the port mapping.
          * 
          * @return builder
          * 

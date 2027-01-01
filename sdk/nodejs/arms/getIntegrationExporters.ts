@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.203.0+.
+ * > **NOTE:** Available since v1.203.0+.
  *
  * ## Example Usage
  *
@@ -50,7 +50,7 @@ export interface GetIntegrationExportersArgs {
      */
     ids?: string[];
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      */
     integrationType: string;
     /**
@@ -64,7 +64,7 @@ export interface GetIntegrationExportersArgs {
  */
 export interface GetIntegrationExportersResult {
     /**
-     * The ID of the Prometheus instance.
+     * (String) The ID of the Prometheus instance.
      */
     readonly clusterId: string;
     /**
@@ -73,11 +73,11 @@ export interface GetIntegrationExportersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Integration Exporters. Each element contains the following attributes:
+     * A list of Integration Exporters.
      */
     readonly integrationExporters: outputs.arms.GetIntegrationExportersIntegrationExporter[];
     /**
-     * The type of prometheus integration.
+     * (String) The type of prometheus integration.
      */
     readonly integrationType: string;
     readonly outputFile?: string;
@@ -85,7 +85,7 @@ export interface GetIntegrationExportersResult {
 /**
  * This data source provides the Arms Integration Exporters of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.203.0+.
+ * > **NOTE:** Available since v1.203.0+.
  *
  * ## Example Usage
  *
@@ -126,7 +126,7 @@ export interface GetIntegrationExportersOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      */
     integrationType: pulumi.Input<string>;
     /**

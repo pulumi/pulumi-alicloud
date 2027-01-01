@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetIpsecServersServerIpsecConfig {
     /**
-     * @return IPsec authentication algorithm.
+     * @return (String) IPsec authentication algorithm.
      * 
      */
     private String ipsecAuthAlg;
     /**
-     * @return IPsec encryption algorithm.
+     * @return (String) IPsec encryption algorithm.
      * 
      */
     private String ipsecEncAlg;
     /**
-     * @return IPsec survival time. Unit: seconds.
+     * @return (Int) IPsec survival time. Unit: seconds.
      * 
      */
     private Integer ipsecLifetime;
     /**
-     * @return Diffie-Hellman key exchange algorithm.
+     * @return (String) Diffie-Hellman key exchange algorithm.
      * 
      */
     private String ipsecPfs;
 
     private GetIpsecServersServerIpsecConfig() {}
     /**
-     * @return IPsec authentication algorithm.
+     * @return (String) IPsec authentication algorithm.
      * 
      */
     public String ipsecAuthAlg() {
         return this.ipsecAuthAlg;
     }
     /**
-     * @return IPsec encryption algorithm.
+     * @return (String) IPsec encryption algorithm.
      * 
      */
     public String ipsecEncAlg() {
         return this.ipsecEncAlg;
     }
     /**
-     * @return IPsec survival time. Unit: seconds.
+     * @return (Int) IPsec survival time. Unit: seconds.
      * 
      */
     public Integer ipsecLifetime() {
         return this.ipsecLifetime;
     }
     /**
-     * @return Diffie-Hellman key exchange algorithm.
+     * @return (String) Diffie-Hellman key exchange algorithm.
      * 
      */
     public String ipsecPfs() {

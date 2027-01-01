@@ -23,7 +23,7 @@ public final class NetworkAclResource {
      */
     private String resourceType;
     /**
-     * @return The state of the network ACL.
+     * @return (String) The state of the associated resource
      * 
      */
     private @Nullable String status;
@@ -44,7 +44,7 @@ public final class NetworkAclResource {
         return this.resourceType;
     }
     /**
-     * @return The state of the network ACL.
+     * @return (String) The state of the associated resource
      * 
      */
     public Optional<String> status() {

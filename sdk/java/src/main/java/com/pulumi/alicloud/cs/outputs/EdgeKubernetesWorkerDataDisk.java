@@ -17,7 +17,7 @@ public final class EdgeKubernetesWorkerDataDisk {
      */
     private @Nullable String autoSnapshotPolicyId;
     /**
-     * @return The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+     * @return The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
      * 
      */
     private @Nullable String category;
@@ -27,7 +27,7 @@ public final class EdgeKubernetesWorkerDataDisk {
      */
     private @Nullable String device;
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+     * @return Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
      * 
      */
     private @Nullable String encrypted;
@@ -66,7 +66,7 @@ public final class EdgeKubernetesWorkerDataDisk {
         return Optional.ofNullable(this.autoSnapshotPolicyId);
     }
     /**
-     * @return The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+     * @return The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
      * 
      */
     public Optional<String> category() {
@@ -80,7 +80,7 @@ public final class EdgeKubernetesWorkerDataDisk {
         return Optional.ofNullable(this.device);
     }
     /**
-     * @return Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+     * @return Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
      * 
      */
     public Optional<String> encrypted() {

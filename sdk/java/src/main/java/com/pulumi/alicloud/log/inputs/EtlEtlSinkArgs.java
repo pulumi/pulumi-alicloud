@@ -50,16 +50,12 @@ public final class EtlEtlSinkArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * LogETL datasets.
      * 
-     * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
-     * 
      */
     @Import(name="datasets")
     private @Nullable Output<List<String>> datasets;
 
     /**
      * @return LogETL datasets.
-     * 
-     * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
      * 
      */
     public Optional<Output<List<String>>> datasets() {
@@ -265,8 +261,6 @@ public final class EtlEtlSinkArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param datasets LogETL datasets.
          * 
-         * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
-         * 
          * @return builder
          * 
          */
@@ -278,8 +272,6 @@ public final class EtlEtlSinkArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param datasets LogETL datasets.
          * 
-         * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
-         * 
          * @return builder
          * 
          */
@@ -289,8 +281,6 @@ public final class EtlEtlSinkArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param datasets LogETL datasets.
-         * 
-         * &gt; **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
          * 
          * @return builder
          * 

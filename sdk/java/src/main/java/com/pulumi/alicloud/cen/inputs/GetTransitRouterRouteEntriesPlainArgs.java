@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.cen.inputs;
 
+import com.pulumi.alicloud.cen.inputs.GetTransitRouterRouteEntriesRouteFilter;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -31,9 +32,17 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
         return Optional.ofNullable(this.ids);
     }
 
+    /**
+     * A regex string to filter results by transit router route entry name.
+     * 
+     */
     @Import(name="nameRegex")
     private @Nullable String nameRegex;
 
+    /**
+     * @return A regex string to filter results by transit router route entry name.
+     * 
+     */
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
@@ -53,11 +62,68 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
         return Optional.ofNullable(this.outputFile);
     }
 
+    /**
+     * The ID of the prefix list.
+     * 
+     */
+    @Import(name="prefixListId")
+    private @Nullable String prefixListId;
+
+    /**
+     * @return The ID of the prefix list.
+     * 
+     */
+    public Optional<String> prefixListId() {
+        return Optional.ofNullable(this.prefixListId);
+    }
+
+    /**
+     * A list of route filters, up to 10 items. See `routeFilter` below.
+     * 
+     */
+    @Import(name="routeFilters")
+    private @Nullable List<GetTransitRouterRouteEntriesRouteFilter> routeFilters;
+
+    /**
+     * @return A list of route filters, up to 10 items. See `routeFilter` below.
+     * 
+     */
+    public Optional<List<GetTransitRouterRouteEntriesRouteFilter>> routeFilters() {
+        return Optional.ofNullable(this.routeFilters);
+    }
+
+    /**
+     * The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+     * 
+     */
     @Import(name="status")
     private @Nullable String status;
 
+    /**
+     * @return The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
+    }
+
+    /**
+     * The destination CIDR block of the route entry.
+     * 
+     * &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryDestinationCidrBlock")
+    private @Nullable String transitRouterRouteEntryDestinationCidrBlock;
+
+    /**
+     * @return The destination CIDR block of the route entry.
+     * 
+     * &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryDestinationCidrBlock() {
+        return Optional.ofNullable(this.transitRouterRouteEntryDestinationCidrBlock);
     }
 
     /**
@@ -91,18 +157,123 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
     }
 
     /**
-     * The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+     * The ID of the next hop.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryNextHopId")
+    private @Nullable String transitRouterRouteEntryNextHopId;
+
+    /**
+     * @return The ID of the next hop.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopId() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopId);
+    }
+
+    /**
+     * The resource ID of the next hop.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryNextHopResourceId")
+    private @Nullable String transitRouterRouteEntryNextHopResourceId;
+
+    /**
+     * @return The resource ID of the next hop.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopResourceId() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopResourceId);
+    }
+
+    /**
+     * The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryNextHopResourceType")
+    private @Nullable String transitRouterRouteEntryNextHopResourceType;
+
+    /**
+     * @return The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopResourceType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopResourceType);
+    }
+
+    /**
+     * The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryNextHopType")
+    private @Nullable String transitRouterRouteEntryNextHopType;
+
+    /**
+     * @return The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopType);
+    }
+
+    /**
+     * The origin resource ID of the route entry.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryOriginResourceId")
+    private @Nullable String transitRouterRouteEntryOriginResourceId;
+
+    /**
+     * @return The origin resource ID of the route entry.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryOriginResourceId() {
+        return Optional.ofNullable(this.transitRouterRouteEntryOriginResourceId);
+    }
+
+    /**
+     * The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryOriginResourceType")
+    private @Nullable String transitRouterRouteEntryOriginResourceType;
+
+    /**
+     * @return The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryOriginResourceType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryOriginResourceType);
+    }
+
+    /**
+     * The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     @Import(name="transitRouterRouteEntryStatus")
     private @Nullable String transitRouterRouteEntryStatus;
 
     /**
-     * @return The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+     * @return The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public Optional<String> transitRouterRouteEntryStatus() {
         return Optional.ofNullable(this.transitRouterRouteEntryStatus);
+    }
+
+    /**
+     * The type of the route entry. Valid values: `Static`, `Propagated`.
+     * 
+     */
+    @Import(name="transitRouterRouteEntryType")
+    private @Nullable String transitRouterRouteEntryType;
+
+    /**
+     * @return The type of the route entry. Valid values: `Static`, `Propagated`.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryType);
     }
 
     /**
@@ -126,10 +297,20 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
         this.ids = $.ids;
         this.nameRegex = $.nameRegex;
         this.outputFile = $.outputFile;
+        this.prefixListId = $.prefixListId;
+        this.routeFilters = $.routeFilters;
         this.status = $.status;
+        this.transitRouterRouteEntryDestinationCidrBlock = $.transitRouterRouteEntryDestinationCidrBlock;
         this.transitRouterRouteEntryIds = $.transitRouterRouteEntryIds;
         this.transitRouterRouteEntryNames = $.transitRouterRouteEntryNames;
+        this.transitRouterRouteEntryNextHopId = $.transitRouterRouteEntryNextHopId;
+        this.transitRouterRouteEntryNextHopResourceId = $.transitRouterRouteEntryNextHopResourceId;
+        this.transitRouterRouteEntryNextHopResourceType = $.transitRouterRouteEntryNextHopResourceType;
+        this.transitRouterRouteEntryNextHopType = $.transitRouterRouteEntryNextHopType;
+        this.transitRouterRouteEntryOriginResourceId = $.transitRouterRouteEntryOriginResourceId;
+        this.transitRouterRouteEntryOriginResourceType = $.transitRouterRouteEntryOriginResourceType;
         this.transitRouterRouteEntryStatus = $.transitRouterRouteEntryStatus;
+        this.transitRouterRouteEntryType = $.transitRouterRouteEntryType;
         this.transitRouterRouteTableId = $.transitRouterRouteTableId;
     }
 
@@ -172,6 +353,12 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
             return ids(List.of(ids));
         }
 
+        /**
+         * @param nameRegex A regex string to filter results by transit router route entry name.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(@Nullable String nameRegex) {
             $.nameRegex = nameRegex;
             return this;
@@ -188,8 +375,59 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
             return this;
         }
 
+        /**
+         * @param prefixListId The ID of the prefix list.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prefixListId(@Nullable String prefixListId) {
+            $.prefixListId = prefixListId;
+            return this;
+        }
+
+        /**
+         * @param routeFilters A list of route filters, up to 10 items. See `routeFilter` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder routeFilters(@Nullable List<GetTransitRouterRouteEntriesRouteFilter> routeFilters) {
+            $.routeFilters = routeFilters;
+            return this;
+        }
+
+        /**
+         * @param routeFilters A list of route filters, up to 10 items. See `routeFilter` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder routeFilters(GetTransitRouterRouteEntriesRouteFilter... routeFilters) {
+            return routeFilters(List.of(routeFilters));
+        }
+
+        /**
+         * @param status The status of the transit router route entry. Valid values: `Active`, `Creating`, `Deleting` and `Updating`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(@Nullable String status) {
             $.status = status;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryDestinationCidrBlock The destination CIDR block of the route entry.
+         * 
+         * &gt; **NOTE:** This parameter is about to be deprecated by the API. We recommend that you use `routeFilter` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryDestinationCidrBlock(@Nullable String transitRouterRouteEntryDestinationCidrBlock) {
+            $.transitRouterRouteEntryDestinationCidrBlock = transitRouterRouteEntryDestinationCidrBlock;
             return this;
         }
 
@@ -236,13 +474,90 @@ public final class GetTransitRouterRouteEntriesPlainArgs extends com.pulumi.reso
         }
 
         /**
-         * @param transitRouterRouteEntryStatus The status of the resource.Valid values `Creating`, `Active` and `Deleting`.
+         * @param transitRouterRouteEntryNextHopId The ID of the next hop.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryNextHopId(@Nullable String transitRouterRouteEntryNextHopId) {
+            $.transitRouterRouteEntryNextHopId = transitRouterRouteEntryNextHopId;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryNextHopResourceId The resource ID of the next hop.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryNextHopResourceId(@Nullable String transitRouterRouteEntryNextHopResourceId) {
+            $.transitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryNextHopResourceType The resource type of the next hop. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryNextHopResourceType(@Nullable String transitRouterRouteEntryNextHopResourceType) {
+            $.transitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryNextHopType The type of the next hop. Valid values: `BlackHole`, `Attachment`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryNextHopType(@Nullable String transitRouterRouteEntryNextHopType) {
+            $.transitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryOriginResourceId The origin resource ID of the route entry.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryOriginResourceId(@Nullable String transitRouterRouteEntryOriginResourceId) {
+            $.transitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryOriginResourceType The origin resource type of the route entry. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryOriginResourceType(@Nullable String transitRouterRouteEntryOriginResourceType) {
+            $.transitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryStatus The status of the resource.Valid values `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 
          */
         public Builder transitRouterRouteEntryStatus(@Nullable String transitRouterRouteEntryStatus) {
             $.transitRouterRouteEntryStatus = transitRouterRouteEntryStatus;
+            return this;
+        }
+
+        /**
+         * @param transitRouterRouteEntryType The type of the route entry. Valid values: `Static`, `Propagated`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterRouteEntryType(@Nullable String transitRouterRouteEntryType) {
+            $.transitRouterRouteEntryType = transitRouterRouteEntryType;
             return this;
         }
 

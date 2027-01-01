@@ -14,57 +14,57 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersCluster {
     /**
-     * @return The id of acl.
+     * @return (String) The id of acl.
      * 
      */
     private String aclId;
     /**
-     * @return The version of app.
+     * @return (String) The version of app.
      * 
      */
     private String appVersion;
     /**
-     * @return ID of the MSE Cluster.
+     * @return (String) ID of the MSE Cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return ID of the OOS Executions.
+     * @return (String) ID of the OOS Executions.
      * 
      */
     private String clusterName;
     /**
-     * @return The type of MSE Cluster.
+     * @return (String) The type of MSE Cluster.
      * 
      */
     private String clusterType;
     /**
-     * @return The num of cpu.
+     * @return (Int) The num of cpu.
      * 
      */
     private Integer cpu;
     /**
-     * @return The health status of the instance.
+     * @return (String) The health status of the instance.
      * 
      */
     private String healthStatus;
     /**
-     * @return ID of the MSE Cluster.
+     * @return (String) ID of the MSE Cluster.
      * 
      */
     private String id;
     /**
-     * @return Time-consuming to create.
+     * @return (Int) Time-consuming to create.
      * 
      */
     private Integer initCostTime;
     /**
-     * @return The count of instance.
+     * @return (Int) The count of instance.
      * 
      */
     private Integer instanceCount;
     /**
-     * @return ID of the MSE Cluster.
+     * @return (String) ID of the MSE Cluster.
      * 
      */
     private String instanceId;
@@ -74,129 +74,129 @@ public final class GetClustersCluster {
      */
     private List<GetClustersClusterInstanceModel> instanceModels;
     /**
-     * @return The address of public network.
+     * @return (String) The address of public network.
      * 
      */
     private String internetAddress;
     /**
-     * @return The domain of public network.
+     * @return (String) The domain of public network.
      * 
      */
     private String internetDomain;
     /**
-     * @return The port of public network.
+     * @return (String) The port of public network.
      * 
      */
     private String internetPort;
     /**
-     * @return The address of private network.
+     * @return (String) The address of private network.
      * 
      */
     private String intranetAddress;
     /**
-     * @return The domain of private network.
+     * @return (String) The domain of private network.
      * 
      */
     private String intranetDomain;
     /**
-     * @return The port of private network.
+     * @return (String) The port of private network.
      * 
      */
     private String intranetPort;
     /**
-     * @return The memory size.
+     * @return (Int) The memory size.
      * 
      */
     private Integer memoryCapacity;
     /**
-     * @return The type of payment.
+     * @return (String) The type of payment.
      * 
      */
     private String payInfo;
     /**
-     * @return The public network bandwidth.
+     * @return (String) The public network bandwidth.
      * 
      */
     private String pubNetworkFlow;
     /**
-     * @return The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+     * @return The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
      * 
      */
     private String status;
 
     private GetClustersCluster() {}
     /**
-     * @return The id of acl.
+     * @return (String) The id of acl.
      * 
      */
     public String aclId() {
         return this.aclId;
     }
     /**
-     * @return The version of app.
+     * @return (String) The version of app.
      * 
      */
     public String appVersion() {
         return this.appVersion;
     }
     /**
-     * @return ID of the MSE Cluster.
+     * @return (String) ID of the MSE Cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return ID of the OOS Executions.
+     * @return (String) ID of the OOS Executions.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return The type of MSE Cluster.
+     * @return (String) The type of MSE Cluster.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The num of cpu.
+     * @return (Int) The num of cpu.
      * 
      */
     public Integer cpu() {
         return this.cpu;
     }
     /**
-     * @return The health status of the instance.
+     * @return (String) The health status of the instance.
      * 
      */
     public String healthStatus() {
         return this.healthStatus;
     }
     /**
-     * @return ID of the MSE Cluster.
+     * @return (String) ID of the MSE Cluster.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Time-consuming to create.
+     * @return (Int) Time-consuming to create.
      * 
      */
     public Integer initCostTime() {
         return this.initCostTime;
     }
     /**
-     * @return The count of instance.
+     * @return (Int) The count of instance.
      * 
      */
     public Integer instanceCount() {
         return this.instanceCount;
     }
     /**
-     * @return ID of the MSE Cluster.
+     * @return (String) ID of the MSE Cluster.
      * 
      */
     public String instanceId() {
@@ -210,70 +210,70 @@ public final class GetClustersCluster {
         return this.instanceModels;
     }
     /**
-     * @return The address of public network.
+     * @return (String) The address of public network.
      * 
      */
     public String internetAddress() {
         return this.internetAddress;
     }
     /**
-     * @return The domain of public network.
+     * @return (String) The domain of public network.
      * 
      */
     public String internetDomain() {
         return this.internetDomain;
     }
     /**
-     * @return The port of public network.
+     * @return (String) The port of public network.
      * 
      */
     public String internetPort() {
         return this.internetPort;
     }
     /**
-     * @return The address of private network.
+     * @return (String) The address of private network.
      * 
      */
     public String intranetAddress() {
         return this.intranetAddress;
     }
     /**
-     * @return The domain of private network.
+     * @return (String) The domain of private network.
      * 
      */
     public String intranetDomain() {
         return this.intranetDomain;
     }
     /**
-     * @return The port of private network.
+     * @return (String) The port of private network.
      * 
      */
     public String intranetPort() {
         return this.intranetPort;
     }
     /**
-     * @return The memory size.
+     * @return (Int) The memory size.
      * 
      */
     public Integer memoryCapacity() {
         return this.memoryCapacity;
     }
     /**
-     * @return The type of payment.
+     * @return (String) The type of payment.
      * 
      */
     public String payInfo() {
         return this.payInfo;
     }
     /**
-     * @return The public network bandwidth.
+     * @return (String) The public network bandwidth.
      * 
      */
     public String pubNetworkFlow() {
         return this.pubNetworkFlow;
     }
     /**
-     * @return The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`
+     * @return The status of MSE Cluster. Valid: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS` Valid values: `DESTROY_FAILED`, `DESTROY_ING`, `DESTROY_SUCCESS`, `INIT_FAILED`, `INIT_ING`, `INIT_SUCCESS`, `INIT_TIME_OUT`, `RESTART_FAILED`, `RESTART_ING`, `RESTART_SUCCESS`, `SCALE_FAILED`, `SCALE_ING`, `SCALE_SUCCESS`.
      * 
      */
     public String status() {

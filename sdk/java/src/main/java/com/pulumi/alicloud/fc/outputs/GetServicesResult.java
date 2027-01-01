@@ -20,19 +20,19 @@ public final class GetServicesResult {
      */
     private String id;
     /**
-     * @return A list of FC services ids.
+     * @return (List) A list of FC services ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of FC services names.
+     * @return (List) A list of FC services names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of FC services. Each element contains the following attributes:
+     * @return A list of FC services.
      * 
      */
     private List<GetServicesService> services;
@@ -46,7 +46,7 @@ public final class GetServicesResult {
         return this.id;
     }
     /**
-     * @return A list of FC services ids.
+     * @return (List) A list of FC services ids.
      * 
      */
     public List<String> ids() {
@@ -56,7 +56,7 @@ public final class GetServicesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of FC services names.
+     * @return (List) A list of FC services names.
      * 
      */
     public List<String> names() {
@@ -66,7 +66,7 @@ public final class GetServicesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of FC services. Each element contains the following attributes:
+     * @return A list of FC services.
      * 
      */
     public List<GetServicesService> services() {

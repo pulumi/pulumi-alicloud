@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public partial class Product : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the product
+        /// (String) The creation time of the product
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -75,7 +75,8 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> ProductName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the product
+        /// The type of the product. Supported values:
+        /// - `Ros`: Resource Orchestration Service (ROS).
         /// </summary>
         [Output("productType")]
         public Output<string> ProductType { get; private set; } = null!;
@@ -145,7 +146,8 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string> ProductName { get; set; } = null!;
 
         /// <summary>
-        /// The type of the product
+        /// The type of the product. Supported values:
+        /// - `Ros`: Resource Orchestration Service (ROS).
         /// </summary>
         [Input("productType", required: true)]
         public Input<string> ProductType { get; set; } = null!;
@@ -165,7 +167,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
     public sealed class ProductState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the product
+        /// (String) The creation time of the product
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -183,7 +185,8 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? ProductName { get; set; }
 
         /// <summary>
-        /// The type of the product
+        /// The type of the product. Supported values:
+        /// - `Ros`: Resource Orchestration Service (ROS).
         /// </summary>
         [Input("productType")]
         public Input<string>? ProductType { get; set; }

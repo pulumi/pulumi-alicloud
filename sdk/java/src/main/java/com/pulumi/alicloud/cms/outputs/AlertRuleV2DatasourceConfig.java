@@ -3,9 +3,11 @@
 
 package com.pulumi.alicloud.cms.outputs;
 
+import com.pulumi.alicloud.cms.outputs.AlertRuleV2DatasourceConfigStore;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2DatasourceConfig {
     /**
-     * @return The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+     * @return The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
      * 
      */
     private @Nullable String instanceId;
@@ -28,24 +30,34 @@ public final class AlertRuleV2DatasourceConfig {
      */
     private @Nullable String legacyType;
     /**
-     * @return The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+     * @return The cloud service category. Used by Cloud Monitoring data sources.
      * 
      */
     private @Nullable String productCategory;
     /**
-     * @return The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+     * @return SLS project name. Required when `type = &#34;SLS&#34;`; all stores share this project.
+     * 
+     */
+    private @Nullable String project;
+    /**
+     * @return The region ID. By default, the value is the same as the region where the rule resides.
      * 
      */
     private @Nullable String regionId;
     /**
-     * @return The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+     * @return Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+     * 
+     */
+    private @Nullable List<AlertRuleV2DatasourceConfigStore> stores;
+    /**
+     * @return The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
      * 
      */
     private String type;
 
     private AlertRuleV2DatasourceConfig() {}
     /**
-     * @return The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+     * @return The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
      * 
      */
     public Optional<String> instanceId() {
@@ -66,21 +78,35 @@ public final class AlertRuleV2DatasourceConfig {
         return Optional.ofNullable(this.legacyType);
     }
     /**
-     * @return The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+     * @return The cloud service category. Used by Cloud Monitoring data sources.
      * 
      */
     public Optional<String> productCategory() {
         return Optional.ofNullable(this.productCategory);
     }
     /**
-     * @return The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+     * @return SLS project name. Required when `type = &#34;SLS&#34;`; all stores share this project.
+     * 
+     */
+    public Optional<String> project() {
+        return Optional.ofNullable(this.project);
+    }
+    /**
+     * @return The region ID. By default, the value is the same as the region where the rule resides.
      * 
      */
     public Optional<String> regionId() {
         return Optional.ofNullable(this.regionId);
     }
     /**
-     * @return The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+     * @return Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+     * 
+     */
+    public List<AlertRuleV2DatasourceConfigStore> stores() {
+        return this.stores == null ? List.of() : this.stores;
+    }
+    /**
+     * @return The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
      * 
      */
     public String type() {
@@ -100,7 +126,9 @@ public final class AlertRuleV2DatasourceConfig {
         private @Nullable String legacyRaw;
         private @Nullable String legacyType;
         private @Nullable String productCategory;
+        private @Nullable String project;
         private @Nullable String regionId;
+        private @Nullable List<AlertRuleV2DatasourceConfigStore> stores;
         private String type;
         public Builder() {}
         public Builder(AlertRuleV2DatasourceConfig defaults) {
@@ -109,7 +137,9 @@ public final class AlertRuleV2DatasourceConfig {
     	      this.legacyRaw = defaults.legacyRaw;
     	      this.legacyType = defaults.legacyType;
     	      this.productCategory = defaults.productCategory;
+    	      this.project = defaults.project;
     	      this.regionId = defaults.regionId;
+    	      this.stores = defaults.stores;
     	      this.type = defaults.type;
         }
 
@@ -138,10 +168,25 @@ public final class AlertRuleV2DatasourceConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder project(@Nullable String project) {
+
+            this.project = project;
+            return this;
+        }
+        @CustomType.Setter
         public Builder regionId(@Nullable String regionId) {
 
             this.regionId = regionId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder stores(@Nullable List<AlertRuleV2DatasourceConfigStore> stores) {
+
+            this.stores = stores;
+            return this;
+        }
+        public Builder stores(AlertRuleV2DatasourceConfigStore... stores) {
+            return stores(List.of(stores));
         }
         @CustomType.Setter
         public Builder type(String type) {
@@ -157,7 +202,9 @@ public final class AlertRuleV2DatasourceConfig {
             _resultValue.legacyRaw = legacyRaw;
             _resultValue.legacyType = legacyType;
             _resultValue.productCategory = productCategory;
+            _resultValue.project = project;
             _resultValue.regionId = regionId;
+            _resultValue.stores = stores;
             _resultValue.type = type;
             return _resultValue;
         }

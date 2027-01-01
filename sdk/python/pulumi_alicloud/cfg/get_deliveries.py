@@ -54,7 +54,7 @@ class GetDeliveriesResult:
     @pulumi.getter
     def deliveries(self) -> Sequence['outputs.GetDeliveriesDeliveryResult']:
         """
-        A list of Config Deliveries. Each element contains the following attributes:
+        A list of Config Deliveries.
         """
         return pulumi.get(self, "deliveries")
 
@@ -80,7 +80,7 @@ class GetDeliveriesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Config Delivery names.
+        (List) A list of Config Delivery names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetDeliveriesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.int]:
         """
-        The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+        (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
         """
         return pulumi.get(self, "status")
 

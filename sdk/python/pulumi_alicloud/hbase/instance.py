@@ -35,6 +35,7 @@ class InstanceArgs:
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  immediate_delete_flag: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_white: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]] = None,
                  maintain_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  maintain_start_time: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -52,19 +53,22 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] engine_version: HBase major version. hbase:1.1/2.0, hbaseue:2.0, bds:1.0, unsupport other engine temporarily. Value options can refer to the latest docs [CreateInstance](https://www.alibabacloud.com/help/en/data-lake-analytics/latest/createinstance).
         :param pulumi.Input[_builtins.str] master_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
         :param pulumi.Input[_builtins.str] account: The account of the cluster web ui. Size [0-128].
-        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
-        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
-        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
+        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
+        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
                - Custom storage space, value range: [20, 64000].
                - Cluster [400, 64000], step:40-GB increments.
                - Single [20-500GB], step:1-GB increments.
-        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
-        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
-        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
-        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
-        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
-        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
+        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
+        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
+        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
+        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ip_white: The white ip list of the cluster.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
+               
+               > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 02:00Z.
         :param pulumi.Input[_builtins.str] name: HBase instance name. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
@@ -72,9 +76,9 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, System default to `PostPaid`. You can also convert PostPaid to PrePaid. And support convert PrePaid to PostPaid from 1.115.0+.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: The security group resource of the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
-        :param pulumi.Input[_builtins.str] vswitch_id: If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
-        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC. If not specified, the VPC ID of the vswitch is used.
+        :param pulumi.Input[_builtins.str] vswitch_id: If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
+        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         pulumi.set(__self__, "core_instance_type", core_instance_type)
         pulumi.set(__self__, "engine_version", engine_version)
@@ -101,6 +105,8 @@ class InstanceArgs:
             pulumi.set(__self__, "immediate_delete_flag", immediate_delete_flag)
         if ip_white is not None:
             pulumi.set(__self__, "ip_white", ip_white)
+        if ip_whitelists is not None:
+            pulumi.set(__self__, "ip_whitelists", ip_whitelists)
         if maintain_end_time is not None:
             pulumi.set(__self__, "maintain_end_time", maintain_end_time)
         if maintain_start_time is not None:
@@ -174,7 +180,7 @@ class InstanceArgs:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
+        Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -186,7 +192,7 @@ class InstanceArgs:
     @pulumi.getter(name="coldStorageSize")
     def cold_storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
+        0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
         """
         return pulumi.get(self, "cold_storage_size")
 
@@ -198,7 +204,7 @@ class InstanceArgs:
     @pulumi.getter(name="coreDiskSize")
     def core_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
         - Custom storage space, value range: [20, 64000].
         - Cluster [400, 64000], step:40-GB increments.
         - Single [20-500GB], step:1-GB increments.
@@ -213,7 +219,7 @@ class InstanceArgs:
     @pulumi.getter(name="coreDiskType")
     def core_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
+        Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
         """
         return pulumi.get(self, "core_disk_type")
 
@@ -225,7 +231,7 @@ class InstanceArgs:
     @pulumi.getter(name="coreInstanceQuantity")
     def core_instance_quantity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
+        Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
         """
         return pulumi.get(self, "core_instance_quantity")
 
@@ -237,7 +243,7 @@ class InstanceArgs:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+        The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -249,7 +255,7 @@ class InstanceArgs:
     @pulumi.getter
     def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
         """
         return pulumi.get(self, "duration")
 
@@ -261,7 +267,7 @@ class InstanceArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
         """
         return pulumi.get(self, "engine")
 
@@ -273,7 +279,7 @@ class InstanceArgs:
     @pulumi.getter(name="immediateDeleteFlag")
     def immediate_delete_flag(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         """
         return pulumi.get(self, "immediate_delete_flag")
 
@@ -292,6 +298,20 @@ class InstanceArgs:
     @ip_white.setter
     def ip_white(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_white", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipWhitelists")
+    def ip_whitelists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]]:
+        """
+        The ip whitelist. See `ip_whitelist` below.
+
+        > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        """
+        return pulumi.get(self, "ip_whitelists")
+
+    @ip_whitelists.setter
+    def ip_whitelists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]]):
+        pulumi.set(self, "ip_whitelists", value)
 
     @_builtins.property
     @pulumi.getter(name="maintainEndTime")
@@ -381,7 +401,7 @@ class InstanceArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the VPC.
+        The id of the VPC. If not specified, the VPC ID of the vswitch is used.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -393,7 +413,7 @@ class InstanceArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
+        If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -405,7 +425,7 @@ class InstanceArgs:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         return pulumi.get(self, "zone_id")
 
@@ -430,6 +450,7 @@ class _InstanceState:
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  immediate_delete_flag: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_white: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]] = None,
                  maintain_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  maintain_start_time: pulumi.Input[Optional[_builtins.str]] = None,
                  master_instance_quantity: pulumi.Input[Optional[_builtins.int]] = None,
@@ -449,38 +470,39 @@ class _InstanceState:
         Input properties used for looking up and filtering Instance resources.
 
         :param pulumi.Input[_builtins.str] account: The account of the cluster web ui. Size [0-128].
-        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
-        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
-        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
+        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
+        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
                - Custom storage space, value range: [20, 64000].
                - Cluster [400, 64000], step:40-GB increments.
                - Single [20-500GB], step:1-GB increments.
-        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
-        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
+        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
+        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
         :param pulumi.Input[_builtins.str] core_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
-        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
-        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
-        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
+        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
         :param pulumi.Input[_builtins.str] engine_version: HBase major version. hbase:1.1/2.0, hbaseue:2.0, bds:1.0, unsupport other engine temporarily. Value options can refer to the latest docs [CreateInstance](https://www.alibabacloud.com/help/en/data-lake-analytics/latest/createinstance).
-        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ip_white: The white ip list of the cluster.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
+               
+               > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 02:00Z.
-        :param pulumi.Input[_builtins.int] master_instance_quantity: Count nodes of the master node.
+        :param pulumi.Input[_builtins.int] master_instance_quantity: (Int) Count nodes of the master node.
         :param pulumi.Input[_builtins.str] master_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
         :param pulumi.Input[_builtins.str] name: HBase instance name. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         :param pulumi.Input[_builtins.str] password: The password of the cluster web ui account. Size [0-128].
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, System default to `PostPaid`. You can also convert PostPaid to PrePaid. And support convert PrePaid to PostPaid from 1.115.0+.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: The security group resource of the cluster.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceSlbConnAddrArgs']]] slb_conn_addrs: The slb service addresses of the cluster. See `slb_conn_addrs` below.
-               
-               > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceSlbConnAddrArgs']]] slb_conn_addrs: (Available in 1.105.0+) The slb service addresses of the cluster. See `slb_conn_addrs` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceUiProxyConnAddrArgs']]] ui_proxy_conn_addrs: The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
-        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
-        :param pulumi.Input[_builtins.str] vswitch_id: If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceZkConnAddrArgs']]] zk_conn_addrs: The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
-        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceUiProxyConnAddrArgs']]] ui_proxy_conn_addrs: (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
+        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC. If not specified, the VPC ID of the vswitch is used.
+        :param pulumi.Input[_builtins.str] vswitch_id: If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceZkConnAddrArgs']]] zk_conn_addrs: (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
+        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -508,6 +530,8 @@ class _InstanceState:
             pulumi.set(__self__, "immediate_delete_flag", immediate_delete_flag)
         if ip_white is not None:
             pulumi.set(__self__, "ip_white", ip_white)
+        if ip_whitelists is not None:
+            pulumi.set(__self__, "ip_whitelists", ip_whitelists)
         if maintain_end_time is not None:
             pulumi.set(__self__, "maintain_end_time", maintain_end_time)
         if maintain_start_time is not None:
@@ -555,7 +579,7 @@ class _InstanceState:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
+        Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -567,7 +591,7 @@ class _InstanceState:
     @pulumi.getter(name="coldStorageSize")
     def cold_storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
+        0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
         """
         return pulumi.get(self, "cold_storage_size")
 
@@ -579,7 +603,7 @@ class _InstanceState:
     @pulumi.getter(name="coreDiskSize")
     def core_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
         - Custom storage space, value range: [20, 64000].
         - Cluster [400, 64000], step:40-GB increments.
         - Single [20-500GB], step:1-GB increments.
@@ -594,7 +618,7 @@ class _InstanceState:
     @pulumi.getter(name="coreDiskType")
     def core_disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
+        Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
         """
         return pulumi.get(self, "core_disk_type")
 
@@ -606,7 +630,7 @@ class _InstanceState:
     @pulumi.getter(name="coreInstanceQuantity")
     def core_instance_quantity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
+        Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
         """
         return pulumi.get(self, "core_instance_quantity")
 
@@ -630,7 +654,7 @@ class _InstanceState:
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+        The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -642,7 +666,7 @@ class _InstanceState:
     @pulumi.getter
     def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
         """
         return pulumi.get(self, "duration")
 
@@ -654,7 +678,7 @@ class _InstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
         """
         return pulumi.get(self, "engine")
 
@@ -678,7 +702,7 @@ class _InstanceState:
     @pulumi.getter(name="immediateDeleteFlag")
     def immediate_delete_flag(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         """
         return pulumi.get(self, "immediate_delete_flag")
 
@@ -697,6 +721,20 @@ class _InstanceState:
     @ip_white.setter
     def ip_white(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_white", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipWhitelists")
+    def ip_whitelists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]]:
+        """
+        The ip whitelist. See `ip_whitelist` below.
+
+        > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        """
+        return pulumi.get(self, "ip_whitelists")
+
+    @ip_whitelists.setter
+    def ip_whitelists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]]):
+        pulumi.set(self, "ip_whitelists", value)
 
     @_builtins.property
     @pulumi.getter(name="maintainEndTime")
@@ -726,7 +764,7 @@ class _InstanceState:
     @pulumi.getter(name="masterInstanceQuantity")
     def master_instance_quantity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Count nodes of the master node.
+        (Int) Count nodes of the master node.
         """
         return pulumi.get(self, "master_instance_quantity")
 
@@ -798,9 +836,7 @@ class _InstanceState:
     @pulumi.getter(name="slbConnAddrs")
     def slb_conn_addrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceSlbConnAddrArgs']]]]:
         """
-        The slb service addresses of the cluster. See `slb_conn_addrs` below.
-
-        > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        (Available in 1.105.0+) The slb service addresses of the cluster. See `slb_conn_addrs` below.
         """
         return pulumi.get(self, "slb_conn_addrs")
 
@@ -824,7 +860,7 @@ class _InstanceState:
     @pulumi.getter(name="uiProxyConnAddrs")
     def ui_proxy_conn_addrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceUiProxyConnAddrArgs']]]]:
         """
-        The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
+        (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
         """
         return pulumi.get(self, "ui_proxy_conn_addrs")
 
@@ -836,7 +872,7 @@ class _InstanceState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the VPC.
+        The id of the VPC. If not specified, the VPC ID of the vswitch is used.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -848,7 +884,7 @@ class _InstanceState:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
+        If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -860,7 +896,7 @@ class _InstanceState:
     @pulumi.getter(name="zkConnAddrs")
     def zk_conn_addrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceZkConnAddrArgs']]]]:
         """
-        The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
+        (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
         """
         return pulumi.get(self, "zk_conn_addrs")
 
@@ -872,7 +908,7 @@ class _InstanceState:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         return pulumi.get(self, "zone_id")
 
@@ -900,6 +936,7 @@ class Instance(pulumi.CustomResource):
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  immediate_delete_flag: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_white: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]]] = None,
                  maintain_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  maintain_start_time: pulumi.Input[Optional[_builtins.str]] = None,
                  master_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -915,7 +952,7 @@ class Instance(pulumi.CustomResource):
         """
         Provides a HBase instance resource supports replica set instances only. The HBase provides stable, reliable, and automatic scalable database services.
         It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
-        You can see detail product introduction [here](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
+        You can see detail product introduction in [ApsaraDB for HBase documentation](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
 
         > **NOTE:** Available since v1.67.0.
 
@@ -974,21 +1011,24 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account: The account of the cluster web ui. Size [0-128].
-        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
-        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
-        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
+        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
+        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
                - Custom storage space, value range: [20, 64000].
                - Cluster [400, 64000], step:40-GB increments.
                - Single [20-500GB], step:1-GB increments.
-        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
-        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
+        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
+        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
         :param pulumi.Input[_builtins.str] core_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
-        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
-        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
-        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
+        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
         :param pulumi.Input[_builtins.str] engine_version: HBase major version. hbase:1.1/2.0, hbaseue:2.0, bds:1.0, unsupport other engine temporarily. Value options can refer to the latest docs [CreateInstance](https://www.alibabacloud.com/help/en/data-lake-analytics/latest/createinstance).
-        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ip_white: The white ip list of the cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
+               
+               > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 02:00Z.
         :param pulumi.Input[_builtins.str] master_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
@@ -997,9 +1037,9 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, System default to `PostPaid`. You can also convert PostPaid to PrePaid. And support convert PrePaid to PostPaid from 1.115.0+.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: The security group resource of the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
-        :param pulumi.Input[_builtins.str] vswitch_id: If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
-        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC. If not specified, the VPC ID of the vswitch is used.
+        :param pulumi.Input[_builtins.str] vswitch_id: If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
+        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         ...
     @overload
@@ -1010,7 +1050,7 @@ class Instance(pulumi.CustomResource):
         """
         Provides a HBase instance resource supports replica set instances only. The HBase provides stable, reliable, and automatic scalable database services.
         It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
-        You can see detail product introduction [here](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
+        You can see detail product introduction in [ApsaraDB for HBase documentation](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
 
         > **NOTE:** Available since v1.67.0.
 
@@ -1094,6 +1134,7 @@ class Instance(pulumi.CustomResource):
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
                  immediate_delete_flag: pulumi.Input[Optional[_builtins.bool]] = None,
                  ip_white: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]]] = None,
                  maintain_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  maintain_start_time: pulumi.Input[Optional[_builtins.str]] = None,
                  master_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1131,6 +1172,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["engine_version"] = engine_version
             __props__.__dict__["immediate_delete_flag"] = immediate_delete_flag
             __props__.__dict__["ip_white"] = ip_white
+            __props__.__dict__["ip_whitelists"] = ip_whitelists
             __props__.__dict__["maintain_end_time"] = maintain_end_time
             __props__.__dict__["maintain_start_time"] = maintain_start_time
             if master_instance_type is None and not opts.urn:
@@ -1173,6 +1215,7 @@ class Instance(pulumi.CustomResource):
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
             immediate_delete_flag: pulumi.Input[Optional[_builtins.bool]] = None,
             ip_white: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]]] = None,
             maintain_end_time: pulumi.Input[Optional[_builtins.str]] = None,
             maintain_start_time: pulumi.Input[Optional[_builtins.str]] = None,
             master_instance_quantity: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1196,38 +1239,39 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account: The account of the cluster web ui. Size [0-128].
-        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
-        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
-        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        :param pulumi.Input[_builtins.bool] auto_renew: Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
+        :param pulumi.Input[_builtins.int] cold_storage_size: 0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
+        :param pulumi.Input[_builtins.int] core_disk_size: User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
                - Custom storage space, value range: [20, 64000].
                - Cluster [400, 64000], step:40-GB increments.
                - Single [20-500GB], step:1-GB increments.
-        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
-        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
+        :param pulumi.Input[_builtins.str] core_disk_type: Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
+        :param pulumi.Input[_builtins.int] core_instance_quantity: Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
         :param pulumi.Input[_builtins.str] core_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
-        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
-        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
-        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        :param pulumi.Input[_builtins.bool] deletion_protection: The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
+        :param pulumi.Input[_builtins.int] duration: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        :param pulumi.Input[_builtins.str] engine: Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
         :param pulumi.Input[_builtins.str] engine_version: HBase major version. hbase:1.1/2.0, hbaseue:2.0, bds:1.0, unsupport other engine temporarily. Value options can refer to the latest docs [CreateInstance](https://www.alibabacloud.com/help/en/data-lake-analytics/latest/createinstance).
-        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        :param pulumi.Input[_builtins.bool] immediate_delete_flag: The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         :param pulumi.Input[_builtins.str] ip_white: The white ip list of the cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
+               
+               > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 02:00Z.
-        :param pulumi.Input[_builtins.int] master_instance_quantity: Count nodes of the master node.
+        :param pulumi.Input[_builtins.int] master_instance_quantity: (Int) Count nodes of the master node.
         :param pulumi.Input[_builtins.str] master_instance_type: Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/53532.html), or you can call describeInstanceType api.
         :param pulumi.Input[_builtins.str] name: HBase instance name. Length must be 2-128 characters long. Only Chinese characters, English letters, numbers, period (.), underline (_), or dash (-) are permitted.
         :param pulumi.Input[_builtins.str] password: The password of the cluster web ui account. Size [0-128].
         :param pulumi.Input[_builtins.str] pay_type: Valid values are `PrePaid`, `PostPaid`, System default to `PostPaid`. You can also convert PostPaid to PrePaid. And support convert PrePaid to PostPaid from 1.115.0+.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: The security group resource of the cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceSlbConnAddrArgs', 'InstanceSlbConnAddrArgsDict', 'outputs.InstanceSlbConnAddr']]]] slb_conn_addrs: The slb service addresses of the cluster. See `slb_conn_addrs` below.
-               
-               > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceSlbConnAddrArgs', 'InstanceSlbConnAddrArgsDict', 'outputs.InstanceSlbConnAddr']]]] slb_conn_addrs: (Available in 1.105.0+) The slb service addresses of the cluster. See `slb_conn_addrs` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceUiProxyConnAddrArgs', 'InstanceUiProxyConnAddrArgsDict', 'outputs.InstanceUiProxyConnAddr']]]] ui_proxy_conn_addrs: The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
-        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC.
-        :param pulumi.Input[_builtins.str] vswitch_id: If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceZkConnAddrArgs', 'InstanceZkConnAddrArgsDict', 'outputs.InstanceZkConnAddr']]]] zk_conn_addrs: The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
-        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceUiProxyConnAddrArgs', 'InstanceUiProxyConnAddrArgsDict', 'outputs.InstanceUiProxyConnAddr']]]] ui_proxy_conn_addrs: (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
+        :param pulumi.Input[_builtins.str] vpc_id: The id of the VPC. If not specified, the VPC ID of the vswitch is used.
+        :param pulumi.Input[_builtins.str] vswitch_id: If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceZkConnAddrArgs', 'InstanceZkConnAddrArgsDict', 'outputs.InstanceZkConnAddr']]]] zk_conn_addrs: (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
+        :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1246,6 +1290,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["engine_version"] = engine_version
         __props__.__dict__["immediate_delete_flag"] = immediate_delete_flag
         __props__.__dict__["ip_white"] = ip_white
+        __props__.__dict__["ip_whitelists"] = ip_whitelists
         __props__.__dict__["maintain_end_time"] = maintain_end_time
         __props__.__dict__["maintain_start_time"] = maintain_start_time
         __props__.__dict__["master_instance_quantity"] = master_instance_quantity
@@ -1279,6 +1324,7 @@ class Instance(pulumi.CustomResource):
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
             immediate_delete_flag: pulumi.Input[Optional[_builtins.bool]] = None,
             ip_white: pulumi.Input[Optional[_builtins.str]] = None,
+            ip_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]]] = None,
             maintain_end_time: pulumi.Input[Optional[_builtins.str]] = None,
             maintain_start_time: pulumi.Input[Optional[_builtins.str]] = None,
             master_instance_quantity: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1308,6 +1354,7 @@ class Instance(pulumi.CustomResource):
         __props__["engineVersion"] = engine_version
         __props__["immediateDeleteFlag"] = immediate_delete_flag
         __props__["ipWhite"] = ip_white
+        __props__["ipWhitelists"] = ip_whitelists
         __props__["maintainEndTime"] = maintain_end_time
         __props__["maintainStartTime"] = maintain_start_time
         __props__["masterInstanceQuantity"] = master_instance_quantity
@@ -1337,7 +1384,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Output[_builtins.bool]:
         """
-        Valid values are `true`, `false`, system default to `false`, valid when pay_type = PrePaid.
+        Valid values are `true`, `false`, system default to `false`, valid when `pay_type` = PrePaid.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -1345,7 +1392,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="coldStorageSize")
     def cold_storage_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        0 or [800, 100000000], step:10-GB increments. 0 means is_cold_storage = false. [800, 100000000] means is_cold_storage = true.
+        0 or [800, 100000000], step:10-GB increments. 0 means `is_cold_storage` = false. [800, 100000000] means `is_cold_storage` = true. Default Value: `0`.
         """
         return pulumi.get(self, "cold_storage_size")
 
@@ -1353,7 +1400,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="coreDiskSize")
     def core_disk_size(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+        User-defined HBase instance one core node's storage. Valid when engine=hbase/hbaseue. Bds engine no need `core_disk_size`, space.Unit: GB. Default Value: `400`. Value range:
         - Custom storage space, value range: [20, 64000].
         - Cluster [400, 64000], step:40-GB increments.
         - Single [20-500GB], step:1-GB increments.
@@ -1364,7 +1411,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="coreDiskType")
     def core_disk_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Valid values are `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`，``, local_disk size is fixed. When engine=bds, no need to set disk type(or empty string).
+        Valid values are `cloud_efficiency`, `cloud_essd_pl0`, `cloud_essd_pl1`, `cloud_ssd`, `local_hdd_pro`, `local_ssd_pro`. The size of a `local_disk` is fixed. When engine=bds, no need to set disk type(or empty string).
         """
         return pulumi.get(self, "core_disk_type")
 
@@ -1372,7 +1419,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="coreInstanceQuantity")
     def core_instance_quantity(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Default=2, [1-200]. If core_instance_quantity > 1, this is cluster's instance. If core_instance_quantity = 1, this is a single instance.
+        Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `core_instance_quantity` > 1, this is cluster's instance. If `core_instance_quantity` = 1, this is a single instance.
         """
         return pulumi.get(self, "core_instance_quantity")
 
@@ -1388,7 +1435,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+        The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -1396,7 +1443,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def duration(self) -> pulumi.Output[_builtins.int]:
         """
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when pay_type = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `pay_type` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
         """
         return pulumi.get(self, "duration")
 
@@ -1404,7 +1451,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+        Valid values are "hbase/hbaseue/bds". The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `core_instance_quantity`=1. Default Value: `hbase`.
         """
         return pulumi.get(self, "engine")
 
@@ -1420,7 +1467,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="immediateDeleteFlag")
     def immediate_delete_flag(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+        The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
         """
         return pulumi.get(self, "immediate_delete_flag")
 
@@ -1431,6 +1478,16 @@ class Instance(pulumi.CustomResource):
         The white ip list of the cluster.
         """
         return pulumi.get(self, "ip_white")
+
+    @_builtins.property
+    @pulumi.getter(name="ipWhitelists")
+    def ip_whitelists(self) -> pulumi.Output[Optional[Sequence['outputs.InstanceIpWhitelist']]]:
+        """
+        The ip whitelist. See `ip_whitelist` below.
+
+        > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        """
+        return pulumi.get(self, "ip_whitelists")
 
     @_builtins.property
     @pulumi.getter(name="maintainEndTime")
@@ -1452,7 +1509,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="masterInstanceQuantity")
     def master_instance_quantity(self) -> pulumi.Output[_builtins.int]:
         """
-        Count nodes of the master node.
+        (Int) Count nodes of the master node.
         """
         return pulumi.get(self, "master_instance_quantity")
 
@@ -1500,9 +1557,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="slbConnAddrs")
     def slb_conn_addrs(self) -> pulumi.Output[Sequence['outputs.InstanceSlbConnAddr']]:
         """
-        The slb service addresses of the cluster. See `slb_conn_addrs` below.
-
-        > **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, core_instance_quantity and so on) will be supported in the furture.
+        (Available in 1.105.0+) The slb service addresses of the cluster. See `slb_conn_addrs` below.
         """
         return pulumi.get(self, "slb_conn_addrs")
 
@@ -1518,15 +1573,15 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="uiProxyConnAddrs")
     def ui_proxy_conn_addrs(self) -> pulumi.Output[Sequence['outputs.InstanceUiProxyConnAddr']]:
         """
-        The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
+        (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `ui_proxy_conn_addrs` below.
         """
         return pulumi.get(self, "ui_proxy_conn_addrs")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the VPC.
+        The id of the VPC. If not specified, the VPC ID of the vswitch is used.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1534,7 +1589,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        If vswitch_id is not empty, that mean net_type = vpc and has a same region. If vswitch_id is empty, net_type=classic. Intl site not support classic network.
+        If `vswitch_id` is not empty, that mean `net_type` = vpc and has a same region. If `vswitch_id` is empty, `net_type`=classic. Intl site not support classic network.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1542,7 +1597,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="zkConnAddrs")
     def zk_conn_addrs(self) -> pulumi.Output[Sequence['outputs.InstanceZkConnAddr']]:
         """
-        The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
+        (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zk_conn_addrs` below.
         """
         return pulumi.get(self, "zk_conn_addrs")
 
@@ -1550,7 +1605,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Zone to launch the HBase instance. If vswitch_id is not empty, this zone_id can be "" or consistent.
+        The Zone to launch the HBase instance. If `vswitch_id` is not empty, this `zone_id` can be "" or consistent.
         """
         return pulumi.get(self, "zone_id")
 

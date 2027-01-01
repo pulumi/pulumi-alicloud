@@ -178,14 +178,14 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.288.0) The status of the cluster.
+     * (String, Available since v1.288.0) The status of the cluster.
      * 
      */
     @Import(name="clusterStatus")
     private @Nullable Output<String> clusterStatus;
 
     /**
-     * @return (Available since v1.288.0) The status of the cluster.
+     * @return (String, Available since v1.288.0) The status of the cluster.
      * 
      */
     public Optional<Output<String>> clusterStatus() {
@@ -225,14 +225,14 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the cluster was created.
+     * (String) The time when the cluster was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the cluster was created.
+     * @return (String) The time when the cluster was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -261,14 +261,14 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.288.0) The version of the E-HPC cluster.
+     * (String, Available since v1.288.0) The version of the E-HPC cluster.
      * 
      */
     @Import(name="ehpcVersion")
     private @Nullable Output<String> ehpcVersion;
 
     /**
-     * @return (Available since v1.288.0) The version of the E-HPC cluster.
+     * @return (String, Available since v1.288.0) The version of the E-HPC cluster.
      * 
      */
     public Optional<Output<String>> ehpcVersion() {
@@ -384,14 +384,14 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      * 
      */
     @Import(name="maxCoreCount")
     private @Nullable Output<Integer> maxCoreCount;
 
     /**
-     * @return The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+     * @return The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
      * 
      */
     public Optional<Output<Integer>> maxCoreCount() {
@@ -399,14 +399,14 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      * 
      */
     @Import(name="maxCount")
     private @Nullable Output<Integer> maxCount;
 
     /**
-     * @return The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+     * @return The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
      * 
      */
     public Optional<Output<Integer>> maxCount() {
@@ -414,14 +414,14 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.288.0) The time when the cluster was modified.
+     * (String, Available since v1.288.0) The time when the cluster was modified.
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<String> modifyTime;
 
     /**
-     * @return (Available since v1.288.0) The time when the cluster was modified.
+     * @return (String, Available since v1.288.0) The time when the cluster was modified.
      * 
      */
     public Optional<Output<String>> modifyTime() {
@@ -813,7 +813,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterStatus (Available since v1.288.0) The status of the cluster.
+         * @param clusterStatus (String, Available since v1.288.0) The status of the cluster.
          * 
          * @return builder
          * 
@@ -824,7 +824,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterStatus (Available since v1.288.0) The status of the cluster.
+         * @param clusterStatus (String, Available since v1.288.0) The status of the cluster.
          * 
          * @return builder
          * 
@@ -878,7 +878,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the cluster was created.
+         * @param createTime (String) The time when the cluster was created.
          * 
          * @return builder
          * 
@@ -889,7 +889,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the cluster was created.
+         * @param createTime (String) The time when the cluster was created.
          * 
          * @return builder
          * 
@@ -926,7 +926,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ehpcVersion (Available since v1.288.0) The version of the E-HPC cluster.
+         * @param ehpcVersion (String, Available since v1.288.0) The version of the E-HPC cluster.
          * 
          * @return builder
          * 
@@ -937,7 +937,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ehpcVersion (Available since v1.288.0) The version of the E-HPC cluster.
+         * @param ehpcVersion (String, Available since v1.288.0) The version of the E-HPC cluster.
          * 
          * @return builder
          * 
@@ -1091,7 +1091,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
          * 
          * @return builder
          * 
@@ -1102,7 +1102,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+         * @param maxCoreCount The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
          * 
          * @return builder
          * 
@@ -1112,7 +1112,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
          * 
          * @return builder
          * 
@@ -1123,7 +1123,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+         * @param maxCount The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
          * 
          * @return builder
          * 
@@ -1133,7 +1133,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime (Available since v1.288.0) The time when the cluster was modified.
+         * @param modifyTime (String, Available since v1.288.0) The time when the cluster was modified.
          * 
          * @return builder
          * 
@@ -1144,7 +1144,7 @@ public final class ClusterV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime (Available since v1.288.0) The time when the cluster was modified.
+         * @param modifyTime (String, Available since v1.288.0) The time when the cluster was modified.
          * 
          * @return builder
          * 

@@ -58,14 +58,11 @@ class DomainCertInfo(dict):
                  ssl_protocol: Optional[_builtins.str] = None,
                  ssl_pub: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cert_name: If You Enable HTTPS Here Certificate Name.
-        :param _builtins.str cert_type: Certificate Type. Value Range:
-               * upload: Certificate
-               * cas: Certificate Authority Certificate.
-               * free: Free Certificate.
-        :param _builtins.str ssl_pri: Private Key. Do Not Enable Certificate without Entering a User Name and Configure Certificates Enter Private Key.
-        :param _builtins.str ssl_protocol: Whether to Enable SSL Certificate. Valid Values: on, off. Valid values: `on`, `off`.
-        :param _builtins.str ssl_pub: If You Enable HTTPS Here Key.
+        :param _builtins.str cert_name: The certificate name when HTTPS is enabled.
+        :param _builtins.str cert_type: Certificate Type. Valid values:
+        :param _builtins.str ssl_pri: Private Key. Required when uploading a certificate.
+        :param _builtins.str ssl_protocol: Whether to enable SSL certificate. Valid values: `on`, `off`.
+        :param _builtins.str ssl_pub: The public key when HTTPS is enabled.
         """
         if cert_name is not None:
             pulumi.set(__self__, "cert_name", cert_name)
@@ -82,7 +79,7 @@ class DomainCertInfo(dict):
     @pulumi.getter(name="certName")
     def cert_name(self) -> Optional[_builtins.str]:
         """
-        If You Enable HTTPS Here Certificate Name.
+        The certificate name when HTTPS is enabled.
         """
         return pulumi.get(self, "cert_name")
 
@@ -90,10 +87,7 @@ class DomainCertInfo(dict):
     @pulumi.getter(name="certType")
     def cert_type(self) -> Optional[_builtins.str]:
         """
-        Certificate Type. Value Range:
-        * upload: Certificate
-        * cas: Certificate Authority Certificate.
-        * free: Free Certificate.
+        Certificate Type. Valid values:
         """
         return pulumi.get(self, "cert_type")
 
@@ -101,7 +95,7 @@ class DomainCertInfo(dict):
     @pulumi.getter(name="sslPri")
     def ssl_pri(self) -> Optional[_builtins.str]:
         """
-        Private Key. Do Not Enable Certificate without Entering a User Name and Configure Certificates Enter Private Key.
+        Private Key. Required when uploading a certificate.
         """
         return pulumi.get(self, "ssl_pri")
 
@@ -109,7 +103,7 @@ class DomainCertInfo(dict):
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> Optional[_builtins.str]:
         """
-        Whether to Enable SSL Certificate. Valid Values: on, off. Valid values: `on`, `off`.
+        Whether to enable SSL certificate. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -117,7 +111,7 @@ class DomainCertInfo(dict):
     @pulumi.getter(name="sslPub")
     def ssl_pub(self) -> Optional[_builtins.str]:
         """
-        If You Enable HTTPS Here Key.
+        The public key when HTTPS is enabled.
         """
         return pulumi.get(self, "ssl_pub")
 
@@ -182,11 +176,8 @@ class DomainSource(dict):
         :param _builtins.str content: The Back-to-Source Address.
         :param _builtins.int port: Port.
         :param _builtins.str priority: Priority.
-        :param _builtins.str type: The Origin Server Type. Valid Values:
-               * ipaddr: IP Source Station
-               * domain: the Domain Name
-               * oss: OSS Bucket as a Source Station.
-        :param _builtins.str enabled: The source status. Valid values: online, offline.
+        :param _builtins.str type: The Origin Server Type. Valid values:
+        :param _builtins.str enabled: The source status. Valid values: `online`, `offline`.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "port", port)
@@ -223,10 +214,7 @@ class DomainSource(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The Origin Server Type. Valid Values:
-        * ipaddr: IP Source Station
-        * domain: the Domain Name
-        * oss: OSS Bucket as a Source Station.
+        The Origin Server Type. Valid values:
         """
         return pulumi.get(self, "type")
 
@@ -234,7 +222,7 @@ class DomainSource(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.str]:
         """
-        The source status. Valid values: online, offline.
+        The source status. Valid values: `online`, `offline`.
         """
         return pulumi.get(self, "enabled")
 
@@ -254,15 +242,15 @@ class GetDomainsDomainResult(dict):
                  status: _builtins.str):
         """
         :param Sequence['GetDomainsDomainCertInfoArgs'] cert_infos: Certificate Information.
-        :param _builtins.str cname: In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
-        :param _builtins.str create_time: Creation Time.
-        :param _builtins.str description: Review the Reason for the Failure Is Displayed.
-        :param _builtins.str domain_name: Your Domain Name.
-        :param _builtins.str gmt_modified: Last Modified Date.
-        :param _builtins.str id: The ID of the Domain. Its value is same as Queue Name.
+        :param _builtins.str cname: (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+        :param _builtins.str create_time: (String) Creation Time.
+        :param _builtins.str description: (String) Review the Reason for the Failure Is Displayed.
+        :param _builtins.str domain_name: (String) Your Domain Name.
+        :param _builtins.str gmt_modified: (String) Last Modified Date.
+        :param _builtins.str id: (String) The ID of the Domain. Its value is same as Queue Name.
         :param _builtins.str resource_group_id: The Resource Group ID.
         :param Sequence['GetDomainsDomainSourceArgs'] sources: the Origin Server Information.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str status: The status of the resource. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         pulumi.set(__self__, "cert_infos", cert_infos)
         pulumi.set(__self__, "cname", cname)
@@ -287,7 +275,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def cname(self) -> _builtins.str:
         """
-        In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
+        (String) In Order to Link the CDN Domain Name to Generate a CNAME Domain Name, in the Domain Name Resolution Service Provider at the Acceleration Domain Name CNAME Resolution to the Domain.
         """
         return pulumi.get(self, "cname")
 
@@ -295,7 +283,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation Time.
+        (String) Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -303,7 +291,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Review the Reason for the Failure Is Displayed.
+        (String) Review the Reason for the Failure Is Displayed.
         """
         return pulumi.get(self, "description")
 
@@ -311,7 +299,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        Your Domain Name.
+        (String) Your Domain Name.
         """
         return pulumi.get(self, "domain_name")
 
@@ -319,7 +307,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        Last Modified Date.
+        (String) Last Modified Date.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -327,7 +315,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Domain. Its value is same as Queue Name.
+        (String) The ID of the Domain. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -351,7 +339,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         return pulumi.get(self, "status")
 
@@ -364,10 +352,10 @@ class GetDomainsDomainCertInfoResult(dict):
                  ssl_protocol: _builtins.str,
                  ssl_pub: _builtins.str):
         """
-        :param _builtins.str cert_name: If You Enable HTTPS Here Certificate Name.
-        :param _builtins.str cert_type: Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
-        :param _builtins.str ssl_protocol: Whether to Enable SSL Certificate. Valid Values: on, off.
-        :param _builtins.str ssl_pub: If You Enable HTTPS Here Key.
+        :param _builtins.str cert_name: (String) If You Enable HTTPS Here Certificate Name.
+        :param _builtins.str cert_type: (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+        :param _builtins.str ssl_protocol: (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
+        :param _builtins.str ssl_pub: (String) If You Enable HTTPS Here Key.
         """
         pulumi.set(__self__, "cert_name", cert_name)
         pulumi.set(__self__, "cert_type", cert_type)
@@ -378,7 +366,7 @@ class GetDomainsDomainCertInfoResult(dict):
     @pulumi.getter(name="certName")
     def cert_name(self) -> _builtins.str:
         """
-        If You Enable HTTPS Here Certificate Name.
+        (String) If You Enable HTTPS Here Certificate Name.
         """
         return pulumi.get(self, "cert_name")
 
@@ -386,7 +374,7 @@ class GetDomainsDomainCertInfoResult(dict):
     @pulumi.getter(name="certType")
     def cert_type(self) -> _builtins.str:
         """
-        Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
+        (String) Certificate Type. Value Range: Upload: Certificate. CAS: Certificate Authority Certificate. Free: Free Certificate.
         """
         return pulumi.get(self, "cert_type")
 
@@ -394,7 +382,7 @@ class GetDomainsDomainCertInfoResult(dict):
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> _builtins.str:
         """
-        Whether to Enable SSL Certificate. Valid Values: on, off.
+        (String) Whether to Enable SSL Certificate. Valid Values: `on`, `off`.
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -402,7 +390,7 @@ class GetDomainsDomainCertInfoResult(dict):
     @pulumi.getter(name="sslPub")
     def ssl_pub(self) -> _builtins.str:
         """
-        If You Enable HTTPS Here Key.
+        (String) If You Enable HTTPS Here Key.
         """
         return pulumi.get(self, "ssl_pub")
 
@@ -416,11 +404,11 @@ class GetDomainsDomainSourceResult(dict):
                  priority: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str content: The Back-to-Source Address.
-        :param _builtins.str enabled: State.
-        :param _builtins.int port: Port.
-        :param _builtins.str priority: Priority.
-        :param _builtins.str type: the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+        :param _builtins.str content: (String) The Back-to-Source Address.
+        :param _builtins.str enabled: (String) State.
+        :param _builtins.int port: (Int) Port.
+        :param _builtins.str priority: (String) Priority.
+        :param _builtins.str type: (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "enabled", enabled)
@@ -432,7 +420,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The Back-to-Source Address.
+        (String) The Back-to-Source Address.
         """
         return pulumi.get(self, "content")
 
@@ -440,7 +428,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.str:
         """
-        State.
+        (String) State.
         """
         return pulumi.get(self, "enabled")
 
@@ -448,7 +436,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Port.
+        (Int) Port.
         """
         return pulumi.get(self, "port")
 
@@ -456,7 +444,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.str:
         """
-        Priority.
+        (String) Priority.
         """
         return pulumi.get(self, "priority")
 
@@ -464,7 +452,7 @@ class GetDomainsDomainSourceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        the Origin Server Type. Valid Values: Ipaddr: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
+        (String) the Origin Server Type. Valid Values: `Ipaddr`: IP Source Station Domain: the Domain Name, See Extra Domain Quota OSS: OSS Bucket as a Source Station.
         """
         return pulumi.get(self, "type")
 

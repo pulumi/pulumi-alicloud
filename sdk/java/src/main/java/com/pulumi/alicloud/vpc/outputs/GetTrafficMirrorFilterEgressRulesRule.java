@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetTrafficMirrorFilterEgressRulesRule {
     /**
-     * @return The destination CIDR block of the outbound traffic.
+     * @return (String) The destination CIDR block of the outbound traffic.
      * 
      */
     private String destinationCidrBlock;
     /**
-     * @return The destination port range of the outbound traffic.
+     * @return (String) The destination port range of the outbound traffic.
      * 
      */
     private String destinationPortRange;
     /**
-     * @return The ID of the Traffic Mirror Filter Egress Rule.
+     * @return (String) The ID of the Traffic Mirror Filter Egress Rule.
      * 
      */
     private String id;
     /**
-     * @return The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+     * @return (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
      * 
      */
     private Integer priority;
     /**
-     * @return The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+     * @return (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
      * 
      */
     private String protocol;
     /**
-     * @return The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * @return (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
      * 
      */
     private String ruleAction;
     /**
-     * @return The source CIDR block of the outbound traffic.
+     * @return (String) The source CIDR block of the outbound traffic.
      * 
      */
     private String sourceCidrBlock;
     /**
-     * @return The source port range of the outbound traffic.
+     * @return (String) The source port range of the outbound traffic.
      * 
      */
     private String sourcePortRange;
@@ -57,68 +57,68 @@ public final class GetTrafficMirrorFilterEgressRulesRule {
      */
     private String status;
     /**
-     * @return The ID of the filter associated with the outbound rule.
+     * @return The ID of the Traffic Mirror Filter.
      * 
      */
     private String trafficMirrorFilterId;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String trafficMirrorFilterRuleId;
 
     private GetTrafficMirrorFilterEgressRulesRule() {}
     /**
-     * @return The destination CIDR block of the outbound traffic.
+     * @return (String) The destination CIDR block of the outbound traffic.
      * 
      */
     public String destinationCidrBlock() {
         return this.destinationCidrBlock;
     }
     /**
-     * @return The destination port range of the outbound traffic.
+     * @return (String) The destination port range of the outbound traffic.
      * 
      */
     public String destinationPortRange() {
         return this.destinationPortRange;
     }
     /**
-     * @return The ID of the Traffic Mirror Filter Egress Rule.
+     * @return (String) The ID of the Traffic Mirror Filter Egress Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+     * @return (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+     * @return (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * @return (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
      * 
      */
     public String ruleAction() {
         return this.ruleAction;
     }
     /**
-     * @return The source CIDR block of the outbound traffic.
+     * @return (String) The source CIDR block of the outbound traffic.
      * 
      */
     public String sourceCidrBlock() {
         return this.sourceCidrBlock;
     }
     /**
-     * @return The source port range of the outbound traffic.
+     * @return (String) The source port range of the outbound traffic.
      * 
      */
     public String sourcePortRange() {
@@ -132,14 +132,14 @@ public final class GetTrafficMirrorFilterEgressRulesRule {
         return this.status;
     }
     /**
-     * @return The ID of the filter associated with the outbound rule.
+     * @return The ID of the Traffic Mirror Filter.
      * 
      */
     public String trafficMirrorFilterId() {
         return this.trafficMirrorFilterId;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String trafficMirrorFilterRuleId() {

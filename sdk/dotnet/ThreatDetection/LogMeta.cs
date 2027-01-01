@@ -60,32 +60,32 @@ namespace Pulumi.AliCloud.ThreatDetection
     {
         /// <summary>
         /// The name of the exclusive Logstore where logs are stored. Value:
-        /// - aegis-log-client: client event log
-        /// - aegis-log-crack: Brute Force log
-        /// - aegis-log-dns-query:DNS request log
-        /// - aegis-log-login: login log
-        /// - aegis-log-network: network connection log
-        /// - aegis-log-process: process startup log
-        /// - aegis-snapshot-host: account snapshot log
-        /// - aegis-snapshot-port: port snapshot log
-        /// - aegis-snapshot-process: process snapshot log
-        /// - local-dns: local DNS log
-        /// - sas-log-dns:DNS resolution log
-        /// - sas-log-http:WEB access log
-        /// - sas-log-session: Web session log
-        /// - sas-security-log: alarm log
-        /// - sas-vul-log: Vulnerability log
-        /// - sas-cspm-log: Cloud platform configuration check log
-        /// - sas-hc-log: baseline log
-        /// - sas-rasp-log: Application Protection Log
-        /// - sas-filedetect-log: file detection log
-        /// - sas-net-block: Network Defense Log
+        /// - `aegis-log-client`: client event log
+        /// - `aegis-log-crack`: Brute Force log
+        /// - `aegis-log-dns-query`:DNS request log
+        /// - `aegis-log-login`: login log
+        /// - `aegis-log-network`: network connection log
+        /// - `aegis-log-process`: process startup log
+        /// - `aegis-snapshot-host`: account snapshot log
+        /// - `aegis-snapshot-port`: port snapshot log
+        /// - `aegis-snapshot-process`: process snapshot log
+        /// - `local-dns`: local DNS log
+        /// - `sas-log-dns`:DNS resolution log
+        /// - `sas-log-http`:WEB access log
+        /// - `sas-log-session`: Web session log
+        /// - `sas-security-log`: alarm log
+        /// - `sas-vul-log`: Vulnerability log
+        /// - `sas-cspm-log`: Cloud platform configuration check log
+        /// - `sas-hc-log`: baseline log
+        /// - `sas-rasp-log`: Application Protection Log
+        /// - `sas-filedetect-log`: file detection log
+        /// - `sas-net-block`: Network Defense Log
         /// </summary>
         [Output("logMetaName")]
         public Output<string> LogMetaName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -138,32 +138,32 @@ namespace Pulumi.AliCloud.ThreatDetection
     {
         /// <summary>
         /// The name of the exclusive Logstore where logs are stored. Value:
-        /// - aegis-log-client: client event log
-        /// - aegis-log-crack: Brute Force log
-        /// - aegis-log-dns-query:DNS request log
-        /// - aegis-log-login: login log
-        /// - aegis-log-network: network connection log
-        /// - aegis-log-process: process startup log
-        /// - aegis-snapshot-host: account snapshot log
-        /// - aegis-snapshot-port: port snapshot log
-        /// - aegis-snapshot-process: process snapshot log
-        /// - local-dns: local DNS log
-        /// - sas-log-dns:DNS resolution log
-        /// - sas-log-http:WEB access log
-        /// - sas-log-session: Web session log
-        /// - sas-security-log: alarm log
-        /// - sas-vul-log: Vulnerability log
-        /// - sas-cspm-log: Cloud platform configuration check log
-        /// - sas-hc-log: baseline log
-        /// - sas-rasp-log: Application Protection Log
-        /// - sas-filedetect-log: file detection log
-        /// - sas-net-block: Network Defense Log
+        /// - `aegis-log-client`: client event log
+        /// - `aegis-log-crack`: Brute Force log
+        /// - `aegis-log-dns-query`:DNS request log
+        /// - `aegis-log-login`: login log
+        /// - `aegis-log-network`: network connection log
+        /// - `aegis-log-process`: process startup log
+        /// - `aegis-snapshot-host`: account snapshot log
+        /// - `aegis-snapshot-port`: port snapshot log
+        /// - `aegis-snapshot-process`: process snapshot log
+        /// - `local-dns`: local DNS log
+        /// - `sas-log-dns`:DNS resolution log
+        /// - `sas-log-http`:WEB access log
+        /// - `sas-log-session`: Web session log
+        /// - `sas-security-log`: alarm log
+        /// - `sas-vul-log`: Vulnerability log
+        /// - `sas-cspm-log`: Cloud platform configuration check log
+        /// - `sas-hc-log`: baseline log
+        /// - `sas-rasp-log`: Application Protection Log
+        /// - `sas-filedetect-log`: file detection log
+        /// - `sas-net-block`: Network Defense Log
         /// </summary>
         [Input("logMetaName", required: true)]
         public Input<string> LogMetaName { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
@@ -178,32 +178,32 @@ namespace Pulumi.AliCloud.ThreatDetection
     {
         /// <summary>
         /// The name of the exclusive Logstore where logs are stored. Value:
-        /// - aegis-log-client: client event log
-        /// - aegis-log-crack: Brute Force log
-        /// - aegis-log-dns-query:DNS request log
-        /// - aegis-log-login: login log
-        /// - aegis-log-network: network connection log
-        /// - aegis-log-process: process startup log
-        /// - aegis-snapshot-host: account snapshot log
-        /// - aegis-snapshot-port: port snapshot log
-        /// - aegis-snapshot-process: process snapshot log
-        /// - local-dns: local DNS log
-        /// - sas-log-dns:DNS resolution log
-        /// - sas-log-http:WEB access log
-        /// - sas-log-session: Web session log
-        /// - sas-security-log: alarm log
-        /// - sas-vul-log: Vulnerability log
-        /// - sas-cspm-log: Cloud platform configuration check log
-        /// - sas-hc-log: baseline log
-        /// - sas-rasp-log: Application Protection Log
-        /// - sas-filedetect-log: file detection log
-        /// - sas-net-block: Network Defense Log
+        /// - `aegis-log-client`: client event log
+        /// - `aegis-log-crack`: Brute Force log
+        /// - `aegis-log-dns-query`:DNS request log
+        /// - `aegis-log-login`: login log
+        /// - `aegis-log-network`: network connection log
+        /// - `aegis-log-process`: process startup log
+        /// - `aegis-snapshot-host`: account snapshot log
+        /// - `aegis-snapshot-port`: port snapshot log
+        /// - `aegis-snapshot-process`: process snapshot log
+        /// - `local-dns`: local DNS log
+        /// - `sas-log-dns`:DNS resolution log
+        /// - `sas-log-http`:WEB access log
+        /// - `sas-log-session`: Web session log
+        /// - `sas-security-log`: alarm log
+        /// - `sas-vul-log`: Vulnerability log
+        /// - `sas-cspm-log`: Cloud platform configuration check log
+        /// - `sas-hc-log`: baseline log
+        /// - `sas-rasp-log`: Application Protection Log
+        /// - `sas-filedetect-log`: file detection log
+        /// - `sas-net-block`: Network Defense Log
         /// </summary>
         [Input("logMetaName")]
         public Input<string>? LogMetaName { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the resource. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

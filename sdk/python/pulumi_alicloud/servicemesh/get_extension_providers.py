@@ -75,7 +75,7 @@ class GetExtensionProvidersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Extension Provider names.
+        (List) A list of Extension Provider names.
         """
         return pulumi.get(self, "names")
 
@@ -88,7 +88,7 @@ class GetExtensionProvidersResult:
     @pulumi.getter
     def providers(self) -> Sequence['outputs.GetExtensionProvidersProviderResult']:
         """
-        A list of Service Mesh Extension Providers. Each element contains the following attributes:
+        A list of Service Mesh Extension Providers.
         """
         return pulumi.get(self, "providers")
 
@@ -96,7 +96,7 @@ class GetExtensionProvidersResult:
     @pulumi.getter(name="serviceMeshId")
     def service_mesh_id(self) -> _builtins.str:
         """
-        The ID of the Service Mesh.
+        (String) The ID of the Service Mesh.
         """
         return pulumi.get(self, "service_mesh_id")
 
@@ -104,7 +104,7 @@ class GetExtensionProvidersResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the Service Mesh Extension Provider.
+        (String) The type of the Service Mesh Extension Provider.
         """
         return pulumi.get(self, "type")
 
@@ -134,7 +134,7 @@ def get_extension_providers(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.191.0+.
+    > **NOTE:** Available since v1.191.0+.
 
     ## Example Usage
 
@@ -188,7 +188,7 @@ def get_extension_providers_output(ids: pulumi.Input[Optional[Sequence[pulumi.In
     """
     This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.191.0+.
+    > **NOTE:** Available since v1.191.0+.
 
     ## Example Usage
 

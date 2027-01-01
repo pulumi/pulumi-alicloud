@@ -147,14 +147,14 @@ public class VirtualBorderRouter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.circuitCode);
     }
     /**
-     * (Available since v1.263.0) The creation time of the VBR.
+     * (String, Available since v1.263.0) The creation time of the VBR.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.263.0) The creation time of the VBR.
+     * @return (String, Available since v1.263.0) The creation time of the VBR.
      * 
      */
     public Output<String> createTime() {
@@ -177,7 +177,7 @@ public class VirtualBorderRouter extends com.pulumi.resources.CustomResource {
     /**
      * Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      * 
      */
     @Export(name="detectMultiplier", refs={Integer.class}, tree="[0]")
@@ -186,7 +186,7 @@ public class VirtualBorderRouter extends com.pulumi.resources.CustomResource {
     /**
      * @return Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      * 
      */
     public Output<Integer> detectMultiplier() {
@@ -361,14 +361,14 @@ public class VirtualBorderRouter extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * (Available since v1.263.0) The ID of the route table of the VBR.
+     * (String, Available since v1.263.0) The ID of the route table of the VBR.
      * 
      */
     @Export(name="routeTableId", refs={String.class}, tree="[0]")
     private Output<String> routeTableId;
 
     /**
-     * @return (Available since v1.263.0) The ID of the route table of the VBR.
+     * @return (String, Available since v1.263.0) The ID of the route table of the VBR.
      * 
      */
     public Output<String> routeTableId() {
@@ -389,14 +389,14 @@ public class VirtualBorderRouter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sitelinkEnable);
     }
     /**
-     * Status of the VBR
+     * The status of the VBR. Supported values:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of the VBR
+     * @return The status of the VBR. Supported values:
      * 
      */
     public Output<String> status() {
